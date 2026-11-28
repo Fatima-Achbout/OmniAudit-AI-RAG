@@ -86,9 +86,12 @@ def verify_citations(
     A citation is verified only if its chunk_id is known, its quote is found in
     that chunk, and, when ``pages_by_id`` is given, its page lies in the chunk's
     [page_start, page_end]. A citation without chunk_id is matched against all
-    chunks with the same clause_number (``clause_numbers_by_id`` maps chunk_id to
-    clause number; without it every chunk is a candidate) and the matching
-    chunk_id is filled in on the returned copy.
+    chunks with the same clause_number and the matching chunk_id is filled in on
+    the returned copy. Callers must pass ``clause_numbers_by_id`` (chunk_id to
+    clause number) for this: without it, or when the citation has no
+    clause_number, a citation without chunk_id is rejected (fail closed). When
+    ``clause_numbers_by_id`` is given, a citation with a chunk_id is also
+    rejected if its clause_number differs from the chunk's clause number.
     """
     verified: List[Any] = []
     rejected: List[Any] = []
@@ -109,19 +112,30 @@ def verify_citations(
                 return False
             return _page_ok(page, bounds)
 
+        clause_number = _get(citation, "clause_number")
+
         if chunk_id:
-            if chunk_id in chunks_by_id and passes(chunk_id):
+            clause_ok = True
+            if clause_numbers_by_id is not None:
+                expected = clause_numbers_by_id.get(chunk_id)
+                clause_ok = (
+                    expected is not None
+                    and clause_number is not None
+                    and str(clause_number) == str(expected)
+                )
+            if clause_ok and chunk_id in chunks_by_id and passes(chunk_id):
                 verified.append(citation)
             else:
                 rejected.append(citation)
             continue
 
-        clause_number = _get(citation, "clause_number")
+        if clause_numbers_by_id is None or clause_number is None:
+            rejected.append(citation)
+            continue
         found = None
         for cid in chunks_by_id:
-            if clause_numbers_by_id is not None:
-                if clause_number is None or clause_numbers_by_id.get(cid) != str(clause_number):
-                    continue
+            if clause_numbers_by_id.get(cid) != str(clause_number):
+                continue
             if passes(cid):
                 found = cid
                 break
@@ -139,7 +153,8 @@ def enforce_grounding(
     clause_numbers_by_id: Optional[Dict[str, str]] = None,
 ) -> Tuple[List[Any], bool]:
     """Return (verified citations, evidence_found). evidence_found is False when
-    no citation verifies."""
+    no citation verifies. Callers must pass ``clause_numbers_by_id`` for
+    citations without chunk_id to be matched; otherwise they are rejected."""
     verified, _ = verify_citations(
         citations, chunks_by_id, pages_by_id, clause_numbers_by_id
     )

@@ -115,3 +115,37 @@ def test_pydantic_citation_chunk_id_filled():
     c = Citation(clause_number="5.1", page=2, quote="payables à quarante-cinq (45) jours")
     v, _ = verify_citations([c], CHUNKS, PAGES, clause_numbers_by_id={"c1": "5.1"})
     assert v[0].chunk_id == "c1" and c.chunk_id is None
+
+
+
+CLAUSES = {"c1": "5.1", "c2": "6.2"}
+
+
+def test_missing_chunk_id_without_clause_map_rejected():
+    c = cit("capped at 5% of the invoice", chunk_id=None, page=4, clause="6.2")
+    del c["chunk_id"]
+    v, r = verify_citations([c], CHUNKS, PAGES)
+    assert v == [] and r == [c]
+    v, found = enforce_grounding([c], CHUNKS, PAGES)
+    assert v == [] and found is False
+
+
+def test_missing_chunk_id_without_clause_number_rejected():
+    c = cit("capped at 5% of the invoice", chunk_id=None, page=4, clause=None)
+    v, r = verify_citations([c], CHUNKS, PAGES, clause_numbers_by_id=CLAUSES)
+    assert v == [] and len(r) == 1
+
+
+def test_chunk_id_clause_number_must_match_map():
+    bad = cit("capped at 5% of the invoice", chunk_id="c2", page=4, clause="9.9")
+    v, r = verify_citations([bad], CHUNKS, PAGES, clause_numbers_by_id=CLAUSES)
+    assert v == [] and r == [bad]
+    good = cit("capped at 5% of the invoice", chunk_id="c2", page=4, clause="6.2")
+    v, r = verify_citations([good], CHUNKS, PAGES, clause_numbers_by_id=CLAUSES)
+    assert v == [good] and r == []
+
+
+def test_chunk_id_missing_from_clause_map_rejected():
+    c = cit("capped at 5% of the invoice", chunk_id="c2", page=4, clause="6.2")
+    v, r = verify_citations([c], CHUNKS, PAGES, clause_numbers_by_id={"c1": "5.1"})
+    assert v == [] and len(r) == 1
