@@ -1,0 +1,7 @@
+.agent-loop/
+.kiro/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.log.tmp
