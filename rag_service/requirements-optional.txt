@@ -1,0 +1,15 @@
+# Optional, heavy packages. They are NOT needed for unit tests and are
+# always imported lazily, inside the function that uses them.
+# fastembed 0.8.0 is the first release that respects HF_HUB_OFFLINE for
+# cached models (qdrant/fastembed#614).
+fastembed>=0.8
+pymupdf>=1.24
+psycopg[binary]>=3.1
+pgvector>=0.2
+minio>=7.2
+redis>=5.0
+semantic-kernel>=1.0
+presidio-analyzer>=2.2
+spacy>=3.7
+psutil>=5.9
+nvidia-ml-py>=12
