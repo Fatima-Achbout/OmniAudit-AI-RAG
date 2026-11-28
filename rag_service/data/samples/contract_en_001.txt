@@ -1,0 +1,58 @@
+<<<PAGE 1>>>
+Supply Agreement CTR-EN-001 - Synthetic document
+SUPPLY AGREEMENT
+Between Brightfield Parts Ltd (the "Supplier") and Harbor Assembly Inc. (the "Buyer"). This agreement is synthetic and anonymized and exists for testing purposes only.
+Article 1 - Purpose
+This agreement sets out the terms under which the Supplier delivers electronic components listed in the attached catalogue to the Buyer.
+Article 2 - Pricing
+2.1 Unit prices
+Unit prices are stated in euros excluding tax and are listed in the attached catalogue. They are fixed for the first twelve (12) months.
+2.2 Non-catalogue items
+Items that are not in the catalogue are quoted in writing and must be accepted by the Buyer before any order is placed.
+Article 3 - Discounts
+3.1 Volume discount
+A discount of 3 % applies to the net amount of every order whose value exceeds 15,000 euros.
+3.2 Early settlement discount
+A further discount of 1.5 % applies when the Buyer settles an order within ten (10) days.
+Page 1 of 4
+<<<PAGE 2>>>
+Supply Agreement CTR-EN-001 - Synthetic document
+Article 4 - Price Revision
+4.1 Annual indexation
+Unit prices may be revised once a year on the anniversary date, based on the PRICE-IDX sector index published by the reference statistics office.
+4.2 Revision cap
+The annual increase resulting from a price revision is capped at 2.5 % of the unit price in force. Any revision request must be notified to the Buyer in writing.
+Article 5 - Payment Terms
+The following terms apply to the settlement of purchases.
+5.1 Payment deadline
+Invoices are payable within sixty (60) days from the invoice date.
+5.2 Disputed amounts
+The Buyer may withhold the disputed part of an invoice, provided that it notifies the Supplier of the dispute in writing.
+Article 6 - Freight and Taxes
+6.1 Freight
+Goods are delivered DAP to the Buyer's site. Freight is borne by the Supplier for any order above 8,000 euros excluding tax. Below that amount, a flat freight charge of 220 euros is billed.
+6.2 Taxes
+Prices exclude taxes. Value added tax (VAT) is added at the statutory rate in force on the date of supply.
+Page 2 of 4
+<<<PAGE 3>>>
+Supply Agreement CTR-EN-001 - Synthetic document
+Article 7 - Delivery and Acceptance
+The Supplier shall deliver the goods to the address stated on each purchase order. The delivery lead time is fourteen (14) calendar days from the date the order is acknowledged, unless the purchase order states otherwise.
+The Supplier shall notify the Buyer in writing as soon as it becomes aware of any event likely to delay delivery. That notice does not release the Supplier from its obligations.
+Goods must be packed to withstand normal handling and transport. Each delivery must be accompanied by a delivery note stating the order number, the references and the quantities delivered.
+On receipt, the Buyer checks the goods against the purchase order and reports any visible non-conformity to the Supplier within five (5) working days.
+Page 3 of 4
+<<<PAGE 4>>>
+Supply Agreement CTR-EN-001 - Synthetic document
+Article 8 - Late Delivery Penalties
+8.1 Penalty rate
+If goods are delivered after the agreed date, the Supplier owes a late delivery penalty of 0.25 % per day of delay, calculated on the value excluding tax of the goods delivered late.
+8.2 Penalty cap
+The total late delivery penalty is capped at 8 % of the value excluding tax of the order concerned.
+Article 9 - Quantity Tolerance
+The delivered quantity may differ from the ordered quantity within a tolerance of plus or minus 8 %. The Buyer may reject any quantity above that tolerance.
+Article 10 - Termination
+Either party may terminate this agreement by registered letter in the event of a serious breach that is not remedied within forty-five (45) days after formal notice.
+Article 11 - Liability
+The Supplier's liability is limited to the value of the orders concerned, except in cases of gross negligence or wilful misconduct.
+Page 4 of 4

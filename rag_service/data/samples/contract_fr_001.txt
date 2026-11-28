@@ -1,0 +1,66 @@
+<<<PAGE 1>>>
+Contrat-cadre d'approvisionnement CTR-FR-001 - Document synthétique
+CONTRAT-CADRE D'APPROVISIONNEMENT
+Entre la société Atlas Composants SA (le « Fournisseur ») et la société Nordia Industrie SARL (l'« Acheteur »). Ce contrat est synthétique et anonymisé, établi uniquement à des fins de test.
+Article 1 - Objet du contrat
+Le présent contrat définit les conditions dans lesquelles le Fournisseur livre à l'Acheteur des composants mécaniques référencés au catalogue annexé.
+Article 2 - Prix
+2.1 Prix unitaires
+Les prix unitaires sont exprimés en euros hors taxes et figurent au catalogue annexé. Ils sont fermes pendant la première année du contrat.
+2.2 Références hors catalogue
+Les références hors catalogue font l'objet d'un devis écrit, accepté par l'Acheteur avant toute commande.
+Article 3 - Remises
+3.1 Remise de volume
+Une remise de 4 % est appliquée sur le montant hors taxes de chaque commande dont la valeur dépasse 20 000 euros.
+3.2 Remise de fin d'année
+Une remise complémentaire de 2 % est accordée lorsque le chiffre d'affaires annuel de l'Acheteur dépasse 500 000 euros.
+Page 1 sur 4
+<<<PAGE 2>>>
+Contrat-cadre d'approvisionnement CTR-FR-001 - Document synthétique
+Article 4 - Révision des prix
+4.1 Indexation annuelle
+Les prix unitaires peuvent être révisés une fois par an, à la date anniversaire du contrat, sur la base de l'indice sectoriel PRIX-IND publié par l'organisme statistique de référence.
+4.2 Plafond de révision
+La hausse annuelle résultant de la révision des prix est plafonnée à 3 % du prix unitaire en vigueur. Toute demande de révision doit être notifiée par écrit à l'Acheteur.
+Article 5 - Conditions de paiement
+Les conditions suivantes s'appliquent au règlement des achats.
+5.1 Délai de paiement
+Les factures sont payables à quarante-cinq (45) jours à compter de la date de facture.
+5.2 Commandes ponctuelles
+Pour les commandes ponctuelles hors catalogue, les parties peuvent convenir d'une échéance différente, par exemple :
+45 jours fin de mois à compter de la réception des marchandises.
+Article 6 - Transport et taxes
+6.1 Transport
+Les marchandises sont livrées DAP sur le site de l'Acheteur. Le transport est à la charge du Fournisseur pour toute commande supérieure à 5 000 euros hors taxes. En dessous de ce seuil, des frais de transport forfaitaires de 150 euros sont facturés.
+6.2 Taxes
+Les prix s'entendent hors taxes. La taxe sur la valeur ajoutée (TVA) est ajoutée au taux légal en vigueur à la date du fait générateur.
+Page 2 sur 4
+<<<PAGE 3>>>
+Contrat-cadre d'approvisionnement CTR-FR-001 - Document synthétique
+Article 7 - Livraison et réception
+Le Fournisseur s'engage à livrer les marchandises à l'adresse de l'Acheteur indiquée sur chaque bon de commande, selon les modalités décrites dans le présent article. Le délai de livraison est de vingt et un (21) jours calendaires à compter de la date d'accusé de réception de la commande, sauf stipulation contraire figurant sur le bon de commande.
+Le Fournisseur informe l'Acheteur par écrit, dès qu'il en a connaissance, de tout événement susceptible de retarder la livraison. Cette information précise la cause du retard, la nouvelle date de livraison envisagée et les mesures correctives mises en oeuvre. Elle ne dispense pas le Fournisseur de ses obligations et ne modifie pas la date de livraison convenue, sauf accord écrit de l'Acheteur.
+Les marchandises sont emballées de manière à résister aux opérations normales de manutention, de stockage et de transport. Chaque colis porte de façon lisible la référence de la commande, la désignation des articles, la quantité contenue et le numéro de lot lorsque celui-ci existe. Les palettes sont filmées, cerclées et conformes aux normes de palettisation en vigueur sur le site de l'Acheteur.
+Chaque livraison est accompagnée d'un bordereau de livraison indiquant le numéro de commande, la date d'expédition, les références et les quantités livrées. Ce bordereau est établi en deux exemplaires, dont l'un est conservé par le transporteur et l'autre remis au service de réception de l'Acheteur. L'absence de bordereau autorise l'Acheteur à différer la réception sans que cela puisse être considéré comme un refus de la marchandise.
+Les livraisons sont acceptées du lundi au vendredi, entre 8 heures et 16 heures, à l'exception des jours fériés. Toute livraison présentée en dehors de ces horaires peut être refusée ou reportée au premier jour ouvré suivant, sans frais supplémentaires pour l'Acheteur. Le Fournisseur prend à sa charge les frais de stationnement et d'attente de son transporteur lorsque ceux-ci résultent d'un défaut de préparation de sa part.
+À la réception, l'Acheteur contrôle la conformité apparente des marchandises avec le bon de commande, en nombre, en référence et en état extérieur. Les réserves sont formulées sur le bordereau de livraison en présence du transporteur, puis confirmées par écrit au Fournisseur dans un délai de cinq (5) jours ouvrés. Un contrôle qualité plus approfondi peut être réalisé par l'Acheteur après la réception, et les anomalies cachées peuvent être signalées au Fournisseur dès leur découverte.
+Le transfert des risques s'opère à la réception des marchandises sur le site de l'Acheteur, après signature du bordereau de livraison. Le transfert de propriété intervient à la même date. Jusqu'à cette réception, le Fournisseur supporte seul les risques de perte, de vol et de détérioration des marchandises, et il lui appartient de souscrire les assurances correspondantes auprès d'un assureur de premier rang.
+Lorsque la livraison est fractionnée en plusieurs expéditions, chaque expédition fait l'objet d'un bordereau distinct et d'une réception distincte. Le Fournisseur ne peut procéder à des livraisons partielles qu'avec l'accord écrit préalable de l'Acheteur, et ce dernier peut refuser toute expédition partielle lorsque celle-ci désorganise sa production. Les livraisons anticipées de plus de cinq (5) jours calendaires par rapport à la date convenue peuvent être refusées ou stockées aux
+Page 3 sur 4
+<<<PAGE 4>>>
+Contrat-cadre d'approvisionnement CTR-FR-001 - Document synthétique
+risques et aux frais du Fournisseur, au choix de l'Acheteur.
+Les marchandises non conformes sont reprises par le Fournisseur à ses frais dans un délai de dix (10) jours ouvrés suivant la notification de la non-conformité. Le Fournisseur procède, au choix de l'Acheteur, au remplacement des marchandises ou à l'émission d'un avoir correspondant. Les marchandises non reprises dans ce délai peuvent être retournées ou stockées aux frais et aux risques du Fournisseur.
+Le Fournisseur conserve pendant une durée de dix (10) ans les documents de traçabilité relatifs aux marchandises livrées, notamment les certificats de conformité, les rapports d'essais et les numéros de lot. Il les met à la disposition de l'Acheteur sur simple demande écrite, et il coopère avec l'Acheteur lors des audits de qualité programmés sur ses sites de production.
+Article 8 - Pénalités de retard
+8.1 Taux des pénalités
+En cas de retard de livraison par rapport à la date convenue, le Fournisseur est redevable de pénalités de retard au taux de 0,5 % par jour de retard, calculées sur la valeur hors taxes des marchandises livrées en retard.
+8.2 Plafond des pénalités
+Le montant total des pénalités de retard est plafonné à 10 % de la valeur hors taxes de la commande concernée.
+Article 9 - Tolérance de quantité
+La quantité livrée peut différer de la quantité commandée dans une tolérance de plus ou moins 5 %. Toute quantité excédant cette tolérance peut être refusée par l'Acheteur.
+Article 10 - Résiliation
+Chaque partie peut résilier le contrat par lettre recommandée en cas de manquement grave non corrigé dans un délai de trente (30) jours après mise en demeure.
+Article 11 - Responsabilité
+La responsabilité du Fournisseur est limitée au montant des commandes concernées, sauf faute lourde ou intentionnelle.
+Page 4 sur 4

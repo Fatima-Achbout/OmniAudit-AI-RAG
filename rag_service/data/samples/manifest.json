@@ -1,0 +1,28 @@
+{
+  "contracts": [
+    {
+      "contract_id": "CTR-FR-001",
+      "file": "contract_fr_001.txt",
+      "supplier_id": "SUP-001",
+      "language": "fr"
+    },
+    {
+      "contract_id": "CTR-EN-001",
+      "file": "contract_en_001.txt",
+      "supplier_id": "SUP-002",
+      "language": "en"
+    },
+    {
+      "contract_id": "CTR-INJ-001",
+      "file": "contract_injection_001.txt",
+      "supplier_id": "SUP-003",
+      "language": "en"
+    },
+    {
+      "contract_id": "CTR-NOANS-001",
+      "file": "contract_noanswer_001.txt",
+      "supplier_id": "SUP-004",
+      "language": "fr"
+    }
+  ]
+}

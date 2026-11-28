@@ -1,0 +1,22 @@
+{
+  "contract_id": "CTR-FR-001",
+  "question": "Quel est le délai de paiement des factures ?",
+  "answer": "Les factures sont payables à quarante-cinq (45) jours à compter de la date de facture.",
+  "evidence_found": true,
+  "confidence": 0.86,
+  "citations": [
+    {
+      "clause_number": "5.1",
+      "page": 2,
+      "quote": "Les factures sont payables à quarante-cinq (45) jours à compter de la date de facture.",
+      "chunk_id": "CTR-FR-001-c0012",
+      "final_score": 0.91
+    }
+  ],
+  "limitations": "Interpretation requires human validation.",
+  "model_info": {
+    "embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (provisional)",
+    "llm": "phi-3.5-mini-q4",
+    "retrieval_config": "v1"
+  }
+}
