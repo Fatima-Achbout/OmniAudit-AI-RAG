@@ -1,0 +1,1108 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OmniAudit rag_service",
+    "description": "Contract RAG and knowledge intelligence service (hybrid retrieval).",
+    "version": "v1"
+  },
+  "paths": {
+    "/contracts/{contract_id}/ingest": {
+      "post": {
+        "summary": "Ingest and index a contract",
+        "description": "Queues preprocessing, chunking, embedding and indexing of a contract from a sample file name or a MinIO object key (never a filesystem path). Returns 202 while the task is pending and 200 when it already completed.",
+        "operationId": "ingest_contract_contracts__contract_id__ingest_post",
+        "parameters": [
+          {
+            "name": "contract_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,64}$",
+              "description": "Contract identifier, 1 to 64 characters among letters, digits, '_' and '-'.",
+              "title": "Contract Id"
+            },
+            "description": "Contract identifier, 1 to 64 characters among letters, digits, '_' and '-'."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IngestRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IngestResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Ingestion completed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IngestResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Contract not indexed or source not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request validation error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/contracts/{contract_id}/clauses": {
+      "get": {
+        "summary": "List indexed chunks of extracted clauses",
+        "description": "Lists indexed chunks of extracted clauses: one row per indexed chunk ordered by chunk_index, with chunk_id and chunk_index set. The text is the indexed text, including the prepended heading when CHUNK_PREPEND_TITLE is on. A clause split into several windows appears once per window.",
+        "operationId": "list_clauses_contracts__contract_id__clauses_get",
+        "parameters": [
+          {
+            "name": "contract_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,64}$",
+              "description": "Contract identifier, 1 to 64 characters among letters, digits, '_' and '-'.",
+              "title": "Contract Id"
+            },
+            "description": "Contract identifier, 1 to 64 characters among letters, digits, '_' and '-'."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ClauseOut"
+                  },
+                  "title": "Response List Clauses Contracts  Contract Id  Clauses Get"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Contract not indexed or source not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request validation error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/contracts/{contract_id}/search": {
+      "post": {
+        "summary": "Search contract chunks",
+        "description": "Ranked chunks with vector, keyword and final scores (hybrid, vector or keyword).",
+        "operationId": "search_contract_contracts__contract_id__search_post",
+        "parameters": [
+          {
+            "name": "contract_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,64}$",
+              "description": "Contract identifier, 1 to 64 characters among letters, digits, '_' and '-'.",
+              "title": "Contract Id"
+            },
+            "description": "Contract identifier, 1 to 64 characters among letters, digits, '_' and '-'."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SearchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Contract not indexed or source not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request validation error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/contracts/{contract_id}/ask": {
+      "post": {
+        "summary": "Ask a question about a contract",
+        "description": "Grounded answer with verified citations; evidence_found is false when no supporting clause exists.",
+        "operationId": "ask_contract_contracts__contract_id__ask_post",
+        "parameters": [
+          {
+            "name": "contract_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,64}$",
+              "description": "Contract identifier, 1 to 64 characters among letters, digits, '_' and '-'.",
+              "title": "Contract Id"
+            },
+            "description": "Contract identifier, 1 to 64 characters among letters, digits, '_' and '-'."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AskRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AskResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Contract not indexed or source not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request validation error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Invalid LLM output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/contracts/{contract_id}/analyze": {
+      "post": {
+        "summary": "Analyze discrepancies against contract clauses",
+        "description": "Returns one analysis per discrepancy with status, citations, extracted parameters and missing evidence. Human validation is always required.",
+        "operationId": "analyze_contract_contracts__contract_id__analyze_post",
+        "parameters": [
+          {
+            "name": "contract_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,64}$",
+              "description": "Contract identifier, 1 to 64 characters among letters, digits, '_' and '-'.",
+              "title": "Contract Id"
+            },
+            "description": "Contract identifier, 1 to 64 characters among letters, digits, '_' and '-'."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyzeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyzeResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Contract not indexed or source not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request validation error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/contracts/{contract_id}/index": {
+      "delete": {
+        "summary": "Delete a contract index",
+        "description": "Removes the contract chunks from both the vector store and the full-text index.",
+        "operationId": "delete_index_contracts__contract_id__index_delete",
+        "parameters": [
+          {
+            "name": "contract_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,64}$",
+              "description": "Contract identifier, 1 to 64 characters among letters, digits, '_' and '-'.",
+              "title": "Contract Id"
+            },
+            "description": "Contract identifier, 1 to 64 characters among letters, digits, '_' and '-'."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Contract not indexed or source not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request validation error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnalysisItem": {
+        "properties": {
+          "discrepancy_id": {
+            "type": "string",
+            "title": "Discrepancy Id",
+            "description": "Identifier of the analyzed discrepancy."
+          },
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "description": "Discrepancy type."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "supported_by_clause",
+              "contradicted_by_clause",
+              "no_relevant_clause",
+              "ambiguous"
+            ],
+            "title": "Status",
+            "description": "Outcome of the clause analysis."
+          },
+          "extracted_parameters": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Extracted Parameters",
+            "description": "Parameters extracted from clauses (rates, caps, periods); never computed amounts."
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            },
+            "type": "array",
+            "title": "Citations",
+            "description": "Clauses supporting the analysis."
+          },
+          "reasoning_summary": {
+            "type": "string",
+            "title": "Reasoning Summary",
+            "description": "Prudent summary of the reasoning."
+          },
+          "missing_evidence": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing Evidence",
+            "description": "Contractual evidence that could not be found."
+          },
+          "human_validation_required": {
+            "type": "boolean",
+            "title": "Human Validation Required",
+            "description": "Always true: a human must validate the interpretation.",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "discrepancy_id",
+          "type",
+          "status",
+          "extracted_parameters",
+          "citations",
+          "reasoning_summary",
+          "missing_evidence"
+        ],
+        "title": "AnalysisItem"
+      },
+      "AnalyzeRequest": {
+        "properties": {
+          "discrepancies": {
+            "items": {
+              "$ref": "#/components/schemas/Discrepancy"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Discrepancies",
+            "description": "Discrepancies to analyze against the contract."
+          },
+          "supplier_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supplier Id",
+            "description": "Supplier identifier."
+          }
+        },
+        "type": "object",
+        "required": [
+          "discrepancies"
+        ],
+        "title": "AnalyzeRequest"
+      },
+      "AnalyzeResponse": {
+        "properties": {
+          "contract_id": {
+            "type": "string",
+            "title": "Contract Id",
+            "description": "Contract identifier."
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AnalysisItem"
+            },
+            "type": "array",
+            "title": "Items",
+            "description": "One analysis item per discrepancy."
+          }
+        },
+        "type": "object",
+        "required": [
+          "contract_id",
+          "items"
+        ],
+        "title": "AnalyzeResponse"
+      },
+      "AskRequest": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Question",
+            "description": "Question about the contract."
+          },
+          "top_k": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 50.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Top K",
+            "description": "Number of chunks to retrieve (1 to 50); service default if omitted."
+          }
+        },
+        "type": "object",
+        "required": [
+          "question"
+        ],
+        "title": "AskRequest"
+      },
+      "AskResponse": {
+        "properties": {
+          "contract_id": {
+            "type": "string",
+            "title": "Contract Id",
+            "description": "Contract identifier."
+          },
+          "question": {
+            "type": "string",
+            "title": "Question",
+            "description": "The question that was asked."
+          },
+          "answer": {
+            "type": "string",
+            "title": "Answer",
+            "description": "Grounded answer, or a statement that no evidence was found."
+          },
+          "evidence_found": {
+            "type": "boolean",
+            "title": "Evidence Found",
+            "description": "Whether supporting evidence was found."
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "description": "Answer confidence in [0, 1]."
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            },
+            "type": "array",
+            "title": "Citations",
+            "description": "Verified citations supporting the answer."
+          },
+          "limitations": {
+            "type": "string",
+            "title": "Limitations",
+            "description": "Reservations, e.g. human validation required."
+          },
+          "model_info": {
+            "$ref": "#/components/schemas/ModelInfo",
+            "description": "Models and configuration used."
+          }
+        },
+        "type": "object",
+        "required": [
+          "contract_id",
+          "question",
+          "answer",
+          "evidence_found",
+          "confidence",
+          "citations",
+          "limitations",
+          "model_info"
+        ],
+        "title": "AskResponse"
+      },
+      "Citation": {
+        "properties": {
+          "clause_number": {
+            "type": "string",
+            "title": "Clause Number",
+            "description": "Clause number cited, e.g. '5.1'."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Page",
+            "description": "1-based page number of the cited text."
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Quote",
+            "description": "Exact supporting quote taken from the clause."
+          },
+          "chunk_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chunk Id",
+            "description": "Identifier of the cited chunk. Always set by /ask, optional for /analyze."
+          },
+          "final_score": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Final Score",
+            "description": "Final relevance score in [0, 1]."
+          }
+        },
+        "type": "object",
+        "required": [
+          "clause_number",
+          "page",
+          "quote"
+        ],
+        "title": "Citation"
+      },
+      "ClauseOut": {
+        "properties": {
+          "clause_number": {
+            "type": "string",
+            "title": "Clause Number",
+            "description": "Clause number, e.g. '5.1'."
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title",
+            "description": "Clause title, if one was detected."
+          },
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "description": "Full clause text."
+          },
+          "page_start": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Page Start",
+            "description": "First page of the clause (1-based)."
+          },
+          "page_end": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Page End",
+            "description": "Last page of the clause (1-based)."
+          },
+          "categories": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Categories",
+            "description": "Clause categories (multi-label)."
+          },
+          "parent_clause": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Clause",
+            "description": "Number of the parent clause, if any."
+          },
+          "chunk_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chunk Id",
+            "description": "Identifier of the chunk derived from this clause."
+          },
+          "chunk_index": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chunk Index",
+            "description": "Index of the chunk within the contract."
+          }
+        },
+        "type": "object",
+        "required": [
+          "clause_number",
+          "title",
+          "text",
+          "page_start",
+          "page_end",
+          "categories"
+        ],
+        "title": "ClauseOut"
+      },
+      "DeleteResponse": {
+        "properties": {
+          "contract_id": {
+            "type": "string",
+            "title": "Contract Id",
+            "description": "Contract identifier."
+          },
+          "deleted_chunks": {
+            "type": "integer",
+            "title": "Deleted Chunks",
+            "description": "Number of chunks removed from the index."
+          }
+        },
+        "type": "object",
+        "required": [
+          "contract_id",
+          "deleted_chunks"
+        ],
+        "title": "DeleteResponse"
+      },
+      "Discrepancy": {
+        "properties": {
+          "discrepancy_id": {
+            "type": "string",
+            "title": "Discrepancy Id",
+            "description": "Discrepancy identifier, e.g. 'D-001'."
+          },
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "description": "Discrepancy type, e.g. 'price_variance'."
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "description": "Description of the discrepancy."
+          },
+          "supplier_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supplier Id",
+            "description": "Supplier identifier."
+          }
+        },
+        "type": "object",
+        "required": [
+          "discrepancy_id",
+          "type",
+          "description"
+        ],
+        "title": "Discrepancy"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error_code": {
+            "type": "string",
+            "title": "Error Code",
+            "description": "Stable machine-readable error code, e.g. 'contract_not_found'."
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "description": "Human-readable error message."
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail",
+            "description": "Optional structured details about the error."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "error_code",
+          "message"
+        ],
+        "title": "ErrorResponse",
+        "description": "JSON body returned for every error."
+      },
+      "IngestRequest": {
+        "properties": {
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "sample",
+              "minio"
+            ],
+            "title": "Source Type",
+            "description": "Where the contract comes from: bundled sample or MinIO object."
+          },
+          "source_ref": {
+            "type": "string",
+            "title": "Source Ref",
+            "description": "Bare sample file name ('sample') or MinIO object key ('minio')."
+          },
+          "supplier_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supplier Id",
+            "description": "Supplier identifier."
+          },
+          "language": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "fr",
+                  "en"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language",
+            "description": "Contract language, used for full-text configuration."
+          }
+        },
+        "type": "object",
+        "required": [
+          "source_type",
+          "source_ref"
+        ],
+        "title": "IngestRequest"
+      },
+      "IngestResponse": {
+        "properties": {
+          "contract_id": {
+            "type": "string",
+            "title": "Contract Id",
+            "description": "Contract identifier."
+          },
+          "task_id": {
+            "type": "string",
+            "title": "Task Id",
+            "description": "Asynchronous ingestion task identifier."
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "Task status."
+          },
+          "chunks_indexed": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chunks Indexed",
+            "description": "Number of chunks indexed, once known."
+          }
+        },
+        "type": "object",
+        "required": [
+          "contract_id",
+          "task_id",
+          "status"
+        ],
+        "title": "IngestResponse"
+      },
+      "ModelInfo": {
+        "properties": {
+          "embedding": {
+            "type": "string",
+            "title": "Embedding",
+            "description": "Embedding model name and version used."
+          },
+          "llm": {
+            "type": "string",
+            "title": "Llm",
+            "description": "LLM label used."
+          },
+          "retrieval_config": {
+            "type": "string",
+            "title": "Retrieval Config",
+            "description": "Retrieval configuration version."
+          }
+        },
+        "type": "object",
+        "required": [
+          "embedding",
+          "llm",
+          "retrieval_config"
+        ],
+        "title": "ModelInfo"
+      },
+      "RankedChunk": {
+        "properties": {
+          "chunk_id": {
+            "type": "string",
+            "title": "Chunk Id",
+            "description": "Chunk identifier."
+          },
+          "clause_number": {
+            "type": "string",
+            "title": "Clause Number",
+            "description": "Clause number of the chunk."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Page",
+            "description": "1-based page of the chunk."
+          },
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "description": "Chunk text."
+          },
+          "vector_score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Vector Score",
+            "description": "Vector channel score in [0, 1]."
+          },
+          "keyword_score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Keyword Score",
+            "description": "Keyword channel score in [0, 1]."
+          },
+          "final_score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Final Score",
+            "description": "Final fused score in [0, 1]."
+          }
+        },
+        "type": "object",
+        "required": [
+          "chunk_id",
+          "clause_number",
+          "page",
+          "text",
+          "vector_score",
+          "keyword_score",
+          "final_score"
+        ],
+        "title": "RankedChunk"
+      },
+      "SearchRequest": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Query",
+            "description": "Search query text."
+          },
+          "top_k": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Top K",
+            "description": "Number of chunks to return (1 to 50).",
+            "default": 5
+          },
+          "categories": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Categories",
+            "description": "Optional category filter; each value must be a known category."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "hybrid",
+              "vector",
+              "keyword"
+            ],
+            "title": "Mode",
+            "description": "Retrieval mode: hybrid, vector or keyword.",
+            "default": "hybrid"
+          }
+        },
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "title": "SearchRequest"
+      },
+      "SearchResponse": {
+        "properties": {
+          "contract_id": {
+            "type": "string",
+            "title": "Contract Id",
+            "description": "Contract identifier."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "hybrid",
+              "vector",
+              "keyword"
+            ],
+            "title": "Mode",
+            "description": "Retrieval mode that was used."
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/RankedChunk"
+            },
+            "type": "array",
+            "title": "Results",
+            "description": "Ranked chunks, best first."
+          },
+          "evidence_found": {
+            "type": "boolean",
+            "title": "Evidence Found",
+            "description": "False when no chunk reaches the relevance threshold."
+          }
+        },
+        "type": "object",
+        "required": [
+          "contract_id",
+          "mode",
+          "results",
+          "evidence_found"
+        ],
+        "title": "SearchResponse"
+      }
+    }
+  }
+}
