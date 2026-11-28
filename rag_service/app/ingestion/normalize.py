@@ -13,6 +13,7 @@ HEADER_FOOTER_WINDOW = 3
 
 _LETTER = r"[^\W\d_]"
 _HYPHEN_BREAK_RE = re.compile(rf"(?<={_LETTER})-[ \t]*\n[ \t]*(?={_LETTER})")
+_SOFT_HYPHEN_BREAK_RE = re.compile(rf"(?<={_LETTER})\u00ad[ \t]*\n[ \t]*(?={_LETTER})")
 _INLINE_SPACE_RE = re.compile(r"[ \t\f\v]+")
 _MANY_NEWLINES_RE = re.compile(r"\n{3,}")
 _HEADING_RE = re.compile(r"^(?:(?:Article|Clause)\b|\d+(?:\.\d+)*\s)")
@@ -23,6 +24,7 @@ _DASH_BULLET_RE = re.compile(r"^([ \t]*)[–—*-][ \t]+(?=\S)", re.MULTILINE)
 
 def unicode_cleanup(text: str) -> str:
     """NFKC (ligatures -> letters), NBSP/narrow NBSP -> space, drop soft hyphens."""
+    text = _SOFT_HYPHEN_BREAK_RE.sub("", text)
     text = text.replace("\u00ad", "")
     text = text.replace("\u00a0", " ").replace("\u202f", " ")
     text = unicodedata.normalize("NFKC", text)
@@ -52,8 +54,7 @@ def _mask(line: str) -> str:
     return _DIGITS_RE.sub("0", line.strip())
 
 
-def strip_repeated_headers_footers(pages: List[Page]) -> List[Page]:
-    """Remove lines repeated in the first/last 3 lines of more than half the pages."""
+def _strip_pass(pages: List[Page]) -> List[Page]:
     copies = [Page(number=p.number, text=p.text) for p in pages]
     if len(copies) < 2:
         return copies
@@ -87,6 +88,22 @@ def strip_repeated_headers_footers(pages: List[Page]) -> List[Page]:
             Page(number=page.number, text=normalize_whitespace("\n".join(kept)))
         )
     return result
+
+
+def strip_repeated_headers_footers(pages: List[Page]) -> List[Page]:
+    """Remove lines repeated in the first/last 3 lines of more than half the pages.
+
+    The pass is repeated until nothing changes so that headers or footers longer
+    than the window are removed completely (idempotent result).
+    """
+    current = _strip_pass(pages)
+    cap = max((p.text.count("\n") + 1 for p in current), default=0)
+    for _ in range(cap):
+        nxt = _strip_pass(current)
+        if [p.text for p in nxt] == [p.text for p in current]:
+            break
+        current = nxt
+    return current
 
 
 def normalize_page(page: Page) -> Page:

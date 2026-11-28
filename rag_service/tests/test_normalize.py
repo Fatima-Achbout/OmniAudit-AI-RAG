@@ -116,3 +116,31 @@ def test_clause_numbers_and_articles_survive(fr_pages):
     assert sub and arts
     assert sub <= set(re.findall(r"\d+\.\d+", normalized))
     assert arts <= set(re.findall(r"Article \d+", normalized))
+
+
+
+def test_idempotent_with_deep_header_and_footer():
+    header = ["H1 société", "H2 contrat", "H3 version", "H4 confidentiel"]
+    words = ["alpha", "bravo", "charlie", "delta", "echo"]
+    pages = [
+        Page(
+            n,
+            "\n".join(
+                [*header, *[f"corps {w}{n * 'x'} unique" for w in words], f"Page {n} / 3"]
+            ),
+        )
+        for n in (1, 2, 3)
+    ]
+    once = normalize_pages(pages)
+    twice = normalize_pages(once)
+    assert [(p.number, p.text) for p in once] == [(p.number, p.text) for p in twice]
+    for n, page in zip((1, 2, 3), once):
+        for line in header:
+            assert line not in page.text
+        assert "Page" not in page.text
+        for w in words:
+            assert f"corps {w}{n * 'x'} unique" in page.text
+
+
+def test_soft_hyphen_line_break_joins_word():
+    assert normalize_page(Page(1, "paie\u00ad\nment")).text == "paiement"
