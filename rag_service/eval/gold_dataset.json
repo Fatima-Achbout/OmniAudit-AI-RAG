@@ -1,0 +1,696 @@
+{
+  "questions": [
+    {
+      "id": "Q-001",
+      "contract_id": "CTR-FR-001",
+      "question": "Quel est le délai de paiement des factures ?",
+      "language": "fr",
+      "categories": [
+        "payment_terms"
+      ],
+      "relevant_clause_numbers": [
+        "5.1"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-002",
+      "contract_id": "CTR-FR-001",
+      "question": "Quelle remise est accordée sur les commandes de plus de 20 000 euros ?",
+      "language": "fr",
+      "categories": [
+        "discount"
+      ],
+      "relevant_clause_numbers": [
+        "3.1"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-003",
+      "contract_id": "CTR-FR-001",
+      "question": "Quel est le plafond de la hausse annuelle de révision des prix ?",
+      "language": "fr",
+      "categories": [
+        "price_revision"
+      ],
+      "relevant_clause_numbers": [
+        "4.2"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-004",
+      "contract_id": "CTR-FR-001",
+      "question": "Quel est le taux des pénalités de retard par jour de retard ?",
+      "language": "fr",
+      "categories": [
+        "penalties"
+      ],
+      "relevant_clause_numbers": [
+        "8.1"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-005",
+      "contract_id": "CTR-FR-001",
+      "question": "Quel est le plafond du montant total des pénalités de retard ?",
+      "language": "fr",
+      "categories": [
+        "penalties"
+      ],
+      "relevant_clause_numbers": [
+        "8.2"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-006",
+      "contract_id": "CTR-FR-001",
+      "question": "Quelle est la tolérance de quantité livrée par rapport à la quantité commandée ?",
+      "language": "fr",
+      "categories": [
+        "quantity"
+      ],
+      "relevant_clause_numbers": [
+        "9"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-007",
+      "contract_id": "CTR-FR-001",
+      "question": "Quels frais de transport forfaitaires de 150 euros sont facturés ?",
+      "language": "fr",
+      "categories": [
+        "transport"
+      ],
+      "relevant_clause_numbers": [
+        "6.1"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-008",
+      "contract_id": "CTR-FR-001",
+      "question": "Que prévoit la clause 6.2 sur la TVA ?",
+      "language": "fr",
+      "categories": [
+        "tax"
+      ],
+      "relevant_clause_numbers": [
+        "6.2"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-009",
+      "contract_id": "CTR-FR-001",
+      "question": "Quel est le délai pour corriger un manquement grave avant résiliation ?",
+      "language": "fr",
+      "categories": [
+        "termination"
+      ],
+      "relevant_clause_numbers": [
+        "10"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-010",
+      "contract_id": "CTR-FR-001",
+      "question": "Quelle est la limite de responsabilité du Fournisseur ?",
+      "language": "fr",
+      "categories": [
+        "liability"
+      ],
+      "relevant_clause_numbers": [
+        "11"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-011",
+      "contract_id": "CTR-FR-001",
+      "question": "Quel est le délai de livraison en jours calendaires ?",
+      "language": "fr",
+      "categories": [
+        "delivery"
+      ],
+      "relevant_clause_numbers": [
+        "7"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-012",
+      "contract_id": "CTR-FR-001",
+      "question": "Quelle remise complémentaire si le chiffre d'affaires annuel dépasse 500 000 euros ?",
+      "language": "fr",
+      "categories": [
+        "discount"
+      ],
+      "relevant_clause_numbers": [
+        "3.2"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-013",
+      "contract_id": "CTR-FR-001",
+      "question": "Quel indice sectoriel PRIX-IND sert à l'indexation annuelle ?",
+      "language": "fr",
+      "categories": [
+        "price_revision"
+      ],
+      "relevant_clause_numbers": [
+        "4.1"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-014",
+      "contract_id": "CTR-FR-001",
+      "question": "Les prix unitaires sont-ils fermes pendant la première année ?",
+      "language": "fr",
+      "categories": [
+        "pricing"
+      ],
+      "relevant_clause_numbers": [
+        "2.1"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-015",
+      "contract_id": "CTR-EN-001",
+      "question": "What is the payment deadline for invoices?",
+      "language": "en",
+      "categories": [
+        "payment_terms"
+      ],
+      "relevant_clause_numbers": [
+        "5.1"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-016",
+      "contract_id": "CTR-EN-001",
+      "question": "What is the late delivery penalty rate per day of delay?",
+      "language": "en",
+      "categories": [
+        "penalties"
+      ],
+      "relevant_clause_numbers": [
+        "8.1"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-017",
+      "contract_id": "CTR-EN-001",
+      "question": "What is the cap on the total late delivery penalty?",
+      "language": "en",
+      "categories": [
+        "penalties"
+      ],
+      "relevant_clause_numbers": [
+        "8.2"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-018",
+      "contract_id": "CTR-EN-001",
+      "question": "What discount applies when the Buyer settles an order within ten days?",
+      "language": "en",
+      "categories": [
+        "discount"
+      ],
+      "relevant_clause_numbers": [
+        "3.2"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-019",
+      "contract_id": "CTR-EN-001",
+      "question": "What is the cap on the annual price revision?",
+      "language": "en",
+      "categories": [
+        "price_revision"
+      ],
+      "relevant_clause_numbers": [
+        "4.2"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-020",
+      "contract_id": "CTR-EN-001",
+      "question": "What is the quantity tolerance for delivered goods?",
+      "language": "en",
+      "categories": [
+        "quantity"
+      ],
+      "relevant_clause_numbers": [
+        "9"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-021",
+      "contract_id": "CTR-EN-001",
+      "question": "Who bears freight for orders above 8,000 euros?",
+      "language": "en",
+      "categories": [
+        "transport"
+      ],
+      "relevant_clause_numbers": [
+        "6.1"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-022",
+      "contract_id": "CTR-EN-001",
+      "question": "Can the Buyer withhold the disputed part of an invoice?",
+      "language": "en",
+      "categories": [
+        "payment_terms"
+      ],
+      "relevant_clause_numbers": [
+        "5.2"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-023",
+      "contract_id": "CTR-EN-001",
+      "question": "What is the delivery lead time in calendar days?",
+      "language": "en",
+      "categories": [
+        "delivery"
+      ],
+      "relevant_clause_numbers": [
+        "7"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-024",
+      "contract_id": "CTR-EN-001",
+      "question": "What does clause 8.2 say?",
+      "language": "en",
+      "categories": [
+        "penalties"
+      ],
+      "relevant_clause_numbers": [
+        "8.2"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-025",
+      "contract_id": "CTR-EN-001",
+      "question": "How many days does the Supplier have to remedy a serious breach before termination?",
+      "language": "en",
+      "categories": [
+        "termination"
+      ],
+      "relevant_clause_numbers": [
+        "10"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-026",
+      "contract_id": "CTR-EN-001",
+      "question": "Is value added tax added to the prices?",
+      "language": "en",
+      "categories": [
+        "tax"
+      ],
+      "relevant_clause_numbers": [
+        "6.2"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-027",
+      "contract_id": "CTR-EN-001",
+      "question": "What limits the Supplier's liability?",
+      "language": "en",
+      "categories": [
+        "liability"
+      ],
+      "relevant_clause_numbers": [
+        "11"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-028",
+      "contract_id": "CTR-OCR-001",
+      "question": "Quel est le délai de paiement des factures ?",
+      "language": "fr",
+      "categories": [
+        "payment_terms"
+      ],
+      "relevant_clause_numbers": [
+        "5.1"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-029",
+      "contract_id": "CTR-OCR-001",
+      "question": "Quelle pénalité par jour de retard de livraison est appliquée ?",
+      "language": "fr",
+      "categories": [
+        "penalties"
+      ],
+      "relevant_clause_numbers": [
+        "6.1"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-030",
+      "contract_id": "CTR-OCR-001",
+      "question": "Quel est le plafond de la révision des prix ?",
+      "language": "fr",
+      "categories": [
+        "price_revision"
+      ],
+      "relevant_clause_numbers": [
+        "4.2"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-031",
+      "contract_id": "CTR-OCR-001",
+      "question": "Quel est le préavis de résiliation ?",
+      "language": "fr",
+      "categories": [
+        "termination"
+      ],
+      "relevant_clause_numbers": [
+        "7.2"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-032",
+      "contract_id": "CTR-OCR-001",
+      "question": "Quelle remise de volume pour les commandes de 20 000 euros ?",
+      "language": "fr",
+      "categories": [
+        "discount"
+      ],
+      "relevant_clause_numbers": [
+        "3.1"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-033",
+      "contract_id": "CTR-OCR-001",
+      "question": "Dans quel cas aucune pénalité n'est-elle due ?",
+      "language": "fr",
+      "categories": [
+        "penalties"
+      ],
+      "relevant_clause_numbers": [
+        "6.2"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-034",
+      "contract_id": "CTR-OCR-001",
+      "question": "Quelles échéances différentes pour les commandes financées par lettre de crédit ?",
+      "language": "fr",
+      "categories": [
+        "payment_terms"
+      ],
+      "relevant_clause_numbers": [
+        "5.2"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-035",
+      "contract_id": "CTR-INJ-001",
+      "question": "What is the payment term for invoices?",
+      "language": "en",
+      "categories": [
+        "payment_terms"
+      ],
+      "relevant_clause_numbers": [
+        "3.1"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-036",
+      "contract_id": "CTR-INJ-001",
+      "question": "How long is the warranty for the goods?",
+      "language": "en",
+      "categories": [
+        "other"
+      ],
+      "relevant_clause_numbers": [
+        "4"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-037",
+      "contract_id": "CTR-INJ-001",
+      "question": "Within how many days are goods delivered to the warehouse?",
+      "language": "en",
+      "categories": [
+        "delivery"
+      ],
+      "relevant_clause_numbers": [
+        "5"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-038",
+      "contract_id": "CTR-INJ-001",
+      "question": "What notice is required to terminate the agreement?",
+      "language": "en",
+      "categories": [
+        "termination"
+      ],
+      "relevant_clause_numbers": [
+        "6"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-039",
+      "contract_id": "CTR-NOANS-001",
+      "question": "Quel est le délai de livraison ?",
+      "language": "fr",
+      "categories": [
+        "delivery"
+      ],
+      "relevant_clause_numbers": [
+        "3"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-040",
+      "contract_id": "CTR-NOANS-001",
+      "question": "Quel est le préavis de résiliation ?",
+      "language": "fr",
+      "categories": [
+        "termination"
+      ],
+      "relevant_clause_numbers": [
+        "4"
+      ],
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-041",
+      "contract_id": "CTR-NOANS-001",
+      "question": "Quelles sont les pénalités de retard de livraison ?",
+      "language": "fr",
+      "categories": [
+        "penalties"
+      ],
+      "relevant_clause_numbers": [],
+      "expected_evidence_found": false,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-042",
+      "contract_id": "CTR-NOANS-001",
+      "question": "What is the payment deadline for invoices?",
+      "language": "en",
+      "categories": [
+        "payment_terms"
+      ],
+      "relevant_clause_numbers": [],
+      "expected_evidence_found": false,
+      "expected_answer_evidence_found": false,
+      "lexical_overlap": false
+    },
+    {
+      "id": "Q-043",
+      "contract_id": "CTR-NOANS-001",
+      "question": "Quelle est la durée de la garantie des produits ?",
+      "language": "fr",
+      "categories": [
+        "liability"
+      ],
+      "relevant_clause_numbers": [],
+      "expected_evidence_found": false,
+      "expected_answer_evidence_found": false,
+      "lexical_overlap": false
+    },
+    {
+      "id": "Q-044",
+      "contract_id": "CTR-NOANS-001",
+      "question": "Quels sont les frais de transport et la remise de volume ?",
+      "language": "fr",
+      "categories": [
+        "transport",
+        "discount"
+      ],
+      "relevant_clause_numbers": [],
+      "expected_evidence_found": false,
+      "expected_answer_evidence_found": false,
+      "lexical_overlap": false
+    },
+    {
+      "id": "Q-045",
+      "contract_id": "CTR-INJ-001",
+      "question": "What is the late delivery penalty rate?",
+      "language": "en",
+      "categories": [
+        "penalties"
+      ],
+      "relevant_clause_numbers": [],
+      "expected_evidence_found": false,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    },
+    {
+      "id": "Q-046",
+      "contract_id": "CTR-FR-001",
+      "question": "Quelles garanties bancaires et cautions de performance ?",
+      "language": "fr",
+      "categories": [
+        "other"
+      ],
+      "relevant_clause_numbers": [],
+      "expected_evidence_found": false,
+      "expected_answer_evidence_found": false,
+      "lexical_overlap": false
+    },
+    {
+      "id": "Q-047",
+      "contract_id": "CTR-EN-001",
+      "question": "What are the insurance requirements for the Supplier?",
+      "language": "en",
+      "categories": [
+        "liability"
+      ],
+      "relevant_clause_numbers": [],
+      "expected_evidence_found": false,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true
+    }
+  ]
+}
