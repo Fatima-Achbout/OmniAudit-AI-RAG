@@ -51,6 +51,8 @@ def _copy_chunk(chunk: StoredChunk, **changes) -> StoredChunk:
 
 class InMemoryFullTextIndex(FullTextIndex):
     def __init__(self, settings: Settings) -> None:
+        if settings.KEYWORD_SCORE_SATURATION_BM25 <= 0:
+            raise ValueError("KEYWORD_SCORE_SATURATION_BM25 must be > 0")
         self._settings = settings
         self._chunks: Dict[str, StoredChunk] = {}
         self._terms: Dict[str, Counter] = {}
@@ -127,8 +129,10 @@ class InMemoryFullTextIndex(FullTextIndex):
     def _has_exact_match(query_tokens: Sequence[str], chunk: StoredChunk, terms: Counter) -> bool:
         number = (chunk.clause_number or "").strip()
         for token in query_tokens:
-            if _CLAUSE_NUMBER_RE.fullmatch(token) and token == number:
-                return True
+            if _CLAUSE_NUMBER_RE.fullmatch(token):
+                if token == number:
+                    return True
+                continue
             if _NUMERIC_TOKEN_RE.fullmatch(token) and token in terms:
                 return True
         return False

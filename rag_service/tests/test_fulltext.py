@@ -1,3 +1,6 @@
+import dataclasses
+
+
 import pytest
 
 from rag_service.app.config import Settings
@@ -133,3 +136,57 @@ def test_off_topic_query_returns_empty(index):
     assert index.search("C1", "zeppelin quantum", 5) == []
     assert index.search("C1", "", 5) == []
     assert index.search("UNKNOWN", "factures", 5) == []
+
+
+
+LONG_TEXT = (
+    "Les factures émises par le fournisseur sont payables à quarante-cinq (45) jours "
+    "à compter de la date de facture, sous réserve de la réception conforme des marchandises "
+    "et de la validation du bon de livraison par l'acheteur."
+)
+
+
+@pytest.mark.parametrize("heading", [True, False])
+@pytest.mark.parametrize("ref", ["Voir 5.1.", "article 5.1"])
+def test_clause_first_despite_cross_reference(heading, ref):
+    idx = InMemoryFullTextIndex(Settings())
+    text = ("5.1 Conditions de paiement\n" if heading else "") + LONG_TEXT
+    idx.upsert(
+        [
+            _chunk("a", text, "5.1", idx=0),
+            _chunk("b", ("6.2 Retard\n" if heading else "") + ref, "6.2", idx=1),
+        ]
+    )
+    res = idx.search("C1", "5.1", 5)
+    assert res[0].clause_number == "5.1"
+    if len(res) > 1:
+        assert res[1].keyword_score < res[0].keyword_score
+
+
+def test_cross_reference_gets_no_clause_boost():
+    idx = InMemoryFullTextIndex(Settings())
+    idx.upsert(
+        [
+            _chunk("a", "5.1 Paiement\n" + LONG_TEXT, "5.1", idx=0),
+            _chunk("b", "6.2 Retard\nVoir 5.1.", "6.2", idx=1),
+        ]
+    )
+    scores = {c.chunk_id: c.keyword_score for c in idx.search("C1", "5.1", 5)}
+    assert scores["b"] < scores["a"]
+
+
+def test_integer_amount_literal_still_boosted():
+    idx = InMemoryFullTextIndex(Settings())
+    idx.upsert(
+        [
+            _chunk("a", "Paiement à 45 jours fin de mois.", "5.1", idx=0),
+            _chunk("b", "Paiement sous réserve de validation, jours ouvrés.", "5.2", idx=1),
+        ]
+    )
+    assert idx.search("C1", "45", 3)[0].chunk_id == "a"
+
+
+def test_rejects_non_positive_saturation():
+    s = dataclasses.replace(Settings(), KEYWORD_SCORE_SATURATION_BM25=0)
+    with pytest.raises(ValueError):
+        InMemoryFullTextIndex(s)
