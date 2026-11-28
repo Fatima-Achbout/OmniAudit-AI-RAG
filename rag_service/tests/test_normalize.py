@@ -144,3 +144,71 @@ def test_idempotent_with_deep_header_and_footer():
 
 def test_soft_hyphen_line_break_joins_word():
     assert normalize_page(Page(1, "paie\u00ad\nment")).text == "paiement"
+
+
+def _snap(pages):
+    return [(p.number, p.text) for p in pages]
+
+
+def test_deep_header_idempotent_all_removed():
+    header = [f"En-tête ligne {k}" for k in range(1, 5)]
+    pages = [
+        Page(n, "\n".join([*header, f"corps A{n}", f"corps B{n}", f"corps C{n}", f"Page {n} / 3"]))
+        for n in (1, 2, 3)
+    ]
+    once = normalize_pages(pages)
+    for n, page in zip((1, 2, 3), once):
+        assert page.text == f"corps A{n}\ncorps B{n}\ncorps C{n}"
+    assert _snap(normalize_pages(once)) == _snap(once)
+
+
+@pytest.mark.parametrize("identical", [False, True])
+def test_price_grid_rows_survive(identical):
+    pages = []
+    for n, art in zip((1, 2, 3), (4, 5, 6)):
+        rows = [
+            f"Ref {100 + r} : {'10' if identical else n * 10 + r},50 EUR HT"
+            for r in range(1, 9)
+        ]
+        pages.append(Page(n, "\n".join([f"Article {art} - Prix", *rows, f"Fin du lot {n}"])))
+    out = normalize_pages(pages)
+    for src, dst in zip(pages, out):
+        assert dst.text == src.text
+
+
+def test_short_pages_keep_payment_line():
+    pages = [
+        Page(n, f"Le paiement est dû sous {d} jours.\nPage {n} / 3")
+        for n, d in zip((1, 2, 3), (30, 45, 60))
+    ]
+    out = normalize_pages(pages)
+    assert [p.text for p in out] == [
+        f"Le paiement est dû sous {d} jours." for d in (30, 45, 60)
+    ]
+
+
+def test_running_header_with_digits_removed():
+    pages = [Page(n, f"Réf CTR-FR-001\ncorps unique {n}\nautre {n}") for n in (1, 2, 3)]
+    out = normalize_pages(pages)
+    assert [p.text for p in out] == [f"corps unique {n}\nautre {n}" for n in (1, 2, 3)]
+
+
+def test_soft_hyphen_in_normalize_pages():
+    assert normalize_page(Page(1, "paie\u00ad\nment")).text == "paiement"
+
+
+@pytest.mark.parametrize(
+    "name,footer",
+    [("contract_fr_001.txt", r"^Page \d+ sur 4$"), ("contract_en_001.txt", r"^Page \d+ of 4$")],
+)
+def test_real_contracts_lose_only_header_and_footer(samples_dir, name, footer):
+    pages = TextFileSource(samples_dir / name).load("x")
+    out = normalize_pages(pages)
+    for src, dst in zip(pages, out):
+        src_lines = [l.strip() for l in src.text.split("\n") if l.strip()]
+        dst_lines = [l.strip() for l in dst.text.split("\n") if l.strip()]
+        removed = [l for l in src_lines if l not in dst_lines]
+        assert len(removed) == 2
+        assert re.match(footer, removed[1])
+        assert "CTR-" in removed[0]
+        assert len(dst_lines) == len(src_lines) - 2

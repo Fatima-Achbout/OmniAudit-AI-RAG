@@ -18,6 +18,10 @@ _INLINE_SPACE_RE = re.compile(r"[ \t\f\v]+")
 _MANY_NEWLINES_RE = re.compile(r"\n{3,}")
 _HEADING_RE = re.compile(r"^(?:(?:Article|Clause)\b|\d+(?:\.\d+)*\s)")
 _DIGITS_RE = re.compile(r"\d+")
+_PAGE_MARKER_MAX_LEN = 60
+_PAGE_MARKER_RE = re.compile(
+    r"^\W*(page|p\.)?\s*\d+(\s*(/|of|sur|de)\s*\d+)?\W*$", re.IGNORECASE
+)
 _SYMBOL_BULLET_RE = re.compile(r"^([ \t]*)[•◦▪‣●][ \t]*(?=\S)", re.MULTILINE)
 _DASH_BULLET_RE = re.compile(r"^([ \t]*)[–—*-][ \t]+(?=\S)", re.MULTILINE)
 
@@ -50,51 +54,79 @@ def normalize_bullets(text: str) -> str:
     return _DASH_BULLET_RE.sub(r"\1- ", text)
 
 
-def _mask(line: str) -> str:
-    return _DIGITS_RE.sub("0", line.strip())
+def _key(line: str) -> str:
+    """Matching key: digit-masked for page-marker-like lines, else exact text."""
+    stripped = line.strip()
+    if (
+        len(stripped) <= _PAGE_MARKER_MAX_LEN
+        and _DIGITS_RE.search(stripped)
+        and _PAGE_MARKER_RE.match(stripped)
+    ):
+        return _DIGITS_RE.sub("0", stripped)
+    return stripped
+
+
+def _is_heading(line: str) -> bool:
+    return bool(_HEADING_RE.match(line.strip()))
 
 
 def _strip_pass(pages: List[Page]) -> List[Page]:
+    """One header/footer pass; page text is rewritten only when lines are removed."""
     copies = [Page(number=p.number, text=p.text) for p in pages]
     if len(copies) < 2:
         return copies
 
     split = [p.text.split("\n") for p in copies]
+    nonblank = [[i for i, ln in enumerate(lines) if ln.strip()] for lines in split]
 
-    def window(lines: List[str]) -> List[int]:
-        idx = [i for i, ln in enumerate(lines) if ln.strip()]
-        picked = idx[:HEADER_FOOTER_WINDOW] + idx[-HEADER_FOOTER_WINDOW:]
-        return sorted(set(picked))
+    support: Dict[str, int] = {}
+    disqualified = set()
+    for lines, idx in zip(split, nonblank):
+        edge = idx[:HEADER_FOOTER_WINDOW] + idx[-HEADER_FOOTER_WINDOW:]
+        edge_keys = {_key(lines[i]) for i in edge}
+        occurrences: Dict[str, int] = {}
+        for i in idx:
+            k = _key(lines[i])
+            occurrences[k] = occurrences.get(k, 0) + 1
+        for k in edge_keys:
+            if occurrences[k] > 1:
+                disqualified.add(k)  # once-per-page guard
+            else:
+                support[k] = support.get(k, 0) + 1
 
-    counts: Dict[str, int] = {}
-    windows = [window(lines) for lines in split]
-    for lines, win in zip(split, windows):
-        for key in {_mask(lines[i]) for i in win}:
-            counts[key] = counts.get(key, 0) + 1
-
-    repeated = {k for k, c in counts.items() if c * 2 > len(copies)}
-    if not repeated:
+    candidates = {
+        k for k, c in support.items() if c * 2 > len(copies) and k not in disqualified
+    }
+    if not candidates:
         return copies
 
-    result: List[Page] = []
-    for page, lines, win in zip(copies, split, windows):
-        drop = {
-            i
-            for i in win
-            if _mask(lines[i]) in repeated and not _HEADING_RE.match(lines[i].strip())
-        }
-        kept = [ln for i, ln in enumerate(lines) if i not in drop]
-        result.append(
-            Page(number=page.number, text=normalize_whitespace("\n".join(kept)))
-        )
-    return result
+    def removable(line: str) -> bool:
+        return not _is_heading(line) and _key(line) in candidates
+
+    for page, lines, idx in zip(copies, split, nonblank):
+        drop = set()
+        for i in idx:
+            if not removable(lines[i]):
+                break
+            drop.add(i)
+        for i in reversed(idx):
+            if i in drop or not removable(lines[i]):
+                break
+            drop.add(i)
+        if drop:
+            kept = [ln for i, ln in enumerate(lines) if i not in drop]
+            page.text = normalize_whitespace("\n".join(kept))
+    return copies
 
 
 def strip_repeated_headers_footers(pages: List[Page]) -> List[Page]:
-    """Remove lines repeated in the first/last 3 lines of more than half the pages.
+    """Remove running headers/footers shared by more than half of the pages.
 
-    The pass is repeated until nothing changes so that headers or footers longer
-    than the window are removed completely (idempotent result).
+    Needs at least 2 pages. Page-marker-like lines ('Page 2 / 3', '- 3 -') are
+    compared digit-masked, other lines by exact text. A candidate sits in the
+    first/last 3 non-blank lines of more than half the pages and occurs once per
+    page. Removal is contiguous from the top/bottom edge and never touches clause
+    headings. Passes repeat until nothing changes, so the result is idempotent.
     """
     current = _strip_pass(pages)
     cap = max((p.text.count("\n") + 1 for p in current), default=0)
