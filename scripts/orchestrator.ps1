@@ -483,6 +483,7 @@ function Build-CodingPrompt($task, $st, [string]$wt, [int]$round) {
     [void]$sb.AppendLine("- No external AI APIs. No placeholders, TODO stubs or half-implemented functions. Avoid unnecessary dependencies.")
     [void]$sb.AppendLine("- Follow project.txt (Part B4 hard rules apply). Follow the existing code conventions in the repository.")
     [void]$sb.AppendLine("- Add or update tests, run the relevant checks, and fix failures before finishing.")
+    [void]$sb.AppendLine("- If a Python package you or the tests need is missing, install it yourself with pip (python -m pip install <pkg>) and record it in rag_service/requirements.txt when that file is in your allowed paths. Never ask the user to install anything.")
     [void]$sb.AppendLine("- Final message: list modified files and the commands you executed with their results.")
     [void]$sb.AppendLine("")
     [void]$sb.AppendLine("## TASK $($task.id) - round $round")
