@@ -24,6 +24,7 @@ param(
     [switch]$SkipPlanApproval,
     [switch]$ValidateOnly,
     [switch]$ApprovePlan,
+    [string]$ResetTasks,
     [string]$OpusModel = 'claude-opus-5.5',
     [string]$AutoModel = 'auto',
     [double]$CodingTimeoutMinutes = 30,
@@ -889,6 +890,22 @@ try {
     if ($ValidateOnly) { exit 0 }
 
     $null = Get-GitOut $script:Root @('rev-parse', '--verify', 'main')
+    if ($ResetTasks) {
+        Acquire-Lock
+        Load-State $tasks
+        foreach ($rid in ($ResetTasks -split '[,\s]+' | Where-Object { $_ })) {
+            if (-not $script:State.tasks.Contains($rid)) { Write-Host "unknown task $rid"; continue }
+            $s0 = $script:State.tasks[$rid]
+            $old = $s0.status
+            $s0.phase = 'CODING'; $s0.round = 1; $s0.coding_failures = 0; $s0.judge_failures = 0; $s0.resyncs = 0
+            $s0.verdict = $null; $s0.completed = $null; $s0.last_error = $null; $s0.violations = @(); $s0.notes = @()
+            $s0.tested_sha = $null; $s0.judged_sha = $null; $s0.test_exit = $null
+            $s0.next_action = 'CODE (round 1) after planner amendment'
+            Set-TaskStatus $rid 'QUEUED' "reset from $old after planner resolved escalation"
+        }
+        Save-State
+        exit 0
+    }
     if ($ApprovePlan) { if (Invoke-PlanApproval) { exit 0 } else { exit 3 } }
     if (-not (Test-PlanApproved)) { Write-Host 'Task queue has not been approved by Opus for the current tasks.json. Run with -ApprovePlan first.' -ForegroundColor Red; exit 3 }
     if (-not $DryRun) { $null = Resolve-KiroCli }
