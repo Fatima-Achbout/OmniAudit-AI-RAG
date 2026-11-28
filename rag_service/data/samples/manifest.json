@@ -23,6 +23,12 @@
       "file": "contract_noanswer_001.txt",
       "supplier_id": "SUP-004",
       "language": "fr"
+    },
+    {
+      "contract_id": "CTR-OCR-001",
+      "file": "contract_ocr_noisy_001.txt",
+      "supplier_id": "SUP-005",
+      "language": "fr"
     }
   ]
 }
