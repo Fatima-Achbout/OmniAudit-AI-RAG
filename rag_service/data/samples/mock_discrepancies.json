@@ -1,0 +1,20 @@
+[
+  {
+    "discrepancy_id": "D-001",
+    "type": "price_variance",
+    "description": "Invoiced unit price 12.50 vs PO 11.90 for item X (variance of about 5 %).",
+    "supplier_id": "SUP-001"
+  },
+  {
+    "discrepancy_id": "D-002",
+    "type": "late_delivery",
+    "description": "Delivery 5 days late compared with the date agreed on the purchase order.",
+    "supplier_id": "SUP-001"
+  },
+  {
+    "discrepancy_id": "D-003",
+    "type": "quantity_over_po",
+    "description": "Quantity invoiced exceeds the PO quantity by 10 %.",
+    "supplier_id": "SUP-001"
+  }
+]

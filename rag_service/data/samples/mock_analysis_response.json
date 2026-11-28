@@ -1,0 +1,67 @@
+{
+  "mock": true,
+  "contract_id": "CTR-FR-001",
+  "items": [
+    {
+      "discrepancy_id": "D-001",
+      "type": "price_variance",
+      "status": "supported_by_clause",
+      "extracted_parameters": {
+        "price_revision_clause": "indexation annuelle max 3%",
+        "annual_cap_percent": 3
+      },
+      "citations": [
+        {
+          "clause_number": "4.2",
+          "page": 2,
+          "quote": "La hausse annuelle résultant de la révision des prix est plafonnée à 3 % du prix unitaire en vigueur."
+        }
+      ],
+      "reasoning_summary": "Clause 4.2 permits an annual revision capped at 3 %; the observed variance must be checked against this cap by the audit engine.",
+      "missing_evidence": [],
+      "human_validation_required": true
+    },
+    {
+      "discrepancy_id": "D-002",
+      "type": "late_delivery",
+      "status": "supported_by_clause",
+      "extracted_parameters": {
+        "penalty_rate_percent_per_day": 0.5,
+        "penalty_cap_percent": 10
+      },
+      "citations": [
+        {
+          "clause_number": "8.1",
+          "page": 4,
+          "quote": "le Fournisseur est redevable de pénalités de retard au taux de 0,5 % par jour de retard"
+        },
+        {
+          "clause_number": "8.2",
+          "page": 4,
+          "quote": "Le montant total des pénalités de retard est plafonné à 10 % de la valeur hors taxes de la commande concernée."
+        }
+      ],
+      "reasoning_summary": "Clauses 8.1 and 8.2 provide a late-delivery penalty rate and a cap; the amount must be computed by the deterministic audit engine, not by this service.",
+      "missing_evidence": [],
+      "human_validation_required": true
+    },
+    {
+      "discrepancy_id": "D-003",
+      "type": "quantity_over_po",
+      "status": "contradicted_by_clause",
+      "extracted_parameters": {
+        "quantity_tolerance_percent": 5
+      },
+      "citations": [
+        {
+          "clause_number": "9",
+          "page": 4,
+          "quote": "La quantité livrée peut différer de la quantité commandée dans une tolérance de plus ou moins 5 %."
+        }
+      ],
+      "reasoning_summary": "Article 9 allows a tolerance of plus or minus 5 %, so an excess of 10 % is not covered by the contract; a human must confirm.",
+      "missing_evidence": [],
+      "human_validation_required": true
+    }
+  ]
+}

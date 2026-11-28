@@ -1,0 +1,14 @@
+<<<PAGE 1>>>
+Contrat de fourniture CTR-NOANS-001 - Document synthétique
+CONTRAT DE FOURNITURE
+Entre la société Verdi Fournitures SA (le « Fournisseur ») et la société Lumière Bureau SARL (l'« Acheteur »). Ce contrat est synthétique et anonymisé, établi uniquement à des fins de test.
+Article 1 - Objet
+Le Fournisseur vend à l'Acheteur des fournitures de bureau référencées au catalogue annexé.
+Article 2 - Prix
+2.1 Prix unitaires
+Les prix unitaires sont exprimés en euros hors taxes et figurent au catalogue annexé.
+Article 3 - Livraison
+La livraison est effectuée à l'adresse de l'Acheteur dans un délai de quinze (15) jours calendaires à compter de la commande. Le bordereau de livraison est signé à la réception des marchandises.
+Article 4 - Résiliation
+Chaque partie peut résilier le contrat avec un préavis écrit de soixante (60) jours.
+Page 1 sur 1
