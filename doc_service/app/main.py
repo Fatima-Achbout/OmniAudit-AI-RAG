@@ -1,7 +1,5 @@
 """FastAPI application factory of the document intelligence service."""
 
-from typing import Optional
-
 from fastapi import FastAPI, Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
@@ -14,7 +12,7 @@ SERVICE_NAME = "doc_service"
 SERVICE_VERSION = "0.1.0"
 
 
-def _json(status_code: int, code: str, message: str, detail: Optional[dict] = None) -> JSONResponse:
+def _json(status_code: int, code: str, message: str, detail: dict | None = None) -> JSONResponse:
     body = ErrorResponse(error_code=code, message=message, detail=detail).model_dump()
     return JSONResponse(status_code=status_code, content=jsonable_encoder(body))
 
@@ -25,7 +23,11 @@ async def _service_error(request: Request, exc: ServiceError) -> JSONResponse:
 
 async def _validation_error(request: Request, exc: RequestValidationError) -> JSONResponse:
     errors = [
-        {"loc": list(e.get("loc", ())), "msg": str(e.get("msg", "")), "type": str(e.get("type", ""))}
+        {
+            "loc": list(e.get("loc", ())),
+            "msg": str(e.get("msg", "")),
+            "type": str(e.get("type", "")),
+        }
         for e in exc.errors()
     ]
     return _json(422, "validation_error", "Request validation failed.", {"errors": errors})

@@ -3,8 +3,6 @@
 Same shape as ``rag_service`` so the other services handle both the same way.
 """
 
-from typing import Optional
-
 from pydantic import BaseModel, ConfigDict, Field
 
 
@@ -15,7 +13,7 @@ class ErrorResponse(BaseModel):
 
     error_code: str = Field(description="Stable machine-readable code, e.g. 'unsupported_file'.")
     message: str = Field(description="Human-readable error message.")
-    detail: Optional[dict] = Field(default=None, description="Optional structured details.")
+    detail: dict | None = Field(default=None, description="Optional structured details.")
 
 
 class ServiceError(Exception):
@@ -26,7 +24,7 @@ class ServiceError(Exception):
         status_code: int,
         error_code: str,
         message: str,
-        detail: Optional[dict] = None,
+        detail: dict | None = None,
     ):
         super().__init__(message)
         self.status_code = status_code

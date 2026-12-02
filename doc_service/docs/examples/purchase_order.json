@@ -1,0 +1,613 @@
+{
+  "schema_version": "0.1",
+  "document_id": "DOC-PO-0001",
+  "document_type": "purchase_order",
+  "type_confidence": 0.99,
+  "pages": [
+    {
+      "number": 1,
+      "width": 595.28,
+      "height": 841.89,
+      "text_source": "native_text"
+    }
+  ],
+  "document": {
+    "document_type": "purchase_order",
+    "po_number": {
+      "value": "PO-2026-0042",
+      "raw_text": "BC N° PO-2026-0042",
+      "confidence": 0.98,
+      "status": "ok",
+      "evidence": {
+        "document_id": "DOC-PO-0001",
+        "page": 1,
+        "bbox": [
+          380.0,
+          60.0,
+          555.0,
+          74.0
+        ],
+        "source": "native_text"
+      }
+    },
+    "po_date": {
+      "value": "2026-11-02",
+      "raw_text": "02/11/2026",
+      "confidence": 0.98,
+      "status": "ok",
+      "evidence": {
+        "document_id": "DOC-PO-0001",
+        "page": 1,
+        "bbox": [
+          380.0,
+          78.0,
+          470.0,
+          90.0
+        ],
+        "source": "native_text"
+      }
+    },
+    "expected_delivery_date": {
+      "value": "2026-11-16",
+      "raw_text": "16/11/2026",
+      "confidence": 0.98,
+      "status": "ok",
+      "evidence": {
+        "document_id": "DOC-PO-0001",
+        "page": 1,
+        "bbox": [
+          380.0,
+          94.0,
+          470.0,
+          106.0
+        ],
+        "source": "native_text"
+      }
+    },
+    "supplier": {
+      "name": {
+        "value": "Atlas Fournitures SARL",
+        "raw_text": "Atlas Fournitures SARL",
+        "confidence": 0.98,
+        "status": "ok",
+        "evidence": {
+          "document_id": "DOC-PO-0001",
+          "page": 1,
+          "bbox": [
+            40.0,
+            140.0,
+            260.0,
+            152.0
+          ],
+          "source": "native_text"
+        }
+      },
+      "tax_id": {
+        "value": "001234567000089",
+        "raw_text": "ICE 001234567000089",
+        "confidence": 0.98,
+        "status": "ok",
+        "evidence": {
+          "document_id": "DOC-PO-0001",
+          "page": 1,
+          "bbox": [
+            40.0,
+            154.0,
+            220.0,
+            166.0
+          ],
+          "source": "native_text"
+        }
+      },
+      "address": {
+        "value": "12 rue des Orangers, 90000 Tanger",
+        "raw_text": "12 rue des Orangers, 90000 Tanger",
+        "confidence": 0.98,
+        "status": "ok",
+        "evidence": {
+          "document_id": "DOC-PO-0001",
+          "page": 1,
+          "bbox": [
+            40.0,
+            168.0,
+            300.0,
+            180.0
+          ],
+          "source": "native_text"
+        }
+      }
+    },
+    "buyer": {
+      "name": {
+        "value": "OmniDemo Industries SA",
+        "raw_text": "OmniDemo Industries SA",
+        "confidence": 0.98,
+        "status": "ok",
+        "evidence": {
+          "document_id": "DOC-PO-0001",
+          "page": 1,
+          "bbox": [
+            40.0,
+            200.0,
+            260.0,
+            212.0
+          ],
+          "source": "native_text"
+        }
+      },
+      "tax_id": {
+        "value": "009876543000021",
+        "raw_text": "ICE 009876543000021",
+        "confidence": 0.98,
+        "status": "ok",
+        "evidence": {
+          "document_id": "DOC-PO-0001",
+          "page": 1,
+          "bbox": [
+            40.0,
+            214.0,
+            220.0,
+            226.0
+          ],
+          "source": "native_text"
+        }
+      },
+      "address": {
+        "value": "45 avenue Mohammed V, 93000 Tétouan",
+        "raw_text": "45 avenue Mohammed V, 93000 Tétouan",
+        "confidence": 0.98,
+        "status": "ok",
+        "evidence": {
+          "document_id": "DOC-PO-0001",
+          "page": 1,
+          "bbox": [
+            40.0,
+            228.0,
+            300.0,
+            240.0
+          ],
+          "source": "native_text"
+        }
+      }
+    },
+    "currency": {
+      "value": "MAD",
+      "raw_text": "MAD",
+      "confidence": 0.98,
+      "status": "ok",
+      "evidence": {
+        "document_id": "DOC-PO-0001",
+        "page": 1,
+        "bbox": [
+          380.0,
+          110.0,
+          410.0,
+          122.0
+        ],
+        "source": "native_text"
+      }
+    },
+    "lines": [
+      {
+        "line_number": 1,
+        "reference": {
+          "value": "PAP-A4-80",
+          "raw_text": "PAP-A4-80",
+          "confidence": 0.97,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DOC-PO-0001",
+            "page": 1,
+            "bbox": [
+              40.0,
+              300.0,
+              120.0,
+              312.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "description": {
+          "value": "Ramette papier A4 80 g",
+          "raw_text": "Ramette papier A4 80 g",
+          "confidence": 0.97,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DOC-PO-0001",
+            "page": 1,
+            "bbox": [
+              125.0,
+              300.0,
+              300.0,
+              312.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "quantity": {
+          "value": "50",
+          "raw_text": "50",
+          "confidence": 0.97,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DOC-PO-0001",
+            "page": 1,
+            "bbox": [
+              305.0,
+              300.0,
+              340.0,
+              312.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "unit": {
+          "value": "ramette",
+          "raw_text": "ramette",
+          "confidence": 0.97,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DOC-PO-0001",
+            "page": 1,
+            "bbox": [
+              345.0,
+              300.0,
+              390.0,
+              312.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "unit_price": {
+          "value": "45.00",
+          "raw_text": "45,00",
+          "confidence": 0.97,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DOC-PO-0001",
+            "page": 1,
+            "bbox": [
+              395.0,
+              300.0,
+              450.0,
+              312.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "tax_rate_percent": {
+          "value": "20.00",
+          "raw_text": "20 %",
+          "confidence": 0.97,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DOC-PO-0001",
+            "page": 1,
+            "bbox": [
+              455.0,
+              300.0,
+              485.0,
+              312.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "line_total_excl_tax": {
+          "value": "2250.00",
+          "raw_text": "2 250,00",
+          "confidence": 0.97,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DOC-PO-0001",
+            "page": 1,
+            "bbox": [
+              490.0,
+              300.0,
+              555.0,
+              312.0
+            ],
+            "source": "native_text"
+          }
+        }
+      },
+      {
+        "line_number": 2,
+        "reference": {
+          "value": "ENC-NOIR-12",
+          "raw_text": "ENC-NOIR-12",
+          "confidence": 0.97,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DOC-PO-0001",
+            "page": 1,
+            "bbox": [
+              40.0,
+              322.0,
+              120.0,
+              334.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "description": {
+          "value": "Cartouche d'encre noire",
+          "raw_text": "Cartouche d'encre noire",
+          "confidence": 0.97,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DOC-PO-0001",
+            "page": 1,
+            "bbox": [
+              125.0,
+              322.0,
+              300.0,
+              334.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "quantity": {
+          "value": "10",
+          "raw_text": "10",
+          "confidence": 0.97,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DOC-PO-0001",
+            "page": 1,
+            "bbox": [
+              305.0,
+              322.0,
+              340.0,
+              334.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "unit": {
+          "value": "unité",
+          "raw_text": "unité",
+          "confidence": 0.97,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DOC-PO-0001",
+            "page": 1,
+            "bbox": [
+              345.0,
+              322.0,
+              390.0,
+              334.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "unit_price": {
+          "value": "320.00",
+          "raw_text": "320,00",
+          "confidence": 0.97,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DOC-PO-0001",
+            "page": 1,
+            "bbox": [
+              395.0,
+              322.0,
+              450.0,
+              334.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "tax_rate_percent": {
+          "value": "20.00",
+          "raw_text": "20 %",
+          "confidence": 0.97,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DOC-PO-0001",
+            "page": 1,
+            "bbox": [
+              455.0,
+              322.0,
+              485.0,
+              334.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "line_total_excl_tax": {
+          "value": "3200.00",
+          "raw_text": "3 200,00",
+          "confidence": 0.97,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DOC-PO-0001",
+            "page": 1,
+            "bbox": [
+              490.0,
+              322.0,
+              555.0,
+              334.0
+            ],
+            "source": "native_text"
+          }
+        }
+      },
+      {
+        "line_number": 3,
+        "reference": {
+          "value": "CLS-LEV-75",
+          "raw_text": "CLS-LEV-75",
+          "confidence": 0.97,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DOC-PO-0001",
+            "page": 1,
+            "bbox": [
+              40.0,
+              344.0,
+              120.0,
+              356.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "description": {
+          "value": "Classeur à levier 75 mm",
+          "raw_text": "Classeur à levier 75 mm",
+          "confidence": 0.97,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DOC-PO-0001",
+            "page": 1,
+            "bbox": [
+              125.0,
+              344.0,
+              300.0,
+              356.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "quantity": {
+          "value": "40",
+          "raw_text": "40",
+          "confidence": 0.97,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DOC-PO-0001",
+            "page": 1,
+            "bbox": [
+              305.0,
+              344.0,
+              340.0,
+              356.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "unit": {
+          "value": "unité",
+          "raw_text": "unité",
+          "confidence": 0.97,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DOC-PO-0001",
+            "page": 1,
+            "bbox": [
+              345.0,
+              344.0,
+              390.0,
+              356.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "unit_price": {
+          "value": "18.50",
+          "raw_text": "18,50",
+          "confidence": 0.97,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DOC-PO-0001",
+            "page": 1,
+            "bbox": [
+              395.0,
+              344.0,
+              450.0,
+              356.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "tax_rate_percent": {
+          "value": "20.00",
+          "raw_text": "20 %",
+          "confidence": 0.97,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DOC-PO-0001",
+            "page": 1,
+            "bbox": [
+              455.0,
+              344.0,
+              485.0,
+              356.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "line_total_excl_tax": {
+          "value": "740.00",
+          "raw_text": "740,00",
+          "confidence": 0.97,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DOC-PO-0001",
+            "page": 1,
+            "bbox": [
+              490.0,
+              344.0,
+              555.0,
+              356.0
+            ],
+            "source": "native_text"
+          }
+        }
+      }
+    ],
+    "totals": {
+      "total_excl_tax": {
+        "value": "6190.00",
+        "raw_text": "6 190,00",
+        "confidence": 0.98,
+        "status": "ok",
+        "evidence": {
+          "document_id": "DOC-PO-0001",
+          "page": 1,
+          "bbox": [
+            430.0,
+            420.0,
+            555.0,
+            432.0
+          ],
+          "source": "native_text"
+        }
+      },
+      "total_tax": {
+        "value": "1238.00",
+        "raw_text": "1 238,00",
+        "confidence": 0.98,
+        "status": "ok",
+        "evidence": {
+          "document_id": "DOC-PO-0001",
+          "page": 1,
+          "bbox": [
+            430.0,
+            436.0,
+            555.0,
+            448.0
+          ],
+          "source": "native_text"
+        }
+      },
+      "total_incl_tax": {
+        "value": "7428.00",
+        "raw_text": "7 428,00",
+        "confidence": 0.98,
+        "status": "ok",
+        "evidence": {
+          "document_id": "DOC-PO-0001",
+          "page": 1,
+          "bbox": [
+            430.0,
+            452.0,
+            555.0,
+            464.0
+          ],
+          "source": "native_text"
+        }
+      }
+    }
+  },
+  "issues": []
+}

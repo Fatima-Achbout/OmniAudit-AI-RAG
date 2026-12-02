@@ -13,7 +13,7 @@ structured JSON: document type, validated fields, confidence and page-level evid
 | Step | Content | State |
 |---|---|---|
 | 0 | Project skeleton, `/health`, team error convention, tests | done |
-| 1 | Shared document JSON (Pydantic schemas + examples) | to do |
+| 1 | Shared document JSON (Pydantic schemas + examples), see [docs/document_contract.md](docs/document_contract.md) | done (v0.1 proposal) |
 | 2 | Sample PDFs with expected values | to do |
 | 3 | Native PDF extraction (PyMuPDF: pages, words, boxes) | to do |
 | 4 | Scanned page detection + OCR fallback | to do |
@@ -38,6 +38,15 @@ doc_service/
   tests/
   data/samples/      # sample documents (synthetic only)
   docs/
+    document_contract.md   # the document JSON, explained
+    document_schema.json   # generated JSON Schema
+    examples/              # example payloads for the other services
+```
+
+After changing a model in `app/schemas/`, regenerate the published schema (a test fails otherwise):
+
+```powershell
+doc_service\.venv\Scripts\python.exe -m doc_service.docs.export_schema
 ```
 
 ## Setup (Windows, PowerShell)
@@ -48,13 +57,15 @@ Python 3.11 is used for compatibility with the OCR stack added at step 4.
 cd doc_service
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 ```
 
-## Run the tests
+## Run the tests and the checks
 
 ```powershell
 python -m pytest
+python -m ruff check app tests docs
+python -m ruff format --check app tests docs
 ```
 
 ## Run the service
