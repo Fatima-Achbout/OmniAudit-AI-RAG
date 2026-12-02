@@ -15,8 +15,8 @@ structured JSON: document type, validated fields, confidence and page-level evid
 | 0 | Project skeleton, `/health`, team error convention, tests | done |
 | 1 | Shared document JSON (Pydantic schemas + examples), see [docs/document_contract.md](docs/document_contract.md) | done (v0.1 proposal) |
 | 2 | Sample PDFs with their ground truth, see [docs/samples.md](docs/samples.md) | done |
-| 3 | Native PDF extraction (PyMuPDF: pages, words, boxes) | to do |
-| 4 | Scanned page detection + OCR fallback | to do |
+| 3 | Native PDF extraction (PyMuPDF: pages, words, boxes, page kind), see [docs/extraction.md](docs/extraction.md) | done |
+| 4 | OCR of scanned pages (detection done at step 3) | to do |
 | 5 | Document classification | to do |
 | 6 | Field extraction (rules, then local LLM) | to do |
 | 7 | Normalisation, validation, confidence | to do |
@@ -30,20 +30,22 @@ doc_service/
   app/
     api/             # FastAPI routes, error convention
     schemas/         # Pydantic models of the shared document JSON
-    extraction/      # PyMuPDF, OCR
+    extraction/      # PDF reading (PyMuPDF), OCR at step 4
     classification/  # document type detection
     fields/          # field extraction and normalisation
     validation/      # consistency checks, confidence
-    evaluation/      # ground truth of the samples (metrics later)
+    evaluation/      # ground truth of the samples, text recall metric
     main.py          # FastAPI app factory
   tools/
     make_samples.py  # generates data/samples/ (deterministic)
+    evaluate_text.py # text recall of the reading layer, per sample
   tests/
   data/samples/      # sample PDFs + ground truth (synthetic only)
   docs/
     document_contract.md   # the document JSON, explained
     document_schema.json   # generated JSON Schema
     examples/              # example payloads for the other services
+    extraction.md          # PDF reading: coordinates, page kind, errors, results
     samples.md             # the sample documents, explained
 ```
 
