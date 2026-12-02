@@ -1,0 +1,430 @@
+{
+  "document_id": "DOC-INV-0001-SCAN",
+  "file": "invoice_001_scan.pdf",
+  "document_type": "invoice",
+  "text_source": "ocr",
+  "page_count": 1,
+  "bbox_tolerance": 3.0,
+  "values": [
+    {
+      "path": "document.supplier.name",
+      "value": "Atlas Fournitures SARL",
+      "raw_text": "Atlas Fournitures SARL",
+      "page": 1,
+      "bbox": [
+        36.12,
+        50.84,
+        149.05,
+        65.79
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "12 rue des Orangers, 90000 Tanger",
+      "raw_text": "12 rue des Orangers, 90000 Tanger",
+      "page": 1,
+      "bbox": [
+        36.27,
+        64.53,
+        179.97,
+        78.41
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "001234567000089",
+      "raw_text": "001234567000089",
+      "page": 1,
+      "bbox": [
+        58.91,
+        78.02,
+        134.1,
+        91.17
+      ]
+    },
+    {
+      "path": "document.invoice_number",
+      "value": "F-2026-0118",
+      "raw_text": "F-2026-0118",
+      "page": 1,
+      "bbox": [
+        436.43,
+        78.31,
+        488.07,
+        91.22
+      ]
+    },
+    {
+      "path": "document.invoice_date",
+      "value": "2026-11-20",
+      "raw_text": "20/11/2026",
+      "page": 1,
+      "bbox": [
+        436.57,
+        92.38,
+        481.74,
+        105.22
+      ]
+    },
+    {
+      "path": "document.due_date",
+      "value": "2027-01-04",
+      "raw_text": "04/01/2027",
+      "page": 1,
+      "bbox": [
+        436.72,
+        106.37,
+        481.89,
+        119.22
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "PO-2026-0042",
+      "raw_text": "PO-2026-0042",
+      "page": 1,
+      "bbox": [
+        436.87,
+        120.23,
+        496.02,
+        133.21
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "OmniDemo Industries SA",
+      "raw_text": "OmniDemo Industries SA",
+      "page": 1,
+      "bbox": [
+        37.42,
+        174.75,
+        158.14,
+        189.78
+      ]
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "45 avenue Mohammed V, 93000 Tétouan",
+      "raw_text": "45 avenue Mohammed V, 93000 Tétouan",
+      "page": 1,
+      "bbox": [
+        37.57,
+        188.29,
+        203.78,
+        202.4
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": "009876543000021",
+      "raw_text": "009876543000021",
+      "page": 1,
+      "bbox": [
+        60.21,
+        202.01,
+        135.4,
+        215.16
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "MAD",
+      "page": 1,
+      "bbox": [
+        73.08,
+        237.45,
+        93.21,
+        250.03
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "PAP-A4-80",
+      "raw_text": "PAP-A4-80",
+      "page": 1,
+      "bbox": [
+        38.6,
+        288.55,
+        83.75,
+        301.39
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Ramette papier A4 80 g",
+      "raw_text": "Ramette papier A4 80 g",
+      "page": 1,
+      "bbox": [
+        108.6,
+        287.3,
+        203.77,
+        300.66
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "50",
+      "raw_text": "50",
+      "page": 1,
+      "bbox": [
+        318.58,
+        285.99,
+        328.72,
+        298.46
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "ramette",
+      "raw_text": "ramette",
+      "page": 1,
+      "bbox": [
+        338.59,
+        285.56,
+        369.23,
+        298.25
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "45.00",
+      "raw_text": "45,00",
+      "page": 1,
+      "bbox": [
+        426.06,
+        284.73,
+        448.71,
+        297.34
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        473.07,
+        284.26,
+        493.71,
+        296.84
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "2250.00",
+      "raw_text": "2 250,00",
+      "page": 1,
+      "bbox": [
+        518.55,
+        283.63,
+        553.71,
+        296.37
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "ENC-NOIR-12",
+      "raw_text": "ENC-NOIR-12",
+      "page": 1,
+      "bbox": [
+        38.79,
+        306.42,
+        96.42,
+        319.39
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Cartouche d'encre noire",
+      "raw_text": "Cartouche d'encre noire",
+      "page": 1,
+      "bbox": [
+        108.79,
+        305.29,
+        204.67,
+        318.66
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "10",
+      "raw_text": "10",
+      "page": 1,
+      "bbox": [
+        318.77,
+        303.99,
+        328.91,
+        316.46
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        338.78,
+        303.68,
+        358.41,
+        316.25
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "320.00",
+      "raw_text": "320,00",
+      "page": 1,
+      "bbox": [
+        421.25,
+        302.73,
+        448.9,
+        315.39
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        473.26,
+        302.26,
+        493.9,
+        314.84
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "3200.00",
+      "raw_text": "3 200,00",
+      "page": 1,
+      "bbox": [
+        518.74,
+        301.63,
+        553.89,
+        314.37
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "CLS-LEV-75",
+      "raw_text": "CLS-LEV-75",
+      "page": 1,
+      "bbox": [
+        38.98,
+        324.49,
+        89.63,
+        337.39
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Classeur à levier 75 mm",
+      "raw_text": "Classeur à levier 75 mm",
+      "page": 1,
+      "bbox": [
+        108.98,
+        323.27,
+        206.12,
+        336.66
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "40",
+      "raw_text": "40",
+      "page": 1,
+      "bbox": [
+        318.96,
+        321.99,
+        329.09,
+        334.46
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        338.96,
+        321.68,
+        358.6,
+        334.25
+      ]
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "18.50",
+      "raw_text": "18,50",
+      "page": 1,
+      "bbox": [
+        426.44,
+        320.73,
+        449.09,
+        333.34
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        473.45,
+        320.26,
+        494.09,
+        332.84
+      ]
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "740.00",
+      "raw_text": "740,00",
+      "page": 1,
+      "bbox": [
+        526.43,
+        319.63,
+        554.08,
+        332.29
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "6190.00",
+      "raw_text": "6 190,00",
+      "page": 1,
+      "bbox": [
+        519.24,
+        349.63,
+        554.4,
+        362.36
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "1238.00",
+      "raw_text": "1 238,00",
+      "page": 1,
+      "bbox": [
+        519.4,
+        364.63,
+        554.55,
+        377.36
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "7428.00",
+      "raw_text": "7 428,00",
+      "page": 1,
+      "bbox": [
+        519.55,
+        379.68,
+        554.71,
+        392.43
+      ]
+    }
+  ]
+}

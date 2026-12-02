@@ -14,7 +14,7 @@ structured JSON: document type, validated fields, confidence and page-level evid
 |---|---|---|
 | 0 | Project skeleton, `/health`, team error convention, tests | done |
 | 1 | Shared document JSON (Pydantic schemas + examples), see [docs/document_contract.md](docs/document_contract.md) | done (v0.1 proposal) |
-| 2 | Sample PDFs with expected values | to do |
+| 2 | Sample PDFs with their ground truth, see [docs/samples.md](docs/samples.md) | done |
 | 3 | Native PDF extraction (PyMuPDF: pages, words, boxes) | to do |
 | 4 | Scanned page detection + OCR fallback | to do |
 | 5 | Document classification | to do |
@@ -34,19 +34,29 @@ doc_service/
     classification/  # document type detection
     fields/          # field extraction and normalisation
     validation/      # consistency checks, confidence
+    evaluation/      # ground truth of the samples (metrics later)
     main.py          # FastAPI app factory
+  tools/
+    make_samples.py  # generates data/samples/ (deterministic)
   tests/
-  data/samples/      # sample documents (synthetic only)
+  data/samples/      # sample PDFs + ground truth (synthetic only)
   docs/
     document_contract.md   # the document JSON, explained
     document_schema.json   # generated JSON Schema
     examples/              # example payloads for the other services
+    samples.md             # the sample documents, explained
 ```
 
 After changing a model in `app/schemas/`, regenerate the published schema (a test fails otherwise):
 
 ```powershell
 doc_service\.venv\Scripts\python.exe -m doc_service.docs.export_schema
+```
+
+After changing `tools/make_samples.py`, regenerate the samples (a test fails otherwise):
+
+```powershell
+doc_service\.venv\Scripts\python.exe -m doc_service.tools.make_samples
 ```
 
 ## Setup (Windows, PowerShell)
@@ -64,8 +74,8 @@ pip install -r requirements-dev.txt
 
 ```powershell
 python -m pytest
-python -m ruff check app tests docs
-python -m ruff format --check app tests docs
+python -m ruff check app tests docs tools
+python -m ruff format --check app tests docs tools
 ```
 
 ## Run the service

@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1",
-  "document_id": "DOC-INV-0002",
+  "document_id": "DOC-INV-0001-SCAN",
   "document_type": "invoice",
   "type_confidence": 0.94,
   "pages": [
@@ -14,35 +14,35 @@
   "document": {
     "document_type": "invoice",
     "invoice_number": {
-      "value": "F-2026-0119",
-      "raw_text": "Facture N° F-2026-0119",
+      "value": "F-2026-0118",
+      "raw_text": "F-2026-0118",
       "confidence": 0.93,
       "status": "ok",
       "evidence": {
-        "document_id": "DOC-INV-0002",
+        "document_id": "DOC-INV-0001-SCAN",
         "page": 1,
         "bbox": [
-          380.0,
-          60.0,
-          555.0,
-          74.0
+          436.43,
+          78.31,
+          488.07,
+          91.22
         ],
         "source": "ocr"
       }
     },
     "invoice_date": {
-      "value": "2026-11-21",
-      "raw_text": "21/11/2026",
+      "value": "2026-11-20",
+      "raw_text": "20/11/2026",
       "confidence": 0.92,
       "status": "ok",
       "evidence": {
-        "document_id": "DOC-INV-0002",
+        "document_id": "DOC-INV-0001-SCAN",
         "page": 1,
         "bbox": [
-          380.0,
-          78.0,
-          470.0,
-          90.0
+          436.57,
+          92.38,
+          481.74,
+          105.22
         ],
         "source": "ocr"
       }
@@ -56,17 +56,17 @@
     },
     "po_reference": {
       "value": "PO-2026-0042",
-      "raw_text": "Votre commande : PO-2026-0042",
+      "raw_text": "PO-2026-0042",
       "confidence": 0.88,
       "status": "ok",
       "evidence": {
-        "document_id": "DOC-INV-0002",
+        "document_id": "DOC-INV-0001-SCAN",
         "page": 1,
         "bbox": [
-          40.0,
-          100.0,
-          260.0,
-          112.0
+          436.87,
+          120.23,
+          496.02,
+          133.21
         ],
         "source": "ocr"
       }
@@ -78,30 +78,30 @@
         "confidence": 0.9,
         "status": "ok",
         "evidence": {
-          "document_id": "DOC-INV-0002",
+          "document_id": "DOC-INV-0001-SCAN",
           "page": 1,
           "bbox": [
-            40.0,
-            140.0,
-            260.0,
-            152.0
+            36.12,
+            50.84,
+            149.05,
+            65.79
           ],
           "source": "ocr"
         }
       },
       "tax_id": {
         "value": "001234567000089",
-        "raw_text": "ICE 001234567000089",
+        "raw_text": "001234567000089",
         "confidence": 0.9,
         "status": "ok",
         "evidence": {
-          "document_id": "DOC-INV-0002",
+          "document_id": "DOC-INV-0001-SCAN",
           "page": 1,
           "bbox": [
-            40.0,
-            154.0,
-            220.0,
-            166.0
+            58.91,
+            78.02,
+            134.1,
+            91.17
           ],
           "source": "ocr"
         }
@@ -112,13 +112,13 @@
         "confidence": 0.9,
         "status": "ok",
         "evidence": {
-          "document_id": "DOC-INV-0002",
+          "document_id": "DOC-INV-0001-SCAN",
           "page": 1,
           "bbox": [
-            40.0,
-            168.0,
-            300.0,
-            180.0
+            36.27,
+            64.53,
+            179.97,
+            78.41
           ],
           "source": "ocr"
         }
@@ -131,13 +131,13 @@
         "confidence": 0.9,
         "status": "ok",
         "evidence": {
-          "document_id": "DOC-INV-0002",
+          "document_id": "DOC-INV-0001-SCAN",
           "page": 1,
           "bbox": [
-            40.0,
-            200.0,
-            260.0,
-            212.0
+            37.42,
+            174.75,
+            158.14,
+            189.78
           ],
           "source": "ocr"
         }
@@ -155,13 +155,13 @@
         "confidence": 0.9,
         "status": "ok",
         "evidence": {
-          "document_id": "DOC-INV-0002",
+          "document_id": "DOC-INV-0001-SCAN",
           "page": 1,
           "bbox": [
-            40.0,
-            228.0,
-            300.0,
-            240.0
+            37.57,
+            188.29,
+            203.78,
+            202.4
           ],
           "source": "ocr"
         }
@@ -173,13 +173,13 @@
       "confidence": 0.95,
       "status": "ok",
       "evidence": {
-        "document_id": "DOC-INV-0002",
+        "document_id": "DOC-INV-0001-SCAN",
         "page": 1,
         "bbox": [
-          380.0,
-          110.0,
-          410.0,
-          122.0
+          73.08,
+          237.45,
+          93.21,
+          250.03
         ],
         "source": "ocr"
       }
@@ -193,13 +193,13 @@
           "confidence": 0.91,
           "status": "ok",
           "evidence": {
-            "document_id": "DOC-INV-0002",
+            "document_id": "DOC-INV-0001-SCAN",
             "page": 1,
             "bbox": [
-              40.0,
-              300.0,
-              120.0,
-              312.0
+              38.6,
+              288.55,
+              83.75,
+              301.39
             ],
             "source": "ocr"
           }
@@ -210,13 +210,13 @@
           "confidence": 0.91,
           "status": "ok",
           "evidence": {
-            "document_id": "DOC-INV-0002",
+            "document_id": "DOC-INV-0001-SCAN",
             "page": 1,
             "bbox": [
-              125.0,
-              300.0,
-              300.0,
-              312.0
+              108.6,
+              287.3,
+              203.77,
+              300.66
             ],
             "source": "ocr"
           }
@@ -227,13 +227,13 @@
           "confidence": 0.91,
           "status": "ok",
           "evidence": {
-            "document_id": "DOC-INV-0002",
+            "document_id": "DOC-INV-0001-SCAN",
             "page": 1,
             "bbox": [
-              305.0,
-              300.0,
-              340.0,
-              312.0
+              318.58,
+              285.99,
+              328.72,
+              298.46
             ],
             "source": "ocr"
           }
@@ -244,13 +244,13 @@
           "confidence": 0.91,
           "status": "ok",
           "evidence": {
-            "document_id": "DOC-INV-0002",
+            "document_id": "DOC-INV-0001-SCAN",
             "page": 1,
             "bbox": [
-              345.0,
-              300.0,
-              390.0,
-              312.0
+              338.59,
+              285.56,
+              369.23,
+              298.25
             ],
             "source": "ocr"
           }
@@ -261,13 +261,13 @@
           "confidence": 0.91,
           "status": "ok",
           "evidence": {
-            "document_id": "DOC-INV-0002",
+            "document_id": "DOC-INV-0001-SCAN",
             "page": 1,
             "bbox": [
-              395.0,
-              300.0,
-              450.0,
-              312.0
+              426.06,
+              284.73,
+              448.71,
+              297.34
             ],
             "source": "ocr"
           }
@@ -278,13 +278,13 @@
           "confidence": 0.91,
           "status": "ok",
           "evidence": {
-            "document_id": "DOC-INV-0002",
+            "document_id": "DOC-INV-0001-SCAN",
             "page": 1,
             "bbox": [
-              455.0,
-              300.0,
-              485.0,
-              312.0
+              473.07,
+              284.26,
+              493.71,
+              296.84
             ],
             "source": "ocr"
           }
@@ -295,13 +295,13 @@
           "confidence": 0.91,
           "status": "ok",
           "evidence": {
-            "document_id": "DOC-INV-0002",
+            "document_id": "DOC-INV-0001-SCAN",
             "page": 1,
             "bbox": [
-              490.0,
-              300.0,
-              555.0,
-              312.0
+              518.55,
+              283.63,
+              553.71,
+              296.37
             ],
             "source": "ocr"
           }
@@ -315,13 +315,13 @@
           "confidence": 0.91,
           "status": "ok",
           "evidence": {
-            "document_id": "DOC-INV-0002",
+            "document_id": "DOC-INV-0001-SCAN",
             "page": 1,
             "bbox": [
-              40.0,
-              322.0,
-              120.0,
-              334.0
+              38.79,
+              306.42,
+              96.42,
+              319.39
             ],
             "source": "ocr"
           }
@@ -332,13 +332,13 @@
           "confidence": 0.91,
           "status": "ok",
           "evidence": {
-            "document_id": "DOC-INV-0002",
+            "document_id": "DOC-INV-0001-SCAN",
             "page": 1,
             "bbox": [
-              125.0,
-              322.0,
-              300.0,
-              334.0
+              108.79,
+              305.29,
+              204.67,
+              318.66
             ],
             "source": "ocr"
           }
@@ -349,13 +349,13 @@
           "confidence": 0.62,
           "status": "uncertain",
           "evidence": {
-            "document_id": "DOC-INV-0002",
+            "document_id": "DOC-INV-0001-SCAN",
             "page": 1,
             "bbox": [
-              305.0,
-              322.0,
-              340.0,
-              334.0
+              318.77,
+              303.99,
+              328.91,
+              316.46
             ],
             "source": "ocr"
           }
@@ -366,13 +366,13 @@
           "confidence": 0.91,
           "status": "ok",
           "evidence": {
-            "document_id": "DOC-INV-0002",
+            "document_id": "DOC-INV-0001-SCAN",
             "page": 1,
             "bbox": [
-              345.0,
-              322.0,
-              390.0,
-              334.0
+              338.78,
+              303.68,
+              358.41,
+              316.25
             ],
             "source": "ocr"
           }
@@ -383,13 +383,13 @@
           "confidence": 0.91,
           "status": "ok",
           "evidence": {
-            "document_id": "DOC-INV-0002",
+            "document_id": "DOC-INV-0001-SCAN",
             "page": 1,
             "bbox": [
-              395.0,
-              322.0,
-              450.0,
-              334.0
+              421.25,
+              302.73,
+              448.9,
+              315.39
             ],
             "source": "ocr"
           }
@@ -400,13 +400,13 @@
           "confidence": 0.91,
           "status": "ok",
           "evidence": {
-            "document_id": "DOC-INV-0002",
+            "document_id": "DOC-INV-0001-SCAN",
             "page": 1,
             "bbox": [
-              455.0,
-              322.0,
-              485.0,
-              334.0
+              473.26,
+              302.26,
+              493.9,
+              314.84
             ],
             "source": "ocr"
           }
@@ -417,13 +417,13 @@
           "confidence": 0.91,
           "status": "ok",
           "evidence": {
-            "document_id": "DOC-INV-0002",
+            "document_id": "DOC-INV-0001-SCAN",
             "page": 1,
             "bbox": [
-              490.0,
-              322.0,
-              555.0,
-              334.0
+              518.74,
+              301.63,
+              553.89,
+              314.37
             ],
             "source": "ocr"
           }
@@ -437,13 +437,13 @@
           "confidence": 0.91,
           "status": "ok",
           "evidence": {
-            "document_id": "DOC-INV-0002",
+            "document_id": "DOC-INV-0001-SCAN",
             "page": 1,
             "bbox": [
-              40.0,
-              344.0,
-              120.0,
-              356.0
+              38.98,
+              324.49,
+              89.63,
+              337.39
             ],
             "source": "ocr"
           }
@@ -454,13 +454,13 @@
           "confidence": 0.91,
           "status": "ok",
           "evidence": {
-            "document_id": "DOC-INV-0002",
+            "document_id": "DOC-INV-0001-SCAN",
             "page": 1,
             "bbox": [
-              125.0,
-              344.0,
-              300.0,
-              356.0
+              108.98,
+              323.27,
+              206.12,
+              336.66
             ],
             "source": "ocr"
           }
@@ -471,13 +471,13 @@
           "confidence": 0.91,
           "status": "ok",
           "evidence": {
-            "document_id": "DOC-INV-0002",
+            "document_id": "DOC-INV-0001-SCAN",
             "page": 1,
             "bbox": [
-              305.0,
-              344.0,
-              340.0,
-              356.0
+              318.96,
+              321.99,
+              329.09,
+              334.46
             ],
             "source": "ocr"
           }
@@ -488,13 +488,13 @@
           "confidence": 0.91,
           "status": "ok",
           "evidence": {
-            "document_id": "DOC-INV-0002",
+            "document_id": "DOC-INV-0001-SCAN",
             "page": 1,
             "bbox": [
-              345.0,
-              344.0,
-              390.0,
-              356.0
+              338.96,
+              321.68,
+              358.6,
+              334.25
             ],
             "source": "ocr"
           }
@@ -505,13 +505,13 @@
           "confidence": 0.91,
           "status": "ok",
           "evidence": {
-            "document_id": "DOC-INV-0002",
+            "document_id": "DOC-INV-0001-SCAN",
             "page": 1,
             "bbox": [
-              395.0,
-              344.0,
-              450.0,
-              356.0
+              426.44,
+              320.73,
+              449.09,
+              333.34
             ],
             "source": "ocr"
           }
@@ -522,13 +522,13 @@
           "confidence": 0.91,
           "status": "ok",
           "evidence": {
-            "document_id": "DOC-INV-0002",
+            "document_id": "DOC-INV-0001-SCAN",
             "page": 1,
             "bbox": [
-              455.0,
-              344.0,
-              485.0,
-              356.0
+              473.45,
+              320.26,
+              494.09,
+              332.84
             ],
             "source": "ocr"
           }
@@ -539,13 +539,13 @@
           "confidence": 0.91,
           "status": "ok",
           "evidence": {
-            "document_id": "DOC-INV-0002",
+            "document_id": "DOC-INV-0001-SCAN",
             "page": 1,
             "bbox": [
-              490.0,
-              344.0,
-              555.0,
-              356.0
+              526.43,
+              319.63,
+              554.08,
+              332.29
             ],
             "source": "ocr"
           }
@@ -559,13 +559,13 @@
         "confidence": 0.9,
         "status": "ok",
         "evidence": {
-          "document_id": "DOC-INV-0002",
+          "document_id": "DOC-INV-0001-SCAN",
           "page": 1,
           "bbox": [
-            430.0,
-            420.0,
-            555.0,
-            432.0
+            519.24,
+            349.63,
+            554.4,
+            362.36
           ],
           "source": "ocr"
         }
@@ -576,13 +576,13 @@
         "confidence": 0.9,
         "status": "ok",
         "evidence": {
-          "document_id": "DOC-INV-0002",
+          "document_id": "DOC-INV-0001-SCAN",
           "page": 1,
           "bbox": [
-            430.0,
-            436.0,
-            555.0,
-            448.0
+            519.4,
+            364.63,
+            554.55,
+            377.36
           ],
           "source": "ocr"
         }
@@ -593,13 +593,13 @@
         "confidence": 0.31,
         "status": "invalid",
         "evidence": {
-          "document_id": "DOC-INV-0002",
+          "document_id": "DOC-INV-0001-SCAN",
           "page": 1,
           "bbox": [
-            430.0,
-            452.0,
-            555.0,
-            464.0
+            519.55,
+            379.68,
+            554.71,
+            392.43
           ],
           "source": "ocr"
         }

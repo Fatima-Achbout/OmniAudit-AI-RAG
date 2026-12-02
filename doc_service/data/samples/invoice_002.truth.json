@@ -1,0 +1,2357 @@
+{
+  "document_id": "DOC-INV-0002",
+  "file": "invoice_002.pdf",
+  "document_type": "invoice",
+  "text_source": "native_text",
+  "page_count": 2,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.invoice_number",
+      "value": "FAC/2026/00731",
+      "raw_text": "FAC/2026/00731",
+      "page": 1,
+      "bbox": [
+        89.12,
+        90.32,
+        157.16,
+        102.69
+      ]
+    },
+    {
+      "path": "document.invoice_date",
+      "value": "2026-12-05",
+      "raw_text": "5 décembre 2026",
+      "page": 1,
+      "bbox": [
+        111.24,
+        104.32,
+        181.28,
+        116.69
+      ]
+    },
+    {
+      "path": "document.due_date",
+      "value": "2027-01-19",
+      "raw_text": "19 janvier 2027",
+      "page": 1,
+      "bbox": [
+        114.76,
+        118.32,
+        176.3,
+        130.69
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "PO-2026-0057",
+      "raw_text": "PO-2026-0057",
+      "page": 1,
+      "bbox": [
+        116.03,
+        132.32,
+        175.06,
+        144.69
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Rif Équipements SARL",
+      "raw_text": "Rif Équipements SARL",
+      "page": 1,
+      "bbox": [
+        446.1,
+        51.3,
+        555.0,
+        65.07
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "8 boulevard Pasteur, 90000 Tanger",
+      "raw_text": "8 boulevard Pasteur, 90000 Tanger",
+      "page": 1,
+      "bbox": [
+        413.42,
+        65.32,
+        555.0,
+        77.69
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "002468013000057",
+      "raw_text": "002468013000057",
+      "page": 1,
+      "bbox": [
+        479.94,
+        78.32,
+        555.0,
+        90.69
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "OmniDemo Industries SA",
+      "raw_text": "OmniDemo Industries SA",
+      "page": 1,
+      "bbox": [
+        40.0,
+        178.3,
+        160.58,
+        192.07
+      ]
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "45 avenue Mohammed V, 93000 Tétouan",
+      "raw_text": "45 avenue Mohammed V, 93000 Tétouan",
+      "page": 1,
+      "bbox": [
+        40.0,
+        192.32,
+        206.09,
+        204.69
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "MAD",
+      "page": 1,
+      "bbox": [
+        131.03,
+        218.32,
+        151.03,
+        230.69
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "RIF-001",
+      "raw_text": "RIF-001",
+      "page": 1,
+      "bbox": [
+        225.0,
+        262.32,
+        257.51,
+        274.69
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Gants de manutention",
+      "raw_text": "Gants de manutention",
+      "page": 1,
+      "bbox": [
+        40.0,
+        262.32,
+        128.55,
+        274.69
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "8",
+      "raw_text": "8",
+      "page": 1,
+      "bbox": [
+        325.0,
+        262.32,
+        330.0,
+        274.69
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "paire",
+      "raw_text": "paire",
+      "page": 1,
+      "bbox": [
+        340.0,
+        262.32,
+        360.01,
+        274.69
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "34.90",
+      "raw_text": "34,90",
+      "page": 1,
+      "bbox": [
+        417.48,
+        262.32,
+        440.0,
+        274.69
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        464.49,
+        262.32,
+        485.0,
+        274.69
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "279.20",
+      "raw_text": "279,20",
+      "page": 1,
+      "bbox": [
+        527.48,
+        262.32,
+        555.0,
+        274.69
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "RIF-002",
+      "raw_text": "RIF-002",
+      "page": 1,
+      "bbox": [
+        225.0,
+        279.32,
+        257.51,
+        291.69
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Casque de chantier",
+      "raw_text": "Casque de chantier",
+      "page": 1,
+      "bbox": [
+        40.0,
+        279.32,
+        118.04,
+        291.69
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "21",
+      "raw_text": "21",
+      "page": 1,
+      "bbox": [
+        319.99,
+        279.32,
+        330.0,
+        291.69
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        340.0,
+        279.32,
+        359.51,
+        291.69
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "89.00",
+      "raw_text": "89,00",
+      "page": 1,
+      "bbox": [
+        417.48,
+        279.32,
+        440.0,
+        291.69
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        464.49,
+        279.32,
+        485.0,
+        291.69
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "1869.00",
+      "raw_text": "1 869,00",
+      "page": 1,
+      "bbox": [
+        519.97,
+        279.32,
+        555.0,
+        291.69
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "RIF-003",
+      "raw_text": "RIF-003",
+      "page": 1,
+      "bbox": [
+        225.0,
+        296.32,
+        257.51,
+        308.69
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Câble électrique 3G2,5",
+      "raw_text": "Câble électrique 3G2,5",
+      "page": 1,
+      "bbox": [
+        40.0,
+        296.32,
+        132.04,
+        308.69
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "34.5",
+      "raw_text": "34,5",
+      "page": 1,
+      "bbox": [
+        312.49,
+        296.32,
+        330.0,
+        308.69
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "m",
+      "raw_text": "m",
+      "page": 1,
+      "bbox": [
+        340.0,
+        296.32,
+        347.5,
+        308.69
+      ]
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "11.40",
+      "raw_text": "11,40",
+      "page": 1,
+      "bbox": [
+        417.48,
+        296.32,
+        440.0,
+        308.69
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        464.49,
+        296.32,
+        485.0,
+        308.69
+      ]
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "393.30",
+      "raw_text": "393,30",
+      "page": 1,
+      "bbox": [
+        527.48,
+        296.32,
+        555.0,
+        308.69
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "RIF-004",
+      "raw_text": "RIF-004",
+      "page": 1,
+      "bbox": [
+        225.0,
+        313.32,
+        257.51,
+        325.69
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Ruban adhésif isolant",
+      "raw_text": "Ruban adhésif isolant",
+      "page": 1,
+      "bbox": [
+        40.0,
+        313.32,
+        126.54,
+        325.69
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity",
+      "value": "33",
+      "raw_text": "33",
+      "page": 1,
+      "bbox": [
+        319.99,
+        313.32,
+        330.0,
+        325.69
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "rouleau",
+      "raw_text": "rouleau",
+      "page": 1,
+      "bbox": [
+        340.0,
+        313.32,
+        370.01,
+        325.69
+      ]
+    },
+    {
+      "path": "document.lines[3].unit_price",
+      "value": "7.25",
+      "raw_text": "7,25",
+      "page": 1,
+      "bbox": [
+        422.49,
+        313.32,
+        440.0,
+        325.69
+      ]
+    },
+    {
+      "path": "document.lines[3].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        464.49,
+        313.32,
+        485.0,
+        325.69
+      ]
+    },
+    {
+      "path": "document.lines[3].line_total_excl_tax",
+      "value": "239.25",
+      "raw_text": "239,25",
+      "page": 1,
+      "bbox": [
+        527.48,
+        313.32,
+        555.0,
+        325.69
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "RIF-005",
+      "raw_text": "RIF-005",
+      "page": 1,
+      "bbox": [
+        225.0,
+        330.32,
+        257.51,
+        342.69
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Lampe frontale LED",
+      "raw_text": "Lampe frontale LED",
+      "page": 1,
+      "bbox": [
+        40.0,
+        330.32,
+        120.04,
+        342.69
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity",
+      "value": "42",
+      "raw_text": "42",
+      "page": 1,
+      "bbox": [
+        319.99,
+        330.32,
+        330.0,
+        342.69
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        340.0,
+        330.32,
+        359.51,
+        342.69
+      ]
+    },
+    {
+      "path": "document.lines[4].unit_price",
+      "value": "129.00",
+      "raw_text": "129,00",
+      "page": 1,
+      "bbox": [
+        412.48,
+        330.32,
+        440.0,
+        342.69
+      ]
+    },
+    {
+      "path": "document.lines[4].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        464.49,
+        330.32,
+        485.0,
+        342.69
+      ]
+    },
+    {
+      "path": "document.lines[4].line_total_excl_tax",
+      "value": "5418.00",
+      "raw_text": "5 418,00",
+      "page": 1,
+      "bbox": [
+        519.97,
+        330.32,
+        555.0,
+        342.69
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": "RIF-006",
+      "raw_text": "RIF-006",
+      "page": 1,
+      "bbox": [
+        225.0,
+        347.32,
+        257.51,
+        359.69
+      ]
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "Eau minérale 1,5 L (pack de 6)",
+      "raw_text": "Eau minérale 1,5 L (pack de 6)",
+      "page": 1,
+      "bbox": [
+        40.0,
+        347.32,
+        163.06,
+        359.69
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity",
+      "value": "56",
+      "raw_text": "56",
+      "page": 1,
+      "bbox": [
+        319.99,
+        347.32,
+        330.0,
+        359.69
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": "pack",
+      "raw_text": "pack",
+      "page": 1,
+      "bbox": [
+        340.0,
+        347.32,
+        359.01,
+        359.69
+      ]
+    },
+    {
+      "path": "document.lines[5].unit_price",
+      "value": "21.60",
+      "raw_text": "21,60",
+      "page": 1,
+      "bbox": [
+        417.48,
+        347.32,
+        440.0,
+        359.69
+      ]
+    },
+    {
+      "path": "document.lines[5].tax_rate_percent",
+      "value": "10.00",
+      "raw_text": "10 %",
+      "page": 1,
+      "bbox": [
+        464.49,
+        347.32,
+        485.0,
+        359.69
+      ]
+    },
+    {
+      "path": "document.lines[5].line_total_excl_tax",
+      "value": "1209.60",
+      "raw_text": "1 209,60",
+      "page": 1,
+      "bbox": [
+        519.97,
+        347.32,
+        555.0,
+        359.69
+      ]
+    },
+    {
+      "path": "document.lines[6].reference",
+      "value": "RIF-007",
+      "raw_text": "RIF-007",
+      "page": 1,
+      "bbox": [
+        225.0,
+        364.32,
+        257.51,
+        376.69
+      ]
+    },
+    {
+      "path": "document.lines[6].description",
+      "value": "Vis inox 6x40",
+      "raw_text": "Vis inox 6x40",
+      "page": 1,
+      "bbox": [
+        40.0,
+        364.32,
+        93.52,
+        376.69
+      ]
+    },
+    {
+      "path": "document.lines[6].quantity",
+      "value": "7",
+      "raw_text": "7",
+      "page": 1,
+      "bbox": [
+        325.0,
+        364.32,
+        330.0,
+        376.69
+      ]
+    },
+    {
+      "path": "document.lines[6].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        340.0,
+        364.32,
+        360.02,
+        376.69
+      ]
+    },
+    {
+      "path": "document.lines[6].unit_price",
+      "value": "56.80",
+      "raw_text": "56,80",
+      "page": 1,
+      "bbox": [
+        417.48,
+        364.32,
+        440.0,
+        376.69
+      ]
+    },
+    {
+      "path": "document.lines[6].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        464.49,
+        364.32,
+        485.0,
+        376.69
+      ]
+    },
+    {
+      "path": "document.lines[6].line_total_excl_tax",
+      "value": "397.60",
+      "raw_text": "397,60",
+      "page": 1,
+      "bbox": [
+        527.48,
+        364.32,
+        555.0,
+        376.69
+      ]
+    },
+    {
+      "path": "document.lines[7].reference",
+      "value": "RIF-008",
+      "raw_text": "RIF-008",
+      "page": 1,
+      "bbox": [
+        225.0,
+        381.32,
+        257.51,
+        393.69
+      ]
+    },
+    {
+      "path": "document.lines[7].description",
+      "value": "Chevilles nylon 8 mm",
+      "raw_text": "Chevilles nylon 8 mm",
+      "page": 1,
+      "bbox": [
+        40.0,
+        381.32,
+        125.52,
+        393.69
+      ]
+    },
+    {
+      "path": "document.lines[7].quantity",
+      "value": "57",
+      "raw_text": "57",
+      "page": 1,
+      "bbox": [
+        319.99,
+        381.32,
+        330.0,
+        393.69
+      ]
+    },
+    {
+      "path": "document.lines[7].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        340.0,
+        381.32,
+        360.02,
+        393.69
+      ]
+    },
+    {
+      "path": "document.lines[7].unit_price",
+      "value": "23.10",
+      "raw_text": "23,10",
+      "page": 1,
+      "bbox": [
+        417.48,
+        381.32,
+        440.0,
+        393.69
+      ]
+    },
+    {
+      "path": "document.lines[7].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        464.49,
+        381.32,
+        485.0,
+        393.69
+      ]
+    },
+    {
+      "path": "document.lines[7].line_total_excl_tax",
+      "value": "1316.70",
+      "raw_text": "1 316,70",
+      "page": 1,
+      "bbox": [
+        519.97,
+        381.32,
+        555.0,
+        393.69
+      ]
+    },
+    {
+      "path": "document.lines[8].reference",
+      "value": "RIF-009",
+      "raw_text": "RIF-009",
+      "page": 1,
+      "bbox": [
+        225.0,
+        398.32,
+        257.51,
+        410.69
+      ]
+    },
+    {
+      "path": "document.lines[8].description",
+      "value": "Cadenas laiton 40 mm",
+      "raw_text": "Cadenas laiton 40 mm",
+      "page": 1,
+      "bbox": [
+        40.0,
+        398.32,
+        130.04,
+        410.69
+      ]
+    },
+    {
+      "path": "document.lines[8].quantity",
+      "value": "15",
+      "raw_text": "15",
+      "page": 1,
+      "bbox": [
+        319.99,
+        398.32,
+        330.0,
+        410.69
+      ]
+    },
+    {
+      "path": "document.lines[8].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        340.0,
+        398.32,
+        359.51,
+        410.69
+      ]
+    },
+    {
+      "path": "document.lines[8].unit_price",
+      "value": "64.50",
+      "raw_text": "64,50",
+      "page": 1,
+      "bbox": [
+        417.48,
+        398.32,
+        440.0,
+        410.69
+      ]
+    },
+    {
+      "path": "document.lines[8].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        464.49,
+        398.32,
+        485.0,
+        410.69
+      ]
+    },
+    {
+      "path": "document.lines[8].line_total_excl_tax",
+      "value": "967.50",
+      "raw_text": "967,50",
+      "page": 1,
+      "bbox": [
+        527.48,
+        398.32,
+        555.0,
+        410.69
+      ]
+    },
+    {
+      "path": "document.lines[9].reference",
+      "value": "RIF-010",
+      "raw_text": "RIF-010",
+      "page": 1,
+      "bbox": [
+        225.0,
+        415.32,
+        257.51,
+        427.69
+      ]
+    },
+    {
+      "path": "document.lines[9].description",
+      "value": "Gilet haute visibilité",
+      "raw_text": "Gilet haute visibilité",
+      "page": 1,
+      "bbox": [
+        40.0,
+        415.32,
+        117.53,
+        427.69
+      ]
+    },
+    {
+      "path": "document.lines[9].quantity",
+      "value": "58",
+      "raw_text": "58",
+      "page": 1,
+      "bbox": [
+        319.99,
+        415.32,
+        330.0,
+        427.69
+      ]
+    },
+    {
+      "path": "document.lines[9].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        340.0,
+        415.32,
+        359.51,
+        427.69
+      ]
+    },
+    {
+      "path": "document.lines[9].unit_price",
+      "value": "42.00",
+      "raw_text": "42,00",
+      "page": 1,
+      "bbox": [
+        417.48,
+        415.32,
+        440.0,
+        427.69
+      ]
+    },
+    {
+      "path": "document.lines[9].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        464.49,
+        415.32,
+        485.0,
+        427.69
+      ]
+    },
+    {
+      "path": "document.lines[9].line_total_excl_tax",
+      "value": "2436.00",
+      "raw_text": "2 436,00",
+      "page": 1,
+      "bbox": [
+        519.97,
+        415.32,
+        555.0,
+        427.69
+      ]
+    },
+    {
+      "path": "document.lines[10].reference",
+      "value": "RIF-011",
+      "raw_text": "RIF-011",
+      "page": 1,
+      "bbox": [
+        225.0,
+        432.32,
+        257.51,
+        444.69
+      ]
+    },
+    {
+      "path": "document.lines[10].description",
+      "value": "Sucre en morceaux 1 kg",
+      "raw_text": "Sucre en morceaux 1 kg",
+      "page": 1,
+      "bbox": [
+        40.0,
+        432.32,
+        137.54,
+        444.69
+      ]
+    },
+    {
+      "path": "document.lines[10].quantity",
+      "value": "38",
+      "raw_text": "38",
+      "page": 1,
+      "bbox": [
+        319.99,
+        432.32,
+        330.0,
+        444.69
+      ]
+    },
+    {
+      "path": "document.lines[10].unit",
+      "value": "kg",
+      "raw_text": "kg",
+      "page": 1,
+      "bbox": [
+        340.0,
+        432.32,
+        349.5,
+        444.69
+      ]
+    },
+    {
+      "path": "document.lines[10].unit_price",
+      "value": "13.80",
+      "raw_text": "13,80",
+      "page": 1,
+      "bbox": [
+        417.48,
+        432.32,
+        440.0,
+        444.69
+      ]
+    },
+    {
+      "path": "document.lines[10].tax_rate_percent",
+      "value": "10.00",
+      "raw_text": "10 %",
+      "page": 1,
+      "bbox": [
+        464.49,
+        432.32,
+        485.0,
+        444.69
+      ]
+    },
+    {
+      "path": "document.lines[10].line_total_excl_tax",
+      "value": "524.40",
+      "raw_text": "524,40",
+      "page": 1,
+      "bbox": [
+        527.48,
+        432.32,
+        555.0,
+        444.69
+      ]
+    },
+    {
+      "path": "document.lines[11].reference",
+      "value": "RIF-012",
+      "raw_text": "RIF-012",
+      "page": 1,
+      "bbox": [
+        225.0,
+        449.32,
+        257.51,
+        461.69
+      ]
+    },
+    {
+      "path": "document.lines[11].description",
+      "value": "Extincteur CO2 2 kg",
+      "raw_text": "Extincteur CO2 2 kg",
+      "page": 1,
+      "bbox": [
+        40.0,
+        449.32,
+        120.53,
+        461.69
+      ]
+    },
+    {
+      "path": "document.lines[11].quantity",
+      "value": "27",
+      "raw_text": "27",
+      "page": 1,
+      "bbox": [
+        319.99,
+        449.32,
+        330.0,
+        461.69
+      ]
+    },
+    {
+      "path": "document.lines[11].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        340.0,
+        449.32,
+        359.51,
+        461.69
+      ]
+    },
+    {
+      "path": "document.lines[11].unit_price",
+      "value": "640.00",
+      "raw_text": "640,00",
+      "page": 1,
+      "bbox": [
+        412.48,
+        449.32,
+        440.0,
+        461.69
+      ]
+    },
+    {
+      "path": "document.lines[11].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        464.49,
+        449.32,
+        485.0,
+        461.69
+      ]
+    },
+    {
+      "path": "document.lines[11].line_total_excl_tax",
+      "value": "17280.00",
+      "raw_text": "17 280,00",
+      "page": 1,
+      "bbox": [
+        514.97,
+        449.32,
+        555.0,
+        461.69
+      ]
+    },
+    {
+      "path": "document.lines[12].reference",
+      "value": "RIF-013",
+      "raw_text": "RIF-013",
+      "page": 1,
+      "bbox": [
+        225.0,
+        466.32,
+        257.51,
+        478.69
+      ]
+    },
+    {
+      "path": "document.lines[12].description",
+      "value": "Trousse de premiers secours",
+      "raw_text": "Trousse de premiers secours",
+      "page": 1,
+      "bbox": [
+        40.0,
+        466.32,
+        156.53,
+        478.69
+      ]
+    },
+    {
+      "path": "document.lines[12].quantity",
+      "value": "51",
+      "raw_text": "51",
+      "page": 1,
+      "bbox": [
+        319.99,
+        466.32,
+        330.0,
+        478.69
+      ]
+    },
+    {
+      "path": "document.lines[12].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        340.0,
+        466.32,
+        359.51,
+        478.69
+      ]
+    },
+    {
+      "path": "document.lines[12].unit_price",
+      "value": "215.00",
+      "raw_text": "215,00",
+      "page": 1,
+      "bbox": [
+        412.48,
+        466.32,
+        440.0,
+        478.69
+      ]
+    },
+    {
+      "path": "document.lines[12].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        464.49,
+        466.32,
+        485.0,
+        478.69
+      ]
+    },
+    {
+      "path": "document.lines[12].line_total_excl_tax",
+      "value": "10965.00",
+      "raw_text": "10 965,00",
+      "page": 1,
+      "bbox": [
+        514.97,
+        466.32,
+        555.0,
+        478.69
+      ]
+    },
+    {
+      "path": "document.lines[13].reference",
+      "value": "RIF-014",
+      "raw_text": "RIF-014",
+      "page": 1,
+      "bbox": [
+        225.0,
+        483.32,
+        257.51,
+        495.69
+      ]
+    },
+    {
+      "path": "document.lines[13].description",
+      "value": "Gants de manutention",
+      "raw_text": "Gants de manutention",
+      "page": 1,
+      "bbox": [
+        40.0,
+        483.32,
+        128.55,
+        495.69
+      ]
+    },
+    {
+      "path": "document.lines[13].quantity",
+      "value": "37",
+      "raw_text": "37",
+      "page": 1,
+      "bbox": [
+        319.99,
+        483.32,
+        330.0,
+        495.69
+      ]
+    },
+    {
+      "path": "document.lines[13].unit",
+      "value": "paire",
+      "raw_text": "paire",
+      "page": 1,
+      "bbox": [
+        340.0,
+        483.32,
+        360.01,
+        495.69
+      ]
+    },
+    {
+      "path": "document.lines[13].unit_price",
+      "value": "34.90",
+      "raw_text": "34,90",
+      "page": 1,
+      "bbox": [
+        417.48,
+        483.32,
+        440.0,
+        495.69
+      ]
+    },
+    {
+      "path": "document.lines[13].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        464.49,
+        483.32,
+        485.0,
+        495.69
+      ]
+    },
+    {
+      "path": "document.lines[13].line_total_excl_tax",
+      "value": "1291.30",
+      "raw_text": "1 291,30",
+      "page": 1,
+      "bbox": [
+        519.97,
+        483.32,
+        555.0,
+        495.69
+      ]
+    },
+    {
+      "path": "document.lines[14].reference",
+      "value": "RIF-015",
+      "raw_text": "RIF-015",
+      "page": 1,
+      "bbox": [
+        225.0,
+        500.32,
+        257.51,
+        512.69
+      ]
+    },
+    {
+      "path": "document.lines[14].description",
+      "value": "Casque de chantier",
+      "raw_text": "Casque de chantier",
+      "page": 1,
+      "bbox": [
+        40.0,
+        500.32,
+        118.04,
+        512.69
+      ]
+    },
+    {
+      "path": "document.lines[14].quantity",
+      "value": "36",
+      "raw_text": "36",
+      "page": 1,
+      "bbox": [
+        319.99,
+        500.32,
+        330.0,
+        512.69
+      ]
+    },
+    {
+      "path": "document.lines[14].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        340.0,
+        500.32,
+        359.51,
+        512.69
+      ]
+    },
+    {
+      "path": "document.lines[14].unit_price",
+      "value": "89.00",
+      "raw_text": "89,00",
+      "page": 1,
+      "bbox": [
+        417.48,
+        500.32,
+        440.0,
+        512.69
+      ]
+    },
+    {
+      "path": "document.lines[14].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        464.49,
+        500.32,
+        485.0,
+        512.69
+      ]
+    },
+    {
+      "path": "document.lines[14].line_total_excl_tax",
+      "value": "3204.00",
+      "raw_text": "3 204,00",
+      "page": 1,
+      "bbox": [
+        519.97,
+        500.32,
+        555.0,
+        512.69
+      ]
+    },
+    {
+      "path": "document.lines[15].reference",
+      "value": "RIF-016",
+      "raw_text": "RIF-016",
+      "page": 1,
+      "bbox": [
+        225.0,
+        517.32,
+        257.51,
+        529.69
+      ]
+    },
+    {
+      "path": "document.lines[15].description",
+      "value": "Câble électrique 3G2,5",
+      "raw_text": "Câble électrique 3G2,5",
+      "page": 1,
+      "bbox": [
+        40.0,
+        517.32,
+        132.04,
+        529.69
+      ]
+    },
+    {
+      "path": "document.lines[15].quantity",
+      "value": "33.5",
+      "raw_text": "33,5",
+      "page": 1,
+      "bbox": [
+        312.49,
+        517.32,
+        330.0,
+        529.69
+      ]
+    },
+    {
+      "path": "document.lines[15].unit",
+      "value": "m",
+      "raw_text": "m",
+      "page": 1,
+      "bbox": [
+        340.0,
+        517.32,
+        347.5,
+        529.69
+      ]
+    },
+    {
+      "path": "document.lines[15].unit_price",
+      "value": "11.40",
+      "raw_text": "11,40",
+      "page": 1,
+      "bbox": [
+        417.48,
+        517.32,
+        440.0,
+        529.69
+      ]
+    },
+    {
+      "path": "document.lines[15].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        464.49,
+        517.32,
+        485.0,
+        529.69
+      ]
+    },
+    {
+      "path": "document.lines[15].line_total_excl_tax",
+      "value": "381.90",
+      "raw_text": "381,90",
+      "page": 1,
+      "bbox": [
+        527.48,
+        517.32,
+        555.0,
+        529.69
+      ]
+    },
+    {
+      "path": "document.lines[16].reference",
+      "value": "RIF-017",
+      "raw_text": "RIF-017",
+      "page": 1,
+      "bbox": [
+        225.0,
+        534.32,
+        257.51,
+        546.69
+      ]
+    },
+    {
+      "path": "document.lines[16].description",
+      "value": "Ruban adhésif isolant",
+      "raw_text": "Ruban adhésif isolant",
+      "page": 1,
+      "bbox": [
+        40.0,
+        534.32,
+        126.54,
+        546.69
+      ]
+    },
+    {
+      "path": "document.lines[16].quantity",
+      "value": "49",
+      "raw_text": "49",
+      "page": 1,
+      "bbox": [
+        319.99,
+        534.32,
+        330.0,
+        546.69
+      ]
+    },
+    {
+      "path": "document.lines[16].unit",
+      "value": "rouleau",
+      "raw_text": "rouleau",
+      "page": 1,
+      "bbox": [
+        340.0,
+        534.32,
+        370.01,
+        546.69
+      ]
+    },
+    {
+      "path": "document.lines[16].unit_price",
+      "value": "7.25",
+      "raw_text": "7,25",
+      "page": 1,
+      "bbox": [
+        422.49,
+        534.32,
+        440.0,
+        546.69
+      ]
+    },
+    {
+      "path": "document.lines[16].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        464.49,
+        534.32,
+        485.0,
+        546.69
+      ]
+    },
+    {
+      "path": "document.lines[16].line_total_excl_tax",
+      "value": "355.25",
+      "raw_text": "355,25",
+      "page": 1,
+      "bbox": [
+        527.48,
+        534.32,
+        555.0,
+        546.69
+      ]
+    },
+    {
+      "path": "document.lines[17].reference",
+      "value": "RIF-018",
+      "raw_text": "RIF-018",
+      "page": 1,
+      "bbox": [
+        225.0,
+        551.32,
+        257.51,
+        563.69
+      ]
+    },
+    {
+      "path": "document.lines[17].description",
+      "value": "Lampe frontale LED",
+      "raw_text": "Lampe frontale LED",
+      "page": 1,
+      "bbox": [
+        40.0,
+        551.32,
+        120.04,
+        563.69
+      ]
+    },
+    {
+      "path": "document.lines[17].quantity",
+      "value": "50",
+      "raw_text": "50",
+      "page": 1,
+      "bbox": [
+        319.99,
+        551.32,
+        330.0,
+        563.69
+      ]
+    },
+    {
+      "path": "document.lines[17].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        340.0,
+        551.32,
+        359.51,
+        563.69
+      ]
+    },
+    {
+      "path": "document.lines[17].unit_price",
+      "value": "129.00",
+      "raw_text": "129,00",
+      "page": 1,
+      "bbox": [
+        412.48,
+        551.32,
+        440.0,
+        563.69
+      ]
+    },
+    {
+      "path": "document.lines[17].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        464.49,
+        551.32,
+        485.0,
+        563.69
+      ]
+    },
+    {
+      "path": "document.lines[17].line_total_excl_tax",
+      "value": "6450.00",
+      "raw_text": "6 450,00",
+      "page": 1,
+      "bbox": [
+        519.97,
+        551.32,
+        555.0,
+        563.69
+      ]
+    },
+    {
+      "path": "document.lines[18].reference",
+      "value": "RIF-019",
+      "raw_text": "RIF-019",
+      "page": 1,
+      "bbox": [
+        225.0,
+        568.32,
+        257.51,
+        580.69
+      ]
+    },
+    {
+      "path": "document.lines[18].description",
+      "value": "Eau minérale 1,5 L (pack de 6)",
+      "raw_text": "Eau minérale 1,5 L (pack de 6)",
+      "page": 1,
+      "bbox": [
+        40.0,
+        568.32,
+        163.06,
+        580.69
+      ]
+    },
+    {
+      "path": "document.lines[18].quantity",
+      "value": "38",
+      "raw_text": "38",
+      "page": 1,
+      "bbox": [
+        319.99,
+        568.32,
+        330.0,
+        580.69
+      ]
+    },
+    {
+      "path": "document.lines[18].unit",
+      "value": "pack",
+      "raw_text": "pack",
+      "page": 1,
+      "bbox": [
+        340.0,
+        568.32,
+        359.01,
+        580.69
+      ]
+    },
+    {
+      "path": "document.lines[18].unit_price",
+      "value": "21.60",
+      "raw_text": "21,60",
+      "page": 1,
+      "bbox": [
+        417.48,
+        568.32,
+        440.0,
+        580.69
+      ]
+    },
+    {
+      "path": "document.lines[18].tax_rate_percent",
+      "value": "10.00",
+      "raw_text": "10 %",
+      "page": 1,
+      "bbox": [
+        464.49,
+        568.32,
+        485.0,
+        580.69
+      ]
+    },
+    {
+      "path": "document.lines[18].line_total_excl_tax",
+      "value": "820.80",
+      "raw_text": "820,80",
+      "page": 1,
+      "bbox": [
+        527.48,
+        568.32,
+        555.0,
+        580.69
+      ]
+    },
+    {
+      "path": "document.lines[19].reference",
+      "value": "RIF-020",
+      "raw_text": "RIF-020",
+      "page": 1,
+      "bbox": [
+        225.0,
+        585.32,
+        257.51,
+        597.69
+      ]
+    },
+    {
+      "path": "document.lines[19].description",
+      "value": "Vis inox 6x40",
+      "raw_text": "Vis inox 6x40",
+      "page": 1,
+      "bbox": [
+        40.0,
+        585.32,
+        93.52,
+        597.69
+      ]
+    },
+    {
+      "path": "document.lines[19].quantity",
+      "value": "29",
+      "raw_text": "29",
+      "page": 1,
+      "bbox": [
+        319.99,
+        585.32,
+        330.0,
+        597.69
+      ]
+    },
+    {
+      "path": "document.lines[19].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        340.0,
+        585.32,
+        360.02,
+        597.69
+      ]
+    },
+    {
+      "path": "document.lines[19].unit_price",
+      "value": "56.80",
+      "raw_text": "56,80",
+      "page": 1,
+      "bbox": [
+        417.48,
+        585.32,
+        440.0,
+        597.69
+      ]
+    },
+    {
+      "path": "document.lines[19].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        464.49,
+        585.32,
+        485.0,
+        597.69
+      ]
+    },
+    {
+      "path": "document.lines[19].line_total_excl_tax",
+      "value": "1647.20",
+      "raw_text": "1 647,20",
+      "page": 1,
+      "bbox": [
+        519.97,
+        585.32,
+        555.0,
+        597.69
+      ]
+    },
+    {
+      "path": "document.lines[20].reference",
+      "value": "RIF-021",
+      "raw_text": "RIF-021",
+      "page": 2,
+      "bbox": [
+        225.0,
+        97.32,
+        257.51,
+        109.69
+      ]
+    },
+    {
+      "path": "document.lines[20].description",
+      "value": "Chevilles nylon 8 mm",
+      "raw_text": "Chevilles nylon 8 mm",
+      "page": 2,
+      "bbox": [
+        40.0,
+        97.32,
+        125.52,
+        109.69
+      ]
+    },
+    {
+      "path": "document.lines[20].quantity",
+      "value": "16",
+      "raw_text": "16",
+      "page": 2,
+      "bbox": [
+        319.99,
+        97.32,
+        330.0,
+        109.69
+      ]
+    },
+    {
+      "path": "document.lines[20].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 2,
+      "bbox": [
+        340.0,
+        97.32,
+        360.02,
+        109.69
+      ]
+    },
+    {
+      "path": "document.lines[20].unit_price",
+      "value": "23.10",
+      "raw_text": "23,10",
+      "page": 2,
+      "bbox": [
+        417.48,
+        97.32,
+        440.0,
+        109.69
+      ]
+    },
+    {
+      "path": "document.lines[20].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 2,
+      "bbox": [
+        464.49,
+        97.32,
+        485.0,
+        109.69
+      ]
+    },
+    {
+      "path": "document.lines[20].line_total_excl_tax",
+      "value": "369.60",
+      "raw_text": "369,60",
+      "page": 2,
+      "bbox": [
+        527.48,
+        97.32,
+        555.0,
+        109.69
+      ]
+    },
+    {
+      "path": "document.lines[21].reference",
+      "value": "RIF-022",
+      "raw_text": "RIF-022",
+      "page": 2,
+      "bbox": [
+        225.0,
+        114.32,
+        257.51,
+        126.69
+      ]
+    },
+    {
+      "path": "document.lines[21].description",
+      "value": "Cadenas laiton 40 mm",
+      "raw_text": "Cadenas laiton 40 mm",
+      "page": 2,
+      "bbox": [
+        40.0,
+        114.32,
+        130.04,
+        126.69
+      ]
+    },
+    {
+      "path": "document.lines[21].quantity",
+      "value": "1",
+      "raw_text": "1",
+      "page": 2,
+      "bbox": [
+        325.0,
+        114.32,
+        330.0,
+        126.69
+      ]
+    },
+    {
+      "path": "document.lines[21].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 2,
+      "bbox": [
+        340.0,
+        114.32,
+        359.51,
+        126.69
+      ]
+    },
+    {
+      "path": "document.lines[21].unit_price",
+      "value": "64.50",
+      "raw_text": "64,50",
+      "page": 2,
+      "bbox": [
+        417.48,
+        114.32,
+        440.0,
+        126.69
+      ]
+    },
+    {
+      "path": "document.lines[21].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 2,
+      "bbox": [
+        464.49,
+        114.32,
+        485.0,
+        126.69
+      ]
+    },
+    {
+      "path": "document.lines[21].line_total_excl_tax",
+      "value": "64.50",
+      "raw_text": "64,50",
+      "page": 2,
+      "bbox": [
+        532.48,
+        114.32,
+        555.0,
+        126.69
+      ]
+    },
+    {
+      "path": "document.lines[22].reference",
+      "value": "RIF-023",
+      "raw_text": "RIF-023",
+      "page": 2,
+      "bbox": [
+        225.0,
+        131.32,
+        257.51,
+        143.69
+      ]
+    },
+    {
+      "path": "document.lines[22].description",
+      "value": "Gilet haute visibilité",
+      "raw_text": "Gilet haute visibilité",
+      "page": 2,
+      "bbox": [
+        40.0,
+        131.32,
+        117.53,
+        143.69
+      ]
+    },
+    {
+      "path": "document.lines[22].quantity",
+      "value": "40",
+      "raw_text": "40",
+      "page": 2,
+      "bbox": [
+        319.99,
+        131.32,
+        330.0,
+        143.69
+      ]
+    },
+    {
+      "path": "document.lines[22].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 2,
+      "bbox": [
+        340.0,
+        131.32,
+        359.51,
+        143.69
+      ]
+    },
+    {
+      "path": "document.lines[22].unit_price",
+      "value": "42.00",
+      "raw_text": "42,00",
+      "page": 2,
+      "bbox": [
+        417.48,
+        131.32,
+        440.0,
+        143.69
+      ]
+    },
+    {
+      "path": "document.lines[22].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 2,
+      "bbox": [
+        464.49,
+        131.32,
+        485.0,
+        143.69
+      ]
+    },
+    {
+      "path": "document.lines[22].line_total_excl_tax",
+      "value": "1680.00",
+      "raw_text": "1 680,00",
+      "page": 2,
+      "bbox": [
+        519.97,
+        131.32,
+        555.0,
+        143.69
+      ]
+    },
+    {
+      "path": "document.lines[23].reference",
+      "value": "RIF-024",
+      "raw_text": "RIF-024",
+      "page": 2,
+      "bbox": [
+        225.0,
+        148.32,
+        257.51,
+        160.69
+      ]
+    },
+    {
+      "path": "document.lines[23].description",
+      "value": "Sucre en morceaux 1 kg",
+      "raw_text": "Sucre en morceaux 1 kg",
+      "page": 2,
+      "bbox": [
+        40.0,
+        148.32,
+        137.54,
+        160.69
+      ]
+    },
+    {
+      "path": "document.lines[23].quantity",
+      "value": "7.5",
+      "raw_text": "7,5",
+      "page": 2,
+      "bbox": [
+        317.49,
+        148.32,
+        330.0,
+        160.69
+      ]
+    },
+    {
+      "path": "document.lines[23].unit",
+      "value": "kg",
+      "raw_text": "kg",
+      "page": 2,
+      "bbox": [
+        340.0,
+        148.32,
+        349.5,
+        160.69
+      ]
+    },
+    {
+      "path": "document.lines[23].unit_price",
+      "value": "13.80",
+      "raw_text": "13,80",
+      "page": 2,
+      "bbox": [
+        417.48,
+        148.32,
+        440.0,
+        160.69
+      ]
+    },
+    {
+      "path": "document.lines[23].tax_rate_percent",
+      "value": "10.00",
+      "raw_text": "10 %",
+      "page": 2,
+      "bbox": [
+        464.49,
+        148.32,
+        485.0,
+        160.69
+      ]
+    },
+    {
+      "path": "document.lines[23].line_total_excl_tax",
+      "value": "103.50",
+      "raw_text": "103,50",
+      "page": 2,
+      "bbox": [
+        527.48,
+        148.32,
+        555.0,
+        160.69
+      ]
+    },
+    {
+      "path": "document.lines[24].reference",
+      "value": "RIF-025",
+      "raw_text": "RIF-025",
+      "page": 2,
+      "bbox": [
+        225.0,
+        165.32,
+        257.51,
+        177.69
+      ]
+    },
+    {
+      "path": "document.lines[24].description",
+      "value": "Extincteur CO2 2 kg",
+      "raw_text": "Extincteur CO2 2 kg",
+      "page": 2,
+      "bbox": [
+        40.0,
+        165.32,
+        120.53,
+        177.69
+      ]
+    },
+    {
+      "path": "document.lines[24].quantity",
+      "value": "8",
+      "raw_text": "8",
+      "page": 2,
+      "bbox": [
+        325.0,
+        165.32,
+        330.0,
+        177.69
+      ]
+    },
+    {
+      "path": "document.lines[24].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 2,
+      "bbox": [
+        340.0,
+        165.32,
+        359.51,
+        177.69
+      ]
+    },
+    {
+      "path": "document.lines[24].unit_price",
+      "value": "640.00",
+      "raw_text": "640,00",
+      "page": 2,
+      "bbox": [
+        412.48,
+        165.32,
+        440.0,
+        177.69
+      ]
+    },
+    {
+      "path": "document.lines[24].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 2,
+      "bbox": [
+        464.49,
+        165.32,
+        485.0,
+        177.69
+      ]
+    },
+    {
+      "path": "document.lines[24].line_total_excl_tax",
+      "value": "5120.00",
+      "raw_text": "5 120,00",
+      "page": 2,
+      "bbox": [
+        519.97,
+        165.32,
+        555.0,
+        177.69
+      ]
+    },
+    {
+      "path": "document.lines[25].reference",
+      "value": "RIF-026",
+      "raw_text": "RIF-026",
+      "page": 2,
+      "bbox": [
+        225.0,
+        182.32,
+        257.51,
+        194.69
+      ]
+    },
+    {
+      "path": "document.lines[25].description",
+      "value": "Trousse de premiers secours",
+      "raw_text": "Trousse de premiers secours",
+      "page": 2,
+      "bbox": [
+        40.0,
+        182.32,
+        156.53,
+        194.69
+      ]
+    },
+    {
+      "path": "document.lines[25].quantity",
+      "value": "19",
+      "raw_text": "19",
+      "page": 2,
+      "bbox": [
+        319.99,
+        182.32,
+        330.0,
+        194.69
+      ]
+    },
+    {
+      "path": "document.lines[25].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 2,
+      "bbox": [
+        340.0,
+        182.32,
+        359.51,
+        194.69
+      ]
+    },
+    {
+      "path": "document.lines[25].unit_price",
+      "value": "215.00",
+      "raw_text": "215,00",
+      "page": 2,
+      "bbox": [
+        412.48,
+        182.32,
+        440.0,
+        194.69
+      ]
+    },
+    {
+      "path": "document.lines[25].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 2,
+      "bbox": [
+        464.49,
+        182.32,
+        485.0,
+        194.69
+      ]
+    },
+    {
+      "path": "document.lines[25].line_total_excl_tax",
+      "value": "4085.00",
+      "raw_text": "4 085,00",
+      "page": 2,
+      "bbox": [
+        519.97,
+        182.32,
+        555.0,
+        194.69
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "68868.60",
+      "raw_text": "68 868,60",
+      "page": 2,
+      "bbox": [
+        514.97,
+        211.32,
+        555.0,
+        223.69
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "13507.89",
+      "raw_text": "13 507,89",
+      "page": 2,
+      "bbox": [
+        514.97,
+        226.32,
+        555.0,
+        238.69
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "82376.49",
+      "raw_text": "82 376,49",
+      "page": 2,
+      "bbox": [
+        514.97,
+        241.37,
+        555.0,
+        253.76
+      ]
+    }
+  ]
+}

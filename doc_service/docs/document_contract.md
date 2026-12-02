@@ -6,15 +6,16 @@ against the examples below: they are exactly what the service will send.
 
 | File | Content |
 |---|---|
-| [`examples/invoice.json`](examples/invoice.json) | Native invoice, every field read cleanly |
-| [`examples/purchase_order.json`](examples/purchase_order.json) | Purchase order matching the invoice |
-| [`examples/goods_received_note.json`](examples/goods_received_note.json) | Goods received note matching the order |
-| [`examples/invoice_scanned_with_issues.json`](examples/invoice_scanned_with_issues.json) | Scanned invoice with `uncertain`, `missing` and `invalid` fields and their issues |
+| [`examples/invoice.json`](examples/invoice.json) | Expected output for `data/samples/invoice_001.pdf`, every field read cleanly |
+| [`examples/purchase_order.json`](examples/purchase_order.json) | Expected output for `purchase_order_001.pdf` |
+| [`examples/goods_received_note.json`](examples/goods_received_note.json) | Expected output for `goods_received_note_001.pdf` |
+| [`examples/invoice_scanned_with_issues.json`](examples/invoice_scanned_with_issues.json) | Illustrative OCR output for `invoice_001_scan.pdf` with typical failures: `uncertain`, `missing` and `invalid` fields and their issues |
 | [`document_schema.json`](document_schema.json) | Generated JSON Schema (source of truth: `app/schemas/`) |
 
 The three clean documents form one **nominal matching case** (same order `PO-2026-0042`,
 same supplier, lines, prices and quantities; totals are arithmetically exact). Seeded
-mismatches belong to the audit test cases.
+mismatches belong to the audit test cases. The values, printed texts, pages and boxes of the
+examples match the sample PDFs exactly (checked by the tests; see [samples.md](samples.md)).
 
 ## Top level: `ExtractionResult`
 
@@ -39,9 +40,11 @@ mismatches belong to the audit test cases.
   "raw_text": "6 190,00",
   "confidence": 0.98,
   "status": "ok",
-  "evidence": {"document_id": "DOC-INV-0001", "page": 1, "bbox": [430.0, 420.0, 555.0, 432.0], "source": "native_text"}
+  "evidence": {"document_id": "DOC-INV-0001", "page": 1, "bbox": [519.97, 352.32, 555.0, 364.69], "source": "native_text"}
 }
 ```
+
+`raw_text` is the value exactly as printed, **without its label** (`6 190,00`, not `Total HT 6 190,00`).
 
 | `status` | `value` | `raw_text` | `evidence` | `confidence` | What to do |
 |---|---|---|---|---|---|

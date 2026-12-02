@@ -4,11 +4,19 @@ from decimal import ROUND_HALF_UP, Decimal
 
 import pytest
 
+from doc_service.app.evaluation.ground_truth import GroundTruth
 from doc_service.app.schemas import ExtractionResult
 from doc_service.tests.helpers import EXAMPLE_FILES, EXAMPLES_DIR, load_example
+from doc_service.tools.make_samples import SAMPLES_DIR
 
 CENT = Decimal("0.01")
 CLEAN_PRICED = ("invoice.json", "purchase_order.json")
+EXAMPLE_SAMPLES = {
+    "invoice.json": "invoice_001",
+    "purchase_order.json": "purchase_order_001",
+    "goods_received_note.json": "goods_received_note_001",
+    "invoice_scanned_with_issues.json": "invoice_001_scan",
+}
 
 
 def parsed(name):
@@ -23,6 +31,27 @@ def test_every_example_file_is_listed():
 def test_example_is_valid_and_canonical(name):
     """Loading then dumping gives back the file exactly (no silent coercion)."""
     assert parsed(name).model_dump(mode="json") == load_example(name)
+
+
+@pytest.mark.parametrize(("name", "sample"), EXAMPLE_SAMPLES.items())
+def test_example_is_the_expected_output_of_its_sample_pdf(name, sample):
+    """Each example describes a real sample PDF: same id, values, printed text and boxes."""
+    data = load_example(name)
+    ground_truth = GroundTruth.model_validate_json(
+        (SAMPLES_DIR / f"{sample}.truth.json").read_text(encoding="utf-8")
+    )
+    truth = ground_truth.value_map()
+    assert data["document_id"] == ground_truth.document_id
+    fields = dict(_fields(data["document"], "document"))
+    assert set(fields) == set(truth)
+    for path, field in fields.items():
+        expected = truth[path]
+        if field["status"] == "missing":
+            continue
+        assert field["evidence"]["page"] == expected.page, path
+        assert tuple(field["evidence"]["bbox"]) == expected.bbox, path
+        if field["status"] == "ok":
+            assert (field["value"], field["raw_text"]) == (expected.value, expected.raw_text), path
 
 
 @pytest.mark.parametrize("name", CLEAN_PRICED)
@@ -77,6 +106,19 @@ def test_scanned_example_shows_each_non_ok_status_with_an_issue():
     assert all(page["text_source"] == "ocr" for page in data["pages"])
     for issue in data["issues"]:
         assert _resolve(data, issue["field_path"])["status"] != "ok"
+
+
+def _fields(node, path):
+    """Yield (path, field) for every extracted field, paths as in ``Issue.field_path``."""
+    if isinstance(node, dict):
+        if "status" in node and "confidence" in node:
+            yield path, node
+        else:
+            for key, value in node.items():
+                yield from _fields(value, f"{path}.{key}")
+    elif isinstance(node, list):
+        for index, item in enumerate(node):
+            yield from _fields(item, f"{path}[{index}]")
 
 
 def _statuses(node):
