@@ -1,0 +1,74 @@
+# doc_service — Document Intelligence (Engineer 1)
+
+Turns supplier PDFs (invoice, purchase order, goods received note; native or scanned) into
+structured JSON: document type, validated fields, confidence and page-level evidence.
+
+| Consumer | Receives |
+|---|---|
+| Engineer 3 (audit) | Invoice / PO / GRN JSON with normalised values, confidence and evidence |
+| Engineer 2 (`rag_service`) | Optional: text per page (1-based) for scanned contracts |
+
+## Status
+
+| Step | Content | State |
+|---|---|---|
+| 0 | Project skeleton, `/health`, team error convention, tests | done |
+| 1 | Shared document JSON (Pydantic schemas + examples) | to do |
+| 2 | Sample PDFs with expected values | to do |
+| 3 | Native PDF extraction (PyMuPDF: pages, words, boxes) | to do |
+| 4 | Scanned page detection + OCR fallback | to do |
+| 5 | Document classification | to do |
+| 6 | Field extraction (rules, then local LLM) | to do |
+| 7 | Normalisation, validation, confidence | to do |
+| 8 | Extraction API | to do |
+| 9 | Evaluation, PII masking, MinIO integration | to do |
+
+## Layout
+
+```
+doc_service/
+  app/
+    api/             # FastAPI routes, error convention
+    schemas/         # Pydantic models of the shared document JSON
+    extraction/      # PyMuPDF, OCR
+    classification/  # document type detection
+    fields/          # field extraction and normalisation
+    validation/      # consistency checks, confidence
+    main.py          # FastAPI app factory
+  tests/
+  data/samples/      # sample documents (synthetic only)
+  docs/
+```
+
+## Setup (Windows, PowerShell)
+
+Python 3.11 is used for compatibility with the OCR stack added at step 4.
+
+```powershell
+cd doc_service
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+## Run the tests
+
+```powershell
+python -m pytest
+```
+
+## Run the service
+
+From the repository root (port 8001, `rag_service` uses 8000):
+
+```powershell
+doc_service\.venv\Scripts\python.exe -m uvicorn doc_service.app.main:app --port 8001
+```
+
+Then open http://127.0.0.1:8001/health or http://127.0.0.1:8001/docs.
+
+## Conventions
+
+- Errors: `{"error_code", "message", "detail"}`, same as `rag_service`.
+- Pages are 1-based (same as PDF.js and `rag_service`).
+- Synthetic, anonymised documents only; no real personal data in the repository.
