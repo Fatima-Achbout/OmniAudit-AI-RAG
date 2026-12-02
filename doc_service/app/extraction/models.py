@@ -9,13 +9,14 @@ from typing import Annotated, Literal, Self
 
 from pydantic import Field, model_validator
 
-from doc_service.app.schemas.common import SchemaModel
+from doc_service.app.schemas.common import Confidence, SchemaModel
 from doc_service.app.schemas.evidence import BBox
 
 PageKind = Literal["native", "scanned", "blank"]
 """
 - ``native``: the page has a usable text layer.
-- ``scanned``: little or no text but a large image, so OCR is needed (step 4).
+- ``scanned``: little or no text but a large image; its text comes from OCR
+  (``text_source == "ocr"``) once OCR has run, otherwise it has no lines.
 - ``blank``: neither text nor a significant image.
 """
 
@@ -23,6 +24,10 @@ PageKind = Literal["native", "scanned", "blank"]
 class Word(SchemaModel):
     text: Annotated[str, Field(min_length=1)]
     bbox: BBox
+    confidence: Confidence = Field(
+        default=1.0,
+        description="1.0 for a native text layer, the engine score (0 to 1) for OCR.",
+    )
 
 
 class TextLine(SchemaModel):
@@ -53,6 +58,8 @@ class PageContent(SchemaModel):
             raise ValueError("a native page has text lines")
         if self.kind == "blank" and self.lines:
             raise ValueError("a blank page has no text lines")
+        if self.text_source == "ocr" and self.kind != "scanned":
+            raise ValueError("only a scanned page is read by OCR")
         return self
 
     @property
@@ -80,4 +87,5 @@ class DocumentContent(SchemaModel):
 
     @property
     def needs_ocr(self) -> bool:
-        return any(page.kind == "scanned" for page in self.pages)
+        """True while a scanned page has not been read by OCR."""
+        return any(page.kind == "scanned" and page.text_source != "ocr" for page in self.pages)

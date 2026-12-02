@@ -1,6 +1,7 @@
 """Native PDF reading with PyMuPDF: words, lines and boxes of every page, plus page kind.
 
-Pages without a usable text layer are marked ``scanned`` (OCR is step 4) or ``blank``.
+Pages without a usable text layer are marked ``scanned`` (then read by ``ocr.py``) or
+``blank``.
 """
 
 import unicodedata

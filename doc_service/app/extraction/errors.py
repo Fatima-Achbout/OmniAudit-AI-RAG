@@ -2,7 +2,9 @@
 
 from typing import Literal
 
-ExtractionErrorCode = Literal["invalid_pdf", "encrypted_pdf", "empty_pdf", "too_many_pages"]
+ExtractionErrorCode = Literal[
+    "invalid_pdf", "encrypted_pdf", "empty_pdf", "too_many_pages", "ocr_failed"
+]
 
 
 class ExtractionError(Exception):

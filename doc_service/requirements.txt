@@ -1,5 +1,5 @@
 # Packages needed to run the service and its unit tests.
-# Heavier packages (PaddleOCR, ...) are added at the step that uses them.
+# Heavier packages are added at the step that uses them.
 pydantic>=2.6
 fastapi>=0.110
 uvicorn>=0.29
@@ -7,3 +7,6 @@ httpx>=0.27
 pytest>=8.0
 # PDF reading (AGPL-3.0, as in rag_service). Version 2.x also installs numpy and onnxruntime.
 pymupdf>=2.2
+# OCR of scanned pages (Apache-2.0): PaddleOCR's PP-OCRv6 models on ONNX Runtime, models
+# included in the package. See docs/decisions/ocr_engine.md.
+rapidocr>=3.10,<4

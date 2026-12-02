@@ -16,7 +16,7 @@ structured JSON: document type, validated fields, confidence and page-level evid
 | 1 | Shared document JSON (Pydantic schemas + examples), see [docs/document_contract.md](docs/document_contract.md) | done (v0.1 proposal) |
 | 2 | Sample PDFs with their ground truth, see [docs/samples.md](docs/samples.md) | done |
 | 3 | Native PDF extraction (PyMuPDF: pages, words, boxes, page kind), see [docs/extraction.md](docs/extraction.md) | done |
-| 4 | OCR of scanned pages (detection done at step 3) | to do |
+| 4 | OCR of scanned pages (RapidOCR, PaddleOCR PP-OCRv6 models), see [docs/decisions/ocr_engine.md](docs/decisions/ocr_engine.md) | done |
 | 5 | Document classification | to do |
 | 6 | Field extraction (rules, then local LLM) | to do |
 | 7 | Normalisation, validation, confidence | to do |
@@ -30,7 +30,7 @@ doc_service/
   app/
     api/             # FastAPI routes, error convention
     schemas/         # Pydantic models of the shared document JSON
-    extraction/      # PDF reading (PyMuPDF), OCR at step 4
+    extraction/      # PDF reading: native text (PyMuPDF), OCR of scanned pages
     classification/  # document type detection
     fields/          # field extraction and normalisation
     validation/      # consistency checks, confidence
@@ -45,7 +45,8 @@ doc_service/
     document_contract.md   # the document JSON, explained
     document_schema.json   # generated JSON Schema
     examples/              # example payloads for the other services
-    extraction.md          # PDF reading: coordinates, page kind, errors, results
+    extraction.md          # PDF reading and OCR: coordinates, page kind, errors, results
+    decisions/ocr_engine.md  # why RapidOCR with the PaddleOCR models
     samples.md             # the sample documents, explained
 ```
 
@@ -63,7 +64,8 @@ doc_service\.venv\Scripts\python.exe -m doc_service.tools.make_samples
 
 ## Setup (Windows, PowerShell)
 
-Python 3.11 is used for compatibility with the OCR stack added at step 4.
+Python 3.11 is used (the OCR stack was tested on it). Installing the requirements takes a
+few minutes: PyMuPDF and RapidOCR bring numpy, OpenCV and ONNX Runtime.
 
 ```powershell
 cd doc_service
@@ -76,6 +78,7 @@ pip install -r requirements-dev.txt
 
 ```powershell
 python -m pytest
+python -m pytest -m integration   # real OCR engine on the scanned samples
 python -m ruff check app tests docs tools
 python -m ruff format --check app tests docs tools
 ```

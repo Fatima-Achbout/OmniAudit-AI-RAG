@@ -1,49 +1,66 @@
-# Native PDF extraction (step 3)
+# Reading layer: native PDF text and OCR (steps 3 and 4)
 
-`app/extraction/native.py` reads a PDF given as bytes and returns a `DocumentContent`
-(`app/extraction/models.py`): for every page, its size, its kind, and its text lines with
-the words and boxes. This is internal to `doc_service`; the other services receive the
-document JSON of [document_contract.md](document_contract.md), built from it at later steps.
+`read_document` (`app/extraction/document.py`) reads a PDF given as bytes and returns a
+`DocumentContent` (`app/extraction/models.py`): for every page, its size, its kind, where its
+text comes from, and its text lines with the words, boxes and confidence. This is internal to
+`doc_service`; the other services receive the document JSON of
+[document_contract.md](document_contract.md), built from it at later steps.
 
 ```python
-from doc_service.app.extraction.native import read_pdf
+from doc_service.app.extraction.document import read_document
 
-content = read_pdf(pdf_bytes)
-content.pages[0].kind        # "native" | "scanned" | "blank"
-content.pages[0].text        # plain text, one line per text line
-content.pages[0].words[0]    # Word(text="Facture", bbox=(x0, y0, x1, y1))
-content.needs_ocr            # True if any page is scanned (OCR is step 4)
+content = read_document(pdf_bytes)
+page = content.pages[0]
+page.kind  # "native" | "scanned" | "blank"
+page.text_source  # "native_text" | "ocr"
+page.text  # plain text, one line per text line
+page.words[0]  # Word(text="Facture", bbox=(x0, y0, x1, y1), confidence=1.0)
 ```
+
+1. `read_pdf` (`native.py`) reads the text layer of every page with PyMuPDF and sets the
+   page kind.
+2. If a page is `scanned`, `apply_ocr` (`ocr.py`) renders it at 200 dpi and gives the image to
+   the OCR engine (`engines.py`, RapidOCR with PaddleOCR's PP-OCRv6 models, see
+   [decisions/ocr_engine.md](decisions/ocr_engine.md)). Native and blank pages are not
+   rendered, and a native PDF never loads the engine.
 
 ## Coordinates
 
 Same as the contract: PDF points, origin at the top-left of the page **as displayed**
 (page rotation applied), boxes clipped to the page and rounded to 0.01 pt, pages numbered
-from 1. For a page rotated by 90°, `width` and `height` are those of the displayed page.
+from 1. For a page rotated by 90°, `width` and `height` are those of the displayed page. OCR
+boxes are converted from image pixels to points, so native and OCR words share one system.
 
 ## Text cleanup
 
-Every word is normalised to Unicode NFC. Non-breaking spaces (U+00A0, U+2007, U+202F,
-common in French amounts such as `6 190,00`) become ordinary spaces. Soft hyphens,
-zero-width characters, the BOM and control characters are removed. Typographic ligatures
-(`ﬁ`, `ﬂ`) are expanded to their letters.
+Every word, native or OCR, is normalised to Unicode NFC. Non-breaking spaces (U+00A0,
+U+2007, U+202F, common in French amounts such as `6 190,00`) become ordinary spaces. Soft
+hyphens, zero-width characters, the BOM and control characters are removed. Typographic
+ligatures (`ﬁ`, `ﬂ`) are expanded to their letters.
 
 ## Page kind
 
-| Kind | Rule |
-|---|---|
-| `native` | at least 20 characters of text, or some text and no large image |
-| `scanned` | fewer than 20 characters and images cover at least 30 % of the page |
-| `blank` | no text and no large image |
+| Kind | Rule | Text source |
+|---|---|---|
+| `native` | at least 20 characters of text, or some text and no large image | `native_text` |
+| `scanned` | fewer than 20 characters and images cover at least 30 % of the page | `ocr` once read |
+| `blank` | no text and no large image | `native_text` (empty) |
 
 A short footer such as `Page 2/2` on a page without images stays `native`. Image coverage
 is the summed area of the images shown on the page (overlaps are not deduplicated, capped
-at 1).
+at 1). A scanned page where OCR finds nothing keeps `text_source == "ocr"` and no lines, so
+"read and empty" is distinguishable from "not read".
+
+## Confidence
+
+`Word.confidence` is 1.0 for a native text layer and the engine score (0 to 1) for OCR.
+Step 7 uses it in the field confidence. On the invoice scan, the lowest scores were on amounts
+(0.53 to 0.70), which are exactly the words to check.
 
 ## Refused files
 
-`read_pdf` raises `ExtractionError` with a stable `code`, to be returned by the API at step 8
-with the team error convention:
+`read_document` raises `ExtractionError` with a stable `code`, to be returned by the API at
+step 8 with the team error convention:
 
 | Code | When |
 |---|---|
@@ -51,37 +68,54 @@ with the team error convention:
 | `encrypted_pdf` | the PDF needs a password to open |
 | `empty_pdf` | the PDF has no pages |
 | `too_many_pages` | more than 100 pages (`MAX_PAGES`) |
+| `ocr_failed` | the OCR engine raised an error on a page (never reported as an empty page) |
 
 A truncated PDF is either repaired by MuPDF (the readable pages are returned) or refused
 with `invalid_pdf`; it never raises another exception.
 
 ## Measured result
 
-`app/evaluation/text_recall.py` checks, for every value present in a sample's ground truth,
-that the words whose centre lies inside the expected box (plus the sample's tolerance and
-0.5 pt) read exactly as the printed `raw_text`. To print the result:
+`app/evaluation/text_recall.py` checks every value present in a sample's ground truth:
+
+1. the words whose centre lies inside the expected box (plus 0.5 pt) are taken in order;
+2. joined by spaces they must read exactly as the printed `raw_text` (else: text differs);
+3. the box around them must match the expected box within the sample's `bbox_tolerance`
+   (0 for native samples, 3 pt for scans, fixed at step 2) plus 0.5 pt on every side
+   (else: box outside tolerance).
 
 ```powershell
 doc_service\.venv\Scripts\python.exe -m doc_service.tools.evaluate_text
 ```
 
-| Sample | Pages | Values recovered |
-|---|---|---|
-| `DOC-INV-0001` | native | 35 / 35 |
-| `DOC-INV-0002` | native, native | 195 / 195 |
-| `DOC-PO-0001` | native | 34 / 34 |
-| `DOC-GRN-0001` | native | 18 / 18 |
-| `DOC-INV-0001-SCAN` | scanned | 0 / 35 (OCR at step 4) |
-| `DOC-GRN-0001-SCAN` | scanned | 0 / 18 (OCR at step 4) |
+| Sample | Pages | Exact text | Exact text, box within tolerance | Time |
+|---|---|---|---|---|
+| `DOC-INV-0001` | native | 35 / 35 | 35 / 35 | < 0.1 s |
+| `DOC-INV-0002` | native, native | 195 / 195 | 195 / 195 | < 0.1 s |
+| `DOC-PO-0001` | native | 34 / 34 | 34 / 34 | < 0.1 s |
+| `DOC-GRN-0001` | native | 18 / 18 | 18 / 18 | < 0.1 s |
+| `DOC-INV-0001-SCAN` | scanned (OCR) | 33 / 35 | 31 / 35 | 2 to 4 s |
+| `DOC-GRN-0001-SCAN` | scanned (OCR) | 17 / 18 | 17 / 18 | 2 to 4 s |
+| **Native** | | **282 / 282** | **282 / 282** | |
+| **OCR** | | **50 / 53** | **48 / 53** | |
+
+OCR misses: the tax identifiers `ICE : 001234567000089` are read as one word
+`ICE:001234567000089` (3 values), and the box of `20 %` ends about 3.5 pt early (2 values).
+Times are CPU only, on the development laptop; the first OCR call also loads the engine.
 
 These are synthetic samples generated by the project itself; results on real supplier PDFs
-remain to be measured.
+and real scans remain to be measured.
 
 ## Limits
 
-- Reading order is MuPDF's: on every sample page, lines come sorted by their bottom edge,
-  then left edge. Columns side by side may therefore interleave; field extraction (step 6) relies on boxes, not on line order.
+- Reading order: on every sample page, lines come sorted by their bottom edge, then left
+  edge (MuPDF for native pages, the same order is applied to OCR lines). Columns side by side
+  may interleave; field extraction (step 6) relies on boxes, not on line order.
 - Text drawn as vector paths (outlined fonts) is not text for the PDF: such pages are seen as
-  `blank` or `native` with little text. Rendering every page for OCR is not done here.
+  `blank` or `native` with little text, and are not sent to OCR.
+- A page with a real text layer and a scanned image (for example a digital stamp on a scan)
+  is `native` if the text has 20 characters or more; the image part is then not read.
 - Fonts without a Unicode mapping can produce unreadable characters; these are kept as read
   and will lower field confidence at step 7.
+- OCR: scans rotated by 90° inside the image (not by the page rotation) are not
+  straightened; only upside-down lines are corrected by the engine. Handwriting, photos and
+  faxes were not evaluated.

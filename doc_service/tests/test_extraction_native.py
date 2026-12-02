@@ -34,6 +34,7 @@ def test_native_samples_recover_every_printed_value_at_its_place(name):
     result = raw_text_recall(content, truth)
 
     assert result.missed == []
+    assert result.misplaced == []
     assert result.recall == 1.0
     assert all(page.kind == "native" for page in content.pages)
     assert not content.needs_ocr
@@ -51,8 +52,25 @@ def test_recall_detects_wrong_text_and_wrong_place():
     )
     result = raw_text_recall(content, truth.model_copy(update={"values": values}))
 
+    # Shifted 200 pt down, the box covers other words: the text read there is wrong.
     assert result.missed == [values[wrong_text].path, values[wrong_place].path]
+    assert result.misplaced == []
     assert result.found == result.total - 2
+
+
+def test_recall_separates_wrong_box_from_wrong_text():
+    content, truth = sample("invoice_001")
+    values = list(truth.values)
+    index = next(i for i, item in enumerate(values) if item.value is not None)
+    x0, y0, x1, y1 = values[index].bbox
+    # A box 20 pt too wide still holds only the right words, but no longer matches.
+    values[index] = values[index].model_copy(update={"bbox": (x0, y0, x1 + 20, y1)})
+    result = raw_text_recall(content, truth.model_copy(update={"values": values}))
+
+    assert result.missed == []
+    assert result.misplaced == [values[index].path]
+    assert result.text_recall == 1.0
+    assert result.recall == (result.total - 1) / result.total
 
 
 def test_recall_refuses_a_page_count_mismatch():

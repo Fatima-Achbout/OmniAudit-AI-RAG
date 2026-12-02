@@ -1,8 +1,15 @@
 """How much of the expected printed text the extraction layer recovers, at the right place.
 
-For every present value of the ground truth, the words whose centre lies in the expected box
-(plus the tolerance) must read exactly as the printed text. This measures the reading layer
-only (native text now, OCR at step 4), before any field extraction.
+For every present value of the ground truth:
+
+1. the words whose centre lies in the expected box (plus 0.5 pt) are taken in reading order;
+2. joined by spaces, they must read exactly as the printed text (else: ``missed``);
+3. the box around them must match the expected box within the sample's ``bbox_tolerance``
+   (plus 0.5 pt) on every side (else: ``misplaced``).
+
+``recall`` counts values passing both checks, ``text_recall`` only the first two.
+
+This measures the reading layer only (native text or OCR), before any field extraction.
 """
 
 from doc_service.app.evaluation.ground_truth import GroundTruth, TruthValue
@@ -16,12 +23,21 @@ BASE_TOLERANCE = 0.5
 class TextRecall(SchemaModel):
     total: int
     found: int
+    """Values whose text is exact and whose box is at its place."""
     missed: list[str]
-    """Paths whose printed text was not recovered exactly in its box."""
+    """Paths whose text was not read exactly."""
+    misplaced: list[str]
+    """Paths whose text is exact but whose box is outside the tolerance."""
 
     @property
     def recall(self) -> float:
+        """Share of values read exactly, at their place."""
         return self.found / self.total if self.total else 1.0
+
+    @property
+    def text_recall(self) -> float:
+        """Share of values read exactly, whatever the precision of the box."""
+        return (self.total - len(self.missed)) / self.total if self.total else 1.0
 
 
 def raw_text_recall(content: DocumentContent, truth: GroundTruth) -> TextRecall:
@@ -31,22 +47,45 @@ def raw_text_recall(content: DocumentContent, truth: GroundTruth) -> TextRecall:
             f"page count differs: read {content.page_count}, expected {truth.page_count}"
         )
     tolerance = BASE_TOLERANCE + truth.bbox_tolerance
+    missed, misplaced = [], []
     present = [item for item in truth.values if item.value is not None]
-    missed = [
-        item.path
-        for item in present
-        if text_in_box(content.pages[item.page - 1].words, item, tolerance) != item.raw_text
-    ]
-    return TextRecall(total=len(present), found=len(present) - len(missed), missed=missed)
+    for item in present:
+        words = words_in_box(content.pages[item.page - 1].words, item)
+        if " ".join(word.text for word in words) != item.raw_text:
+            missed.append(item.path)
+        elif not _box_matches(words, item, tolerance):
+            misplaced.append(item.path)
+    return TextRecall(
+        total=len(present),
+        found=len(present) - len(missed) - len(misplaced),
+        missed=missed,
+        misplaced=misplaced,
+    )
 
 
-def text_in_box(words: list[Word], item: TruthValue, tolerance: float) -> str:
-    """Words whose centre is inside the expected box, joined in reading order."""
+def words_in_box(words: list[Word], item: TruthValue) -> list[Word]:
+    """Words whose centre is inside the expected box, in reading order."""
     x0, y0, x1, y1 = item.bbox
+    margin = BASE_TOLERANCE
     inside = []
     for word in words:
         wx0, wy0, wx1, wy1 = word.bbox
         cx, cy = (wx0 + wx1) / 2, (wy0 + wy1) / 2
-        if x0 - tolerance <= cx <= x1 + tolerance and y0 - tolerance <= cy <= y1 + tolerance:
-            inside.append(word.text)
-    return " ".join(inside)
+        if x0 - margin <= cx <= x1 + margin and y0 - margin <= cy <= y1 + margin:
+            inside.append(word)
+    return inside
+
+
+def text_in_box(words: list[Word], item: TruthValue) -> str:
+    """Text read inside the expected box (useful to explain a miss)."""
+    return " ".join(word.text for word in words_in_box(words, item))
+
+
+def _box_matches(words: list[Word], item: TruthValue, tolerance: float) -> bool:
+    found = (
+        min(w.bbox[0] for w in words),
+        min(w.bbox[1] for w in words),
+        max(w.bbox[2] for w in words),
+        max(w.bbox[3] for w in words),
+    )
+    return all(abs(a - b) <= tolerance for a, b in zip(found, item.bbox, strict=True))
