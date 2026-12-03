@@ -28,6 +28,17 @@ class Word(SchemaModel):
         default=1.0,
         description="1.0 for a native text layer, the engine score (0 to 1) for OCR.",
     )
+    layout_bbox: BBox | None = Field(
+        default=None,
+        description="OCR of a skewed scan: the box on the straightened page, used to rebuild "
+        "rows and columns; ``bbox`` stays the box on the page as scanned (evidence). None "
+        "when the page was not straightened.",
+    )
+
+    @property
+    def layout_box(self) -> BBox:
+        """Box used for layout: on the straightened page if any, else ``bbox``."""
+        return self.layout_bbox if self.layout_bbox is not None else self.bbox
 
 
 class TextLine(SchemaModel):

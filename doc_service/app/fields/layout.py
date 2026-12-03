@@ -17,7 +17,8 @@ ROW_TOLERANCE = 0.5
 """Two segments share a row if their vertical centres differ by less than this many line
 heights (a 0.6° skew moves the right end of a row about 5 pt; rows are 14 pt or more apart)."""
 
-_TOKEN = re.compile(r"[^\W_]+")
+_TOKEN = re.compile(r"[^\W_]+|#")
+"""Label tokens; ``#`` stands for "number" like ``N°`` (``PO #`` is ``po n``)."""
 _LABEL_PUNCTUATION = " :°º#."
 """Characters that end a label (``N°``, ``No.``, ``#``, ``:``) and never start its value."""
 
@@ -34,6 +35,13 @@ class Segment:
 
     @property
     def bbox(self) -> BBox:
+        """Box used for layout (rows, columns, alignment): on the straightened page for the OCR
+        of a skewed scan, see ``Word.layout_bbox``."""
+        return union(word.layout_box for word in self.words)
+
+    @property
+    def page_bbox(self) -> BBox:
+        """Box on the page as displayed: the one reported as evidence."""
         return union(word.bbox for word in self.words)
 
     @property
@@ -126,6 +134,9 @@ def match_label(segment: Segment, phrases: tuple[str, ...]) -> tuple[str, Value 
     tokens = []  # (token, word index, end offset of the token in the word text)
     for index, word in enumerate(segment.words):
         for match in _TOKEN.finditer(word.text):
+            if match.group() == "#":
+                tokens.append(("n", index, match.end()))
+                continue
             for token in normalise(match.group()).split():
                 tokens.append((token, index, match.end()))
     best, best_end = None, 0
@@ -187,8 +198,8 @@ def _remainder(segment: Segment, word_index: int, offset: int) -> Value | None:
 
 
 def whole(segment: Segment) -> Value:
-    """The full segment as a value."""
-    return Value(segment.text, segment.bbox, segment.page, segment.source, segment.confidence)
+    """The full segment as a value (with its box on the page as displayed)."""
+    return Value(segment.text, segment.page_bbox, segment.page, segment.source, segment.confidence)
 
 
 def has_digit(text: str) -> bool:

@@ -20,7 +20,7 @@ laptop) and run on the two scanned samples through the same code (`app/extractio
 | Criterion | RapidOCR 3.10 (PP-OCRv6 small, ONNX) | PaddleOCR 3.7 + PaddlePaddle 3.3 (PP-OCRv6 medium) |
 |---|---|---|
 | Exact text | **50 / 53** | 46 / 53 |
-| Exact text and box within tolerance | **48 / 53** | 35 / 53 |
+| Exact text and box within tolerance | **48 / 53** (50 / 53 since step 9, see below) | 35 / 53 |
 | Speckles read as text | none (same line count as the native PDF) | many (`+`, `1`, `三`, `注`, ...) |
 | Time per page | **2 to 4 s** | about 67 s |
 | Runs with default settings | yes | no: crashes in oneDNN on Windows (`ConvertPirAttribute2RuntimeAttribute not support`); works only with `enable_mkldnn=False` |
@@ -40,8 +40,11 @@ machine, outside pip), EasyOCR and docTR (PyTorch, much heavier on CPU).
 - `ICE : 001234567000089` is read as one word `ICE:001234567000089` (spaces around the colon
   lost), 3 values in total. No rule was added to repair it: that would tune the reading layer
   on the evaluation samples. Field extraction (step 6) must accept `label:value` anyway.
-- The box of `20 %` ends about 3.5 pt early: RapidOCR derives word boxes from character
-  positions, which underestimates the last character. The text is exact.
+- The box of `20 %` ended about 3.5 pt early on the slightly rotated scan (2 values). Since
+  step 9, scanned pages are straightened before OCR (`app/extraction/deskew.py`, see
+  [extraction.md](../extraction.md)) and both boxes are within tolerance. The straightening
+  was added for table rows on skewed scans of the step-9 test set, not for these boxes; it
+  does not depend on the engine, so this comparison of engines is unchanged.
 
 ## Limits of this evidence
 

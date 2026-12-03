@@ -31,6 +31,8 @@ HEADER_FIELDS: dict[str, tuple[HeaderField, ...]] = {
                 "n de facture",
                 "numero de facture",
                 "facture numero",
+                "ref facture",
+                "reference facture",
                 "invoice no",
                 "invoice number",
                 "invoice n",
@@ -56,8 +58,10 @@ HEADER_FIELDS: dict[str, tuple[HeaderField, ...]] = {
                 "echeance",
                 "date d echeance",
                 "date limite de paiement",
+                "a payer avant le",
                 "due date",
                 "payment due",
+                "due",
             ),
         ),
         (
@@ -67,13 +71,17 @@ HEADER_FIELDS: dict[str, tuple[HeaderField, ...]] = {
                 "ref commande",
                 "reference commande",
                 "votre commande",
+                "votre ref",
+                "votre reference",
                 "bon de commande n",
                 "commande n",
                 "n de commande",
                 "n commande",
                 "po number",
                 "po no",
+                "po n",
                 "po ref",
+                "customer po",
                 "your order",
                 "order ref",
                 "order reference",
@@ -91,14 +99,21 @@ HEADER_FIELDS: dict[str, tuple[HeaderField, ...]] = {
                 "n commande",
                 "n de commande",
                 "numero de commande",
+                "ref commande",
+                "reference commande",
                 "po number",
                 "po no",
+                "po n",
                 "order number",
                 "order no",
                 "purchase order no",
             ),
         ),
-        ("po_date", "date", ("date", "date de commande", "order date")),
+        (
+            "po_date",
+            "date",
+            ("date", "date de commande", "date commande", "emis le", "order date", "po date"),
+        ),
         (
             "expected_delivery_date",
             "date",
@@ -107,9 +122,12 @@ HEADER_FIELDS: dict[str, tuple[HeaderField, ...]] = {
                 "date de livraison",
                 "date de livraison prevue",
                 "date de livraison souhaitee",
+                "livraison souhaitee le",
+                "delai de livraison",
                 "delivery date",
                 "expected delivery",
                 "requested delivery date",
+                "required by",
             ),
         ),
         ("currency", "currency", _CURRENCY),
@@ -124,8 +142,12 @@ HEADER_FIELDS: dict[str, tuple[HeaderField, ...]] = {
                 "br n",
                 "n bon",
                 "numero de reception",
+                "n de reception",
+                "reception n",
+                "n br",
                 "grn no",
                 "grn number",
+                "grn n",
                 "receipt no",
                 "receipt number",
             ),
@@ -133,7 +155,14 @@ HEADER_FIELDS: dict[str, tuple[HeaderField, ...]] = {
         (
             "receipt_date",
             "date",
-            ("date de reception", "date", "received on", "receipt date", "date received"),
+            (
+                "date de reception",
+                "recu le",
+                "date",
+                "received on",
+                "receipt date",
+                "date received",
+            ),
         ),
         (
             "po_reference",
@@ -141,12 +170,19 @@ HEADER_FIELDS: dict[str, tuple[HeaderField, ...]] = {
             (
                 "ref commande",
                 "reference commande",
+                "votre commande",
+                "votre ref",
+                "votre reference",
                 "commande n",
                 "bon de commande n",
                 "n de commande",
+                "n commande",
                 "po number",
                 "po no",
+                "po n",
                 "po ref",
+                "customer po",
+                "your order",
                 "order ref",
                 "order reference",
             ),
@@ -159,6 +195,8 @@ BUYER_HEADINGS = (
     "client",
     "acheteur",
     "facture a",
+    "adresse a",
+    "commande par",
     "adresse de facturation",
     "destinataire",
     "buyer",
@@ -169,6 +207,7 @@ BUYER_HEADINGS = (
 )
 TAX_ID_LABELS = (
     "ice",
+    "ice n",
     "identifiant commun de l entreprise",
     "identifiant fiscal",
     "tax id",
@@ -177,6 +216,8 @@ TAX_ID_LABELS = (
     "tva intracommunautaire",
     "siret",
 )
+CONTACT_LABELS = ("tel", "telephone", "phone", "fax", "gsm", "mobile", "email", "e mail", "web")
+"""Contact lines of a party block: skipped, they neither end the block nor join the address."""
 
 PARTIES: dict[str, tuple[str, ...]] = {
     "invoice": ("supplier", "buyer"),
@@ -187,7 +228,10 @@ PARTIES: dict[str, tuple[str, ...]] = {
 _REFERENCE = ("ref", "reference", "code", "code article", "ref article", "sku", "item code")
 _DESCRIPTION = ("designation", "description", "libelle", "produit", "article", "item")
 _QUANTITY = ("qte", "quantite", "qty", "quantity", "qte commandee", "qte facturee")
+_ORDERED = ("qte commandee", "quantite commandee", "qte cdee", "qty ordered", "ordered")
+"""On a goods received note: the quantity on the order, never the quantity received."""
 _RECEIVED = (
+    "recu",
     "qte recue",
     "quantite recue",
     "qte livree",
@@ -196,7 +240,7 @@ _RECEIVED = (
     "received qty",
     "quantity received",
 )
-_UNIT = ("unite", "unit", "u", "uom")
+_UNIT = ("unite", "unit", "u", "um", "uom")
 
 COLUMNS: dict[str, dict[str, tuple[str, ...]]] = {
     "invoice": {
@@ -210,6 +254,7 @@ COLUMNS: dict[str, dict[str, tuple[str, ...]]] = {
             "p u",
             "pu",
             "prix unit",
+            "prix u",
             "prix unitaire",
             "prix unitaire ht",
             "prix unit ht",
@@ -233,15 +278,19 @@ COLUMNS: dict[str, dict[str, tuple[str, ...]]] = {
             "total ligne",
             "amount",
             "line total",
+            "net",
         ),
     },
     "goods_received_note": {
         "reference": _REFERENCE,
         "description": _DESCRIPTION,
-        "quantity_received": _RECEIVED + _QUANTITY,
+        "quantity_ordered": _ORDERED,
+        "quantity_received": _RECEIVED + tuple(q for q in _QUANTITY if q not in _ORDERED),
         "unit": _UNIT,
     },
 }
+IGNORED_COLUMNS = frozenset({"quantity_ordered"})
+"""Columns recognised so that their cells are not read as another field, but not extracted."""
 COLUMNS["purchase_order"] = COLUMNS["invoice"]
 
 MIN_HEADER_COLUMNS = 3
@@ -259,7 +308,9 @@ TOTALS: tuple[tuple[str, tuple[str, ...]], ...] = (
             "net ht",
             "subtotal",
             "total excl tax",
+            "total excl vat",
             "total excluding tax",
+            "net total",
         ),
     ),
     (
@@ -287,6 +338,7 @@ TOTALS: tuple[tuple[str, tuple[str, ...]], ...] = (
             "amount due",
             "total due",
             "grand total",
+            "total",
         ),
     ),
 )

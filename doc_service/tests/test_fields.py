@@ -95,13 +95,9 @@ def item(
 
 SAMPLE_NAMES = sorted(p.name.removesuffix(".truth.json") for p in SAMPLES_DIR.glob("*.truth.json"))
 # Recorded when the rules were written (docs/fields.md). The samples are a development set: this
-# guards against regressions, it does not measure accuracy on unseen documents.
-EXPECTED_ERRORS = {
-    "invoice_001_scan": [
-        ("document.lines[0].tax_rate_percent", "wrong_box"),
-        ("document.lines[2].tax_rate_percent", "wrong_box"),
-    ],
-}
+# guards against regressions, it does not measure accuracy on unseen documents. The two VAT
+# rate boxes of invoice_001_scan were misplaced until scans were straightened before OCR.
+EXPECTED_ERRORS: dict[str, list[tuple[str, str]]] = {}
 
 
 @pytest.mark.parametrize(
@@ -238,6 +234,68 @@ def test_supplier_heading_wins_over_the_letterhead():
     assert result.fields["document.supplier.name"].method == "party_block"
 
 
+def test_a_contact_line_does_not_hide_the_tax_id():
+    fields, _ = run(
+        "invoice",
+        [
+            ("Atlas SARL", 40, 50),
+            ("12 rue des Orangers", 40, 64),
+            ("Tél : 05 39 00 00 00", 40, 78),
+            ("ICE N° 001234567000089", 40, 92),
+        ],
+    )
+
+    assert fields["document.supplier.address"] == "12 rue des Orangers"
+    assert fields["document.supplier.tax_id"] == "001234567000089"  # without "N°"
+
+
+def test_order_letterhead_is_the_buyer_when_the_supplier_has_a_heading():
+    lines = [
+        ("Nordia SA", 40, 50),
+        ("Zone industrielle, lot 12", 40, 64),
+        ("Fournisseur", 300, 150),
+        ("Atlas SARL", 300, 164),
+    ]
+    fields, _ = run("purchase_order", lines)
+    assert fields["document.buyer.name"] == "Nordia SA"
+    assert fields["document.buyer.address"] == "Zone industrielle, lot 12"
+    assert fields["document.supplier.name"] == "Atlas SARL"
+
+    fields, _ = run("invoice", lines)  # an invoice is issued by its supplier
+    assert "document.buyer.name" not in fields
+
+
+def test_a_customer_po_line_is_not_the_customer_heading():
+    fields, _ = run(
+        "invoice",
+        [
+            ("Customer PO: CMD-00190", 40, 120),
+            ("Customer", 300, 150),
+            ("Rif Textile SARL", 300, 164),
+        ],
+    )
+
+    assert fields["document.po_reference"] == "CMD-00190"
+    assert fields["document.buyer.name"] == "Rif Textile SARL"
+
+    # Even when the order reference is not readable, the line is not the customer heading.
+    fields, _ = run(
+        "invoice",
+        [
+            ("Customer PO: n/a", 40, 120),
+            ("Customer", 300, 150),
+            ("Rif Textile SARL", 300, 164),
+        ],
+    )
+    assert fields["document.buyer.name"] == "Rif Textile SARL"
+
+
+def test_hash_sign_means_number():
+    fields, _ = run("purchase_order", [("PO # : PO/26/0042", 40, 80)])
+
+    assert fields["document.po_number"] == "PO/26/0042"
+
+
 def test_address_lines_are_joined_and_stop_at_a_label():
     fields, _ = run(
         "purchase_order",
@@ -332,6 +390,188 @@ def test_grn_columns():
     assert result.line_count == 1
     assert fields["document.lines[0].quantity_received"] == "50"
     assert fields["document.lines[0].unit"] == "boîte"
+
+
+def words_line(top, *words, height=12.0) -> TextLine:
+    """One text line made of (text, left) words placed freely (6 pt per character)."""
+    built = [
+        Word(text=text, bbox=(x, top, x + CHAR * len(text), top + height)) for text, x in words
+    ]
+    return TextLine(words=built, bbox=(built[0].bbox[0], top, built[-1].bbox[2], top + height))
+
+
+def run_lines(kind, lines):
+    page = PageContent(
+        number=1,
+        width=595,
+        height=842,
+        kind="native",
+        text_source="native_text",
+        lines=lines,
+        image_coverage=0,
+    )
+    result = extract_fields(DocumentContent(pages=[page]), typed(kind))
+    return {path: found.raw_text for path, found in result.fields.items()}, result
+
+
+def test_unknown_column_is_left_out_not_merged_into_its_neighbours():
+    fields, result = run(
+        "invoice",
+        [
+            ("Réf.", 40, 300),
+            ("Désignation", 110, 300),
+            ("Qté", 300, 300),
+            ("Cdt", 325, 300),  # a narrow column the rules do not know, next to "Qté"
+            ("Unité", 380, 300),
+            ("Total HT", 500, 300),
+            ("A-1", 40, 320),
+            ("Stylo", 110, 320),
+            ("10", 306, 320),
+            ("lot", 325, 320),  # nearest to "Qté" if its own column were ignored
+            ("boîte", 380, 320),
+            ("25,00", 515, 320),
+        ],
+    )
+
+    assert result.line_count == 1
+    assert (fields["document.lines[0].quantity"], fields["document.lines[0].unit"]) == (
+        "10",
+        "boîte",
+    )
+    assert "lot" not in fields.values()
+
+
+@pytest.mark.parametrize("received", ["Qté reçue", "Reçu"])
+def test_ordered_quantity_is_never_read_as_received(received):
+    fields, result = run(
+        "goods_received_note",
+        [
+            ("Réf.", 40, 300),
+            ("Désignation", 110, 300),
+            ("Qté commandée", 250, 300),
+            (received, 340, 300),
+            ("Unité", 420, 300),
+            ("A-1", 40, 320),
+            ("Stylo", 110, 320),
+            ("50", 313, 320),
+            ("45", 340 + CHAR * len(received) - 12, 320),
+            ("boîte", 420, 320),
+        ],
+    )
+
+    assert result.line_count == 1
+    assert fields["document.lines[0].quantity_received"] == "45"
+    assert "50" not in fields.values()
+
+
+def test_ordered_column_counts_for_finding_a_three_column_receipt_table():
+    fields, result = run(
+        "goods_received_note",
+        [
+            ("Désignation", 110, 300),
+            ("Qté commandée", 250, 300),
+            ("Qté reçue", 340, 300),
+            ("Stylo", 110, 320),
+            ("50", 313, 320),
+            ("45", 379, 320),
+        ],
+    )
+
+    assert result.line_count == 1
+    assert fields["document.lines[0].quantity_received"] == "45"
+
+
+def test_table_goes_on_next_page_without_a_repeated_header():
+    fields, result = run(
+        "invoice",
+        [*HEADER, *item(320, ref="A-1"), ("Page 1/2", 512, 800)],
+        [*item(60, ref="A-2", total="7,50"), ("Total HT", 380, 100), ("32,50", 525, 100)],
+    )
+
+    assert result.line_count == 2
+    assert result.fields["document.lines[1].reference"].page == 2
+    assert fields["document.totals.total_excl_tax"] == "32,50"
+
+
+def test_a_page_starting_with_totals_does_not_continue_the_table():
+    fields, result = run(
+        "invoice",
+        [*HEADER, *item(320), ("Page 1/2", 512, 800)],
+        [("Total HT", 380, 60), ("25,00", 525, 60)],
+    )
+
+    assert result.line_count == 1
+    assert fields["document.totals.total_excl_tax"] == "25,00"
+
+
+def test_a_table_closed_by_totals_is_not_continued_on_the_next_page():
+    _, result = run(
+        "invoice",
+        [*HEADER, *item(320), ("Total HT", 380, 360), ("25,00", 525, 360)],
+        [*item(60, ref="Z-9")],
+    )
+
+    assert result.line_count == 1
+
+
+def test_merged_header_labels_are_split_into_known_labels():
+    fields, result = run_lines(
+        "goods_received_note",
+        [
+            words_line(300, ("Réf.", 40)),
+            words_line(300, ("Désignation", 110)),
+            words_line(300, ("Qté", 340), ("reçue", 361), ("Unité", 394)),  # one OCR line
+            words_line(320, ("A-1", 40)),
+            words_line(320, ("Stylo", 110)),
+            words_line(320, ("45", 379)),
+            words_line(320, ("boîte", 394)),
+        ],
+    )
+
+    assert result.line_count == 1
+    assert fields["document.lines[0].quantity_received"] == "45"
+    assert fields["document.lines[0].unit"] == "boîte"
+
+
+def test_a_known_label_of_several_words_is_not_split():
+    fields, _ = run(
+        "invoice",
+        [
+            ("Désignation", 110, 300),
+            ("Qté", 300, 300),
+            ("Prix U.", 380, 300),
+            ("Total HT", 500, 300),
+            ("Stylo", 110, 320),
+            ("10", 306, 320),
+            ("2,50", 400, 320),
+            ("25,00", 515, 320),
+        ],
+    )
+
+    assert fields["document.lines[0].unit_price"] == "2,50"
+
+
+def test_quantity_and_unit_read_as_one_line_are_split():
+    header = [
+        words_line(300, ("Désignation", 110)),
+        words_line(300, ("Qté", 300)),
+        words_line(300, ("Unité", 330)),
+        words_line(300, ("Total", 500), ("HT", 533)),
+    ]
+    fields, _ = run_lines(
+        "invoice",
+        [
+            *header,
+            words_line(320, ("Papier", 110), ("A3", 149), ("90", 164), ("g", 179)),
+            # 5 pt apart: wider than a space (3 pt), narrower than CELL_GAP; after a number.
+            words_line(320, ("2,5", 300), ("rouleau", 323)),
+            words_line(320, ("25,00", 515)),
+        ],
+    )
+
+    assert fields["document.lines[0].description"] == "Papier A3 90 g"
+    assert fields["document.lines[0].quantity"] == "2,5"
+    assert fields["document.lines[0].unit"] == "rouleau"
 
 
 def test_no_table_header_gives_no_lines_and_a_note():

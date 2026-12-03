@@ -11,6 +11,7 @@ from typing import Protocol
 import numpy as np
 import pymupdf
 
+from doc_service.app.extraction.deskew import straighten
 from doc_service.app.extraction.errors import ExtractionError
 from doc_service.app.extraction.models import DocumentContent, PageContent, TextLine, Word
 from doc_service.app.extraction.native import clean_word
@@ -59,11 +60,16 @@ def apply_ocr(
 def ocr_page(
     pdf_page: pymupdf.Page, page: PageContent, engine: OcrEngine, *, dpi: int = OCR_DPI
 ) -> PageContent:
-    """Replace the (empty or nearly empty) text of a scanned page by the OCR result."""
+    """Replace the (empty or nearly empty) text of a scanned page by the OCR result.
+
+    A skewed page is straightened first (``deskew.py``): each word keeps its box on the page
+    as scanned (``bbox``) and its box on the straightened page (``layout_bbox``).
+    """
     pixmap = pdf_page.get_pixmap(dpi=dpi, colorspace=pymupdf.csRGB, alpha=False)
     image = np.frombuffer(pixmap.samples, dtype=np.uint8).reshape(pixmap.height, pixmap.width, 3)
+    straight = straighten(image)
     try:
-        found = engine.recognize(image)
+        found = engine.recognize(straight.image)
     except Exception as exc:  # an engine failure must not look like an empty page
         raise ExtractionError(
             "ocr_failed", f"OCR failed on page {page.number} ({engine.name})."
@@ -71,6 +77,10 @@ def ocr_page(
 
     # Rendering keeps the page proportions: one scale per axis is exact even after rounding.
     scale_x, scale_y = page.width / pixmap.width, page.height / pixmap.height
+
+    def points(box: PIXEL_BOX) -> PIXEL_BOX:
+        return _to_points(box, scale_x, scale_y, page.width, page.height)
+
     lines = []
     for ocr_line in found:
         words = []
@@ -78,13 +88,24 @@ def ocr_page(
             text = clean_word(word.text)
             if not text:
                 continue
-            bbox = _to_points(word.box, scale_x, scale_y, page.width, page.height)
             confidence = round(min(max(float(word.confidence), 0.0), 1.0), 4)
-            words.append(Word(text=text, bbox=bbox, confidence=confidence))
+            words.append(
+                Word(
+                    text=text,
+                    bbox=points(straight.to_original(word.box)),
+                    confidence=confidence,
+                    layout_bbox=points(word.box) if straight.skew else None,
+                )
+            )
         if words:
             lines.append(TextLine(words=words, bbox=_union([w.bbox for w in words])))
-    # Same order as native pages: by bottom edge, then left edge.
-    lines.sort(key=lambda line: (round(line.bbox[3], 1), line.bbox[0]))
+
+    # Same order as native pages: by bottom edge, then left edge (on the straightened page).
+    def order(line: TextLine) -> tuple[float, float]:
+        box = _union([word.layout_box for word in line.words])
+        return round(box[3], 1), box[0]
+
+    lines.sort(key=order)
     # Built anew (not model_copy) so that the page rules are validated.
     return PageContent(**{**dict(page), "lines": lines, "text_source": "ocr"})
 

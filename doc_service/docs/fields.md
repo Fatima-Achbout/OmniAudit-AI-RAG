@@ -39,9 +39,9 @@ sits a few points above or below its label; rows are rebuilt from geometry for b
 | Part | Rule | Method |
 |---|---|---|
 | Numbers, dates, PO reference, currency | Label at the start of a segment (e.g. `Facture N°`, `Date d'échéance`, `Votre commande`, `Devise`); the value follows on the same segment (`Facture n° : FAC/1`), else is the next segment to its right, else the aligned segment just below | `label_inline`, `label_right`, `label_below` |
-| Buyer | Heading `Client`, `Facturé à`, `Acheteur`, `Bill to`, ... (or `Client : Name`); name below, then address lines and tax id while the block stays aligned | `party_block` |
-| Supplier | Heading `Fournisseur`, `Vendeur`, `Supplier`, ... if present; otherwise the letterhead: first text at the top 30 % of page 1 that is not the title or a label | `party_block`, `letterhead` |
-| Line items | Header row naming at least 3 columns (`Réf.`, `Désignation`, `Qté`, `Unité`, `P.U. HT`, `TVA`, `Total HT`, `Qté reçue`, ...); each cell goes to the column it overlaps; a row is an item if it has a quantity or a line total; a description-only row right under an item continues its description; the header may repeat on the next page | `table` |
+| Buyer | Heading `Client`, `Facturé à`, `Acheteur`, `Bill to`, `Commandé par`, ... (or `Client : Name`); name below, then address lines and tax id while the block stays aligned | `party_block` |
+| Supplier | Heading `Fournisseur`, `Vendeur`, `Supplier`, ... if present; otherwise the letterhead: first text at the top 30 % of page 1 that is not the title or a label. On a purchase order with a supplier heading and no buyer heading, the letterhead is the **buyer** (the company that issues the order) | `party_block`, `letterhead` |
+| Line items | Header row naming at least 3 columns (`Réf.`, `Désignation`, `Qté`, `Unité`, `P.U. HT`, `TVA`, `Total HT`, `Qté reçue`, `Qté commandée`, ...); each cell goes to the column it overlaps most (else the nearest one within 30 pt); a row is an item if it has a quantity or a line total; a description-only row right under an item continues its description; on the next page the table goes on after a repeated header, or without one if it was not closed by its totals | `table` |
 | Totals | Totals label (`Total HT`, `TVA`, `Total TTC`, `Net à payer`, `Subtotal`, ...) below the table; the value is the rightmost amount on its row | `totals` |
 
 Labels are matched on normalised text (case, accents and punctuation ignored), longest label
@@ -52,15 +52,31 @@ PO number on an order and the PO reference on an invoice). The dictionaries are 
 Rules that keep wrong values out:
 
 - a value must fit its kind: ids and dates contain a digit, a currency is one short code;
+- `#` reads as "number" (`PO #` is `PO N°`);
+- a longer label wins over a heading that is its start: `Customer PO :` is a PO reference, not
+  the `Customer` heading;
 - without `:`, a value after its label in the same segment must start like a value, otherwise
   the label continues (`Date de livraison 12/11/2026` is not an invoice date);
 - a label may have lost its spaces in OCR (`BonN°` for `Bon N°`) or be glued to its value
   (`ICE:001234567000089`), but must end on a word boundary (`Bonne` is not `Bon N°`); a glued
   value's box is cut in proportion to the characters, so its confidence is lowered by 10 %;
-- the table ends at a totals label, a page number (`Page 1/2`), a vertical gap of more than 3
-  line heights, or a row that is neither an item nor a wrapped description;
-- a party block stops at a label (`Tél :`, `Email :`) and takes at most 3 address lines,
-  joined with spaces;
+- the table is closed by a totals label or by a row that is neither an item nor a wrapped
+  description; a page number (`Page 1/2`) or a vertical gap of more than 3 line heights ends
+  it on this page but leaves it open for the next page, where it goes on from the first row
+  with a digit in a quantity or line-total column; a page that starts with totals does not
+  continue it;
+- every header label becomes a column, known or not: a cell under an unknown column (`Cdt`,
+  `Lot`) is left out instead of being merged into its neighbours; the ordered quantity of a
+  goods received note is read as a column so that it is never taken for the received one,
+  and is not reported (it is not in the contract);
+- header labels that OCR read as one segment (`Qté. U. Prix U.`) are split into the fewest
+  known labels; a known label of several words (`Prix unitaire HT`) is never split;
+- a segment that spans two columns is split where its words change column, if the gap
+  between them is wider than 0.6 line height (0.3 after a number: `2,5 rouleau`), so a
+  wrapped description stays whole;
+- a party block skips contact lines (`Tél`, `Fax`, `GSM`, `Email`, `Web`) without stopping, so
+  the tax id printed below them is still found; it stops at another label and takes at most 3
+  address lines, joined with spaces;
 - several VAT amounts without a single explicit VAT total (`Total TVA`) leave `total_tax`
   empty, with a note; repeated subtotals keep the last one, with a note.
 
@@ -94,10 +110,13 @@ doc_service\.venv\Scripts\python.exe -m doc_service.tools.evaluate_fields
 | `DOC-INV-0002` (2 pages, 26 lines, buyer tax id absent) | 196 | 196 | |
 | `DOC-PO-0001` | 34 | 34 | |
 | `DOC-GRN-0001` | 18 | 18 | |
-| `DOC-INV-0001-SCAN` (OCR) | 35 | 33 | 2 `wrong_box`: `20 %` boxes 3.5 pt short (OCR, see step 4) |
+| `DOC-INV-0001-SCAN` (OCR) | 35 | 35 | |
 | `DOC-GRN-0001-SCAN` (OCR) | 18 | 18 | |
 | **Native** | **283** | **283** | 0 invented |
-| **OCR** | **53** | **51** | 0 wrong text, 0 invented |
+| **OCR** | **53** | **53** | 0 invented |
+
+The two `20 %` boxes that were 3.5 pt short before are now placed correctly: OCR now returns
+one box per word, and a VAT-rate cell is cut from its neighbours at the column boundary.
 
 The three `ICE:...` values that OCR glued to their label (step 4) are recovered here.
 
@@ -107,27 +126,33 @@ result shows that the rules work on these layouts, not how they generalise. Two 
 this way and fixed with general rules: a `Page 1/2` footer read as a table line (now: page
 numbers and large gaps end the table) and `BonN°` not matched on a scan (now: labels may lose
 their spaces). An independent annotated set (other layouts, real documents if available) is
-needed to measure the specification's target (≥ 95 % of mandatory fields). On the separate
-test set of step 9 the rules reach 72.2 %: the target is not met, see
-[evaluation.md](evaluation.md) for the causes.
+needed to measure the specification's target (≥ 95 % of mandatory fields). On the first test
+set of step 9 the rules first reached 72.2 %. They were then improved on that set, which is
+therefore development data too; the second set, frozen before the improvement, gives the
+independent figure (see [evaluation.md](evaluation.md)).
 
 The rules are also checked on built cases (`tests/test_fields.py`): label variants, glued and
 spaceless labels, longer labels mistaken for values, values of the wrong kind, parties with and
 without headings, address stops, table ends (totals, page number, gap), wrapped descriptions,
-tables over two pages, goods received notes, VAT never added up, absent totals. Disabling any
-of these rules makes at least one test fail.
+tables over two pages (with and without a repeated header), goods received notes, ordered
+and received quantities, unknown columns, merged header labels, cells read as one segment,
+contact lines, purchase-order letterheads, `#`, VAT never added up, absent totals. Disabling
+any of these rules makes at least one test fail (checked by removing each of the 13 rules
+added at step 9, one at a time).
 
 ## Limits
 
-- Tables need a header row naming 3 columns; a table without a header, or continued on a page
-  without a repeated header, is not read (note `document.lines: No table header row found.`).
+- Tables need a header row naming 3 known columns on the page where they start; a table
+  without a header is not read (note `document.lines: No table header row found.`).
 - Cells are assigned by horizontal overlap with the header; strongly misaligned columns or
-  merged cells can go to the wrong column.
+  merged cells can go to the wrong column. A digit that OCR does not read leaves its cell
+  empty: the field is reported missing, not guessed.
 - The letterhead rule assumes the supplier is printed first at the top of page 1; a logo
   without text, or a buyer printed above the supplier without headings, defeats it.
 - A multi-line address is joined with spaces; a block without alignment is not followed.
-- French and English labels only. A label spelled differently (`Nº de pièce`, `Ref. client`)
-  is not found and the field is missed (never invented). The specification's next stage, a local
+- French and English labels only. A label spelled differently (`Nº de pièce`) is not found and
+  the field is missed (never invented). The labels added at step 9 come from the first test set
+  and the development samples only, never from the second test set. The specification's next stage, a local
   LLM (Ollama) for the fields the rules miss, is not implemented yet.
 - `raw_text` is the printed text; the values (`7 428,00` → `7428.00`, `5 décembre 2026` →
   `2026-12-05`) are parsed at step 7 ([validation.md](validation.md)).

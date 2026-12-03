@@ -12,3 +12,5 @@ pymupdf>=2.2
 # OCR of scanned pages (Apache-2.0): PaddleOCR's PP-OCRv6 models on ONNX Runtime, models
 # included in the package. See docs/decisions/ocr_engine.md.
 rapidocr>=3.10,<4
+# Straightening of skewed scans before OCR (Apache-2.0); also installed by rapidocr.
+opencv-python-headless>=4.8

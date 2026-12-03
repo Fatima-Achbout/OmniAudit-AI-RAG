@@ -86,14 +86,13 @@ def test_scanned_pdf_uses_the_given_engine():
 # --------------------------------------------------------------------------- integration
 
 # Result recorded when the engine was chosen (docs/decisions/ocr_engine.md). This guards
-# against regressions after an upgrade; it is not a quality target for real documents.
+# against regressions after an upgrade; it is not a quality target for real documents. Since
+# scans are straightened before OCR (app/extraction/deskew.py), the two VAT rates of
+# invoice_001_scan are no longer misplaced.
 BASELINE = {
     "invoice_001_scan": {
         "missed": ["document.supplier.tax_id", "document.buyer.tax_id"],
-        "misplaced": [
-            "document.lines[0].tax_rate_percent",
-            "document.lines[2].tax_rate_percent",
-        ],
+        "misplaced": [],
     },
     "goods_received_note_001_scan": {
         "missed": ["document.supplier.tax_id"],

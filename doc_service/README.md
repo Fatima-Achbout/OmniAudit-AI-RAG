@@ -21,7 +21,7 @@ structured JSON: document type, validated fields, confidence and page-level evid
 | 6 | Field extraction with rules (printed text, page, box per field), see [docs/fields.md](docs/fields.md); local LLM for missed fields not done | done (rules) |
 | 7 | Typed values, statuses, consistency checks and issues; full pipeline `process_pdf`, see [docs/validation.md](docs/validation.md) | done |
 | 8 | Extraction API: `POST /documents/extract`, `GET /documents/{id}`, `GET /documents/{id}/pages`, see [docs/api.md](docs/api.md) | done (results in memory) |
-| 9a | Evaluation on frozen, separate test sets of 38 documents, see [docs/evaluation.md](docs/evaluation.md) | set 1: **72.2 % of mandatory fields, target of 95 % not met**, causes listed; set 2 frozen, rules being improved |
+| 9a | Evaluation on frozen, separate test sets of 38 documents, see [docs/evaluation.md](docs/evaluation.md) | set 1: **72.2 % of mandatory fields at its frozen run, target of 95 % not met**; rules then improved on it (now development data, 99.9 %); set 2, frozen before: not run yet |
 | 9b, 9c | MinIO storage, PII masking | to do |
 
 ## Layout
@@ -31,7 +31,7 @@ doc_service/
   app/
     api/             # FastAPI routes, error convention
     schemas/         # Pydantic models of the shared document JSON
-    extraction/      # PDF reading: native text (PyMuPDF), OCR of scanned pages
+    extraction/      # PDF reading: native text (PyMuPDF), straightening and OCR of scanned pages
     classification/  # document type: keyword rules and classifier
     fields/          # field extraction: layout rows, label dictionaries, rules
     validation/      # value parsing, statuses, consistency checks, issues
@@ -58,7 +58,7 @@ doc_service/
     document_contract.md   # the document JSON, explained
     document_schema.json   # generated JSON Schema
     examples/              # example payloads for the other services
-    extraction.md          # PDF reading and OCR: coordinates, page kind, errors, results
+    extraction.md          # PDF reading, straightening and OCR: coordinates, page kind, results
     decisions/ocr_engine.md  # why RapidOCR with the PaddleOCR models
     classification.md      # type rules, confidence, results, limits
     fields.md              # field extraction rules, measure, results, limits

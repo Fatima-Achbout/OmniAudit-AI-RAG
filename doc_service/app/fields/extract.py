@@ -8,8 +8,10 @@ a field without a printed value is left out (``missing`` at step 7). See docs/fi
 import re
 import statistics
 from dataclasses import dataclass
+from typing import Literal
 
 from doc_service.app.classification.classifier import Classification
+from doc_service.app.classification.rules import normalise
 from doc_service.app.extraction.models import DocumentContent
 from doc_service.app.fields import labels as L
 from doc_service.app.fields.layout import (
@@ -48,15 +50,24 @@ LETTERHEAD_ZONE = 0.30
 MAX_ADDRESS_LINES = 3
 TABLE_GAP = 3.0
 """A vertical gap of more than this many line heights ends the line table."""
+CELL_GAP = 0.6
+"""In a table row, two words in different columns separated by more than this many text
+heights are two cells, even if read as one line."""
+NUMBER_GAP = 0.3
+"""Same after a leading number (``120 lot``: quantity, then unit), with a smaller gap: still
+wider than a normal space (about 0.2 text heights)."""
+_NUMBER = re.compile(r"[\d.,' ]*\d[\d.,' ]*")
 _PAGE_NUMBER = re.compile(r"page \d+( (sur|of) \d+| \d+)?")
 
 _CURRENCY = re.compile(r"[A-Za-z]{2,4}|[€$£]")
+_KEY_COLUMNS = frozenset({"quantity", "quantity_received", "line_total_excl_tax"})
+"""A table row is a line item when it has a cell in one of these columns."""
 _EXPLICIT_TAX_TOTAL = ("total tva", "montant tva", "montant de la tva", "total vat", "total tax")
 
 
 @dataclass(frozen=True)
 class Column:
-    name: str
+    name: str | None  # None: a header the rules do not know; its cells are left out
     x0: float
     x1: float
 
@@ -184,16 +195,20 @@ class _Builder:
     # ------------------------------------------------------------------ parties
 
     def parties(self) -> None:
+        """Parties under their headings; the letterhead is the supplier, except on a purchase
+        order whose supplier is under a heading and whose buyer is not: the buyer issues the
+        order, so its letterhead is the buyer."""
         wanted = L.PARTIES[self.kind]
-        if "buyer" in wanted:
-            heading = self._heading(L.BUYER_HEADINGS)
-            if heading is not None:
-                self._block("buyer", *heading)
+        buyer_heading = self._heading(L.BUYER_HEADINGS) if "buyer" in wanted else None
+        if buyer_heading is not None:
+            self._block("buyer", *buyer_heading)
         heading = self._heading(L.SUPPLIER_HEADINGS)
         if heading is not None:
             self._block("supplier", *heading)
+            if self.kind == "purchase_order" and buyer_heading is None:
+                self._letterhead("buyer")
         else:
-            self._letterhead()
+            self._letterhead("supplier")
 
     def _heading(self, phrases) -> tuple[Segment, Value | None] | None:
         for _, segment in self.segments():
@@ -202,7 +217,11 @@ class _Builder:
             found = match_label(segment, phrases)
             if found is None:
                 continue
-            _, rest = found
+            phrase, rest = found
+            label = match_label(segment, tuple(self.header_phrases))
+            if label is not None and len(label[0]) > len(phrase):
+                continue  # "Customer PO: ..." is an order reference, not the customer
+
             # "Client : X" or a bare heading "Client"; "Client fidèle depuis 2010" is not one.
             if rest is None or ":" in segment.text:
                 return segment, rest
@@ -223,7 +242,7 @@ class _Builder:
         self.put(f"{party}.name", name, "party_block")
         self._block_lines(party, last, span, "party_block")
 
-    def _letterhead(self) -> None:
+    def _letterhead(self, party: str) -> None:
         if not self.rows or not self.rows[0]:
             return
         limit = LETTERHEAD_ZONE * self.page_height[1]
@@ -232,24 +251,29 @@ class _Builder:
             if row.top > limit:
                 break
             for segment in row.segments:
-                if id(segment) in self.used or segment.bbox == title or self.is_label(segment):
+                if id(segment) in self.used or segment.page_bbox == title or self.is_label(segment):
                     continue
                 self.used.add(id(segment))
-                self.put("supplier.name", whole(segment), "letterhead")
-                self._block_lines(
-                    "supplier", segment, (segment.bbox[0], segment.bbox[2]), "letterhead"
-                )
+                self.put(f"{party}.name", whole(segment), "letterhead")
+                self._block_lines(party, segment, (segment.bbox[0], segment.bbox[2]), "letterhead")
                 return
-        self.note("supplier", "No heading and no letterhead found at the top of page 1.")
+        self.note(party, "No heading and no letterhead found at the top of page 1.")
 
     def _block_lines(self, party: str, last: Segment, span, method: Method) -> None:
-        """Address lines and tax id under a party name, while the block stays aligned."""
+        """Address lines and tax id under a party name, while the block stays aligned.
+
+        Contact lines (``Tél : ...``) are skipped: they end neither the block nor the address.
+        """
         address: list[Segment] = []
         for _ in range(MAX_ADDRESS_LINES + 3):
             below = [s for s in self.below(last, span) if id(s) not in self.used]
             if not below:
                 break
             first = below[0]
+            if match_label(first, L.CONTACT_LABELS) is not None:
+                self.used.add(id(first))
+                last = first
+                continue
             tax = match_label(first, L.TAX_ID_LABELS)
             if tax is not None:
                 _, rest = tax
@@ -274,7 +298,7 @@ class _Builder:
             text = " ".join(segment.text for segment in address)
             value = Value(
                 text,
-                union(s.bbox for s in address),
+                union(s.page_bbox for s in address),
                 address[0].page,
                 address[0].source,
                 min(s.confidence for s in address),
@@ -287,61 +311,85 @@ class _Builder:
     # ------------------------------------------------------------------ line items
 
     def table(self) -> tuple[int, float] | None:
-        """Fill the line items; return where the table ends (page, bottom) or None."""
+        """Fill the line items; return where the table ends (page, bottom) or None.
+
+        A page without a header row continues the table of the previous page when that table
+        was not closed by a totals row (header not repeated after a page break): its rows are
+        read with the previous page's columns.
+        """
         columns_by_name = L.COLUMNS[self.kind]
-        key_columns = {"quantity", "quantity_received", "line_total_excl_tax"}
         index, end = 0, None
+        header: list[Column] = []
+        pitch = 0.0
+        table_open = False
         for rows in self.rows:
-            header_at = None
+            start, top = None, None
             for position, row in enumerate(rows):
                 columns = _header_columns(row, columns_by_name)
-                if len(columns) >= L.MIN_HEADER_COLUMNS:
-                    header_at, header = position, columns
+                if sum(c.name is not None for c in columns) >= L.MIN_HEADER_COLUMNS:
+                    start, top, header = position + 1, row.bottom, columns
+                    for segment in row.segments:
+                        self.used.add(id(segment))
+                    pitch = statistics.median(s.height for s in row.segments)
+                    end = (row.page, row.bottom)
                     break
-            if header_at is None:
+            if start is None and table_open:
+                start = _continuation(rows, header)
+            if start is None:
+                table_open = False
                 continue
-            for segment in rows[header_at].segments:
-                self.used.add(id(segment))
-            pitch = statistics.median(s.height for s in rows[header_at].segments)
-            previous_bottom = rows[header_at].bottom
-            last_item: dict[str, list[Segment]] | None = None
-            end = (rows[header_at].page, rows[header_at].bottom)
-            for row in rows[header_at + 1 :]:
-                if _ends_table(row) or row.top - previous_bottom > TABLE_GAP * pitch:
-                    end = (row.page, row.top)
-                    break
-                cells = _cells(row, header)
-                if key_columns & cells.keys():
-                    last_item = cells
-                    self._put_item(index, cells)
-                    index += 1
-                elif (
-                    last_item is not None
-                    and set(cells) == {"description"}
-                    and row.top - previous_bottom <= pitch
-                ):
-                    last_item["description"].extend(cells["description"])
-                    self._put_item(index - 1, last_item, replace=("description",))
-                else:
-                    end = (row.page, row.top)
-                    break
-                for segment in row.segments:
-                    self.used.add(id(segment))
-                previous_bottom = row.bottom
-                end = (row.page, row.bottom)
+            index, read_end, table_open = self._read_rows(rows[start:], header, pitch, top, index)
+            end = read_end or end
         self.line_count = index
         if end is None:
             self.note("lines", "No table header row found.")
         return end
 
+    def _read_rows(
+        self, rows: list[Row], header: list[Column], pitch: float, top: float | None, index: int
+    ) -> tuple[int, tuple[int, float] | None, bool]:
+        """Read item rows until the table ends; return (next line index, end, still open).
+
+        ``top`` is the bottom of the header row (None when the table goes on from the previous
+        page). The table stays open, so that it may go on next page, unless a totals row or a
+        row that is not an item closes it.
+        """
+        previous_bottom = top
+        end = None
+        last_item: dict[str, list[Segment]] | None = None
+        for row in rows:
+            ending = _table_end(row)
+            if ending == "totals":
+                return index, (row.page, row.top), False
+            gap = 0.0 if previous_bottom is None else row.top - previous_bottom
+            if ending == "page_number" or gap > TABLE_GAP * pitch:
+                return index, (row.page, row.top), True
+            cells = _cells(row, header)
+            if _KEY_COLUMNS & cells.keys():
+                last_item = cells
+                self._put_item(index, cells)
+                index += 1
+            elif last_item is not None and set(cells) == {"description"} and gap <= pitch:
+                last_item["description"].extend(cells["description"])
+                self._put_item(index - 1, last_item, replace=("description",))
+            else:
+                return index, (row.page, row.top), False
+            for segment in row.segments:
+                self.used.add(id(segment))
+            previous_bottom = row.bottom
+            end = (row.page, row.bottom)
+        return index, end, True
+
     def _put_item(self, index: int, cells: dict[str, list[Segment]], replace=()) -> None:
         for name, segments in cells.items():
+            if name in L.IGNORED_COLUMNS:
+                continue
             path = f"lines[{index}].{name}"
             if name in replace:
                 self.fields.pop(f"document.{path}", None)
             value = Value(
                 " ".join(s.text for s in segments),
-                union(s.bbox for s in segments),
+                union(s.page_bbox for s in segments),
                 segments[0].page,
                 segments[0].source,
                 min(s.confidence for s in segments),
@@ -453,39 +501,124 @@ def _starts_inside_word(segment: Segment, value: Value) -> bool:
 
 
 def _header_columns(row: Row, columns: dict[str, tuple[str, ...]]) -> list[Column]:
-    found: dict[str, Column] = {}
-    for segment in row.segments:
-        for name, phrases in columns.items():
-            if name not in found and segment.norm in phrases:
-                found[name] = Column(name, segment.bbox[0], segment.bbox[2])
-                break
-    return sorted(found.values(), key=lambda c: c.x0)
+    """Every segment of a header row is a column. A label the rules do not know gives a column
+    without name: its cells are left out instead of being merged into a neighbouring column.
+    Two labels read as one segment (OCR: ``Quantity Unit``) are split, see ``_split_labels``."""
+    known = {phrase for phrases in columns.values() for phrase in phrases}
+    found: list[Column] = []
+    named: set[str] = set()
+    for segment in (part for s in row.segments for part in _split_labels(s, known)):
+        name = next(
+            (n for n, phrases in columns.items() if n not in named and segment.norm in phrases),
+            None,
+        )
+        if name is not None:
+            named.add(name)
+        found.append(Column(name, segment.bbox[0], segment.bbox[2]))
+    return sorted(found, key=lambda c: c.x0)
 
 
 def _cells(row: Row, columns: list[Column]) -> dict[str, list[Segment]]:
+    """Segments of a row by column name; segments under a column without name are left out.
+
+    A segment that covers two cells (OCR reads ``2 unit`` as one line when the quantity and
+    the unit are close) is first split between columns, see ``_split_at_columns``.
+    """
     cells: dict[str, list[Segment]] = {}
     for segment in row.segments:
-        x0, x1 = segment.bbox[0], segment.bbox[2]
-        overlaps = [(min(x1, c.x1 + 2) - max(x0, c.x0 - 2), c) for c in columns]
-        overlap, column = max(overlaps, key=lambda item: item[0])
-        if overlap <= 0:
-            centre = (x0 + x1) / 2
-            distance, column = min((abs(centre - (c.x0 + c.x1) / 2), c) for c in columns)
-            if distance > 30:
-                continue
-        cells.setdefault(column.name, []).append(segment)
+        for part in _split_at_columns(segment, columns):
+            column = _column_of(part.bbox, columns)
+            if column is not None and column.name is not None:
+                cells.setdefault(column.name, []).append(part)
     return cells
 
 
-def _ends_table(row: Row) -> bool:
+def _column_of(box, columns: list[Column]) -> Column | None:
+    """The column a box overlaps most, else the nearest one within 30 points, else None."""
+    x0, x1 = box[0], box[2]
+    overlap, column = max(
+        ((min(x1, c.x1 + 2) - max(x0, c.x0 - 2), c) for c in columns),
+        key=lambda item: item[0],
+    )
+    if overlap > 0:
+        return column
+    centre = (x0 + x1) / 2
+    distance, column = min(
+        ((abs(centre - (c.x0 + c.x1) / 2), c) for c in columns), key=lambda item: item[0]
+    )
+    return column if distance <= 30 else None
+
+
+def _split_at_columns(segment: Segment, columns: list[Column]) -> list[Segment]:
+    """The segment cut where two consecutive words fall in different columns and are separated
+    by a gap wider than ``CELL_GAP`` text heights, or ``NUMBER_GAP`` when the part before the
+    gap is a number; otherwise the segment itself."""
+    if len(segment.words) < 2:
+        return [segment]
+    parts: list[list] = [[segment.words[0]]]
+    for previous, word in zip(segment.words, segment.words[1:], strict=False):
+        gap = word.layout_box[0] - previous.layout_box[2]
+        number = _NUMBER.fullmatch(" ".join(w.text for w in parts[-1])) is not None
+        wide = gap > (NUMBER_GAP if number else CELL_GAP) * segment.height
+        if wide and _column_of(previous.layout_box, columns) != _column_of(
+            word.layout_box, columns
+        ):
+            parts.append([word])
+        else:
+            parts[-1].append(word)
+    if len(parts) == 1:
+        return [segment]
+    return [Segment(segment.page, tuple(words), segment.source) for words in parts]
+
+
+def _split_labels(segment: Segment, known: set[str]) -> list[Segment]:
+    """A header segment that is not a known label but is made of known labels only, split into
+    them (fewest parts): OCR reads ``Qté reçue Unité`` as one line. Otherwise unchanged."""
+    words = segment.words
+    if segment.norm in known or len(words) < 2:
+        return [segment]
+    # best[j]: fewest known labels spelling words[:j], with the start of the last one.
+    best: list[tuple[int, int] | None] = [(0, 0)] + [None] * len(words)
+    for end in range(1, len(words) + 1):
+        for start in range(end):
+            previous = best[start]
+            if previous is None:
+                continue
+            if normalise(" ".join(w.text for w in words[start:end])) not in known:
+                continue
+            if best[end] is None or previous[0] + 1 < best[end][0]:
+                best[end] = (previous[0] + 1, start)
+    if best[-1] is None:
+        return [segment]
+    cuts, end = [], len(words)
+    while end > 0:
+        start = best[end][1]
+        cuts.append(words[start:end])
+        end = start
+    return [Segment(segment.page, tuple(part), segment.source) for part in reversed(cuts)]
+
+
+def _continuation(rows: list[Row], header: list[Column]) -> int | None:
+    """Position of the first item row at the top of a page that continues a table, or None if
+    a totals row or a page number comes first. An item row has a digit in a key column."""
+    for position, row in enumerate(rows):
+        if _table_end(row) is not None:
+            return None
+        cells = _cells(row, header)
+        if any(has_digit(s.text) for name in _KEY_COLUMNS & cells.keys() for s in cells[name]):
+            return position
+    return None
+
+
+def _table_end(row: Row) -> Literal["totals", "page_number"] | None:
     """A totals label (without digits in its cell) or a page number such as ``Page 1/2``."""
     ends = L.TABLE_END_WORDS + tuple(p for _, group in L.TOTALS for p in group)
     for segment in row.segments:
         text = segment.norm
         if _PAGE_NUMBER.fullmatch(text):
-            return True
+            return "page_number"
         if has_digit(text):
             continue
         if any(text == phrase or text.startswith(phrase + " ") for phrase in ends):
-            return True
-    return False
+            return "totals"
+    return None
