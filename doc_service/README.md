@@ -18,7 +18,7 @@ structured JSON: document type, validated fields, confidence and page-level evid
 | 3 | Native PDF extraction (PyMuPDF: pages, words, boxes, page kind), see [docs/extraction.md](docs/extraction.md) | done |
 | 4 | OCR of scanned pages (RapidOCR, PaddleOCR PP-OCRv6 models), see [docs/decisions/ocr_engine.md](docs/decisions/ocr_engine.md) | done |
 | 5 | Document classification (title, then typical labels), see [docs/classification.md](docs/classification.md) | done |
-| 6 | Field extraction (rules, then local LLM) | to do |
+| 6 | Field extraction with rules (printed text, page, box per field), see [docs/fields.md](docs/fields.md); local LLM for missed fields not done | done (rules) |
 | 7 | Normalisation, validation, confidence | to do |
 | 8 | Extraction API | to do |
 | 9 | Evaluation, PII masking, MinIO integration | to do |
@@ -32,14 +32,15 @@ doc_service/
     schemas/         # Pydantic models of the shared document JSON
     extraction/      # PDF reading: native text (PyMuPDF), OCR of scanned pages
     classification/  # document type: keyword rules and classifier
-    fields/          # field extraction and normalisation
+    fields/          # field extraction: layout rows, label dictionaries, rules
     validation/      # consistency checks, confidence
-    evaluation/      # ground truth of the samples, text recall metric, text loader
+    evaluation/      # ground truth, text recall, field accuracy, text loader
     main.py          # FastAPI app factory
   tools/
     make_samples.py  # generates data/samples/ (deterministic)
     evaluate_text.py # text recall of the reading layer, per sample
     evaluate_classification.py # detected type of every sample
+    evaluate_fields.py # field extraction against the ground truth
   tests/
   data/samples/      # sample PDFs + ground truth (synthetic only)
   docs/
@@ -49,6 +50,7 @@ doc_service/
     extraction.md          # PDF reading and OCR: coordinates, page kind, errors, results
     decisions/ocr_engine.md  # why RapidOCR with the PaddleOCR models
     classification.md      # type rules, confidence, results, limits
+    fields.md              # field extraction rules, measure, results, limits
     samples.md             # the sample documents, explained
 ```
 
