@@ -21,7 +21,8 @@ structured JSON: document type, validated fields, confidence and page-level evid
 | 6 | Field extraction with rules (printed text, page, box per field), see [docs/fields.md](docs/fields.md); local LLM for missed fields not done | done (rules) |
 | 7 | Typed values, statuses, consistency checks and issues; full pipeline `process_pdf`, see [docs/validation.md](docs/validation.md) | done |
 | 8 | Extraction API: `POST /documents/extract`, `GET /documents/{id}`, `GET /documents/{id}/pages`, see [docs/api.md](docs/api.md) | done (results in memory) |
-| 9 | Evaluation, PII masking, MinIO integration | to do |
+| 9a | Evaluation on a frozen, separate test set (38 documents), see [docs/evaluation.md](docs/evaluation.md) | done: **72.0 % of mandatory fields, target of 95 % not met**; causes listed |
+| 9b, 9c | MinIO storage, PII masking | to do |
 
 ## Layout
 
@@ -37,7 +38,7 @@ doc_service/
     evaluation/      # ground truth, text recall, field and value accuracy, text loader
     pipeline.py      # process_pdf: read, classify, extract, validate
     config.py        # settings from environment variables
-    store.py         # results kept in memory (MinIO at step 9)
+    store.py         # results kept in memory (MinIO at step 9b)
     main.py          # FastAPI app factory
   tools/
     make_samples.py  # generates data/samples/ (deterministic)
@@ -46,8 +47,11 @@ doc_service/
     evaluate_fields.py # field extraction against the ground truth
     evaluate_values.py # final values and statuses against the ground truth
     make_examples.py # writes the clean contract examples from the pipeline
+    make_eval_set.py # generates data/eval/ (separate generator, fixed seed)
+    evaluate_eval_set.py # mandatory-field accuracy on data/eval/ (run once, see docs/evaluation.md)
   tests/
   data/samples/      # sample PDFs + ground truth (synthetic only)
+  data/eval/         # frozen test set: 38 PDFs + ground truth (synthetic only)
   docs/
     api.md                 # endpoints, errors, settings, measured times
     document_contract.md   # the document JSON, explained
@@ -59,6 +63,8 @@ doc_service/
     fields.md              # field extraction rules, measure, results, limits
     validation.md          # value parsing, statuses, checks, issues, results, limits
     samples.md             # the sample documents, explained
+    evaluation.md          # frozen test set, protocol, result of the first run, causes
+    evaluation_run1.txt    # raw output of that run
 ```
 
 After changing a model in `app/schemas/`, regenerate the published schema (a test fails otherwise):

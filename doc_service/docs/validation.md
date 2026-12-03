@@ -152,3 +152,7 @@ from the printed text, boxes and confidences it shows.
 - No check across documents (invoice against PO and GRN): that is the audit service's job
   (Engineer 3).
 - Confidence values are provisional ranks (step 6), not measured probabilities.
+- On layouts unlike the development samples, a status `ok` is not proof: the separate test
+  set of step 9 found 74 wrong values reported `ok` out of 2,160 fields, 58 of them on one
+  receipt printing ordered and received quantities side by side (the ordered quantity is read
+  as received); see [evaluation.md](evaluation.md).

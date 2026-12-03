@@ -107,7 +107,9 @@ result shows that the rules work on these layouts, not how they generalise. Two 
 this way and fixed with general rules: a `Page 1/2` footer read as a table line (now: page
 numbers and large gaps end the table) and `BonN°` not matched on a scan (now: labels may lose
 their spaces). An independent annotated set (other layouts, real documents if available) is
-needed to measure the specification's target (≥ 95 % of mandatory fields): step 9.
+needed to measure the specification's target (≥ 95 % of mandatory fields). On the separate
+test set of step 9 the rules reach 72.0 %: the target is not met, see
+[evaluation.md](evaluation.md) for the causes.
 
 The rules are also checked on built cases (`tests/test_fields.py`): label variants, glued and
 spaceless labels, longer labels mistaken for values, values of the wrong kind, parties with and

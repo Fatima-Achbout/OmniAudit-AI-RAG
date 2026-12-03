@@ -61,4 +61,75 @@ data: it measures robustness to variation, not accuracy on real supplier documen
 
 ## Result of the first run
 
-Not run yet.
+Run once on commit `0e3e7f3` (set and protocol committed, rules of `c14ecce` unchanged). The
+complete output is kept as it was printed in
+[evaluation_run1.txt](evaluation_run1.txt) (only converted from the Windows console encoding
+to UTF-8).
+
+| Type | Source | Docs | Type right | Mandatory fields right | Silent errors | Invented | s/doc |
+|---|---|---:|---:|---:|---:|---:|---:|
+| goods received note | native | 8 | 8 | 156/196 (79.6 %) | 63 | 0 | 0.01 |
+| goods received note | scan | 1 | 1 | 2/10 (20.0 %) | 1 | 0 | 3.90 |
+| invoice | native | 14 | 14 | 552/694 (79.5 %) | 5 | 2 | 0.02 |
+| invoice | scan | 6 | 6 | 123/186 (66.1 %) | 5 | 0 | 2.36 |
+| purchase order | native | 8 | 8 | 240/380 (63.2 %) | 0 | 0 | 0.02 |
+| purchase order | scan | 1 | 1 | 7/33 (21.2 %) | 0 | 0 | 2.38 |
+| **all** | **native** | **30** | **30** | **948/1270 (74.6 %)** | **68** | **2** | **0.02** |
+| **all** | **scan** | **8** | **8** | **132/229 (57.6 %)** | **6** | **0** | **2.56** |
+
+**The target is not met**: 1,080 of 1,499 mandatory fields are right (72.0 %) against the
+95 % required, while the development samples gave 100 % (native) and 100 % right including
+flagged values (scans). The rules fit the two layouts they were written on; they do not yet
+generalise to the variation of this set. The document type is right on 38 of 38 documents.
+Time: 0.02 s per native document, 2.6 s per scanned one (OCR), on a laptop CPU.
+
+### Main causes
+
+Of the 419 mandatory fields lost, 350 are table cells and 69 header fields.
+
+1. **Column labels the rules do not know.** `UM` (unit), `Prix U.` (unit price), `Reçu`
+   (received quantity) are not in `COLUMNS` (`app/fields/labels.py`). The column is then not
+   recognised and its cells are merged into the neighbouring column: the quantity becomes
+   `60 boîte` and is reported `invalid` (EVAL-PO-03, PO-05), the unit becomes `120 lot`
+   (EVAL-GRN-06, 3 silent errors). On two receipts with a `Reçu` column (EVAL-GRN-04, GRN-08)
+   no table line is found at all.
+2. **Rows after a page break without a repeated header are lost** (EVAL-INV-03 from line 22,
+   INV-09 from line 31, PO-03 from line 28): the table reader needs a header on each page.
+3. **Ordered and received quantities side by side on a receipt** (EVAL-GRN-03, 44 lines):
+   `Qté commandée` is accepted as a label of the received quantity (`_RECEIVED + _QUANTITY`),
+   so the **ordered** quantity is read as received, with status `ok`. It is right only when
+   both are equal; it is wrong on the 14 lines where less was received, which are exactly the
+   lines an audit looks for. The `Qté reçue` column, left unassigned, is merged into the unit
+   (`250 sachet`): 44 more silent errors on a non-mandatory field. This is the most serious
+   finding of the run.
+4. **Header labels and layouts not covered** (labels observed next to the missed values):
+   `N° de réception`, `Réception N°`, `Réf. facture`, `Réf. commande`, `PO #`, `Votre réf.`,
+   `Votre commande`, `Customer PO`, `Adressé à`, `Commandé par`, `VAT No.`, `I.C.E. :`,
+   `Net total`, `Total excl. VAT`, `Livraison souhaitée le`; on orders, the buyer printed only
+   as the letterhead (EVAL-PO-01, 02, 03, 05, 08). The tax id after `ICE`, `ICE :`, `ICE N°`
+   or `I.C.E. :` is often missed, or kept with its `N°` prefix and reported `ok` (6 silent
+   errors); under a `Customer` or `Buyer`
+   heading, the `Customer PO: ...` line is taken as the buyer's name (4 silent errors).
+5. **VAT total absent**: when only VAT per rate is printed (no `Total TVA` line), the sum of
+   the rates is reported as `total_tax` with status `ok` (2 documents). The value is
+   arithmetically right but is not printed on the document; the metric counts it as invented.
+6. **Scans** add OCR misreadings to the above (3 silent errors on references in
+   EVAL-INV-04-SCAN) and lose more on some layouts (INV-05: 41/43 native, 9/43 scanned);
+   three scans score exactly as their native version (INV-04, INV-07, INV-14).
+
+Wrapped descriptions, by contrast, are read correctly (EVAL-PO-03 line 1, PO-05 line 1).
+
+### What this means for the consumers
+
+- Fields not found are reported `missing` and are never replaced by zero; the type is right.
+- But there are **74 silent errors** (wrong value with status `ok`) out of 2,160 fields, 58 of
+  them on one receipt layout. Until the rules are improved, `ok` must not be taken as proof on
+  documents whose layout differs from the development samples, and **received quantities on
+  receipts that print both ordered and received columns must be checked by a person**.
+
+### Next measurement
+
+Following the protocol, the rules are not tuned on this set. The fixes above (columns,
+received quantity, tables over pages, header labels) will be measured on a **new** set
+generated with another seed and new variants, and this first result stays in this page as it
+is.
