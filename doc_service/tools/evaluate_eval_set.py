@@ -1,4 +1,4 @@
-"""Evaluate the full pipeline on a frozen evaluation set (``data/eval`` or ``data/eval2``).
+"""Evaluate the full pipeline on a frozen evaluation set (``data/eval``, ``eval2``, ``eval3``).
 
 The metric was fixed before the first run (see ``docs/evaluation.md``):
 

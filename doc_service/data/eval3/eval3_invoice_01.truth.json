@@ -1,0 +1,331 @@
+{
+  "document_id": "EVAL3-INV-01",
+  "file": "eval3_invoice_01.pdf",
+  "document_type": "invoice",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.invoice_number",
+      "value": "FA-2026-3218",
+      "raw_text": "FA-2026-3218",
+      "page": 1,
+      "bbox": [
+        91.12,
+        150.86,
+        145.45,
+        162.54
+      ]
+    },
+    {
+      "path": "document.invoice_date",
+      "value": "2026-11-17",
+      "raw_text": "17.11.2026",
+      "page": 1,
+      "bbox": [
+        93.39,
+        164.36,
+        135.92,
+        176.04
+      ]
+    },
+    {
+      "path": "document.due_date",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.po_reference",
+      "value": "BC-2026-924",
+      "raw_text": "BC-2026-924",
+      "page": 1,
+      "bbox": [
+        76.38,
+        177.86,
+        126.93,
+        189.54
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Saharienne de Services SARL",
+      "raw_text": "Saharienne de Services SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        231.26,
+        189.39,
+        245.72
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "001614767620029",
+      "raw_text": "001614767620029",
+      "page": 1,
+      "bbox": [
+        83.94,
+        284.36,
+        154.83,
+        296.04
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Avenue Mekka, n° 12 70000 Laâyoune",
+      "raw_text": "Avenue Mekka, n° 12 70000 Laâyoune",
+      "page": 1,
+      "bbox": [
+        40.0,
+        246.86,
+        120.89,
+        271.04
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Clinique Al Amal SA",
+      "raw_text": "Clinique Al Amal SA",
+      "page": 1,
+      "bbox": [
+        320.0,
+        231.26,
+        420.94,
+        245.72
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": "004317571510201",
+      "raw_text": "004317571510201",
+      "page": 1,
+      "bbox": [
+        363.94,
+        271.86,
+        434.83,
+        283.54
+      ]
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "Rue Ibn Sina, quartier Agdal 10090 Rabat",
+      "raw_text": "Rue Ibn Sina, quartier Agdal 10090 Rabat",
+      "page": 1,
+      "bbox": [
+        320.0,
+        246.86,
+        426.78,
+        271.04
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "DH",
+      "page": 1,
+      "bbox": [
+        79.69,
+        191.36,
+        91.96,
+        203.04
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Tube LED 18 W, 120 cm",
+      "raw_text": "Tube LED 18 W, 120 cm",
+      "page": 1,
+      "bbox": [
+        40.0,
+        331.36,
+        133.07,
+        343.04
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "1",
+      "raw_text": "1",
+      "page": 1,
+      "bbox": [
+        265.72,
+        331.36,
+        270.45,
+        343.04
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        278.45,
+        331.36,
+        296.88,
+        343.04
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "36.50",
+      "raw_text": "36,50",
+      "page": 1,
+      "bbox": [
+        384.11,
+        331.36,
+        405.37,
+        343.04
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20%",
+      "page": 1,
+      "bbox": [
+        441.87,
+        331.36,
+        458.88,
+        343.04
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "36.50",
+      "raw_text": "36,50",
+      "page": 1,
+      "bbox": [
+        526.01,
+        331.36,
+        547.28,
+        343.04
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Chaise de bureau ergonomique",
+      "raw_text": "Chaise de bureau ergonomique",
+      "page": 1,
+      "bbox": [
+        40.0,
+        345.86,
+        159.06,
+        357.54
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "40",
+      "raw_text": "40",
+      "page": 1,
+      "bbox": [
+        261.0,
+        345.86,
+        270.45,
+        357.54
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        278.45,
+        345.86,
+        296.88,
+        357.54
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "1890.00",
+      "raw_text": "1890,00",
+      "page": 1,
+      "bbox": [
+        374.66,
+        345.86,
+        405.37,
+        357.54
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "14.00",
+      "raw_text": "14%",
+      "page": 1,
+      "bbox": [
+        441.87,
+        345.86,
+        458.88,
+        357.54
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "75600.00",
+      "raw_text": "75600,00",
+      "page": 1,
+      "bbox": [
+        511.84,
+        345.86,
+        547.28,
+        357.54
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "75636.50",
+      "raw_text": "75636,50",
+      "page": 1,
+      "bbox": [
+        519.84,
+        374.36,
+        555.28,
+        386.04
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "10591.30",
+      "raw_text": "10591,30",
+      "page": 1,
+      "bbox": [
+        519.84,
+        388.86,
+        555.28,
+        400.54
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "86227.80",
+      "raw_text": "86227,80",
+      "page": 1,
+      "bbox": [
+        519.84,
+        403.4,
+        555.28,
+        415.11
+      ]
+    }
+  ]
+}

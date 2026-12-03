@@ -1,0 +1,324 @@
+{
+  "document_id": "EVAL3-PO-02",
+  "file": "eval3_purchase_order_02.pdf",
+  "document_type": "purchase_order",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.po_number",
+      "value": "DA/2026/9565",
+      "raw_text": "DA/2026/9565",
+      "page": 1,
+      "bbox": [
+        412.19,
+        80.86,
+        466.54,
+        92.54
+      ]
+    },
+    {
+      "path": "document.po_date",
+      "value": "2026-11-22",
+      "raw_text": "22/11/26",
+      "page": 1,
+      "bbox": [
+        392.57,
+        94.36,
+        425.65,
+        106.04
+      ]
+    },
+    {
+      "path": "document.expected_delivery_date",
+      "value": "2026-12-13",
+      "raw_text": "13/12/26",
+      "page": 1,
+      "bbox": [
+        404.64,
+        107.86,
+        437.72,
+        119.54
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Cèdre Logistique SARL",
+      "raw_text": "Cèdre Logistique SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        191.26,
+        157.26,
+        205.72
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "002430937397145",
+      "raw_text": "002430937397145",
+      "page": 1,
+      "bbox": [
+        61.26,
+        244.36,
+        132.15,
+        256.04
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Parc d'activités Ouled Saleh, lot 9 27182 Bouskoura",
+      "raw_text": "Parc d'activités Ouled Saleh, lot 9 27182 Bouskoura",
+      "page": 1,
+      "bbox": [
+        40.0,
+        206.86,
+        166.82,
+        231.04
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Minoterie du Gharb SARL",
+      "raw_text": "Minoterie du Gharb SARL",
+      "page": 1,
+      "bbox": [
+        320.0,
+        191.26,
+        447.76,
+        205.72
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": "000353943466160",
+      "raw_text": "000353943466160",
+      "page": 1,
+      "bbox": [
+        341.26,
+        231.86,
+        412.15,
+        243.54
+      ]
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "Route de Sidi Kacem km 2 16000 Sidi Slimane",
+      "raw_text": "Route de Sidi Kacem km 2 16000 Sidi Slimane",
+      "page": 1,
+      "bbox": [
+        320.0,
+        206.86,
+        420.62,
+        231.04
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "MAD",
+      "page": 1,
+      "bbox": [
+        363.06,
+        121.36,
+        381.95,
+        133.04
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "ENV-C4-250",
+      "raw_text": "ENV-C4-250",
+      "page": 1,
+      "bbox": [
+        40.0,
+        291.36,
+        88.18,
+        303.04
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Enveloppes C4 kraft, paquet de 250",
+      "raw_text": "Enveloppes C4 kraft, paquet de 250",
+      "page": 1,
+      "bbox": [
+        128.95,
+        291.36,
+        264.56,
+        303.04
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "250",
+      "raw_text": "250",
+      "page": 1,
+      "bbox": [
+        329.16,
+        291.36,
+        343.34,
+        303.04
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "143.20",
+      "raw_text": "143,20",
+      "page": 1,
+      "bbox": [
+        388.94,
+        291.36,
+        414.93,
+        303.04
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00",
+      "page": 1,
+      "bbox": [
+        443.57,
+        291.36,
+        464.84,
+        303.04
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "35800.00",
+      "raw_text": "35.800,00",
+      "page": 1,
+      "bbox": [
+        509.47,
+        291.36,
+        547.28,
+        303.04
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "CAR-DBL-A4",
+      "raw_text": "CAR-DBL-A4",
+      "page": 1,
+      "bbox": [
+        40.0,
+        305.86,
+        90.53,
+        317.54
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Cartons double cannelure 40x30x30",
+      "raw_text": "Cartons double cannelure 40x30x30",
+      "page": 1,
+      "bbox": [
+        128.95,
+        305.86,
+        265.5,
+        317.54
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "8",
+      "raw_text": "8",
+      "page": 1,
+      "bbox": [
+        338.61,
+        305.86,
+        343.34,
+        317.54
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "412.00",
+      "raw_text": "412,00",
+      "page": 1,
+      "bbox": [
+        388.94,
+        305.86,
+        414.93,
+        317.54
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00",
+      "page": 1,
+      "bbox": [
+        443.57,
+        305.86,
+        464.84,
+        317.54
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "3296.00",
+      "raw_text": "3.296,00",
+      "page": 1,
+      "bbox": [
+        514.2,
+        305.86,
+        547.28,
+        317.54
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "39096.00",
+      "raw_text": "39.096,00",
+      "page": 1,
+      "bbox": [
+        517.47,
+        334.36,
+        555.28,
+        346.04
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "7819.20",
+      "raw_text": "7.819,20",
+      "page": 1,
+      "bbox": [
+        522.2,
+        348.86,
+        555.28,
+        360.54
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "46915.20",
+      "raw_text": "46.915,20",
+      "page": 1,
+      "bbox": [
+        517.47,
+        363.4,
+        555.28,
+        375.11
+      ]
+    }
+  ]
+}

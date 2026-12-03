@@ -1,0 +1,178 @@
+{
+  "document_id": "EVAL3-GRN-07",
+  "file": "eval3_goods_received_note_07.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "REC-26-9078",
+      "raw_text": "REC-26-9078",
+      "page": 1,
+      "bbox": [
+        40.0,
+        164.36,
+        91.96,
+        176.04
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-09-06",
+      "raw_text": "2026-09-06",
+      "page": 1,
+      "bbox": [
+        211.76,
+        164.36,
+        255.23,
+        176.04
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "CMD-00492",
+      "raw_text": "CMD-00492",
+      "page": 1,
+      "bbox": [
+        383.52,
+        164.36,
+        429.33,
+        176.04
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Sahara Bureautique SARL",
+      "raw_text": "Sahara Bureautique SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        204.26,
+        170.69,
+        218.72
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "009326591512118",
+      "raw_text": "009326591512118",
+      "page": 1,
+      "bbox": [
+        69.76,
+        244.86,
+        140.65,
+        256.54
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "N° 14, rue Ibn Battouta, 90000 Tanger",
+      "raw_text": "N° 14, rue Ibn Battouta, 90000 Tanger",
+      "page": 1,
+      "bbox": [
+        40.0,
+        219.86,
+        184.21,
+        231.54
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "FIL-PET-1K",
+      "raw_text": "FIL-PET-1K",
+      "page": 1,
+      "bbox": [
+        40.0,
+        291.86,
+        84.87,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Stretch film 500 mm, roll",
+      "raw_text": "Stretch film 500 mm, roll",
+      "page": 1,
+      "bbox": [
+        136.91,
+        291.86,
+        228.54,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "100",
+      "raw_text": "100",
+      "page": 1,
+      "bbox": [
+        474.01,
+        291.86,
+        488.19,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "roll",
+      "raw_text": "roll",
+      "page": 1,
+      "bbox": [
+        496.19,
+        291.86,
+        507.52,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "HUI-15W40",
+      "raw_text": "HUI-15W40",
+      "page": 1,
+      "bbox": [
+        40.0,
+        306.36,
+        84.4,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "15W40 engine oil, 5 L can",
+      "raw_text": "15W40 engine oil, 5 L can",
+      "page": 1,
+      "bbox": [
+        136.91,
+        306.36,
+        235.19,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "30",
+      "raw_text": "30",
+      "page": 1,
+      "bbox": [
+        478.74,
+        306.36,
+        488.19,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "can",
+      "raw_text": "can",
+      "page": 1,
+      "bbox": [
+        496.19,
+        306.36,
+        509.89,
+        318.04
+      ]
+    }
+  ]
+}

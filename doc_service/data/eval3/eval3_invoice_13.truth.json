@@ -1,0 +1,612 @@
+{
+  "document_id": "EVAL3-INV-13",
+  "file": "eval3_invoice_13.pdf",
+  "document_type": "invoice",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.invoice_number",
+      "value": "F2026/07276",
+      "raw_text": "F2026/07276",
+      "page": 1,
+      "bbox": [
+        448.0,
+        80.86,
+        498.09,
+        92.54
+      ]
+    },
+    {
+      "path": "document.invoice_date",
+      "value": "2026-10-10",
+      "raw_text": "10.10.2026",
+      "page": 1,
+      "bbox": [
+        448.0,
+        94.36,
+        490.53,
+        106.04
+      ]
+    },
+    {
+      "path": "document.due_date",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.po_reference",
+      "value": "DA/2026/0530",
+      "raw_text": "DA/2026/0530",
+      "page": 1,
+      "bbox": [
+        448.0,
+        107.86,
+        502.34,
+        119.54
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Sahara Bureautique SARL",
+      "raw_text": "Sahara Bureautique SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        40.76,
+        170.69,
+        55.22
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "001481248208811",
+      "raw_text": "001481248208811",
+      "page": 1,
+      "bbox": [
+        91.96,
+        81.36,
+        162.85,
+        93.04
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "N° 14, rue Ibn Battouta 90000 Tanger",
+      "raw_text": "N° 14, rue Ibn Battouta 90000 Tanger",
+      "page": 1,
+      "bbox": [
+        40.0,
+        56.36,
+        126.56,
+        80.54
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Groupe Horizon Distribution SA",
+      "raw_text": "Groupe Horizon Distribution SA",
+      "page": 1,
+      "bbox": [
+        320.0,
+        191.26,
+        478.68,
+        205.72
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "Avenue des FAR, immeuble Nour 20000 Casablanca",
+      "raw_text": "Avenue des FAR, immeuble Nour 20000 Casablanca",
+      "page": 1,
+      "bbox": [
+        320.0,
+        206.86,
+        446.6,
+        231.04
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "EUR",
+      "raw_text": "EUR",
+      "page": 1,
+      "bbox": [
+        448.0,
+        121.36,
+        465.94,
+        133.04
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "24 inch Full HD monitor",
+      "raw_text": "24 inch Full HD monitor",
+      "page": 1,
+      "bbox": [
+        40.0,
+        266.36,
+        128.8,
+        278.04
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "40",
+      "raw_text": "40",
+      "page": 1,
+      "bbox": [
+        291.33,
+        266.36,
+        300.78,
+        278.04
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "1375.00",
+      "raw_text": "1375.00",
+      "page": 1,
+      "bbox": [
+        356.6,
+        266.36,
+        387.32,
+        278.04
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        428.26,
+        266.36,
+        447.63,
+        278.04
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "55000.00",
+      "raw_text": "55000.00",
+      "page": 1,
+      "bbox": [
+        511.84,
+        266.36,
+        547.28,
+        278.04
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "RJ45 cat. 6 network cable, 5 m",
+      "raw_text": "RJ45 cat. 6 network cable, 5 m",
+      "page": 1,
+      "bbox": [
+        40.0,
+        280.86,
+        156.69,
+        292.54
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "1",
+      "raw_text": "1",
+      "page": 1,
+      "bbox": [
+        296.06,
+        280.86,
+        300.78,
+        292.54
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "24.75",
+      "raw_text": "24.75",
+      "page": 1,
+      "bbox": [
+        366.05,
+        280.86,
+        387.32,
+        292.54
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        428.26,
+        280.86,
+        447.63,
+        292.54
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "24.75",
+      "raw_text": "24.75",
+      "page": 1,
+      "bbox": [
+        526.01,
+        280.86,
+        547.28,
+        292.54
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "FFP2 masks, box of 20",
+      "raw_text": "FFP2 masks, box of 20",
+      "page": 1,
+      "bbox": [
+        40.0,
+        295.36,
+        127.4,
+        307.04
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "4",
+      "raw_text": "4",
+      "page": 1,
+      "bbox": [
+        296.06,
+        295.36,
+        300.78,
+        307.04
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "45.60",
+      "raw_text": "45.60",
+      "page": 1,
+      "bbox": [
+        366.05,
+        295.36,
+        387.32,
+        307.04
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        428.26,
+        295.36,
+        447.63,
+        307.04
+      ]
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "182.40",
+      "raw_text": "182.40",
+      "page": 1,
+      "bbox": [
+        521.29,
+        295.36,
+        547.28,
+        307.04
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Stretch film 500 mm, roll",
+      "raw_text": "Stretch film 500 mm, roll",
+      "page": 1,
+      "bbox": [
+        40.0,
+        309.86,
+        131.63,
+        321.54
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity",
+      "value": "24",
+      "raw_text": "24",
+      "page": 1,
+      "bbox": [
+        291.33,
+        309.86,
+        300.78,
+        321.54
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[3].unit_price",
+      "value": "88.60",
+      "raw_text": "88.60",
+      "page": 1,
+      "bbox": [
+        366.05,
+        309.86,
+        387.32,
+        321.54
+      ]
+    },
+    {
+      "path": "document.lines[3].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        428.26,
+        309.86,
+        447.63,
+        321.54
+      ]
+    },
+    {
+      "path": "document.lines[3].line_total_excl_tax",
+      "value": "2126.40",
+      "raw_text": "2126.40",
+      "page": 1,
+      "bbox": [
+        516.56,
+        309.86,
+        547.28,
+        321.54
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "USB stick 64 GB",
+      "raw_text": "USB stick 64 GB",
+      "page": 1,
+      "bbox": [
+        40.0,
+        324.36,
+        103.3,
+        336.04
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity",
+      "value": "15",
+      "raw_text": "15",
+      "page": 1,
+      "bbox": [
+        291.33,
+        324.36,
+        300.78,
+        336.04
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[4].unit_price",
+      "value": "79.50",
+      "raw_text": "79.50",
+      "page": 1,
+      "bbox": [
+        366.05,
+        324.36,
+        387.32,
+        336.04
+      ]
+    },
+    {
+      "path": "document.lines[4].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        428.26,
+        324.36,
+        447.63,
+        336.04
+      ]
+    },
+    {
+      "path": "document.lines[4].line_total_excl_tax",
+      "value": "1192.50",
+      "raw_text": "1192.50",
+      "page": 1,
+      "bbox": [
+        516.56,
+        324.36,
+        547.28,
+        336.04
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "Nitrile gloves size M, box of 100",
+      "raw_text": "Nitrile gloves size M, box of 100",
+      "page": 1,
+      "bbox": [
+        40.0,
+        338.86,
+        159.99,
+        350.54
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity",
+      "value": "20",
+      "raw_text": "20",
+      "page": 1,
+      "bbox": [
+        291.33,
+        338.86,
+        300.78,
+        350.54
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[5].unit_price",
+      "value": "56.00",
+      "raw_text": "56.00",
+      "page": 1,
+      "bbox": [
+        366.05,
+        338.86,
+        387.32,
+        350.54
+      ]
+    },
+    {
+      "path": "document.lines[5].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        428.26,
+        338.86,
+        447.63,
+        350.54
+      ]
+    },
+    {
+      "path": "document.lines[5].line_total_excl_tax",
+      "value": "1120.00",
+      "raw_text": "1120.00",
+      "page": 1,
+      "bbox": [
+        516.56,
+        338.86,
+        547.28,
+        350.54
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "59646.05",
+      "raw_text": "59646.05",
+      "page": 1,
+      "bbox": [
+        519.84,
+        367.36,
+        555.28,
+        379.04
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "11929.21",
+      "raw_text": "11929.21",
+      "page": 1,
+      "bbox": [
+        519.84,
+        381.86,
+        555.28,
+        393.54
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "71575.26",
+      "raw_text": "71575.26",
+      "page": 1,
+      "bbox": [
+        519.84,
+        396.4,
+        555.28,
+        408.11
+      ]
+    }
+  ]
+}

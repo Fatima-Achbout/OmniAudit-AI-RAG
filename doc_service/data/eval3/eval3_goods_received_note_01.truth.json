@@ -1,0 +1,322 @@
+{
+  "document_id": "EVAL3-GRN-01",
+  "file": "eval3_goods_received_note_01.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "REC-26-4180",
+      "raw_text": "REC-26-4180",
+      "page": 1,
+      "bbox": [
+        379.44,
+        80.86,
+        431.4,
+        92.54
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-10-28",
+      "raw_text": "28/10/2026",
+      "page": 1,
+      "bbox": [
+        365.9,
+        94.36,
+        408.44,
+        106.04
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "CMD-00557",
+      "raw_text": "CMD-00557",
+      "page": 1,
+      "bbox": [
+        401.81,
+        107.86,
+        447.62,
+        119.54
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Oasis Industrie SARL",
+      "raw_text": "Oasis Industrie SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        191.26,
+        147.36,
+        205.72
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "009946817202688",
+      "raw_text": "009946817202688",
+      "page": 1,
+      "bbox": [
+        68.43,
+        231.86,
+        139.32,
+        243.54
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Route de Rabat km 8 90000 Tanger",
+      "raw_text": "Route de Rabat km 8 90000 Tanger",
+      "page": 1,
+      "bbox": [
+        40.0,
+        206.86,
+        120.32,
+        231.04
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "ROU-6205",
+      "raw_text": "ROU-6205",
+      "page": 1,
+      "bbox": [
+        69.0,
+        278.86,
+        109.62,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Roulement à billes 6205-2RS",
+      "raw_text": "Roulement à billes 6205-2RS",
+      "page": 1,
+      "bbox": [
+        160.46,
+        278.86,
+        271.0,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "249",
+      "raw_text": "249",
+      "page": 1,
+      "bbox": [
+        477.34,
+        278.86,
+        491.51,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "pièce",
+      "raw_text": "pièce",
+      "page": 1,
+      "bbox": [
+        499.51,
+        278.86,
+        519.83,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "CAR-DBL-A4",
+      "raw_text": "CAR-DBL-A4",
+      "page": 1,
+      "bbox": [
+        69.0,
+        293.36,
+        119.53,
+        305.04
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Cartons double cannelure 40x30x30",
+      "raw_text": "Cartons double cannelure 40x30x30",
+      "page": 1,
+      "bbox": [
+        160.46,
+        293.36,
+        297.0,
+        305.04
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "10",
+      "raw_text": "10",
+      "page": 1,
+      "bbox": [
+        482.06,
+        293.36,
+        491.51,
+        305.04
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "lot",
+      "raw_text": "lot",
+      "page": 1,
+      "bbox": [
+        499.51,
+        293.36,
+        508.49,
+        305.04
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "MAS-FFP2",
+      "raw_text": "MAS-FFP2",
+      "page": 1,
+      "bbox": [
+        69.0,
+        307.86,
+        111.03,
+        319.54
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Masques FFP2, boîte de 20",
+      "raw_text": "Masques FFP2, boîte de 20",
+      "page": 1,
+      "bbox": [
+        160.46,
+        307.86,
+        265.35,
+        319.54
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "23",
+      "raw_text": "23",
+      "page": 1,
+      "bbox": [
+        482.06,
+        307.86,
+        491.51,
+        319.54
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        499.51,
+        307.86,
+        518.42,
+        319.54
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "CAB-RJ45-5",
+      "raw_text": "CAB-RJ45-5",
+      "page": 1,
+      "bbox": [
+        69.0,
+        322.36,
+        116.7,
+        334.04
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Câble réseau RJ45 cat. 6, 5 m",
+      "raw_text": "Câble réseau RJ45 cat. 6, 5 m",
+      "page": 1,
+      "bbox": [
+        160.46,
+        322.36,
+        275.26,
+        334.04
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity_received",
+      "value": "8",
+      "raw_text": "8",
+      "page": 1,
+      "bbox": [
+        486.79,
+        322.36,
+        491.51,
+        334.04
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        499.51,
+        322.36,
+        517.94,
+        334.04
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "RUB-AD-50",
+      "raw_text": "RUB-AD-50",
+      "page": 1,
+      "bbox": [
+        69.0,
+        336.86,
+        113.86,
+        348.54
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Ruban adhésif 50 mm, rouleau de 66 m",
+      "raw_text": "Ruban adhésif 50 mm, rouleau de 66 m",
+      "page": 1,
+      "bbox": [
+        160.46,
+        336.86,
+        309.75,
+        348.54
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity_received",
+      "value": "12.5",
+      "raw_text": "12,5",
+      "page": 1,
+      "bbox": [
+        474.97,
+        336.86,
+        491.51,
+        348.54
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "rouleau",
+      "raw_text": "rouleau",
+      "page": 1,
+      "bbox": [
+        499.51,
+        336.86,
+        527.86,
+        348.54
+      ]
+    }
+  ]
+}

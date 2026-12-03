@@ -21,7 +21,7 @@ structured JSON: document type, validated fields, confidence and page-level evid
 | 6 | Field extraction with rules (printed text, page, box per field), see [docs/fields.md](docs/fields.md); local LLM for missed fields not done | done (rules) |
 | 7 | Typed values, statuses, consistency checks and issues; full pipeline `process_pdf`, see [docs/validation.md](docs/validation.md) | done |
 | 8 | Extraction API: `POST /documents/extract`, `GET /documents/{id}`, `GET /documents/{id}/pages`, see [docs/api.md](docs/api.md) | done (results in memory) |
-| 9a | Evaluation on frozen, separate test sets of 38 documents, see [docs/evaluation.md](docs/evaluation.md) | set 1: 72.2 % of mandatory fields at its frozen run; rules then improved on it (now development data, 99.9 %); set 2, frozen before, run once: **66.8 %, 20 silent errors, 12 invented: target of 95 % not met**, causes listed |
+| 9a | Evaluation on frozen, separate test sets of 38 documents, see [docs/evaluation.md](docs/evaluation.md) | set 1: 72.2 % of mandatory fields at its frozen run; rules then improved on it (now development data, 99.9 %); set 2, frozen before, run once: **66.8 %, 20 silent errors, 12 invented: target of 95 % not met**, causes listed; set 3 frozen, rules being improved on set 2 |
 | 9b, 9c | MinIO storage, PII masking | to do |
 
 ## Layout
@@ -47,12 +47,13 @@ doc_service/
     evaluate_fields.py # field extraction against the ground truth
     evaluate_values.py # final values and statuses against the ground truth
     make_examples.py # writes the clean contract examples from the pipeline
-    make_eval_set.py # generates data/eval/ and data/eval2/ (separate generator, fixed seeds)
+    make_eval_set.py # generates data/eval/, eval2/ and eval3/ (separate generator, fixed seeds)
     evaluate_eval_set.py # mandatory-field accuracy on one set (run once each, see docs/evaluation.md)
   tests/
   data/samples/      # sample PDFs + ground truth (synthetic only)
   data/eval/         # test set 1: 38 PDFs + ground truth (synthetic only)
   data/eval2/        # test set 2: new variants, frozen before the rules were improved
+  data/eval3/        # test set 3: its own new variants, frozen before the rules were improved on set 2
   docs/
     api.md                 # endpoints, errors, settings, measured times
     document_contract.md   # the document JSON, explained

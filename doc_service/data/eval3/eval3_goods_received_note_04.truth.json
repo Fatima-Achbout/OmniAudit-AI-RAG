@@ -1,0 +1,418 @@
+{
+  "document_id": "EVAL3-GRN-04",
+  "file": "eval3_goods_received_note_04.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "GRN-5716",
+      "raw_text": "GRN-5716",
+      "page": 1,
+      "bbox": [
+        73.9,
+        149.79,
+        119.3,
+        162.84
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-10-08",
+      "raw_text": "8 oct. 2026",
+      "page": 1,
+      "bbox": [
+        67.99,
+        164.29,
+        114.99,
+        177.34
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "DA/2026/0049",
+      "raw_text": "DA/2026/0049",
+      "page": 1,
+      "bbox": [
+        80.66,
+        178.79,
+        141.39,
+        191.84
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Delta Pièces Techniques SA",
+      "raw_text": "Delta Pièces Techniques SA",
+      "page": 1,
+      "bbox": [
+        40.0,
+        220.69,
+        194.03,
+        236.53
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "007103564228750",
+      "raw_text": "007103564228750",
+      "page": 1,
+      "bbox": [
+        71.68,
+        264.29,
+        150.91,
+        277.34
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Zone franche, îlot 4, 90000 Tanger",
+      "raw_text": "Zone franche, îlot 4, 90000 Tanger",
+      "page": 1,
+      "bbox": [
+        40.0,
+        237.29,
+        186.28,
+        250.34
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "ENV-C4-250",
+      "raw_text": "ENV-C4-250",
+      "page": 1,
+      "bbox": [
+        40.0,
+        313.29,
+        93.85,
+        326.34
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Enveloppes C4 kraft, paquet de 250",
+      "raw_text": "Enveloppes C4 kraft, paquet de 250",
+      "page": 1,
+      "bbox": [
+        136.91,
+        313.29,
+        288.47,
+        326.34
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "15",
+      "raw_text": "15",
+      "page": 1,
+      "bbox": [
+        477.62,
+        313.29,
+        488.19,
+        326.34
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "paquet",
+      "raw_text": "paquet",
+      "page": 1,
+      "bbox": [
+        496.19,
+        313.29,
+        525.24,
+        326.34
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "CAD-LT-40",
+      "raw_text": "CAD-LT-40",
+      "page": 1,
+      "bbox": [
+        40.0,
+        328.79,
+        88.03,
+        341.84
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Cadenas laiton 40 mm",
+      "raw_text": "Cadenas laiton 40 mm",
+      "page": 1,
+      "bbox": [
+        136.91,
+        328.79,
+        231.95,
+        341.84
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "1",
+      "raw_text": "1",
+      "page": 1,
+      "bbox": [
+        482.91,
+        328.79,
+        488.19,
+        341.84
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "pièce",
+      "raw_text": "pièce",
+      "page": 1,
+      "bbox": [
+        496.19,
+        328.79,
+        518.89,
+        341.84
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "DET-SOL-5L",
+      "raw_text": "DET-SOL-5L",
+      "page": 1,
+      "bbox": [
+        40.0,
+        344.29,
+        94.9,
+        357.34
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Détergent sols, bidon 5 L",
+      "raw_text": "Détergent sols, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        136.91,
+        344.29,
+        242.52,
+        357.34
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "1",
+      "raw_text": "1",
+      "page": 1,
+      "bbox": [
+        482.91,
+        344.29,
+        488.19,
+        357.34
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        496.19,
+        344.29,
+        519.43,
+        357.34
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "LED-T8-18",
+      "raw_text": "LED-T8-18",
+      "page": 1,
+      "bbox": [
+        40.0,
+        359.79,
+        86.45,
+        372.84
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Tube LED 18 W, 120 cm",
+      "raw_text": "Tube LED 18 W, 120 cm",
+      "page": 1,
+      "bbox": [
+        136.91,
+        359.79,
+        240.93,
+        372.84
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity_received",
+      "value": "15",
+      "raw_text": "15",
+      "page": 1,
+      "bbox": [
+        477.62,
+        359.79,
+        488.19,
+        372.84
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        496.19,
+        359.79,
+        516.78,
+        372.84
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "PAP-A3-90",
+      "raw_text": "PAP-A3-90",
+      "page": 1,
+      "bbox": [
+        40.0,
+        375.29,
+        87.52,
+        388.34
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Papier A3 90 g, ramette de 500",
+      "raw_text": "Papier A3 90 g, ramette de 500",
+      "page": 1,
+      "bbox": [
+        136.91,
+        375.29,
+        268.93,
+        388.34
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity_received",
+      "value": "5",
+      "raw_text": "5",
+      "page": 1,
+      "bbox": [
+        482.91,
+        375.29,
+        488.19,
+        388.34
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "ramette",
+      "raw_text": "ramette",
+      "page": 1,
+      "bbox": [
+        496.19,
+        375.29,
+        528.39,
+        388.34
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": "HUI-15W40",
+      "raw_text": "HUI-15W40",
+      "page": 1,
+      "bbox": [
+        40.0,
+        390.79,
+        89.62,
+        403.84
+      ]
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "Huile moteur 15W40, bidon 5 L",
+      "raw_text": "Huile moteur 15W40, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        136.91,
+        390.79,
+        267.86,
+        403.84
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity_received",
+      "value": "1.5",
+      "raw_text": "1,5",
+      "page": 1,
+      "bbox": [
+        474.98,
+        390.79,
+        488.19,
+        403.84
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        496.19,
+        390.79,
+        519.43,
+        403.84
+      ]
+    },
+    {
+      "path": "document.lines[6].reference",
+      "value": "MAS-FFP2",
+      "raw_text": "MAS-FFP2",
+      "page": 1,
+      "bbox": [
+        40.0,
+        406.29,
+        86.98,
+        419.34
+      ]
+    },
+    {
+      "path": "document.lines[6].description",
+      "value": "Masques FFP2, boîte de 20",
+      "raw_text": "Masques FFP2, boîte de 20",
+      "page": 1,
+      "bbox": [
+        136.91,
+        406.29,
+        254.14,
+        419.34
+      ]
+    },
+    {
+      "path": "document.lines[6].quantity_received",
+      "value": "12",
+      "raw_text": "12",
+      "page": 1,
+      "bbox": [
+        477.62,
+        406.29,
+        488.19,
+        419.34
+      ]
+    },
+    {
+      "path": "document.lines[6].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        496.19,
+        406.29,
+        517.32,
+        419.34
+      ]
+    }
+  ]
+}

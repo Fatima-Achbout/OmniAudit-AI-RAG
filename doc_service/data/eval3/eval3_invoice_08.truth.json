@@ -1,0 +1,489 @@
+{
+  "document_id": "EVAL3-INV-08",
+  "file": "eval3_invoice_08.pdf",
+  "document_type": "invoice",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.invoice_number",
+      "value": "FV-26-05705",
+      "raw_text": "FV-26-05705",
+      "page": 1,
+      "bbox": [
+        158.0,
+        150.86,
+        207.61,
+        162.54
+      ]
+    },
+    {
+      "path": "document.invoice_date",
+      "value": "2026-11-22",
+      "raw_text": "2026-11-22",
+      "page": 1,
+      "bbox": [
+        158.0,
+        164.36,
+        201.47,
+        176.04
+      ]
+    },
+    {
+      "path": "document.due_date",
+      "value": "2027-01-06",
+      "raw_text": "2027-01-06",
+      "page": 1,
+      "bbox": [
+        158.0,
+        177.86,
+        201.47,
+        189.54
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "CMD-00295",
+      "raw_text": "CMD-00295",
+      "page": 1,
+      "bbox": [
+        158.0,
+        191.36,
+        203.81,
+        203.04
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Argan Services SARL",
+      "raw_text": "Argan Services SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        40.76,
+        147.95,
+        55.22
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "003778741017077",
+      "raw_text": "003778741017077",
+      "page": 1,
+      "bbox": [
+        68.35,
+        93.86,
+        139.24,
+        105.54
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "3 avenue Moulay Youssef 10000 Rabat",
+      "raw_text": "3 avenue Moulay Youssef 10000 Rabat",
+      "page": 1,
+      "bbox": [
+        40.0,
+        56.36,
+        137.8,
+        80.54
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Rif Textile SARL",
+      "raw_text": "Rif Textile SARL",
+      "page": 1,
+      "bbox": [
+        320.0,
+        244.76,
+        401.68,
+        259.22
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "25 rue de Fès 93000 Tétouan",
+      "raw_text": "25 rue de Fès 93000 Tétouan",
+      "page": 1,
+      "bbox": [
+        320.0,
+        260.36,
+        377.18,
+        284.54
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "MAD",
+      "page": 1,
+      "bbox": [
+        158.0,
+        204.86,
+        176.89,
+        216.54
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "CHA-ERG-02",
+      "raw_text": "CHA-ERG-02",
+      "page": 1,
+      "bbox": [
+        40.0,
+        319.86,
+        91.48,
+        331.54
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Chaise de bureau ergonomique",
+      "raw_text": "Chaise de bureau ergonomique",
+      "page": 1,
+      "bbox": [
+        128.95,
+        319.86,
+        248.01,
+        331.54
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "24",
+      "raw_text": "24",
+      "page": 1,
+      "bbox": [
+        333.89,
+        319.86,
+        343.34,
+        331.54
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "1890.00",
+      "raw_text": "1 890,00",
+      "page": 1,
+      "bbox": [
+        381.85,
+        319.86,
+        414.93,
+        331.54
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "10.00",
+      "raw_text": "10 %",
+      "page": 1,
+      "bbox": [
+        445.46,
+        319.86,
+        464.84,
+        331.54
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "45360.00",
+      "raw_text": "45 360,00",
+      "page": 1,
+      "bbox": [
+        509.47,
+        319.86,
+        547.28,
+        331.54
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "CAF-GR-1K",
+      "raw_text": "CAF-GR-1K",
+      "page": 1,
+      "bbox": [
+        40.0,
+        334.36,
+        85.81,
+        346.04
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Café en grains, sachet 1 kg",
+      "raw_text": "Café en grains, sachet 1 kg",
+      "page": 1,
+      "bbox": [
+        128.95,
+        334.36,
+        232.42,
+        346.04
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "40",
+      "raw_text": "40",
+      "page": 1,
+      "bbox": [
+        333.89,
+        334.36,
+        343.34,
+        346.04
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "149.00",
+      "raw_text": "149,00",
+      "page": 1,
+      "bbox": [
+        388.94,
+        334.36,
+        414.93,
+        346.04
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        445.46,
+        334.36,
+        464.84,
+        346.04
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "5960.00",
+      "raw_text": "5 960,00",
+      "page": 1,
+      "bbox": [
+        514.2,
+        334.36,
+        547.28,
+        346.04
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "GEL-HY-500",
+      "raw_text": "GEL-HY-500",
+      "page": 1,
+      "bbox": [
+        40.0,
+        348.86,
+        88.65,
+        360.54
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Gel hydroalcoolique, flacon 500 ml",
+      "raw_text": "Gel hydroalcoolique, flacon 500 ml",
+      "page": 1,
+      "bbox": [
+        128.95,
+        348.86,
+        259.34,
+        360.54
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "10",
+      "raw_text": "10",
+      "page": 1,
+      "bbox": [
+        333.89,
+        348.86,
+        343.34,
+        360.54
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "42.00",
+      "raw_text": "42,00",
+      "page": 1,
+      "bbox": [
+        393.67,
+        348.86,
+        414.93,
+        360.54
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        445.46,
+        348.86,
+        464.84,
+        360.54
+      ]
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "420.00",
+      "raw_text": "420,00",
+      "page": 1,
+      "bbox": [
+        521.29,
+        348.86,
+        547.28,
+        360.54
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "DET-SOL-5L",
+      "raw_text": "DET-SOL-5L",
+      "page": 1,
+      "bbox": [
+        40.0,
+        363.36,
+        89.12,
+        375.04
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Détergent sols, bidon 5 L",
+      "raw_text": "Détergent sols, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        128.95,
+        363.36,
+        223.45,
+        375.04
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity",
+      "value": "5",
+      "raw_text": "5",
+      "page": 1,
+      "bbox": [
+        338.61,
+        363.36,
+        343.34,
+        375.04
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[3].unit_price",
+      "value": "64.90",
+      "raw_text": "64,90",
+      "page": 1,
+      "bbox": [
+        393.67,
+        363.36,
+        414.93,
+        375.04
+      ]
+    },
+    {
+      "path": "document.lines[3].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        445.46,
+        363.36,
+        464.84,
+        375.04
+      ]
+    },
+    {
+      "path": "document.lines[3].line_total_excl_tax",
+      "value": "324.50",
+      "raw_text": "324,50",
+      "page": 1,
+      "bbox": [
+        521.29,
+        363.36,
+        547.28,
+        375.04
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "52064.50",
+      "raw_text": "52 064,50",
+      "page": 1,
+      "bbox": [
+        517.47,
+        391.86,
+        555.28,
+        403.54
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "5876.90",
+      "raw_text": "5 876,90",
+      "page": 1,
+      "bbox": [
+        522.2,
+        406.36,
+        555.28,
+        418.04
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "57941.40",
+      "raw_text": "57 941,40",
+      "page": 1,
+      "bbox": [
+        517.47,
+        420.9,
+        555.28,
+        432.61
+      ]
+    }
+  ]
+}

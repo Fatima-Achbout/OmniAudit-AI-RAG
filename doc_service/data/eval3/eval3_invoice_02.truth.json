@@ -1,0 +1,415 @@
+{
+  "document_id": "EVAL3-INV-02",
+  "file": "eval3_invoice_02.pdf",
+  "document_type": "invoice",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.invoice_number",
+      "value": "FV-26-08622",
+      "raw_text": "FV-26-08622",
+      "page": 1,
+      "bbox": [
+        380.02,
+        80.32,
+        432.55,
+        92.69
+      ]
+    },
+    {
+      "path": "document.invoice_date",
+      "value": "2026-11-18",
+      "raw_text": "18/11/2026",
+      "page": 1,
+      "bbox": [
+        385.03,
+        94.32,
+        430.06,
+        106.69
+      ]
+    },
+    {
+      "path": "document.due_date",
+      "value": "2027-01-02",
+      "raw_text": "02/01/2027",
+      "page": 1,
+      "bbox": [
+        390.53,
+        108.32,
+        435.57,
+        120.69
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "DA/2026/0788",
+      "raw_text": "DA/2026/0788",
+      "page": 1,
+      "bbox": [
+        377.52,
+        122.32,
+        435.06,
+        134.69
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Argan Services SARL",
+      "raw_text": "Argan Services SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        40.23,
+        153.09,
+        55.38
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "003191151914322",
+      "raw_text": "003191151914322",
+      "page": 1,
+      "bbox": [
+        95.02,
+        95.32,
+        170.08,
+        107.69
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "3 avenue Moulay Youssef 10000 Rabat",
+      "raw_text": "3 avenue Moulay Youssef 10000 Rabat",
+      "page": 1,
+      "bbox": [
+        40.0,
+        56.32,
+        143.55,
+        81.69
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Groupe Horizon Distribution SA",
+      "raw_text": "Groupe Horizon Distribution SA",
+      "page": 1,
+      "bbox": [
+        320.0,
+        191.23,
+        486.23,
+        206.38
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": "009935021957377",
+      "raw_text": "009935021957377",
+      "page": 1,
+      "bbox": [
+        375.02,
+        233.32,
+        450.08,
+        245.69
+      ]
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "Avenue des FAR, immeuble Nour 20000 Casablanca",
+      "raw_text": "Avenue des FAR, immeuble Nour 20000 Casablanca",
+      "page": 1,
+      "bbox": [
+        320.0,
+        207.32,
+        454.05,
+        232.69
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "MAD",
+      "page": 1,
+      "bbox": [
+        396.01,
+        136.32,
+        416.01,
+        148.69
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "RUB-AD-50",
+      "raw_text": "RUB-AD-50",
+      "page": 1,
+      "bbox": [
+        40.0,
+        281.32,
+        87.5,
+        293.69
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "50 mm packing tape, 66 m roll",
+      "raw_text": "50 mm packing tape, 66 m roll",
+      "page": 1,
+      "bbox": [
+        128.95,
+        281.32,
+        249.5,
+        293.69
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "2.5",
+      "raw_text": "2.5",
+      "page": 1,
+      "bbox": [
+        330.83,
+        281.32,
+        343.34,
+        293.69
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "14.20",
+      "raw_text": "14.20",
+      "page": 1,
+      "bbox": [
+        392.42,
+        281.32,
+        414.93,
+        293.69
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "14.00",
+      "raw_text": "14.00",
+      "page": 1,
+      "bbox": [
+        442.32,
+        281.32,
+        464.84,
+        293.69
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "35.50",
+      "raw_text": "35.50",
+      "page": 1,
+      "bbox": [
+        524.76,
+        281.32,
+        547.28,
+        293.69
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "CLE-USB-64",
+      "raw_text": "CLE-USB-64",
+      "page": 1,
+      "bbox": [
+        40.0,
+        296.32,
+        92.01,
+        308.69
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "USB stick 64 GB",
+      "raw_text": "USB stick 64 GB",
+      "page": 1,
+      "bbox": [
+        128.95,
+        296.32,
+        195.98,
+        308.69
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "6",
+      "raw_text": "6",
+      "page": 1,
+      "bbox": [
+        338.33,
+        296.32,
+        343.34,
+        308.69
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "79.50",
+      "raw_text": "79.50",
+      "page": 1,
+      "bbox": [
+        392.42,
+        296.32,
+        414.93,
+        308.69
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "10.00",
+      "raw_text": "10.00",
+      "page": 1,
+      "bbox": [
+        442.32,
+        296.32,
+        464.84,
+        308.69
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "477.00",
+      "raw_text": "477.00",
+      "page": 1,
+      "bbox": [
+        519.76,
+        296.32,
+        547.28,
+        308.69
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "FIL-PET-1K",
+      "raw_text": "FIL-PET-1K",
+      "page": 1,
+      "bbox": [
+        40.0,
+        311.32,
+        87.51,
+        323.69
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Stretch film 500 mm, roll",
+      "raw_text": "Stretch film 500 mm, roll",
+      "page": 1,
+      "bbox": [
+        128.95,
+        311.32,
+        225.97,
+        323.69
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "12.5",
+      "raw_text": "12.5",
+      "page": 1,
+      "bbox": [
+        325.82,
+        311.32,
+        343.34,
+        323.69
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "88.60",
+      "raw_text": "88.60",
+      "page": 1,
+      "bbox": [
+        392.42,
+        311.32,
+        414.93,
+        323.69
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": "10.00",
+      "raw_text": "10.00",
+      "page": 1,
+      "bbox": [
+        442.32,
+        311.32,
+        464.84,
+        323.69
+      ]
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "1107.50",
+      "raw_text": "1,107.50",
+      "page": 1,
+      "bbox": [
+        512.25,
+        311.32,
+        547.28,
+        323.69
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "1620.00",
+      "raw_text": "1,620.00",
+      "page": 1,
+      "bbox": [
+        520.25,
+        340.32,
+        555.28,
+        352.69
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "163.42",
+      "raw_text": "163.42",
+      "page": 1,
+      "bbox": [
+        527.76,
+        355.32,
+        555.28,
+        367.69
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "1783.42",
+      "raw_text": "1,783.42",
+      "page": 1,
+      "bbox": [
+        520.25,
+        370.37,
+        555.28,
+        382.76
+      ]
+    }
+  ]
+}

@@ -11,11 +11,15 @@ tables over several pages, a blank page, labels the rules may not know).
   the rules, so it is a development set since then.
 - ``data/eval2`` (set 2): another seed, and new variants added to every pool (labels,
   headings, companies, items, date format, line-number column, currency after the totals,
-  a registry number after the tax id). Frozen before the rules were changed; the rules must
-  not be tuned on it.
+  a registry number after the tax id). Frozen before the rules were changed, run once on the
+  improved rules; its errors were then studied to improve the rules again, so it is a
+  development set since then.
+- ``data/eval3`` (set 3): another seed, and its own new variants of the same kinds, disjoint
+  from those of sets 1 and 2 and unknown to the rules when it was frozen (tests check both).
+  Frozen before the rules were changed on set 2; the rules must not be tuned on it.
 
-Set 1 is drawn exactly as before: the new variants only exist in set 2 and never consume a
-random draw in set 1. See ``docs/evaluation.md``. Only the page drawing and the scan
+Sets 1 and 2 are drawn exactly as before: the variants of a set never consume a random draw
+in another set. See ``docs/evaluation.md``. Only the page drawing and the scan
 simulation are shared with ``make_samples.py``. Run from the repository root::
 
     doc_service\\.venv\\Scripts\\python.exe -m doc_service.tools.make_eval_set
@@ -54,25 +58,6 @@ COUNTS = {"invoice": 14, "purchase_order": 8, "goods_received_note": 8}
 SCANNED = 8
 """Native documents of each type, then scanned copies of some of them."""
 
-
-@dataclass(frozen=True)
-class EvalSpec:
-    """One evaluation set: its folder, seed, id prefix, and whether it has the new variants."""
-
-    name: str
-    seed: int
-    id_prefix: str
-    extended: bool
-
-    @property
-    def directory(self) -> Path:
-        return DATA_DIR / self.name
-
-
-SET_1 = EvalSpec("eval", 20261203, "EVAL", extended=False)
-SET_2 = EvalSpec("eval2", 20261204, "EVAL2", extended=True)
-SETS = {spec.name: spec for spec in (SET_1, SET_2)}
-EVAL_DIR = SET_1.directory
 
 # --------------------------------------------------------------------------- data
 
@@ -316,7 +301,7 @@ CURRENCY_PRINTS = {
 }
 """Printed currency. No "€": the base-14 Helvetica used to draw cannot print it."""
 
-# New variants of set 2, added to the pools above (set 1 never draws them).
+# New variants of set 2, added to the pools above (no other set draws them).
 NEW_SUPPLIERS = [
     ("Souss Emballages SARL", ["Parc industriel Aït Melloul, lot 18", "80150 Agadir"]),
     ("Fès Électro Distribution SA", ["45 avenue des Almohades", "30000 Fès"]),
@@ -416,6 +401,11 @@ NEW_VARIANTS: dict[str, dict[tuple[str, str], list[str]]] = {
 LINE_NUMBER_HEADERS = {"fr": ["N°", "#", "Ligne"], "en": ["#", "No.", "Line"]}
 REGISTRY_TEXT = {"fr": "- RC : 48213", "en": "- Reg. No. 48213"}
 """Printed after the tax id on some documents of set 2 (another identifier on the same line)."""
+NEW_NUMBERS = {
+    "invoice": "FCT{:06d}",
+    "purchase_order": "OA-26-{:04d}",
+    "goods_received_note": "RM{:05d}",
+}
 MONTHS_SHORT = {
     "fr": (
         "janv.", "févr.", "mars", "avr.", "mai", "juin",
@@ -440,22 +430,184 @@ _BASE_BY_LANG = {
 }
 
 
-class Pools:
-    """Variant pools of one set: the base pools, plus the new variants in set 2."""
+@dataclass(frozen=True)
+class Variants:
+    """New variants of one set, added to the base pools (same structure as set 2's above)."""
 
-    def __init__(self, extended: bool) -> None:
-        self.extended = extended
-        self.suppliers = SUPPLIERS + (NEW_SUPPLIERS if extended else [])
-        self.buyers = BUYERS + (NEW_BUYERS if extended else [])
-        self.catalogue = CATALOGUE + (NEW_CATALOGUE if extended else [])
+    suppliers: list
+    buyers: list
+    catalogue: list
+    labels: dict[str, dict[tuple[str, str], list[str]]]
+    numbers: dict[str, str]
+    """One more numbering scheme per document type."""
+    line_number_headers: dict[str, list[str]]
+    registry_text: dict[str, str]
+
+
+SET_2_VARIANTS = Variants(
+    NEW_SUPPLIERS,
+    NEW_BUYERS,
+    NEW_CATALOGUE,
+    NEW_VARIANTS,
+    NEW_NUMBERS,
+    LINE_NUMBER_HEADERS,
+    REGISTRY_TEXT,
+)
+SET_3_VARIANTS = Variants(
+    suppliers=[
+        (
+            "Atlas Froid Industriel SARL",
+            ["Zone industrielle Sidi Ghanem, lot 77", "40110 Marrakech"],
+        ),
+        ("Kénitra Plastiques SA", ["Route de Mehdia km 3", "14000 Kénitra"]),
+        ("Saharienne de Services SARL", ["Avenue Mekka, n° 12", "70000 Laâyoune"]),
+    ],
+    buyers=[
+        ("Clinique Al Amal SA", ["Rue Ibn Sina, quartier Agdal", "10090 Rabat"]),
+        ("Minoterie du Gharb SARL", ["Route de Sidi Kacem km 2", "16000 Sidi Slimane"]),
+    ],
+    catalogue=[
+        (
+            "GEL-HY-500",
+            "Gel hydroalcoolique, flacon 500 ml",
+            "Hand sanitiser gel, 500 ml bottle",
+            "flacon",
+            "bottle",
+            "42.00",
+        ),
+        ("CAD-LT-40", "Cadenas laiton 40 mm", "40 mm brass padlock", "pièce", "piece", "58.90"),
+        (
+            "RUB-AD-50",
+            "Ruban adhésif 50 mm, rouleau de 66 m",
+            "50 mm packing tape, 66 m roll",
+            "rouleau",
+            "roll",
+            "14.20",
+        ),
+        ("LED-T8-18", "Tube LED 18 W, 120 cm", "18 W LED tube, 120 cm", "unité", "unit", "36.50"),
+    ],
+    labels={
+        "titles": {
+            ("invoice", "fr"): ["FACTURE CLIENT"],
+            ("invoice", "en"): ["Sales Invoice"],
+            ("purchase_order", "fr"): ["COMMANDE D'ACHAT"],
+            ("purchase_order", "en"): ["Procurement Order"],
+            ("goods_received_note", "fr"): ["PV DE RÉCEPTION"],
+            ("goods_received_note", "en"): ["Delivery Receipt"],
+        },
+        "header_labels": {
+            ("invoice_number", "fr"): ["Facture réf.", "N° de pièce"],
+            ("invoice_number", "en"): ["Invoice ID", "Document No."],
+            ("invoice_date", "fr"): ["Établie le", "Date de pièce"],
+            ("invoice_date", "en"): ["Invoiced on", "Document date"],
+            ("due_date", "fr"): ["Exigible le", "Date de règlement"],
+            ("due_date", "en"): ["Payment date", "Payable by"],
+            ("po_reference", "fr"): ["Bon de commande client", "Vos réf."],
+            ("po_reference", "en"): ["Buyer PO", "Order code"],
+            ("po_number", "fr"): ["Commande numéro", "N° d'ordre"],
+            ("po_number", "en"): ["Order ID", "Purchase No."],
+            ("po_date", "fr"): ["Établi le", "Date de l'ordre"],
+            ("po_date", "en"): ["Ordered on", "Order issued"],
+            ("expected_delivery_date", "fr"): ["Livrable le", "Mise à disposition"],
+            ("expected_delivery_date", "en"): ["Ship by", "Requested delivery"],
+            ("grn_number", "fr"): ["PV N°", "N° d'entrée"],
+            ("grn_number", "en"): ["Delivery receipt No.", "Inbound No."],
+            ("receipt_date", "fr"): ["Livré le", "Date d'arrivée"],
+            ("receipt_date", "en"): ["Arrival date", "Delivered on"],
+            ("currency", "fr"): ["Monnaie de règlement"],
+            ("currency", "en"): ["Billing currency"],
+        },
+        "supplier_headings": {
+            ("fr", ""): ["Fourni par", "Société émettrice"],
+            ("en", ""): ["Provider"],
+        },
+        "buyer_headings": {
+            ("fr", ""): ["Débiteur", "Doit"],
+            ("en", ""): ["Charge to"],
+        },
+        "po_buyer_headings": {
+            ("fr", ""): ["Commanditaire", "Service acheteur"],
+            ("en", ""): ["Requested by", "Ordering party"],
+        },
+        "tax_labels": {("fr", ""): ["Num. ICE :", "Code ICE :"], ("en", ""): ["Company ID:"]},
+        "column_headers": {
+            ("reference", "fr"): ["Code produit", "Réf. produit"],
+            ("reference", "en"): ["Product code", "Item No."],
+            ("description", "fr"): ["Nature des articles", "Libellé produit"],
+            ("description", "en"): ["Goods", "Details"],
+            ("quantity", "fr"): ["Qtés", "Quantités"],
+            ("quantity", "en"): ["Units", "Count"],
+            ("unit", "fr"): ["U. mesure", "Cond."],
+            ("unit", "en"): ["Measure", "Pkg"],
+            ("unit_price", "fr"): ["Prix HT", "Tarif"],
+            ("unit_price", "en"): ["Price each", "Unit rate"],
+            ("tax_rate_percent", "fr"): ["Tx TVA", "Taux appl."],
+            ("tax_rate_percent", "en"): ["Tax band", "VAT pct"],
+            ("line_total_excl_tax", "fr"): ["Valeur HT", "Montant net"],
+            ("line_total_excl_tax", "en"): ["Extended price", "Line amount"],
+            ("quantity_ordered", "fr"): ["Qté prévue", "Quantité attendue"],
+            ("quantity_ordered", "en"): ["Expected qty", "Qty due"],
+            ("quantity_received", "fr"): ["Qté constatée", "Quantité entrée"],
+            ("quantity_received", "en"): ["Qty in", "Accepted"],
+        },
+        "total_labels": {
+            ("total_excl_tax", "fr"): ["Total hors TVA", "Cumul HT"],
+            ("total_excl_tax", "en"): ["Goods total", "Amount before VAT"],
+            ("total_tax", "fr"): ["Total des taxes", "Montant des taxes"],
+            ("total_tax", "en"): ["Sales tax", "Tax amount"],
+            ("total_incl_tax", "fr"): ["Total général", "Somme à régler"],
+            ("total_incl_tax", "en"): ["Total payable", "Invoice total"],
+        },
+    },
+    numbers={
+        "invoice": "FV-26-{:05d}",
+        "purchase_order": "DA/2026/{:04d}",
+        "goods_received_note": "PVR-{:04d}",
+    },
+    line_number_headers={"fr": ["Pos.", "Rang"], "en": ["Pos.", "Seq."]},
+    registry_text={"fr": "/ IF : 40217853", "en": "/ Trade reg. 40217853"},
+)
+
+
+class Pools:
+    """Variant pools of one set: the base pools, plus the set's own new variants if any."""
+
+    def __init__(self, variants: Variants | None) -> None:
+        self.variants = variants
+        self.suppliers = SUPPLIERS + (variants.suppliers if variants else [])
+        self.buyers = BUYERS + (variants.buyers if variants else [])
+        self.catalogue = CATALOGUE + (variants.catalogue if variants else [])
 
     def __call__(self, table: str, key) -> list[str]:
         if table in _BASE_BY_LANG:
             base, new_key = _BASE_BY_LANG[table][key], (key, "")
         else:
             base, new_key = _BASE_POOLS[table][key], key
-        new = NEW_VARIANTS[table].get(new_key, []) if self.extended else []
+        new = self.variants.labels[table].get(new_key, []) if self.variants else []
         return base + new
+
+
+@dataclass(frozen=True)
+class EvalSpec:
+    """One evaluation set: its folder, seed, id prefix, and its own new variants (if any)."""
+
+    name: str
+    seed: int
+    id_prefix: str
+    variants: Variants | None
+
+    @property
+    def directory(self) -> Path:
+        return DATA_DIR / self.name
+
+
+SET_1 = EvalSpec("eval", 20261203, "EVAL", variants=None)
+SET_2 = EvalSpec("eval2", 20261204, "EVAL2", variants=SET_2_VARIANTS)
+SET_3 = EvalSpec("eval3", 20261206, "EVAL3", variants=SET_3_VARIANTS)
+"""Seed 20261205 drew no invoice without a due date (a case the set must cover); the next one
+was taken, before any extraction was run on set 3."""
+SETS = {spec.name: spec for spec in (SET_1, SET_2, SET_3)}
+EVAL_DIR = SET_1.directory
 
 
 # --------------------------------------------------------------------------- formats
@@ -500,7 +652,7 @@ def fmt_date(day: date, style: str, lang: str) -> str:
         return day.strftime("%d/%m/%y")
     if style == "iso":
         return day.isoformat()
-    if style == "short_month":  # set 2 only: 3 déc. 2026, 03 Dec 2026
+    if style == "short_month":  # sets 2 and 3 only: 3 déc. 2026, 03 Dec 2026
         short = MONTHS_SHORT[lang][day.month - 1]
         return f"{day.day} {short} {day.year}" if lang == "fr" else f"{day:%d} {short} {day.year}"
     month = MONTHS[lang][day.month - 1]
@@ -553,10 +705,10 @@ class Style:
     wrap_long: bool
     blank_last_page: bool
     size: float = 9.0
-    # Set 2 only:
+    # Sets 2 and 3 only:
     line_numbers: str | None = None  # header of a first column numbering the lines
     currency_after_totals: bool = False  # "130 348,08 MAD"
-    registry_after_tax_id: bool = False  # "ICE 001234567000089 - RC : 48213"
+    registry_after_tax_id: str | None = None  # printed after the tax id: "- RC : 48213"
 
 
 @dataclass
@@ -616,6 +768,7 @@ def _lines(
 
 def _style(rng: random.Random, kind: str, lang: str, many_lines: bool, pools: Pools) -> Style:
     pick = rng.choice
+    variants = pools.variants
     header_fields = {
         "invoice": ["invoice_number", "invoice_date", "due_date", "po_reference", "currency"],
         "purchase_order": ["po_number", "po_date", "expected_delivery_date", "currency"],
@@ -668,7 +821,7 @@ def _style(rng: random.Random, kind: str, lang: str, many_lines: bool, pools: Po
         amounts=amounts,
         dates=pick(
             ["slash", "slash", "dash", "dot", "short", "iso", "long"]
-            + (["short_month", "short_month"] if pools.extended else [])
+            + (["short_month", "short_month"] if pools.variants else [])
         ),
         rates=pick(["int_space", "int", "two_space", "two"]),
         header_mode=pick(["inline", "right", "grid"]),
@@ -702,28 +855,29 @@ def _style(rng: random.Random, kind: str, lang: str, many_lines: bool, pools: Po
         wrap_long=rng.random() < 0.3,
         blank_last_page=False,
         size=pick([8.5, 9.0, 9.5]),
-        # Set 2 only; "pools.extended and ..." draws nothing in set 1.
+        # Sets with new variants only: "variants and ..." draws nothing in set 1.
         line_numbers=(
-            pick(LINE_NUMBER_HEADERS[lang]) if pools.extended and rng.random() < 0.3 else None
+            pick(variants.line_number_headers[lang]) if variants and rng.random() < 0.3 else None
         ),
-        currency_after_totals=pools.extended and rng.random() < 0.3,
-        registry_after_tax_id=pools.extended and rng.random() < 0.3,
+        currency_after_totals=bool(variants) and rng.random() < 0.3,
+        registry_after_tax_id=(
+            variants.registry_text[lang] if variants and rng.random() < 0.3 else None
+        ),
     )
 
 
 def build_docs(spec: EvalSpec = SET_1) -> list[Doc]:
     rng = random.Random(spec.seed)
-    pools = Pools(spec.extended)
+    pools = Pools(spec.variants)
     prefixes = {"invoice": "INV", "purchase_order": "PO", "goods_received_note": "GRN"}
     numbers = {
         "invoice": ["FA-2026-{:04d}", "F2026/{:05d}", "INV-{:05d}", "2026-FAC-{:04d}"],
         "purchase_order": ["BC-2026-{:03d}", "PO/26/{:04d}", "CMD-{:05d}"],
         "goods_received_note": ["BR-2026-{:04d}", "REC-26-{:04d}", "GRN-{:04d}"],
     }
-    if spec.extended:
-        numbers["invoice"].append("FCT{:06d}")
-        numbers["purchase_order"].append("OA-26-{:04d}")
-        numbers["goods_received_note"].append("RM{:05d}")
+    if spec.variants:
+        for kind, scheme in spec.variants.numbers.items():
+            numbers[kind].append(scheme)
     docs = []
     for kind, count in COUNTS.items():
         for index in range(1, count + 1):
@@ -896,7 +1050,7 @@ def _party(page: Page, x: float, y: float, party, tax_id, prefix, *, heading) ->
     page.value(end + gap, y, tax_id, f"{prefix}.tax_id", tax_id)
     if style.registry_after_tax_id:
         extra_x = end + gap + text_width(tax_id, size=page.size) + gap
-        extra = REGISTRY_TEXT[style.lang]
+        extra = style.registry_after_tax_id
         if extra_x + text_width(extra, size=page.size) > RIGHT:
             raise AssertionError(f"{page.doc.name}: '{extra}' goes past the right margin")
         page.text(extra_x, y, extra)
