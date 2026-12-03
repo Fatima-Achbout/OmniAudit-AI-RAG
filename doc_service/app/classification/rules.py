@@ -1,0 +1,113 @@
+"""Keyword rules of the document classifier (French and English).
+
+Phrases are written in the normalised form used for matching (see ``normalise``): lower case,
+no accents, punctuation replaced by spaces. They were written from usual French and English
+business vocabulary, before measuring anything; see docs/classification.md.
+"""
+
+import re
+import unicodedata
+
+from doc_service.app.schemas.result import DocumentType
+
+TITLES: dict[DocumentType, tuple[str, ...]] = {
+    "invoice": ("facture", "invoice", "tax invoice"),
+    "purchase_order": (
+        "bon de commande",
+        "commande fournisseur",
+        "ordre d achat",
+        "purchase order",
+    ),
+    "goods_received_note": (
+        "bon de reception",
+        "bon de livraison",
+        "proces verbal de reception",
+        "goods received note",
+        "goods receipt note",
+        "goods receipt",
+        "delivery note",
+        "receiving report",
+    ),
+    "contract": (
+        "contrat",
+        "convention",
+        "accord cadre",
+        "contract",
+        "agreement",
+    ),
+}
+"""Phrases that name the document type when they appear in its title."""
+
+EXCLUDED_TITLES: dict[str, tuple[str, ...]] = {
+    "credit note": ("avoir", "facture d avoir", "note de credit", "credit note"),
+    "quotation": ("devis", "quotation", "quote"),
+    "pro forma invoice": ("pro forma", "proforma"),
+}
+"""Titles of documents outside the three-way matching: classified ``unknown``."""
+
+LABELS: dict[DocumentType, tuple[str, ...]] = {
+    "invoice": (
+        "total ttc",
+        "net a payer",
+        "montant ttc",
+        "echeance",
+        "facture n",
+        "invoice number",
+        "invoice date",
+        "amount due",
+        "total due",
+    ),
+    "purchase_order": (
+        "commande n",
+        "livraison prevue",
+        "date de livraison souhaitee",
+        "order number",
+        "po number",
+        "requested delivery date",
+        "expected delivery",
+    ),
+    "goods_received_note": (
+        "date de reception",
+        "quantite recue",
+        "qte recue",
+        "receptionne par",
+        "recu par",
+        "date received",
+        "quantity received",
+        "received by",
+    ),
+    "contract": (
+        "article 1",
+        "article 2",
+        "le present contrat",
+        "les parties",
+        "entre les soussignes",
+        "resiliation",
+        "this agreement",
+        "the parties",
+        "termination",
+        "hereinafter",
+    ),
+}
+"""Labels typical of each type, anywhere in the document; each counts once.
+
+No phrase contains another one of the same list, so that one printed label counts once.
+"""
+
+TITLE_MAX_WORDS = 8
+"""A title is a short line; longer lines are sentences or running headers."""
+
+TITLE_ZONE = 0.40
+"""Titles are looked for in the top 40 % of the first page."""
+
+
+def normalise(text: str) -> str:
+    """Lower case, accents removed, anything but letters and digits replaced by one space."""
+    decomposed = unicodedata.normalize("NFKD", text.casefold())
+    letters = "".join(char for char in decomposed if not unicodedata.combining(char))
+    return " ".join(re.sub(r"[^\w]+|_", " ", letters).split())
+
+
+def contains(normalised_text: str, phrase: str) -> bool:
+    """Whole-word match of a normalised phrase."""
+    return f" {phrase} " in f" {normalised_text} "

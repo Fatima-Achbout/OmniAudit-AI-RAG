@@ -17,7 +17,7 @@ structured JSON: document type, validated fields, confidence and page-level evid
 | 2 | Sample PDFs with their ground truth, see [docs/samples.md](docs/samples.md) | done |
 | 3 | Native PDF extraction (PyMuPDF: pages, words, boxes, page kind), see [docs/extraction.md](docs/extraction.md) | done |
 | 4 | OCR of scanned pages (RapidOCR, PaddleOCR PP-OCRv6 models), see [docs/decisions/ocr_engine.md](docs/decisions/ocr_engine.md) | done |
-| 5 | Document classification | to do |
+| 5 | Document classification (title, then typical labels), see [docs/classification.md](docs/classification.md) | done |
 | 6 | Field extraction (rules, then local LLM) | to do |
 | 7 | Normalisation, validation, confidence | to do |
 | 8 | Extraction API | to do |
@@ -31,14 +31,15 @@ doc_service/
     api/             # FastAPI routes, error convention
     schemas/         # Pydantic models of the shared document JSON
     extraction/      # PDF reading: native text (PyMuPDF), OCR of scanned pages
-    classification/  # document type detection
+    classification/  # document type: keyword rules and classifier
     fields/          # field extraction and normalisation
     validation/      # consistency checks, confidence
-    evaluation/      # ground truth of the samples, text recall metric
+    evaluation/      # ground truth of the samples, text recall metric, text loader
     main.py          # FastAPI app factory
   tools/
     make_samples.py  # generates data/samples/ (deterministic)
     evaluate_text.py # text recall of the reading layer, per sample
+    evaluate_classification.py # detected type of every sample
   tests/
   data/samples/      # sample PDFs + ground truth (synthetic only)
   docs/
@@ -47,6 +48,7 @@ doc_service/
     examples/              # example payloads for the other services
     extraction.md          # PDF reading and OCR: coordinates, page kind, errors, results
     decisions/ocr_engine.md  # why RapidOCR with the PaddleOCR models
+    classification.md      # type rules, confidence, results, limits
     samples.md             # the sample documents, explained
 ```
 
