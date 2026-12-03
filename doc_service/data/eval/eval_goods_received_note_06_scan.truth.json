@@ -1,0 +1,221 @@
+{
+  "document_id": "EVAL-GRN-06-SCAN",
+  "file": "eval_goods_received_note_06_scan.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "ocr",
+  "page_count": 1,
+  "bbox_tolerance": 3.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "REC-26-0742",
+      "raw_text": "REC-26-0742",
+      "page": 1,
+      "bbox": [
+        146.35,
+        154.94,
+        198.77,
+        168.88
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-11-01",
+      "raw_text": "2026-11-01",
+      "page": 1,
+      "bbox": [
+        146.94,
+        168.8,
+        190.88,
+        182.36
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Sahara Bureautique SARL",
+      "raw_text": "Sahara Bureautique SARL",
+      "page": 1,
+      "bbox": [
+        30.79,
+        210.0,
+        161.99,
+        230.15
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "002576201123233",
+      "raw_text": "002576201123233",
+      "page": 1,
+      "bbox": [
+        60.42,
+        239.45,
+        131.75,
+        254.21
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "N° 14, rue Ibn Battouta, 90000 Tanger",
+      "raw_text": "N° 14, rue Ibn Battouta, 90000 Tanger",
+      "page": 1,
+      "bbox": [
+        31.47,
+        225.0,
+        176.06,
+        242.96
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "CAR-DBL-A4",
+      "raw_text": "CAR-DBL-A4",
+      "page": 1,
+      "bbox": [
+        34.07,
+        288.53,
+        85.06,
+        302.4
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Cartons double cannelure 40x30x30",
+      "raw_text": "Cartons double cannelure 40x30x30",
+      "page": 1,
+      "bbox": [
+        130.89,
+        280.55,
+        267.81,
+        298.17
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "120",
+      "raw_text": "120",
+      "page": 1,
+      "bbox": [
+        467.67,
+        271.18,
+        482.34,
+        283.47
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "lot",
+      "raw_text": "lot",
+      "page": 1,
+      "bbox": [
+        489.83,
+        270.44,
+        499.3,
+        282.5
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "ROU-6205",
+      "raw_text": "ROU-6205",
+      "page": 1,
+      "bbox": [
+        34.7,
+        303.45,
+        75.79,
+        316.89
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Roulement à billes 6205-2RS",
+      "raw_text": "Roulement à billes 6205-2RS",
+      "page": 1,
+      "bbox": [
+        131.52,
+        296.17,
+        242.46,
+        312.66
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "3",
+      "raw_text": "3",
+      "page": 1,
+      "bbox": [
+        477.74,
+        285.67,
+        482.97,
+        297.54
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "pièce",
+      "raw_text": "pièce",
+      "page": 1,
+      "bbox": [
+        490.46,
+        284.43,
+        511.26,
+        296.99
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "ECR-24-FHD",
+      "raw_text": "ECR-24-FHD",
+      "page": 1,
+      "bbox": [
+        35.33,
+        317.5,
+        86.32,
+        331.37
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Écran 24 pouces Full HD",
+      "raw_text": "Écran 24 pouces Full HD",
+      "page": 1,
+      "bbox": [
+        132.15,
+        311.36,
+        227.05,
+        327.15
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "4",
+      "raw_text": "4",
+      "page": 1,
+      "bbox": [
+        478.37,
+        300.16,
+        483.61,
+        312.03
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        491.09,
+        299.0,
+        510.01,
+        311.48
+      ]
+    }
+  ]
+}

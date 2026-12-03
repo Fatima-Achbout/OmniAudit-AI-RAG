@@ -1,0 +1,477 @@
+{
+  "document_id": "EVAL-PO-07",
+  "file": "eval_purchase_order_07.pdf",
+  "document_type": "purchase_order",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.po_number",
+      "value": "BC-2026-2253",
+      "raw_text": "BC-2026-2253",
+      "page": 1,
+      "bbox": [
+        158.0,
+        149.79,
+        219.78,
+        162.84
+      ]
+    },
+    {
+      "path": "document.po_date",
+      "value": "2026-11-12",
+      "raw_text": "2026-11-12",
+      "page": 1,
+      "bbox": [
+        158.0,
+        164.29,
+        206.58,
+        177.34
+      ]
+    },
+    {
+      "path": "document.expected_delivery_date",
+      "value": "2026-12-03",
+      "raw_text": "2026-12-03",
+      "page": 1,
+      "bbox": [
+        158.0,
+        178.79,
+        206.58,
+        191.84
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Médina Papeterie SARL",
+      "raw_text": "Médina Papeterie SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        235.19,
+        169.09,
+        251.03
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "7 place du 9 Avril 93000 Tétouan",
+      "raw_text": "7 place du 9 Avril 93000 Tétouan",
+      "page": 1,
+      "bbox": [
+        40.0,
+        251.79,
+        112.86,
+        278.34
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Atlantique Santé SA",
+      "raw_text": "Atlantique Santé SA",
+      "page": 1,
+      "bbox": [
+        320.0,
+        235.19,
+        429.91,
+        251.03
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": "003080671768815",
+      "raw_text": "003080671768815",
+      "page": 1,
+      "bbox": [
+        351.68,
+        278.79,
+        430.91,
+        291.84
+      ]
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "9 boulevard Mohammed VI 10000 Rabat",
+      "raw_text": "9 boulevard Mohammed VI 10000 Rabat",
+      "page": 1,
+      "bbox": [
+        320.0,
+        251.79,
+        434.05,
+        278.34
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "DH",
+      "page": 1,
+      "bbox": [
+        158.0,
+        193.29,
+        171.72,
+        206.34
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Huile moteur 15W40, bidon 5 L",
+      "raw_text": "Huile moteur 15W40, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        40.0,
+        327.79,
+        170.95,
+        340.84
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "7.5",
+      "raw_text": "7,5",
+      "page": 1,
+      "bbox": [
+        257.24,
+        327.79,
+        270.45,
+        340.84
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        278.45,
+        327.79,
+        301.68,
+        340.84
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "215.00",
+      "raw_text": "215,00",
+      "page": 1,
+      "bbox": [
+        376.32,
+        327.79,
+        405.37,
+        340.84
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "14.00",
+      "raw_text": "14%",
+      "page": 1,
+      "bbox": [
+        439.87,
+        327.79,
+        458.88,
+        340.84
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "1612.50",
+      "raw_text": "1.612,50",
+      "page": 1,
+      "bbox": [
+        510.31,
+        327.79,
+        547.28,
+        340.84
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Détergent sols, bidon 5 L",
+      "raw_text": "Détergent sols, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        40.0,
+        343.29,
+        145.61,
+        356.34
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "7.5",
+      "raw_text": "7,5",
+      "page": 1,
+      "bbox": [
+        257.24,
+        343.29,
+        270.45,
+        356.34
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        278.45,
+        343.29,
+        301.68,
+        356.34
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "64.90",
+      "raw_text": "64,90",
+      "page": 1,
+      "bbox": [
+        381.61,
+        343.29,
+        405.37,
+        356.34
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "14.00",
+      "raw_text": "14%",
+      "page": 1,
+      "bbox": [
+        439.87,
+        343.29,
+        458.88,
+        356.34
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "486.75",
+      "raw_text": "486,75",
+      "page": 1,
+      "bbox": [
+        518.23,
+        343.29,
+        547.28,
+        356.34
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Chaise de bureau ergonomique",
+      "raw_text": "Chaise de bureau ergonomique",
+      "page": 1,
+      "bbox": [
+        40.0,
+        358.79,
+        173.07,
+        371.84
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "25",
+      "raw_text": "25",
+      "page": 1,
+      "bbox": [
+        259.88,
+        358.79,
+        270.45,
+        371.84
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        278.45,
+        358.79,
+        299.04,
+        371.84
+      ]
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "1890.00",
+      "raw_text": "1.890,00",
+      "page": 1,
+      "bbox": [
+        368.4,
+        358.79,
+        405.37,
+        371.84
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": "7.00",
+      "raw_text": "7%",
+      "page": 1,
+      "bbox": [
+        445.15,
+        358.79,
+        458.88,
+        371.84
+      ]
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "47250.00",
+      "raw_text": "47.250,00",
+      "page": 1,
+      "bbox": [
+        505.02,
+        358.79,
+        547.28,
+        371.84
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Film étirable 500 mm, rouleau",
+      "raw_text": "Film étirable 500 mm, rouleau",
+      "page": 1,
+      "bbox": [
+        40.0,
+        374.29,
+        165.65,
+        387.34
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity",
+      "value": "7.5",
+      "raw_text": "7,5",
+      "page": 1,
+      "bbox": [
+        257.24,
+        374.29,
+        270.45,
+        387.34
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "rouleau",
+      "raw_text": "rouleau",
+      "page": 1,
+      "bbox": [
+        278.45,
+        374.29,
+        310.13,
+        387.34
+      ]
+    },
+    {
+      "path": "document.lines[3].unit_price",
+      "value": "88.60",
+      "raw_text": "88,60",
+      "page": 1,
+      "bbox": [
+        381.61,
+        374.29,
+        405.37,
+        387.34
+      ]
+    },
+    {
+      "path": "document.lines[3].tax_rate_percent",
+      "value": "14.00",
+      "raw_text": "14%",
+      "page": 1,
+      "bbox": [
+        439.87,
+        374.29,
+        458.88,
+        387.34
+      ]
+    },
+    {
+      "path": "document.lines[3].line_total_excl_tax",
+      "value": "664.50",
+      "raw_text": "664,50",
+      "page": 1,
+      "bbox": [
+        518.23,
+        374.29,
+        547.28,
+        387.34
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "50013.75",
+      "raw_text": "50.013,75",
+      "page": 1,
+      "bbox": [
+        513.02,
+        403.79,
+        555.28,
+        416.84
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "3694.43",
+      "raw_text": "3.694,43",
+      "page": 1,
+      "bbox": [
+        518.31,
+        419.29,
+        555.28,
+        432.34
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "53708.18",
+      "raw_text": "53.708,18",
+      "page": 1,
+      "bbox": [
+        513.02,
+        434.83,
+        555.28,
+        447.92
+      ]
+    }
+  ]
+}

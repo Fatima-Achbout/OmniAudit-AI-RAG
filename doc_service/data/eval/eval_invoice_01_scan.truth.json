@@ -1,0 +1,336 @@
+{
+  "document_id": "EVAL-INV-01-SCAN",
+  "file": "eval_invoice_01_scan.pdf",
+  "document_type": "invoice",
+  "text_source": "ocr",
+  "page_count": 1,
+  "bbox_tolerance": 3.0,
+  "values": [
+    {
+      "path": "document.invoice_number",
+      "value": "2026-FAC-0680",
+      "raw_text": "2026-FAC-0680",
+      "page": 1,
+      "bbox": [
+        401.87,
+        75.18,
+        466.24,
+        89.44
+      ]
+    },
+    {
+      "path": "document.invoice_date",
+      "value": "2026-09-04",
+      "raw_text": "04/09/2026",
+      "page": 1,
+      "bbox": [
+        346.79,
+        91.38,
+        392.18,
+        105.08
+      ]
+    },
+    {
+      "path": "document.due_date",
+      "value": "2026-10-04",
+      "raw_text": "04/10/2026",
+      "page": 1,
+      "bbox": [
+        422.71,
+        103.13,
+        468.09,
+        116.84
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "BC-2026-500",
+      "raw_text": "BC-2026-500",
+      "page": 1,
+      "bbox": [
+        392.13,
+        117.8,
+        445.99,
+        131.75
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Kasbah Informatique SA",
+      "raw_text": "Kasbah Informatique SA",
+      "page": 1,
+      "bbox": [
+        28.82,
+        44.25,
+        156.95,
+        63.18
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "001039672366992",
+      "raw_text": "001039672366992",
+      "page": 1,
+      "bbox": [
+        60.06,
+        87.0,
+        135.46,
+        101.59
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "112 boulevard Zerktouni 20000 Casablanca",
+      "raw_text": "112 boulevard Zerktouni 20000 Casablanca",
+      "page": 1,
+      "bbox": [
+        29.3,
+        61.24,
+        127.06,
+        89.48
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Rif Textile SARL",
+      "raw_text": "Rif Textile SARL",
+      "page": 1,
+      "bbox": [
+        313.18,
+        188.13,
+        399.16,
+        205.81
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "25 rue de Fès 93000 Tétouan",
+      "raw_text": "25 rue de Fès 93000 Tétouan",
+      "page": 1,
+      "bbox": [
+        313.65,
+        204.95,
+        374.92,
+        232.11
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "FIL-PET-1K",
+      "raw_text": "FIL-PET-1K",
+      "page": 1,
+      "bbox": [
+        35.59,
+        274.62,
+        83.44,
+        288.39
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Prestation de maintenance préventive trimestrielle des équipements de production",
+      "raw_text": "Prestation de maintenance préventive trimestrielle des équipements de production",
+      "page": 1,
+      "bbox": [
+        116.03,
+        270.42,
+        225.62,
+        310.0
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "2.5",
+      "raw_text": "2,5",
+      "page": 1,
+      "bbox": [
+        296.65,
+        267.91,
+        309.52,
+        280.65
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "rouleau",
+      "raw_text": "rouleau",
+      "page": 1,
+      "bbox": [
+        317.15,
+        266.78,
+        347.52,
+        280.04
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "88.60",
+      "raw_text": "88,60",
+      "page": 1,
+      "bbox": [
+        400.44,
+        264.53,
+        423.32,
+        277.57
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "14.00",
+      "raw_text": "14,00",
+      "page": 1,
+      "bbox": [
+        445.58,
+        263.19,
+        468.45,
+        276.23
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "221.50",
+      "raw_text": "221,50",
+      "page": 1,
+      "bbox": [
+        515.13,
+        260.98,
+        543.01,
+        274.16
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "HUI-15W40",
+      "raw_text": "HUI-15W40",
+      "page": 1,
+      "bbox": [
+        36.74,
+        313.62,
+        84.1,
+        327.38
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Huile moteur 15W40, bidon 5 L",
+      "raw_text": "Huile moteur 15W40, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        117.19,
+        308.95,
+        241.56,
+        324.99
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "6",
+      "raw_text": "6",
+      "page": 1,
+      "bbox": [
+        305.3,
+        306.89,
+        310.68,
+        319.41
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        318.31,
+        306.0,
+        340.68,
+        319.02
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "215.00",
+      "raw_text": "215,00",
+      "page": 1,
+      "bbox": [
+        396.6,
+        303.52,
+        424.48,
+        316.7
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "14.00",
+      "raw_text": "14,00",
+      "page": 1,
+      "bbox": [
+        446.73,
+        302.18,
+        469.61,
+        315.21
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "1290.00",
+      "raw_text": "1290,00",
+      "page": 1,
+      "bbox": [
+        511.28,
+        299.96,
+        544.17,
+        313.29
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "1511.50",
+      "raw_text": "1511,50",
+      "page": 1,
+      "bbox": [
+        520.14,
+        328.71,
+        553.02,
+        342.04
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "211.61",
+      "raw_text": "211,61",
+      "page": 1,
+      "bbox": [
+        525.59,
+        343.71,
+        553.47,
+        356.89
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "1723.11",
+      "raw_text": "1723,11",
+      "page": 1,
+      "bbox": [
+        521.03,
+        358.75,
+        553.92,
+        372.1
+      ]
+    }
+  ]
+}

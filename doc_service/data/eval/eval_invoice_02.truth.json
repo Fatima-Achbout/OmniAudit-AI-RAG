@@ -1,0 +1,756 @@
+{
+  "document_id": "EVAL-INV-02",
+  "file": "eval_invoice_02.pdf",
+  "document_type": "invoice",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.invoice_number",
+      "value": "FA-2026-7939",
+      "raw_text": "FA-2026-7939",
+      "page": 1,
+      "bbox": [
+        94.03,
+        150.32,
+        151.55,
+        162.69
+      ]
+    },
+    {
+      "path": "document.invoice_date",
+      "value": "2026-11-01",
+      "raw_text": "01/11/26",
+      "page": 1,
+      "bbox": [
+        66.51,
+        164.32,
+        101.54,
+        176.69
+      ]
+    },
+    {
+      "path": "document.due_date",
+      "value": "2026-12-31",
+      "raw_text": "31/12/26",
+      "page": 1,
+      "bbox": [
+        114.76,
+        178.32,
+        149.79,
+        190.69
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "CMD-00625",
+      "raw_text": "CMD-00625",
+      "page": 1,
+      "bbox": [
+        116.03,
+        192.32,
+        164.54,
+        204.69
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Médina Papeterie SARL",
+      "raw_text": "Médina Papeterie SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        40.23,
+        163.47,
+        55.38
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "008498020176841",
+      "raw_text": "008498020176841",
+      "page": 1,
+      "bbox": [
+        70.1,
+        82.32,
+        145.16,
+        94.69
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "7 place du 9 Avril, 93000 Tétouan",
+      "raw_text": "7 place du 9 Avril, 93000 Tétouan",
+      "page": 1,
+      "bbox": [
+        40.0,
+        56.32,
+        174.58,
+        68.69
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Rif Textile SARL",
+      "raw_text": "Rif Textile SARL",
+      "page": 1,
+      "bbox": [
+        320.0,
+        233.23,
+        405.57,
+        248.38
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": "008285641597047",
+      "raw_text": "008285641597047",
+      "page": 1,
+      "bbox": [
+        350.1,
+        262.32,
+        425.16,
+        274.69
+      ]
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "25 rue de Fès, 93000 Tétouan",
+      "raw_text": "25 rue de Fès, 93000 Tétouan",
+      "page": 1,
+      "bbox": [
+        320.0,
+        249.32,
+        441.08,
+        261.69
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "CLE-USB-64",
+      "raw_text": "CLE-USB-64",
+      "page": 1,
+      "bbox": [
+        40.0,
+        310.32,
+        92.01,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Clé USB 64 Go",
+      "raw_text": "Clé USB 64 Go",
+      "page": 1,
+      "bbox": [
+        120.48,
+        310.32,
+        182.01,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "50",
+      "raw_text": "50",
+      "page": 1,
+      "bbox": [
+        303.68,
+        310.32,
+        313.69,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        321.69,
+        310.32,
+        341.2,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "79.50",
+      "raw_text": "79,50",
+      "page": 1,
+      "bbox": [
+        405.02,
+        310.32,
+        427.54,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00",
+      "page": 1,
+      "bbox": [
+        450.17,
+        310.32,
+        472.69,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "3975.00",
+      "raw_text": "3.975,00",
+      "page": 1,
+      "bbox": [
+        512.25,
+        310.32,
+        547.28,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "ENV-C4-250",
+      "raw_text": "ENV-C4-250",
+      "page": 1,
+      "bbox": [
+        40.0,
+        325.32,
+        91.01,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Enveloppes C4 kraft, paquet de 250",
+      "raw_text": "Enveloppes C4 kraft, paquet de 250",
+      "page": 1,
+      "bbox": [
+        120.48,
+        325.32,
+        264.07,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "60",
+      "raw_text": "60",
+      "page": 1,
+      "bbox": [
+        303.68,
+        325.32,
+        313.69,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "paquet",
+      "raw_text": "paquet",
+      "page": 1,
+      "bbox": [
+        321.69,
+        325.32,
+        349.21,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "143.20",
+      "raw_text": "143,20",
+      "page": 1,
+      "bbox": [
+        400.02,
+        325.32,
+        427.54,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00",
+      "page": 1,
+      "bbox": [
+        450.17,
+        325.32,
+        472.69,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "8592.00",
+      "raw_text": "8.592,00",
+      "page": 1,
+      "bbox": [
+        512.25,
+        325.32,
+        547.28,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "STY-BL-50",
+      "raw_text": "STY-BL-50",
+      "page": 1,
+      "bbox": [
+        40.0,
+        340.32,
+        84.51,
+        352.69
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Stylos bille bleus, boîte de 50",
+      "raw_text": "Stylos bille bleus, boîte de 50",
+      "page": 1,
+      "bbox": [
+        120.48,
+        340.32,
+        237.54,
+        352.69
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "12",
+      "raw_text": "12",
+      "page": 1,
+      "bbox": [
+        303.68,
+        340.32,
+        313.69,
+        352.69
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        321.69,
+        340.32,
+        341.7,
+        352.69
+      ]
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "38.90",
+      "raw_text": "38,90",
+      "page": 1,
+      "bbox": [
+        405.02,
+        340.32,
+        427.54,
+        352.69
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00",
+      "page": 1,
+      "bbox": [
+        450.17,
+        340.32,
+        472.69,
+        352.69
+      ]
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "466.80",
+      "raw_text": "466,80",
+      "page": 1,
+      "bbox": [
+        519.76,
+        340.32,
+        547.28,
+        352.69
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "CHA-ERG-02",
+      "raw_text": "CHA-ERG-02",
+      "page": 1,
+      "bbox": [
+        40.0,
+        355.32,
+        94.5,
+        367.69
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Chaise de bureau ergonomique",
+      "raw_text": "Chaise de bureau ergonomique",
+      "page": 1,
+      "bbox": [
+        120.48,
+        355.32,
+        246.54,
+        367.69
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity",
+      "value": "50",
+      "raw_text": "50",
+      "page": 1,
+      "bbox": [
+        303.68,
+        355.32,
+        313.69,
+        367.69
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        321.69,
+        355.32,
+        341.2,
+        367.69
+      ]
+    },
+    {
+      "path": "document.lines[3].unit_price",
+      "value": "1890.00",
+      "raw_text": "1.890,00",
+      "page": 1,
+      "bbox": [
+        392.51,
+        355.32,
+        427.54,
+        367.69
+      ]
+    },
+    {
+      "path": "document.lines[3].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00",
+      "page": 1,
+      "bbox": [
+        450.17,
+        355.32,
+        472.69,
+        367.69
+      ]
+    },
+    {
+      "path": "document.lines[3].line_total_excl_tax",
+      "value": "94500.00",
+      "raw_text": "94.500,00",
+      "page": 1,
+      "bbox": [
+        507.25,
+        355.32,
+        547.28,
+        367.69
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "CAF-GR-1K",
+      "raw_text": "CAF-GR-1K",
+      "page": 1,
+      "bbox": [
+        40.0,
+        370.32,
+        88.5,
+        382.69
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Café en grains, sachet 1 kg",
+      "raw_text": "Café en grains, sachet 1 kg",
+      "page": 1,
+      "bbox": [
+        120.48,
+        370.32,
+        230.04,
+        382.69
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity",
+      "value": "3",
+      "raw_text": "3",
+      "page": 1,
+      "bbox": [
+        308.68,
+        370.32,
+        313.69,
+        382.69
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "sachet",
+      "raw_text": "sachet",
+      "page": 1,
+      "bbox": [
+        321.69,
+        370.32,
+        348.2,
+        382.69
+      ]
+    },
+    {
+      "path": "document.lines[4].unit_price",
+      "value": "149.00",
+      "raw_text": "149,00",
+      "page": 1,
+      "bbox": [
+        400.02,
+        370.32,
+        427.54,
+        382.69
+      ]
+    },
+    {
+      "path": "document.lines[4].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00",
+      "page": 1,
+      "bbox": [
+        450.17,
+        370.32,
+        472.69,
+        382.69
+      ]
+    },
+    {
+      "path": "document.lines[4].line_total_excl_tax",
+      "value": "447.00",
+      "raw_text": "447,00",
+      "page": 1,
+      "bbox": [
+        519.76,
+        370.32,
+        547.28,
+        382.69
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": "ROU-6205",
+      "raw_text": "ROU-6205",
+      "page": 1,
+      "bbox": [
+        40.0,
+        385.32,
+        83.01,
+        397.69
+      ]
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "Roulement à billes 6205-2RS",
+      "raw_text": "Roulement à billes 6205-2RS",
+      "page": 1,
+      "bbox": [
+        120.48,
+        385.32,
+        237.53,
+        397.69
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity",
+      "value": "3",
+      "raw_text": "3",
+      "page": 1,
+      "bbox": [
+        308.68,
+        385.32,
+        313.69,
+        397.69
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": "pièce",
+      "raw_text": "pièce",
+      "page": 1,
+      "bbox": [
+        321.69,
+        385.32,
+        343.2,
+        397.69
+      ]
+    },
+    {
+      "path": "document.lines[5].unit_price",
+      "value": "31.80",
+      "raw_text": "31,80",
+      "page": 1,
+      "bbox": [
+        405.02,
+        385.32,
+        427.54,
+        397.69
+      ]
+    },
+    {
+      "path": "document.lines[5].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00",
+      "page": 1,
+      "bbox": [
+        450.17,
+        385.32,
+        472.69,
+        397.69
+      ]
+    },
+    {
+      "path": "document.lines[5].line_total_excl_tax",
+      "value": "95.40",
+      "raw_text": "95,40",
+      "page": 1,
+      "bbox": [
+        524.76,
+        385.32,
+        547.28,
+        397.69
+      ]
+    },
+    {
+      "path": "document.lines[6].reference",
+      "value": "MAS-FFP2",
+      "raw_text": "MAS-FFP2",
+      "page": 1,
+      "bbox": [
+        40.0,
+        400.32,
+        84.5,
+        412.69
+      ]
+    },
+    {
+      "path": "document.lines[6].description",
+      "value": "Masques FFP2, boîte de 20",
+      "raw_text": "Masques FFP2, boîte de 20",
+      "page": 1,
+      "bbox": [
+        120.48,
+        400.32,
+        231.54,
+        412.69
+      ]
+    },
+    {
+      "path": "document.lines[6].quantity",
+      "value": "12",
+      "raw_text": "12",
+      "page": 1,
+      "bbox": [
+        303.68,
+        400.32,
+        313.69,
+        412.69
+      ]
+    },
+    {
+      "path": "document.lines[6].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        321.69,
+        400.32,
+        341.7,
+        412.69
+      ]
+    },
+    {
+      "path": "document.lines[6].unit_price",
+      "value": "45.60",
+      "raw_text": "45,60",
+      "page": 1,
+      "bbox": [
+        405.02,
+        400.32,
+        427.54,
+        412.69
+      ]
+    },
+    {
+      "path": "document.lines[6].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00",
+      "page": 1,
+      "bbox": [
+        450.17,
+        400.32,
+        472.69,
+        412.69
+      ]
+    },
+    {
+      "path": "document.lines[6].line_total_excl_tax",
+      "value": "547.20",
+      "raw_text": "547,20",
+      "page": 1,
+      "bbox": [
+        519.76,
+        400.32,
+        547.28,
+        412.69
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "108623.40",
+      "raw_text": "108.623,40",
+      "page": 1,
+      "bbox": [
+        510.24,
+        429.32,
+        555.28,
+        441.69
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "130348.08",
+      "raw_text": "130.348,08",
+      "page": 1,
+      "bbox": [
+        510.24,
+        459.37,
+        555.28,
+        471.76
+      ]
+    }
+  ]
+}

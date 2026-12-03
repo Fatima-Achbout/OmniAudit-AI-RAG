@@ -1,0 +1,466 @@
+{
+  "document_id": "EVAL-GRN-01",
+  "file": "eval_goods_received_note_01.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "GRN-4114",
+      "raw_text": "GRN-4114",
+      "page": 1,
+      "bbox": [
+        113.5,
+        149.79,
+        158.9,
+        162.84
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-09-06",
+      "raw_text": "6 septembre 2026",
+      "page": 1,
+      "bbox": [
+        67.99,
+        164.29,
+        144.56,
+        177.34
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "PO/26/0457",
+      "raw_text": "PO/26/0457",
+      "page": 1,
+      "bbox": [
+        108.21,
+        178.79,
+        158.91,
+        191.84
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Cèdre Logistique SARL",
+      "raw_text": "Cèdre Logistique SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        220.69,
+        168.43,
+        236.53
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "000138560220221",
+      "raw_text": "000138560220221",
+      "page": 1,
+      "bbox": [
+        71.78,
+        250.79,
+        151.01,
+        263.84
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Parc d'activités Ouled Saleh, lot 9, 27182 Bouskoura",
+      "raw_text": "Parc d'activités Ouled Saleh, lot 9, 27182 Bouskoura",
+      "page": 1,
+      "bbox": [
+        40.0,
+        237.29,
+        261.48,
+        250.34
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "FIL-PET-1K",
+      "raw_text": "FIL-PET-1K",
+      "page": 1,
+      "bbox": [
+        40.0,
+        299.79,
+        90.15,
+        312.84
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Film étirable 500 mm, rouleau",
+      "raw_text": "Film étirable 500 mm, rouleau",
+      "page": 1,
+      "bbox": [
+        136.91,
+        299.79,
+        262.56,
+        312.84
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "6",
+      "raw_text": "6",
+      "page": 1,
+      "bbox": [
+        482.91,
+        299.79,
+        488.19,
+        312.84
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "rouleau",
+      "raw_text": "rouleau",
+      "page": 1,
+      "bbox": [
+        496.19,
+        299.79,
+        527.87,
+        312.84
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "GAN-NIT-M",
+      "raw_text": "GAN-NIT-M",
+      "page": 1,
+      "bbox": [
+        40.0,
+        315.29,
+        90.13,
+        328.34
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Gants nitrile taille M, boîte de 100",
+      "raw_text": "Gants nitrile taille M, boîte de 100",
+      "page": 1,
+      "bbox": [
+        136.91,
+        315.29,
+        278.42,
+        328.34
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "15",
+      "raw_text": "15",
+      "page": 1,
+      "bbox": [
+        477.62,
+        315.29,
+        488.19,
+        328.34
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        496.19,
+        315.29,
+        517.32,
+        328.34
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "DET-SOL-5L",
+      "raw_text": "DET-SOL-5L",
+      "page": 1,
+      "bbox": [
+        40.0,
+        330.79,
+        94.9,
+        343.84
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Détergent sols, bidon 5 L",
+      "raw_text": "Détergent sols, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        136.91,
+        330.79,
+        242.52,
+        343.84
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "98",
+      "raw_text": "98",
+      "page": 1,
+      "bbox": [
+        477.62,
+        330.79,
+        488.19,
+        343.84
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        496.19,
+        330.79,
+        519.43,
+        343.84
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "CAB-RJ45-5",
+      "raw_text": "CAB-RJ45-5",
+      "page": 1,
+      "bbox": [
+        40.0,
+        346.29,
+        93.31,
+        359.34
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Câble réseau RJ45 cat. 6, 5 m",
+      "raw_text": "Câble réseau RJ45 cat. 6, 5 m",
+      "page": 1,
+      "bbox": [
+        136.91,
+        346.29,
+        265.22,
+        359.34
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity_received",
+      "value": "30",
+      "raw_text": "30",
+      "page": 1,
+      "bbox": [
+        477.62,
+        346.29,
+        488.19,
+        359.34
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        496.19,
+        346.29,
+        516.78,
+        359.34
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "HUI-15W40",
+      "raw_text": "HUI-15W40",
+      "page": 1,
+      "bbox": [
+        40.0,
+        361.79,
+        89.62,
+        374.84
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Huile moteur 15W40, bidon 5 L",
+      "raw_text": "Huile moteur 15W40, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        136.91,
+        361.79,
+        267.86,
+        374.84
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity_received",
+      "value": "13",
+      "raw_text": "13",
+      "page": 1,
+      "bbox": [
+        477.62,
+        361.79,
+        488.19,
+        374.84
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        496.19,
+        361.79,
+        519.43,
+        374.84
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": "CLE-USB-64",
+      "raw_text": "CLE-USB-64",
+      "page": 1,
+      "bbox": [
+        40.0,
+        377.29,
+        94.9,
+        390.34
+      ]
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "Clé USB 64 Go",
+      "raw_text": "Clé USB 64 Go",
+      "page": 1,
+      "bbox": [
+        136.91,
+        377.29,
+        201.85,
+        390.34
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity_received",
+      "value": "50",
+      "raw_text": "50",
+      "page": 1,
+      "bbox": [
+        477.62,
+        377.29,
+        488.19,
+        390.34
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        496.19,
+        377.29,
+        516.78,
+        390.34
+      ]
+    },
+    {
+      "path": "document.lines[6].reference",
+      "value": "TON-HP-26X",
+      "raw_text": "TON-HP-26X",
+      "page": 1,
+      "bbox": [
+        40.0,
+        392.79,
+        96.48,
+        405.84
+      ]
+    },
+    {
+      "path": "document.lines[6].description",
+      "value": "Toner noir HP 26X",
+      "raw_text": "Toner noir HP 26X",
+      "page": 1,
+      "bbox": [
+        136.91,
+        392.79,
+        215.58,
+        405.84
+      ]
+    },
+    {
+      "path": "document.lines[6].quantity_received",
+      "value": "4",
+      "raw_text": "4",
+      "page": 1,
+      "bbox": [
+        482.91,
+        392.79,
+        488.19,
+        405.84
+      ]
+    },
+    {
+      "path": "document.lines[6].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        496.19,
+        392.79,
+        516.78,
+        405.84
+      ]
+    },
+    {
+      "path": "document.lines[7].reference",
+      "value": "CAR-DBL-A4",
+      "raw_text": "CAR-DBL-A4",
+      "page": 1,
+      "bbox": [
+        40.0,
+        408.29,
+        96.48,
+        421.34
+      ]
+    },
+    {
+      "path": "document.lines[7].description",
+      "value": "Cartons double cannelure 40x30x30",
+      "raw_text": "Cartons double cannelure 40x30x30",
+      "page": 1,
+      "bbox": [
+        136.91,
+        408.29,
+        289.52,
+        421.34
+      ]
+    },
+    {
+      "path": "document.lines[7].quantity_received",
+      "value": "60",
+      "raw_text": "60",
+      "page": 1,
+      "bbox": [
+        477.62,
+        408.29,
+        488.19,
+        421.34
+      ]
+    },
+    {
+      "path": "document.lines[7].unit",
+      "value": "lot",
+      "raw_text": "lot",
+      "page": 1,
+      "bbox": [
+        496.19,
+        408.29,
+        506.22,
+        421.34
+      ]
+    }
+  ]
+}

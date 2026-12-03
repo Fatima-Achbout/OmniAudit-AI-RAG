@@ -1,0 +1,314 @@
+{
+  "document_id": "EVAL-PO-08",
+  "file": "eval_purchase_order_08.pdf",
+  "document_type": "purchase_order",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.po_number",
+      "value": "PO/26/4241",
+      "raw_text": "PO/26/4241",
+      "page": 1,
+      "bbox": [
+        40.0,
+        164.32,
+        88.03,
+        176.69
+      ]
+    },
+    {
+      "path": "document.po_date",
+      "value": "2026-11-11",
+      "raw_text": "11/11/2026",
+      "page": 1,
+      "bbox": [
+        211.76,
+        164.32,
+        256.8,
+        176.69
+      ]
+    },
+    {
+      "path": "document.expected_delivery_date",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Kasbah Informatique SA",
+      "raw_text": "Kasbah Informatique SA",
+      "page": 1,
+      "bbox": [
+        40.0,
+        205.23,
+        167.74,
+        220.38
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "009912529004178",
+      "raw_text": "009912529004178",
+      "page": 1,
+      "bbox": [
+        71.51,
+        234.32,
+        146.57,
+        246.69
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "112 boulevard Zerktouni, 20000 Casablanca",
+      "raw_text": "112 boulevard Zerktouni, 20000 Casablanca",
+      "page": 1,
+      "bbox": [
+        40.0,
+        221.32,
+        217.09,
+        233.69
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Groupe Horizon Distribution SA",
+      "raw_text": "Groupe Horizon Distribution SA",
+      "page": 1,
+      "bbox": [
+        40.0,
+        38.09,
+        236.46,
+        55.99
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "Avenue des FAR, immeuble Nour, 20000 Casablanca",
+      "raw_text": "Avenue des FAR, immeuble Nour, 20000 Casablanca",
+      "page": 1,
+      "bbox": [
+        40.0,
+        57.32,
+        254.09,
+        69.69
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "EUR",
+      "raw_text": "Euro",
+      "page": 1,
+      "bbox": [
+        383.52,
+        164.32,
+        402.53,
+        176.69
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "24 inch Full HD monitor",
+      "raw_text": "24 inch Full HD monitor",
+      "page": 1,
+      "bbox": [
+        40.0,
+        282.32,
+        134.02,
+        294.69
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "40",
+      "raw_text": "40",
+      "page": 1,
+      "bbox": [
+        260.44,
+        282.32,
+        270.45,
+        294.69
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "unit",
+      "raw_text": "unit",
+      "page": 1,
+      "bbox": [
+        278.45,
+        282.32,
+        292.96,
+        294.69
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "1375.00",
+      "raw_text": "1375.00",
+      "page": 1,
+      "bbox": [
+        372.85,
+        282.32,
+        405.37,
+        294.69
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20.00",
+      "page": 1,
+      "bbox": [
+        436.36,
+        282.32,
+        458.88,
+        294.69
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "55000.00",
+      "raw_text": "55000.00",
+      "page": 1,
+      "bbox": [
+        509.75,
+        282.32,
+        547.28,
+        294.69
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "HP 26X black toner",
+      "raw_text": "HP 26X black toner",
+      "page": 1,
+      "bbox": [
+        40.0,
+        297.32,
+        117.53,
+        309.69
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "50",
+      "raw_text": "50",
+      "page": 1,
+      "bbox": [
+        260.44,
+        297.32,
+        270.45,
+        309.69
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "unit",
+      "raw_text": "unit",
+      "page": 1,
+      "bbox": [
+        278.45,
+        297.32,
+        292.96,
+        309.69
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "1249.00",
+      "raw_text": "1249.00",
+      "page": 1,
+      "bbox": [
+        372.85,
+        297.32,
+        405.37,
+        309.69
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20.00",
+      "page": 1,
+      "bbox": [
+        436.36,
+        297.32,
+        458.88,
+        309.69
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "62450.00",
+      "raw_text": "62450.00",
+      "page": 1,
+      "bbox": [
+        509.75,
+        297.32,
+        547.28,
+        309.69
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "117450.00",
+      "raw_text": "117450.00",
+      "page": 1,
+      "bbox": [
+        512.75,
+        326.32,
+        555.28,
+        338.69
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "23490.00",
+      "raw_text": "23490.00",
+      "page": 1,
+      "bbox": [
+        517.75,
+        356.32,
+        555.28,
+        368.69
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "140940.00",
+      "raw_text": "140940.00",
+      "page": 1,
+      "bbox": [
+        512.75,
+        371.37,
+        555.28,
+        383.76
+      ]
+    }
+  ]
+}

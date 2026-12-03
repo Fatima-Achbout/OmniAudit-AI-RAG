@@ -1,0 +1,588 @@
+{
+  "document_id": "EVAL-INV-11",
+  "file": "eval_invoice_11.pdf",
+  "document_type": "invoice",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.invoice_number",
+      "value": "INV-05329",
+      "raw_text": "INV-05329",
+      "page": 1,
+      "bbox": [
+        158.0,
+        150.86,
+        198.63,
+        162.54
+      ]
+    },
+    {
+      "path": "document.invoice_date",
+      "value": "2026-11-12",
+      "raw_text": "12/11/26",
+      "page": 1,
+      "bbox": [
+        158.0,
+        164.36,
+        191.08,
+        176.04
+      ]
+    },
+    {
+      "path": "document.due_date",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.po_reference",
+      "value": "PO/26/0648",
+      "raw_text": "PO/26/0648",
+      "page": 1,
+      "bbox": [
+        158.0,
+        177.86,
+        203.36,
+        189.54
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Kasbah Informatique SA",
+      "raw_text": "Kasbah Informatique SA",
+      "page": 1,
+      "bbox": [
+        40.0,
+        231.26,
+        161.94,
+        245.72
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "000187419360019",
+      "raw_text": "000187419360019",
+      "page": 1,
+      "bbox": [
+        68.43,
+        284.36,
+        139.32,
+        296.04
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "112 boulevard Zerktouni 20000 Casablanca",
+      "raw_text": "112 boulevard Zerktouni 20000 Casablanca",
+      "page": 1,
+      "bbox": [
+        40.0,
+        246.86,
+        131.66,
+        271.04
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Groupe Horizon Distribution SA",
+      "raw_text": "Groupe Horizon Distribution SA",
+      "page": 1,
+      "bbox": [
+        320.0,
+        231.26,
+        478.68,
+        245.72
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": "009873239377517",
+      "raw_text": "009873239377517",
+      "page": 1,
+      "bbox": [
+        348.43,
+        271.86,
+        419.32,
+        283.54
+      ]
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "Avenue des FAR, immeuble Nour 20000 Casablanca",
+      "raw_text": "Avenue des FAR, immeuble Nour 20000 Casablanca",
+      "page": 1,
+      "bbox": [
+        320.0,
+        246.86,
+        446.6,
+        271.04
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "MAD",
+      "page": 1,
+      "bbox": [
+        158.0,
+        191.36,
+        176.89,
+        203.04
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "MAS-FFP2",
+      "raw_text": "MAS-FFP2",
+      "page": 1,
+      "bbox": [
+        40.0,
+        331.36,
+        82.03,
+        343.04
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Prestation de maintenance préventive trimestrielle des équipements de production",
+      "raw_text": "Prestation de maintenance préventive trimestrielle des équipements de production",
+      "page": 1,
+      "bbox": [
+        120.48,
+        331.36,
+        263.16,
+        366.04
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "120",
+      "raw_text": "120",
+      "page": 1,
+      "bbox": [
+        348.58,
+        331.36,
+        362.76,
+        343.04
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        277.52,
+        331.36,
+        296.42,
+        343.04
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "45.60",
+      "raw_text": "45,60",
+      "page": 1,
+      "bbox": [
+        406.27,
+        331.36,
+        427.54,
+        343.04
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        453.32,
+        331.36,
+        472.69,
+        343.04
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "5472.00",
+      "raw_text": "5 472,00",
+      "page": 1,
+      "bbox": [
+        514.2,
+        331.36,
+        547.28,
+        343.04
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "FIL-PET-1K",
+      "raw_text": "FIL-PET-1K",
+      "page": 1,
+      "bbox": [
+        40.0,
+        368.86,
+        84.87,
+        380.54
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Film étirable 500 mm, rouleau",
+      "raw_text": "Film étirable 500 mm, rouleau",
+      "page": 1,
+      "bbox": [
+        120.48,
+        368.86,
+        232.9,
+        380.54
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "6",
+      "raw_text": "6",
+      "page": 1,
+      "bbox": [
+        358.03,
+        368.86,
+        362.76,
+        380.54
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "rouleau",
+      "raw_text": "rouleau",
+      "page": 1,
+      "bbox": [
+        277.52,
+        368.86,
+        305.87,
+        380.54
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "88.60",
+      "raw_text": "88,60",
+      "page": 1,
+      "bbox": [
+        406.27,
+        368.86,
+        427.54,
+        380.54
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "7.00",
+      "raw_text": "7 %",
+      "page": 1,
+      "bbox": [
+        458.04,
+        368.86,
+        472.69,
+        380.54
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "531.60",
+      "raw_text": "531,60",
+      "page": 1,
+      "bbox": [
+        521.29,
+        368.86,
+        547.28,
+        380.54
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "ENV-C4-250",
+      "raw_text": "ENV-C4-250",
+      "page": 1,
+      "bbox": [
+        40.0,
+        383.36,
+        88.18,
+        395.04
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Enveloppes C4 kraft, paquet de 250",
+      "raw_text": "Enveloppes C4 kraft, paquet de 250",
+      "page": 1,
+      "bbox": [
+        120.48,
+        383.36,
+        256.09,
+        395.04
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "5",
+      "raw_text": "5",
+      "page": 1,
+      "bbox": [
+        358.03,
+        383.36,
+        362.76,
+        395.04
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "paquet",
+      "raw_text": "paquet",
+      "page": 1,
+      "bbox": [
+        277.52,
+        383.36,
+        303.51,
+        395.04
+      ]
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "143.20",
+      "raw_text": "143,20",
+      "page": 1,
+      "bbox": [
+        401.55,
+        383.36,
+        427.54,
+        395.04
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": "7.00",
+      "raw_text": "7 %",
+      "page": 1,
+      "bbox": [
+        458.04,
+        383.36,
+        472.69,
+        395.04
+      ]
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "716.00",
+      "raw_text": "716,00",
+      "page": 1,
+      "bbox": [
+        521.29,
+        383.36,
+        547.28,
+        395.04
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "DET-SOL-5L",
+      "raw_text": "DET-SOL-5L",
+      "page": 1,
+      "bbox": [
+        40.0,
+        397.86,
+        89.12,
+        409.54
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Détergent sols, bidon 5 L",
+      "raw_text": "Détergent sols, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        120.48,
+        397.86,
+        214.98,
+        409.54
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity",
+      "value": "60",
+      "raw_text": "60",
+      "page": 1,
+      "bbox": [
+        353.31,
+        397.86,
+        362.76,
+        409.54
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        277.52,
+        397.86,
+        298.31,
+        409.54
+      ]
+    },
+    {
+      "path": "document.lines[3].unit_price",
+      "value": "64.90",
+      "raw_text": "64,90",
+      "page": 1,
+      "bbox": [
+        406.27,
+        397.86,
+        427.54,
+        409.54
+      ]
+    },
+    {
+      "path": "document.lines[3].tax_rate_percent",
+      "value": "7.00",
+      "raw_text": "7 %",
+      "page": 1,
+      "bbox": [
+        458.04,
+        397.86,
+        472.69,
+        409.54
+      ]
+    },
+    {
+      "path": "document.lines[3].line_total_excl_tax",
+      "value": "3894.00",
+      "raw_text": "3 894,00",
+      "page": 1,
+      "bbox": [
+        514.2,
+        397.86,
+        547.28,
+        409.54
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "HUI-15W40",
+      "raw_text": "HUI-15W40",
+      "page": 1,
+      "bbox": [
+        40.0,
+        412.36,
+        84.4,
+        424.04
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Huile moteur 15W40, bidon 5 L",
+      "raw_text": "Huile moteur 15W40, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        120.48,
+        412.36,
+        237.65,
+        424.04
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity",
+      "value": "7.5",
+      "raw_text": "7,5",
+      "page": 1,
+      "bbox": [
+        350.95,
+        412.36,
+        362.76,
+        424.04
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        277.52,
+        412.36,
+        298.31,
+        424.04
+      ]
+    },
+    {
+      "path": "document.lines[4].unit_price",
+      "value": "215.00",
+      "raw_text": "215,00",
+      "page": 1,
+      "bbox": [
+        401.55,
+        412.36,
+        427.54,
+        424.04
+      ]
+    },
+    {
+      "path": "document.lines[4].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        453.32,
+        412.36,
+        472.69,
+        424.04
+      ]
+    },
+    {
+      "path": "document.lines[4].line_total_excl_tax",
+      "value": "1612.50",
+      "raw_text": "1 612,50",
+      "page": 1,
+      "bbox": [
+        514.2,
+        412.36,
+        547.28,
+        424.04
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "12226.10",
+      "raw_text": "12 226,10",
+      "page": 1,
+      "bbox": [
+        517.47,
+        440.86,
+        555.28,
+        452.54
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "14002.91",
+      "raw_text": "14 002,91",
+      "page": 1,
+      "bbox": [
+        517.47,
+        484.4,
+        555.28,
+        496.11
+      ]
+    }
+  ]
+}

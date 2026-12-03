@@ -1,0 +1,548 @@
+{
+  "document_id": "EVAL-INV-04-SCAN",
+  "file": "eval_invoice_04_scan.pdf",
+  "document_type": "invoice",
+  "text_source": "ocr",
+  "page_count": 1,
+  "bbox_tolerance": 3.0,
+  "values": [
+    {
+      "path": "document.invoice_number",
+      "value": "FA-2026-8981",
+      "raw_text": "FA-2026-8981",
+      "page": 1,
+      "bbox": [
+        96.85,
+        144.98,
+        154.69,
+        158.85
+      ]
+    },
+    {
+      "path": "document.invoice_date",
+      "value": "2026-09-21",
+      "raw_text": "21/09/26",
+      "page": 1,
+      "bbox": [
+        70.48,
+        158.29,
+        105.83,
+        171.57
+      ]
+    },
+    {
+      "path": "document.due_date",
+      "value": "2026-11-20",
+      "raw_text": "20/11/26",
+      "page": 1,
+      "bbox": [
+        67.62,
+        172.22,
+        102.96,
+        185.5
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "CMD-00198",
+      "raw_text": "CMD-00198",
+      "page": 1,
+      "bbox": [
+        105.25,
+        187.21,
+        154.07,
+        200.85
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Médina Papeterie SARL",
+      "raw_text": "Médina Papeterie SARL",
+      "page": 1,
+      "bbox": [
+        49.66,
+        33.62,
+        173.48,
+        51.99
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "003492772937792",
+      "raw_text": "003492772937792",
+      "page": 1,
+      "bbox": [
+        87.28,
+        89.71,
+        162.64,
+        104.04
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "7 place du 9 Avril 93000 Tétouan",
+      "raw_text": "7 place du 9 Avril 93000 Tétouan",
+      "page": 1,
+      "bbox": [
+        48.97,
+        49.7,
+        118.64,
+        76.87
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Tanja Agro SA",
+      "raw_text": "Tanja Agro SA",
+      "page": 1,
+      "bbox": [
+        324.14,
+        247.87,
+        400.3,
+        265.0
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": "003016492190017",
+      "raw_text": "003016492190017",
+      "page": 1,
+      "bbox": [
+        362.11,
+        290.97,
+        437.47,
+        305.3
+      ]
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "Zone industrielle Mghogha, lot 120 90000 Tanger",
+      "raw_text": "Zone industrielle Mghogha, lot 120 90000 Tanger",
+      "page": 1,
+      "bbox": [
+        323.45,
+        263.96,
+        462.14,
+        292.93
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "MAD",
+      "page": 1,
+      "bbox": [
+        86.88,
+        200.74,
+        107.2,
+        213.63
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "FIL-PET-1K",
+      "raw_text": "FIL-PET-1K",
+      "page": 1,
+      "bbox": [
+        41.95,
+        330.6,
+        89.77,
+        344.21
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Quarterly preventive maintenance service for the production equipment",
+      "raw_text": "Quarterly preventive maintenance service for the production equipment",
+      "page": 1,
+      "bbox": [
+        140.1,
+        333.18,
+        319.74,
+        362.23
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "12.5",
+      "raw_text": "12.5",
+      "page": 1,
+      "bbox": [
+        361.05,
+        338.96,
+        378.88,
+        351.78
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "88.60",
+      "raw_text": "88.60",
+      "page": 1,
+      "bbox": [
+        435.3,
+        340.9,
+        458.12,
+        353.86
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "1107.50",
+      "raw_text": "1107.50",
+      "page": 1,
+      "bbox": [
+        516.54,
+        343.03,
+        549.38,
+        356.25
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "MAS-FFP2",
+      "raw_text": "MAS-FFP2",
+      "page": 1,
+      "bbox": [
+        41.25,
+        357.6,
+        86.06,
+        371.13
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "FFP2 masks, box of 20",
+      "raw_text": "FFP2 masks, box of 20",
+      "page": 1,
+      "bbox": [
+        139.7,
+        360.17,
+        232.54,
+        374.96
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "250",
+      "raw_text": "250",
+      "page": 1,
+      "bbox": [
+        362.85,
+        366.02,
+        378.18,
+        378.78
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "45.60",
+      "raw_text": "45.60",
+      "page": 1,
+      "bbox": [
+        434.59,
+        367.9,
+        457.42,
+        380.85
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "11400.00",
+      "raw_text": "11400.00",
+      "page": 1,
+      "bbox": [
+        510.84,
+        369.89,
+        548.68,
+        383.24
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "HUI-15W40",
+      "raw_text": "HUI-15W40",
+      "page": 1,
+      "bbox": [
+        40.85,
+        372.59,
+        88.17,
+        386.19
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "15W40 engine oil, 5 L can",
+      "raw_text": "15W40 engine oil, 5 L can",
+      "page": 1,
+      "bbox": [
+        139.31,
+        375.17,
+        243.66,
+        390.26
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "1",
+      "raw_text": "1",
+      "page": 1,
+      "bbox": [
+        372.46,
+        381.27,
+        377.78,
+        393.77
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "215.00",
+      "raw_text": "215.00",
+      "page": 1,
+      "bbox": [
+        429.19,
+        382.76,
+        457.03,
+        395.85
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "215.00",
+      "raw_text": "215.00",
+      "page": 1,
+      "bbox": [
+        520.45,
+        385.15,
+        548.28,
+        398.23
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "CLE-USB-64",
+      "raw_text": "CLE-USB-64",
+      "page": 1,
+      "bbox": [
+        40.46,
+        387.58,
+        92.78,
+        401.31
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "USB stick 64 GB",
+      "raw_text": "USB stick 64 GB",
+      "page": 1,
+      "bbox": [
+        138.92,
+        390.16,
+        206.24,
+        404.28
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity",
+      "value": "50",
+      "raw_text": "50",
+      "page": 1,
+      "bbox": [
+        367.06,
+        396.14,
+        377.39,
+        408.76
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[3].unit_price",
+      "value": "79.50",
+      "raw_text": "79.50",
+      "page": 1,
+      "bbox": [
+        433.81,
+        397.89,
+        456.63,
+        410.84
+      ]
+    },
+    {
+      "path": "document.lines[3].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[3].line_total_excl_tax",
+      "value": "3975.00",
+      "raw_text": "3975.00",
+      "page": 1,
+      "bbox": [
+        515.05,
+        400.01,
+        547.89,
+        413.23
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "ROU-6205",
+      "raw_text": "ROU-6205",
+      "page": 1,
+      "bbox": [
+        40.07,
+        402.58,
+        83.39,
+        416.07
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Ball bearing 6205-2RS",
+      "raw_text": "Ball bearing 6205-2RS",
+      "page": 1,
+      "bbox": [
+        138.53,
+        405.16,
+        229.36,
+        419.89
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity",
+      "value": "250",
+      "raw_text": "250",
+      "page": 1,
+      "bbox": [
+        361.67,
+        411.0,
+        377.0,
+        423.76
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[4].unit_price",
+      "value": "31.80",
+      "raw_text": "31.80",
+      "page": 1,
+      "bbox": [
+        433.41,
+        412.88,
+        456.24,
+        425.83
+      ]
+    },
+    {
+      "path": "document.lines[4].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[4].line_total_excl_tax",
+      "value": "7950.00",
+      "raw_text": "7950.00",
+      "page": 1,
+      "bbox": [
+        514.66,
+        415.01,
+        547.5,
+        428.22
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "24647.50",
+      "raw_text": "24647.50",
+      "page": 1,
+      "bbox": [
+        516.9,
+        444.08,
+        554.74,
+        457.42
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "4929.50",
+      "raw_text": "4929.50",
+      "page": 1,
+      "bbox": [
+        521.5,
+        459.2,
+        554.34,
+        472.42
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "29577.00",
+      "raw_text": "29577.00",
+      "page": 1,
+      "bbox": [
+        516.11,
+        474.12,
+        553.95,
+        487.48
+      ]
+    }
+  ]
+}

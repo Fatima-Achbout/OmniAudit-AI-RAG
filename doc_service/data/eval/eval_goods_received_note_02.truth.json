@@ -1,0 +1,264 @@
+{
+  "document_id": "EVAL-GRN-02",
+  "file": "eval_goods_received_note_02.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "BR-2026-2308",
+      "raw_text": "BR-2026-2308",
+      "page": 1,
+      "bbox": [
+        399.63,
+        80.32,
+        458.16,
+        92.69
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-11-06",
+      "raw_text": "06/11/26",
+      "page": 1,
+      "bbox": [
+        356.51,
+        94.32,
+        391.54,
+        106.69
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Cèdre Logistique SARL",
+      "raw_text": "Cèdre Logistique SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        191.23,
+        162.85,
+        206.38
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Parc d'activités Ouled Saleh, lot 9, 27182 Bouskoura",
+      "raw_text": "Parc d'activités Ouled Saleh, lot 9, 27182 Bouskoura",
+      "page": 1,
+      "bbox": [
+        40.0,
+        207.32,
+        249.83,
+        219.69
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "GAN-NIT-M",
+      "raw_text": "GAN-NIT-M",
+      "page": 1,
+      "bbox": [
+        40.0,
+        255.32,
+        87.49,
+        267.69
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Gants nitrile taille M, boîte de 100",
+      "raw_text": "Gants nitrile taille M, boîte de 100",
+      "page": 1,
+      "bbox": [
+        156.08,
+        255.32,
+        290.14,
+        267.69
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "6",
+      "raw_text": "6",
+      "page": 1,
+      "bbox": [
+        471.5,
+        255.32,
+        476.5,
+        267.69
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        484.5,
+        255.32,
+        504.52,
+        267.69
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "CLE-USB-64",
+      "raw_text": "CLE-USB-64",
+      "page": 1,
+      "bbox": [
+        40.0,
+        270.32,
+        92.01,
+        282.69
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Clé USB 64 Go",
+      "raw_text": "Clé USB 64 Go",
+      "page": 1,
+      "bbox": [
+        156.08,
+        270.32,
+        217.6,
+        282.69
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "40",
+      "raw_text": "40",
+      "page": 1,
+      "bbox": [
+        466.49,
+        270.32,
+        476.5,
+        282.69
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        484.5,
+        270.32,
+        504.01,
+        282.69
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "ECR-24-FHD",
+      "raw_text": "ECR-24-FHD",
+      "page": 1,
+      "bbox": [
+        40.0,
+        285.32,
+        93.5,
+        297.69
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Écran 24 pouces Full HD",
+      "raw_text": "Écran 24 pouces Full HD",
+      "page": 1,
+      "bbox": [
+        156.08,
+        285.32,
+        256.11,
+        297.69
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "12",
+      "raw_text": "12",
+      "page": 1,
+      "bbox": [
+        466.49,
+        285.32,
+        476.5,
+        297.69
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        484.5,
+        285.32,
+        504.01,
+        297.69
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "CAF-GR-1K",
+      "raw_text": "CAF-GR-1K",
+      "page": 1,
+      "bbox": [
+        40.0,
+        300.32,
+        88.5,
+        312.69
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Café en grains, sachet 1 kg",
+      "raw_text": "Café en grains, sachet 1 kg",
+      "page": 1,
+      "bbox": [
+        156.08,
+        300.32,
+        265.64,
+        312.69
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity_received",
+      "value": "7",
+      "raw_text": "7",
+      "page": 1,
+      "bbox": [
+        471.5,
+        300.32,
+        476.5,
+        312.69
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "sachet",
+      "raw_text": "sachet",
+      "page": 1,
+      "bbox": [
+        484.5,
+        300.32,
+        511.01,
+        312.69
+      ]
+    }
+  ]
+}

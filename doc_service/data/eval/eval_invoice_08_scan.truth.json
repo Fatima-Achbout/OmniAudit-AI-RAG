@@ -1,0 +1,321 @@
+{
+  "document_id": "EVAL-INV-08-SCAN",
+  "file": "eval_invoice_08_scan.pdf",
+  "document_type": "invoice",
+  "text_source": "ocr",
+  "page_count": 1,
+  "bbox_tolerance": 3.0,
+  "values": [
+    {
+      "path": "document.invoice_number",
+      "value": "INV-09568",
+      "raw_text": "INV-09568",
+      "page": 1,
+      "bbox": [
+        436.62,
+        74.1,
+        480.03,
+        87.89
+      ]
+    },
+    {
+      "path": "document.invoice_date",
+      "value": "2026-09-27",
+      "raw_text": "2026-09-27",
+      "page": 1,
+      "bbox": [
+        437.09,
+        87.99,
+        483.5,
+        101.88
+      ]
+    },
+    {
+      "path": "document.due_date",
+      "value": "2026-11-26",
+      "raw_text": "2026-11-26",
+      "page": 1,
+      "bbox": [
+        437.55,
+        101.98,
+        483.97,
+        115.87
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "CMD-00899",
+      "raw_text": "CMD-00899",
+      "page": 1,
+      "bbox": [
+        438.02,
+        115.89,
+        486.91,
+        129.86
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Argan Services SARL",
+      "raw_text": "Argan Services SARL",
+      "page": 1,
+      "bbox": [
+        27.52,
+        45.23,
+        141.05,
+        64.12
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "008785608746652",
+      "raw_text": "008785608746652",
+      "page": 1,
+      "bbox": [
+        59.34,
+        100.56,
+        134.77,
+        115.41
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "3 avenue Moulay Youssef 10000 Rabat",
+      "raw_text": "3 avenue Moulay Youssef 10000 Rabat",
+      "page": 1,
+      "bbox": [
+        28.05,
+        61.63,
+        132.39,
+        90.42
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Groupe Horizon Distribution SA",
+      "raw_text": "Groupe Horizon Distribution SA",
+      "page": 1,
+      "bbox": [
+        312.37,
+        185.1,
+        479.01,
+        205.76
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": "002532166662736",
+      "raw_text": "002532166662736",
+      "page": 1,
+      "bbox": [
+        343.76,
+        229.2,
+        419.19,
+        244.05
+      ]
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "Avenue des FAR, immeuble Nour 20000 Casablanca",
+      "raw_text": "Avenue des FAR, immeuble Nour 20000 Casablanca",
+      "page": 1,
+      "bbox": [
+        312.9,
+        202.25,
+        447.72,
+        232.05
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Prestation de maintenance préventive trimestrielle des équipements de production",
+      "raw_text": "Prestation de maintenance préventive trimestrielle des équipements de production",
+      "page": 1,
+      "bbox": [
+        35.51,
+        283.32,
+        235.78,
+        314.3
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "24",
+      "raw_text": "24",
+      "page": 1,
+      "bbox": [
+        286.15,
+        281.29,
+        296.56,
+        293.99
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "79.50",
+      "raw_text": "79,50",
+      "page": 1,
+      "bbox": [
+        360.13,
+        278.42,
+        383.05,
+        291.53
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        422.42,
+        276.42,
+        443.33,
+        289.47
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "1908.00",
+      "raw_text": "1 908,00",
+      "page": 1,
+      "bbox": [
+        507.5,
+        273.12,
+        542.92,
+        286.64
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Café en grains, sachet 1 kg",
+      "raw_text": "Café en grains, sachet 1 kg",
+      "page": 1,
+      "bbox": [
+        36.41,
+        313.29,
+        146.32,
+        329.29
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "60",
+      "raw_text": "60",
+      "page": 1,
+      "bbox": [
+        287.05,
+        308.28,
+        297.45,
+        320.97
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "149.00",
+      "raw_text": "149,00",
+      "page": 1,
+      "bbox": [
+        356.03,
+        305.41,
+        383.95,
+        318.68
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        423.31,
+        303.41,
+        444.22,
+        316.45
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "8940.00",
+      "raw_text": "8 940,00",
+      "page": 1,
+      "bbox": [
+        508.4,
+        300.11,
+        543.82,
+        313.63
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "10848.00",
+      "raw_text": "10 848,00",
+      "page": 1,
+      "bbox": [
+        512.36,
+        328.82,
+        552.78,
+        342.51
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "2169.60",
+      "raw_text": "2 169,60",
+      "page": 1,
+      "bbox": [
+        518.35,
+        358.81,
+        553.77,
+        372.33
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "13017.60",
+      "raw_text": "13 017,60",
+      "page": 1,
+      "bbox": [
+        513.85,
+        373.85,
+        554.27,
+        387.56
+      ]
+    }
+  ]
+}

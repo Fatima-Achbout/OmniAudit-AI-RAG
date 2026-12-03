@@ -1,0 +1,466 @@
+{
+  "document_id": "EVAL-GRN-05",
+  "file": "eval_goods_received_note_05.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "REC-26-2832",
+      "raw_text": "REC-26-2832",
+      "page": 1,
+      "bbox": [
+        40.0,
+        164.32,
+        95.02,
+        176.69
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-11-21",
+      "raw_text": "21 novembre 2026",
+      "page": 1,
+      "bbox": [
+        211.76,
+        164.32,
+        286.8,
+        176.69
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "BC-2026-535",
+      "raw_text": "BC-2026-535",
+      "page": 1,
+      "bbox": [
+        383.52,
+        164.32,
+        437.04,
+        176.69
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Nord Équipement SA",
+      "raw_text": "Nord Équipement SA",
+      "page": 1,
+      "bbox": [
+        40.0,
+        205.23,
+        150.01,
+        220.38
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "009048621907216",
+      "raw_text": "009048621907216",
+      "page": 1,
+      "bbox": [
+        57.5,
+        247.32,
+        132.56,
+        259.69
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Zone industrielle Gzenaya, lot 52 90100 Tanger",
+      "raw_text": "Zone industrielle Gzenaya, lot 52 90100 Tanger",
+      "page": 1,
+      "bbox": [
+        40.0,
+        221.32,
+        171.56,
+        246.69
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "FIL-PET-1K",
+      "raw_text": "FIL-PET-1K",
+      "page": 1,
+      "bbox": [
+        40.0,
+        295.32,
+        87.51,
+        307.69
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Film étirable 500 mm, rouleau",
+      "raw_text": "Film étirable 500 mm, rouleau",
+      "page": 1,
+      "bbox": [
+        136.91,
+        295.32,
+        255.94,
+        307.69
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "58",
+      "raw_text": "58",
+      "page": 1,
+      "bbox": [
+        478.18,
+        295.32,
+        488.19,
+        307.69
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "rouleau",
+      "raw_text": "rouleau",
+      "page": 1,
+      "bbox": [
+        496.19,
+        295.32,
+        526.2,
+        307.69
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "CAR-DBL-A4",
+      "raw_text": "CAR-DBL-A4",
+      "page": 1,
+      "bbox": [
+        40.0,
+        310.32,
+        93.5,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Cartons double cannelure 40x30x30",
+      "raw_text": "Cartons double cannelure 40x30x30",
+      "page": 1,
+      "bbox": [
+        136.91,
+        310.32,
+        281.49,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "6",
+      "raw_text": "6",
+      "page": 1,
+      "bbox": [
+        483.18,
+        310.32,
+        488.19,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "lot",
+      "raw_text": "lot",
+      "page": 1,
+      "bbox": [
+        496.19,
+        310.32,
+        505.69,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "DET-SOL-5L",
+      "raw_text": "DET-SOL-5L",
+      "page": 1,
+      "bbox": [
+        40.0,
+        325.32,
+        92.01,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Détergent sols, bidon 5 L",
+      "raw_text": "Détergent sols, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        136.91,
+        325.32,
+        236.96,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "50",
+      "raw_text": "50",
+      "page": 1,
+      "bbox": [
+        478.18,
+        325.32,
+        488.19,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        496.19,
+        325.32,
+        518.2,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "HUI-15W40",
+      "raw_text": "HUI-15W40",
+      "page": 1,
+      "bbox": [
+        40.0,
+        340.32,
+        87.01,
+        352.69
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Huile moteur 15W40, bidon 5 L",
+      "raw_text": "Huile moteur 15W40, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        136.91,
+        340.32,
+        260.97,
+        352.69
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity_received",
+      "value": "30",
+      "raw_text": "30",
+      "page": 1,
+      "bbox": [
+        478.18,
+        340.32,
+        488.19,
+        352.69
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        496.19,
+        340.32,
+        518.2,
+        352.69
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "CAF-GR-1K",
+      "raw_text": "CAF-GR-1K",
+      "page": 1,
+      "bbox": [
+        40.0,
+        355.32,
+        88.5,
+        367.69
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Café en grains, sachet 1 kg",
+      "raw_text": "Café en grains, sachet 1 kg",
+      "page": 1,
+      "bbox": [
+        136.91,
+        355.32,
+        246.47,
+        367.69
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity_received",
+      "value": "24",
+      "raw_text": "24",
+      "page": 1,
+      "bbox": [
+        478.18,
+        355.32,
+        488.19,
+        367.69
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "sachet",
+      "raw_text": "sachet",
+      "page": 1,
+      "bbox": [
+        496.19,
+        355.32,
+        522.7,
+        367.69
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": "GAN-NIT-M",
+      "raw_text": "GAN-NIT-M",
+      "page": 1,
+      "bbox": [
+        40.0,
+        370.32,
+        87.49,
+        382.69
+      ]
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "Gants nitrile taille M, boîte de 100",
+      "raw_text": "Gants nitrile taille M, boîte de 100",
+      "page": 1,
+      "bbox": [
+        136.91,
+        370.32,
+        270.97,
+        382.69
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity_received",
+      "value": "1",
+      "raw_text": "1",
+      "page": 1,
+      "bbox": [
+        483.18,
+        370.32,
+        488.19,
+        382.69
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        496.19,
+        370.32,
+        516.2,
+        382.69
+      ]
+    },
+    {
+      "path": "document.lines[6].reference",
+      "value": "TON-HP-26X",
+      "raw_text": "TON-HP-26X",
+      "page": 1,
+      "bbox": [
+        40.0,
+        385.32,
+        93.5,
+        397.69
+      ]
+    },
+    {
+      "path": "document.lines[6].description",
+      "value": "Toner noir HP 26X",
+      "raw_text": "Toner noir HP 26X",
+      "page": 1,
+      "bbox": [
+        136.91,
+        385.32,
+        211.44,
+        397.69
+      ]
+    },
+    {
+      "path": "document.lines[6].quantity_received",
+      "value": "20",
+      "raw_text": "20",
+      "page": 1,
+      "bbox": [
+        478.18,
+        385.32,
+        488.19,
+        397.69
+      ]
+    },
+    {
+      "path": "document.lines[6].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        496.19,
+        385.32,
+        515.7,
+        397.69
+      ]
+    },
+    {
+      "path": "document.lines[7].reference",
+      "value": "ENV-C4-250",
+      "raw_text": "ENV-C4-250",
+      "page": 1,
+      "bbox": [
+        40.0,
+        400.32,
+        91.01,
+        412.69
+      ]
+    },
+    {
+      "path": "document.lines[7].description",
+      "value": "Enveloppes C4 kraft, paquet de 250",
+      "raw_text": "Enveloppes C4 kraft, paquet de 250",
+      "page": 1,
+      "bbox": [
+        136.91,
+        400.32,
+        280.5,
+        412.69
+      ]
+    },
+    {
+      "path": "document.lines[7].quantity_received",
+      "value": "2",
+      "raw_text": "2",
+      "page": 1,
+      "bbox": [
+        483.18,
+        400.32,
+        488.19,
+        412.69
+      ]
+    },
+    {
+      "path": "document.lines[7].unit",
+      "value": "paquet",
+      "raw_text": "paquet",
+      "page": 1,
+      "bbox": [
+        496.19,
+        400.32,
+        523.71,
+        412.69
+      ]
+    }
+  ]
+}
