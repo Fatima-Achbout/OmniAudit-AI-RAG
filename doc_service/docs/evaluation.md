@@ -133,6 +133,10 @@ Wrapped descriptions, by contrast, are read correctly (EVAL-PO-03 line 1, PO-05 
   them on one receipt layout. Until the rules are improved, `ok` must not be taken as proof on
   documents whose layout differs from the development samples, and **received quantities on
   receipts that print both ordered and received columns must be checked by a person**.
+- After the improvement, set 2 (unseen labels) still has 20 silent errors and 12 invented
+  values out of 2,467 fields (see its result below). On documents from new suppliers, `ok` is
+  still not proof for: the supplier's name, a tax id followed by another number, and table
+  lines whose line total equals an amount of the totals block.
 
 ### Annotation correction after the run
 
@@ -221,4 +225,57 @@ variants and the rules.
 
 ### Set 2: result
 
-Not run yet.
+Run once, on the rules of commit `82e82c7`, with the set unchanged since its freeze (checked:
+no difference in `data/eval2/` and the evaluation tools since `13f3632`). Raw output:
+[evaluation_run_set2.txt](evaluation_run_set2.txt).
+
+| | Documents | Type right | Mandatory fields right | Silent errors | Invented |
+|---|---:|---:|---:|---:|---:|
+| native | 30 | 28 | 868/1,272 (68.2 %) | 17 | 12 |
+| scan | 8 | 7 | 100/178 (56.2 %) | 3 | 0 |
+| **all** | **38** | **35** | **968/1,450 (66.8 %)** | **20** | **12** |
+
+**The target of 95 % is not met.** This is the figure to quote for documents whose labels
+the rules have not seen; set 1's 99.9 % only shows that the rules fit the labels they were
+given.
+
+#### Causes (from the raw output and the documents' rows; no rule was changed)
+
+1. **Unknown labels lose their field.** A new label of set 2 that is not in the
+   dictionaries loses its field. Columns: `Livré`, `Qté réceptionnée`, `Qté BC`, `Libellé
+   article`, `Item`, `Item code`, `No. of units`, `Pack`, `Rate`; with fewer than 3 known
+   columns the table is not found and all its lines are lost (EVAL2-GRN-03, GRN-04, GRN-08,
+   INV-07, INV-09: 4/80, 4/18, 3/14, 9/39, 80/155). Header fields: `Pièce N°`, `Échéance`,
+   `Pay by`, `Order ref.`, `Currency code`, `Émise le`, `Date d'échéance de paiement` ...
+   (due dates, PO numbers and dates, currencies).
+2. **Unknown titles.** `RÉCEPTION DE MARCHANDISES` is not recognised: 3 receipts get type
+   `unknown` and no field at all (EVAL2-GRN-01, GRN-01-SCAN, GRN-02: 52 mandatory fields).
+3. **Unknown totals labels make totals look like lines: the 12 invented values.** After
+   `Base HT`, `Montant TTC` or `Total before tax`, the table is not closed, and the totals
+   rows are read as table lines: 6 lines that do not exist, each with a line total equal to
+   an amount of the totals block and status `ok` (EVAL2-INV-08, PO-03, PO-06).
+4. **Unknown party headings give wrong names with status `ok`** (11 silent errors).
+   `Prestataire` and `Émetteur` are not supplier headings: the heading itself becomes the
+   supplier's name and the real name goes into the address (EVAL2-INV-04, INV-14); elsewhere
+   the letterhead rule takes the title or a label (`Facture No`, `Ordre d'achat N°`, `N° BC`)
+   or the buyer's letterhead as the supplier (EVAL2-INV-08, PO-04, PO-04-SCAN, PO-05, PO-07).
+5. **A registry number after the tax id is kept in it** (9 silent errors):
+   `002734568315820 - Reg. No. 48213` is reported as the tax id with status `ok` (EVAL2-GRN-05,
+   GRN-06, GRN-06-SCAN, GRN-07, INV-07 twice, PO-02, PO-02-SCAN, PO-08).
+6. **Scans** lose a little more than their native version (56.2 % against 68.2 %), for the
+   same causes; the 3 silent errors on scans are the same as on their native version.
+
+What held: tables with known columns, including line numbers, wrapped descriptions and a
+table over two pages (EVAL2-PO-03: 178/181 mandatory fields); abbreviated months wherever
+their label was known (`3 oct. 2026` in EVAL2-INV-14, both dates of EVAL2-PO-01); the
+currency after the totals (EVAL2-INV-02, INV-11: all totals right); no value was turned into
+zero, and every field not found is reported `missing`.
+
+#### Reading
+
+The rules generalise to new layouts, numbers and dates, not to new wording: a label they do
+not know is a missed field at best, and at worst (causes 3 to 5) a wrong value with status
+`ok`. Adding set 2's labels would raise set 2's score but would measure nothing more; a fair
+next measure needs a set frozen after that change, or real documents. The specification's
+second stage (a local LLM for the fields the rules miss) addresses cause 1 and 2, not the
+silent errors of causes 3 to 5, which need rules that refuse a doubtful value.

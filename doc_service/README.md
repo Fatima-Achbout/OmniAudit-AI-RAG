@@ -21,7 +21,7 @@ structured JSON: document type, validated fields, confidence and page-level evid
 | 6 | Field extraction with rules (printed text, page, box per field), see [docs/fields.md](docs/fields.md); local LLM for missed fields not done | done (rules) |
 | 7 | Typed values, statuses, consistency checks and issues; full pipeline `process_pdf`, see [docs/validation.md](docs/validation.md) | done |
 | 8 | Extraction API: `POST /documents/extract`, `GET /documents/{id}`, `GET /documents/{id}/pages`, see [docs/api.md](docs/api.md) | done (results in memory) |
-| 9a | Evaluation on frozen, separate test sets of 38 documents, see [docs/evaluation.md](docs/evaluation.md) | set 1: **72.2 % of mandatory fields at its frozen run, target of 95 % not met**; rules then improved on it (now development data, 99.9 %); set 2, frozen before: not run yet |
+| 9a | Evaluation on frozen, separate test sets of 38 documents, see [docs/evaluation.md](docs/evaluation.md) | set 1: 72.2 % of mandatory fields at its frozen run; rules then improved on it (now development data, 99.9 %); set 2, frozen before, run once: **66.8 %, 20 silent errors, 12 invented: target of 95 % not met**, causes listed |
 | 9b, 9c | MinIO storage, PII masking | to do |
 
 ## Layout

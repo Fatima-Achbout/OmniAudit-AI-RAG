@@ -128,8 +128,9 @@ numbers and large gaps end the table) and `BonN°` not matched on a scan (now: l
 their spaces). An independent annotated set (other layouts, real documents if available) is
 needed to measure the specification's target (≥ 95 % of mandatory fields). On the first test
 set of step 9 the rules first reached 72.2 %. They were then improved on that set, which is
-therefore development data too; the second set, frozen before the improvement, gives the
-independent figure (see [evaluation.md](evaluation.md)).
+therefore development data too. On the second set, frozen before the improvement and run
+once, they reach **66.8 %, with 20 silent errors and 12 invented values**: labels the
+dictionaries do not know are the main cause (see [evaluation.md](evaluation.md)).
 
 The rules are also checked on built cases (`tests/test_fields.py`): label variants, glued and
 spaceless labels, longer labels mistaken for values, values of the wrong kind, parties with and
