@@ -140,6 +140,10 @@ Wrapped descriptions, by contrast, are read correctly (EVAL-PO-03 line 1, PO-05 
   values out of 2,467 fields (see its result below). On documents from new suppliers, `ok` is
   still not proof for: the supplier's name, a tax id followed by another number, and table
   lines whose line total equals an amount of the totals block.
+- After a second improvement, set 3 (wording never seen) has 21 silent errors and 9 invented
+  values out of 2,519 fields, and 10 of 38 documents of type `unknown`. On documents from new
+  suppliers, `ok` is not proof for the line descriptions (a reference may stand in for them),
+  the table lines below which totals are printed, and the parties' names.
 
 ### Annotation correction after the run
 
@@ -355,4 +359,65 @@ layout.
 
 ### Set 3: result
 
-Not run yet.
+Run once, on the rules of commit `ecca5b9`, with the set unchanged since its freeze (checked:
+no difference in `data/eval3/` and the evaluation tools since `ff11565`). Raw output:
+[evaluation_run_set3.txt](evaluation_run_set3.txt).
+
+| | Documents | Type right | Mandatory fields right | Silent errors | Invented |
+|---|---:|---:|---:|---:|---:|
+| native | 30 | 22 | 582/1,294 (45.0 %) | 21 | 5 |
+| scan | 8 | 6 | 105/192 (54.7 %) | 0 | 4 |
+| **all** | **38** | **28** | **687/1,486 (46.2 %)** | **21** | **9** |
+
+**The target of 95 % is not met, and the result is lower than set 2's 66.8 %.** Set 3 is
+harder: none of its new labels was known to the rules, while 24 of set 2's "new" labels
+already were. This is the figure to quote for documents whose wording the rules have not seen.
+
+#### Causes (from the raw output and the documents' rows; no rule was changed)
+
+1. **Unknown labels lose their field, as in set 2.** With fewer than 3 known columns the
+   table is lost (`Details`, `Goods`, `Qtés`, `Quantités`, `Units`, `Tarif`, `Valeur HT`,
+   `Montant net`, `Qté constatée`, `Quantité entrée`, `Accepted` ...); header fields under
+   `Facture réf.`, `Établie le`, `Exigible le`, `Monnaie de règlement`, `Billing currency` ...
+   are missed.
+2. **10 documents of type `unknown`, so no field at all.** Titles not recognised: `Delivery
+   Receipt`, `PV DE RÉCEPTION`, `COMMANDE D'ACHAT`, and also `BORDEREAU DE RÉCEPTION`, a title
+   of the base pool that was never in the classifier's list: in sets 1 and 2 it was
+   classified through its labels (`Qté reçue`, `Date de réception`), which set 3 replaced.
+3. **19 silent errors: the reference read as the description.** `Product code` and `Réf.
+   produit` are split into two known labels (`product` + `code`, `ref` + `produit`) by the
+   rule that splits header labels read as one segment; the description column then lies over
+   the reference cells, and the real description, under an unknown label (`Details`), is
+   left out (EVAL3-INV-02, INV-04, INV-06, PO-05, PO-06, PO-07). The split rule (set 1) and the
+   labels `product`/`produit` (set 2) are each right alone; together they are wrong here.
+4. **9 invented values: totals read as lines again** (EVAL3-INV-12, its scan, PO-05). The
+   guard of set 2 needs a known quantity column; here the quantity label is unknown
+   (`Quantités`, `Units`), so `Cumul HT` and `TVA 20 %` rows below the lines became 5 lines.
+5. **2 silent errors on parties.** A label and its value printed in one segment at the top
+   (`Invoice ID: 2026-FAC-6517`) is taken as the letterhead: the guard checks the end of the
+   text and a value on its right, not a value after a colon in the same segment (EVAL3-INV-04);
+   a `PO: PO/26/0891` line is read as the buyer's name (EVAL3-INV-09).
+
+What held: tables with known columns, including a table over two pages (EVAL3-PO-03:
+170/173 mandatory fields); no value turned into zero, and every field not found is reported
+`missing`. On the 6 documents with another identifier after the tax id (`/ IF : ...`), the
+identifier never stayed in a tax id: where a tax id was read, it was cut right (see the note
+above on what the rules' author knew); 6 tax ids were missed there, under an unknown tax label
+(`Code ICE :`) or buyer heading (`Débiteur`), or in a document of type `unknown`.
+
+#### Reading
+
+Two improvement rounds raised the development sets to 99.9 % and 100 %, and each new frozen
+set fell back: 66.8 % on set 2, 46.2 % on set 3. The rules learn the wording they are given
+and little more; adding set 3's labels would repeat the cycle. Two lessons for the next
+stage:
+
+- the silent errors move rather than disappear: each guard covers the case it was written
+  for (a known quantity column, a label at the end of a text), and new wording finds another
+  way around it. Rules that combine known pieces (label splitting) can create new ones;
+- missed fields are reported `missing` and are not the main risk. The risk is a wrong value
+  with status `ok`; on unseen wording it remains (21 of 2,519 fields here).
+
+The specification's second stage, a local LLM for what the rules miss, addresses causes 1 and
+2; a model or a check that refuses a doubtful value is needed for causes 3 to 5. Real supplier
+documents remain the fair measure.

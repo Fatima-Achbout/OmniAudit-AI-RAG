@@ -141,8 +141,8 @@ set of step 9 the rules first reached 72.2 %. They were then improved on that se
 therefore development data too. On the second set, frozen before the improvement and run
 once, they reached **66.8 %, with 20 silent errors and 12 invented values**: labels the
 dictionaries did not know were the main cause. They were improved again on set 2 (now
-development data too); the third set, frozen before that, gives the independent figure (see
-[evaluation.md](evaluation.md)).
+development data too); on the third set, frozen before that and run once, they reach
+**46.2 %, with 21 silent errors and 9 invented values** (see [evaluation.md](evaluation.md)).
 
 The rules are also checked on built cases (`tests/test_fields.py`): label variants, glued and
 spaceless labels, longer labels mistaken for values, values of the wrong kind, parties with and
