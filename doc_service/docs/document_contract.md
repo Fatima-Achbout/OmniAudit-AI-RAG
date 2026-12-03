@@ -1,6 +1,7 @@
 # Document JSON contract — version 0.1 (proposal)
 
-What `doc_service` returns for each PDF. Engineer 3 consumes it for reconciliation; it is a
+What `doc_service` returns for each PDF (`POST /documents/extract`, see [api.md](api.md)).
+Engineer 3 consumes it for reconciliation; it is a
 **proposal to confirm in the joint schema meeting**. The three clean examples below are the
 service's own output on the sample PDFs (a test fails if they differ); code against them.
 
@@ -96,7 +97,8 @@ New codes may be added; a consumer should treat an unknown code by its `severity
 ## Open points for the schema meeting
 
 1. Fields Engineer 3 needs that are not here yet (discounts, shipping costs, payment terms, delivery address).
-2. Who creates `document_id`, and how a document is linked to its case (dossier).
+2. Who creates `document_id` (today: the caller, or `doc-` + the file's SHA-256 prefix by
+   default), and how a document is linked to its case (dossier).
 3. Whether purchase orders and goods received notes also arrive as CSV/JSON imports (cahier §2.4); if so, add an
    evidence source `structured_import`.
 4. Whether `bbox` should also be given in PDF.js coordinates (origin bottom-left) for the review screen.

@@ -1,0 +1,104 @@
+# Extraction API (step 8)
+
+The service listens on port 8001 (`rag_service` uses 8000). Interactive documentation:
+http://127.0.0.1:8001/docs (OpenAPI at `/openapi.json`).
+
+```powershell
+doc_service\.venv\Scripts\python.exe -m uvicorn doc_service.app.main:app --port 8001
+```
+
+| Method and path | Purpose | Success |
+|---|---|---|
+| `POST /documents/extract` | Read a PDF (multipart form: `file`, optional `document_id`) | 200, [`ExtractionResult`](document_contract.md) |
+| `GET /documents/{document_id}` | The stored result of an extracted document | 200, `ExtractionResult` |
+| `GET /documents/{document_id}/pages` | Text of every page as read (native or OCR), 1-based | 200, `{document_id, pages: [{number, width, height, kind, text_source, text}]}` |
+| `GET /health` | Liveness | 200 |
+
+## Extract a document
+
+```powershell
+curl.exe -F "file=@doc_service\data\samples\invoice_001.pdf" -F "document_id=DOC-INV-0001" http://127.0.0.1:8001/documents/extract
+```
+
+```python
+import httpx
+
+with open("invoice_001.pdf", "rb") as pdf:
+    response = httpx.post(
+        "http://127.0.0.1:8001/documents/extract",
+        files={"file": ("invoice_001.pdf", pdf, "application/pdf")},
+        data={"document_id": "DOC-INV-0001"},
+        timeout=120,  # a scanned page takes a few seconds of OCR
+    )
+result = response.json()  # same JSON as docs/examples/invoice.json
+```
+
+- `document_id`: 1 to 64 letters, digits, `_` or `-` (same format as `contract_id` in
+  `rag_service`). If absent or empty, it is `doc-` followed by the first 16 hex characters of
+  the file's SHA-256: the same file always gets the same id.
+- The file is recognised by its bytes, not by its name or content type.
+- Sending the **same file** again under the same id returns the stored result without
+  reading it again. Another file under an id already used is refused (`409`): a result is never
+  silently replaced.
+- Amounts are JSON strings (`"6190.00"`): read them as decimals, never as floats.
+
+## Errors
+
+Every error has the team body `{"error_code", "message", "detail"}` (same as `rag_service`).
+
+| HTTP | `error_code` | When |
+|---|---|---|
+| 404 | `document_not_found` | No result stored under this id (never extracted, or dropped, see below) |
+| 409 | `document_id_conflict` | The id is already used for another file |
+| 413 | `file_too_large` | File above the limit (`detail.max_bytes`) |
+| 422 | `invalid_pdf` | Not a PDF, or damaged |
+| 422 | `encrypted_pdf` | Password protected |
+| 422 | `empty_pdf` | No page |
+| 422 | `too_many_pages` | More than 100 pages |
+| 422 | `validation_error` | Missing file, malformed id (`detail.errors` lists the problems) |
+| 500 | `ocr_failed` | The OCR engine failed on a scanned page |
+| 500 | `internal_error` | Unexpected error; details only in the service log |
+
+A document that is readable but not what was expected is **not** an error: the response is
+200 with `document_type` `unknown` or `contract` (`document` is `null`) and the reason in
+`issues`. Problems with fields are issues too, never HTTP errors.
+
+## Settings
+
+| Environment variable | Default | Meaning |
+|---|---|---|
+| `DOC_SERVICE_MAX_UPLOAD_MB` | 20 | Largest accepted file |
+| `DOC_SERVICE_STORE_SIZE` | 200 | Results kept; beyond it, the oldest is dropped |
+
+An invalid value stops the service at start with a message naming the variable.
+
+**Results are kept in memory only**: they are lost when the service stops and the oldest are
+dropped beyond `DOC_SERVICE_STORE_SIZE`. Persistent storage (MinIO, as in the specification)
+is step 9. A caller that needs a result later should keep the response, or extract again
+(same file, same id: no conflict once the stored result is gone).
+
+## Measured times
+
+Local run (Windows laptop, CPU only), real HTTP calls to uvicorn, sample PDFs:
+
+| Document | First request | Same file again |
+|---|---|---|
+| Native, 1 page (invoice, PO, GRN) | 6 to 16 ms | 2 to 4 ms |
+| Native, 2 pages, 26 lines (`invoice_002`) | 30 to 36 ms | 4 ms |
+| Scanned, 1 page (OCR at 200 dpi) | 2.1 to 2.2 s; 3.6 s for the first scan, which also loads the OCR models | 4 ms |
+
+Requests are processed in parallel threads; the OCR engine is shared and reads one page at a
+time (RapidOCR does not document its pipeline as thread-safe), so concurrent scans queue for
+OCR.
+
+## Logging
+
+One line per extracted document: id, type, pages, number of issues, duration. No file content
+and no field value is logged.
+
+## Limits
+
+- Synchronous: the response comes when the extraction is done (a few seconds per scanned
+  page). A queue (Celery, as for `rag_service` ingestion) is not needed for the demo's volumes.
+- No authentication: the service is meant to run on the local network behind the backend.
+- Results in memory only (see Settings).

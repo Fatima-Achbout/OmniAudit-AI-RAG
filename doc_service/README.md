@@ -20,7 +20,7 @@ structured JSON: document type, validated fields, confidence and page-level evid
 | 5 | Document classification (title, then typical labels), see [docs/classification.md](docs/classification.md) | done |
 | 6 | Field extraction with rules (printed text, page, box per field), see [docs/fields.md](docs/fields.md); local LLM for missed fields not done | done (rules) |
 | 7 | Typed values, statuses, consistency checks and issues; full pipeline `process_pdf`, see [docs/validation.md](docs/validation.md) | done |
-| 8 | Extraction API | to do |
+| 8 | Extraction API: `POST /documents/extract`, `GET /documents/{id}`, `GET /documents/{id}/pages`, see [docs/api.md](docs/api.md) | done (results in memory) |
 | 9 | Evaluation, PII masking, MinIO integration | to do |
 
 ## Layout
@@ -36,6 +36,8 @@ doc_service/
     validation/      # value parsing, statuses, consistency checks, issues
     evaluation/      # ground truth, text recall, field and value accuracy, text loader
     pipeline.py      # process_pdf: read, classify, extract, validate
+    config.py        # settings from environment variables
+    store.py         # results kept in memory (MinIO at step 9)
     main.py          # FastAPI app factory
   tools/
     make_samples.py  # generates data/samples/ (deterministic)
@@ -47,6 +49,7 @@ doc_service/
   tests/
   data/samples/      # sample PDFs + ground truth (synthetic only)
   docs/
+    api.md                 # endpoints, errors, settings, measured times
     document_contract.md   # the document JSON, explained
     document_schema.json   # generated JSON Schema
     examples/              # example payloads for the other services
@@ -106,7 +109,13 @@ From the repository root (port 8001, `rag_service` uses 8000):
 doc_service\.venv\Scripts\python.exe -m uvicorn doc_service.app.main:app --port 8001
 ```
 
-Then open http://127.0.0.1:8001/health or http://127.0.0.1:8001/docs.
+Then open http://127.0.0.1:8001/health or http://127.0.0.1:8001/docs. Extract a PDF:
+
+```powershell
+curl.exe -F "file=@doc_service\data\samples\invoice_001.pdf" http://127.0.0.1:8001/documents/extract
+```
+
+Endpoints, errors and settings: [docs/api.md](docs/api.md).
 
 ## Conventions
 

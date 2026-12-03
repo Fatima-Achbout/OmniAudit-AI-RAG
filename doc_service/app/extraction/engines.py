@@ -5,6 +5,7 @@ first use (a few seconds) and then reused; the models ship inside the ``rapidocr
 nothing is downloaded at runtime.
 """
 
+import threading
 from collections.abc import Sequence
 from functools import lru_cache
 
@@ -39,9 +40,13 @@ class RapidOcrEngine:
                 "Rec.model_type": model_type,
             }
         )
+        self._lock = threading.Lock()
 
     def recognize(self, image: np.ndarray) -> list[list[OcrWord]]:
-        result = self._ocr(image, return_word_box=True)
+        # One engine is shared by the API's worker threads; RapidOCR does not document its
+        # pipeline as thread-safe, so pages are recognised one at a time.
+        with self._lock:
+            result = self._ocr(image, return_word_box=True)
         if not result.txts:
             return []
         lines = []

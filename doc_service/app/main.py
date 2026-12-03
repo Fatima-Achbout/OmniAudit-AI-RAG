@@ -1,5 +1,7 @@
 """FastAPI application factory of the document intelligence service."""
 
+import logging
+
 from fastapi import FastAPI, Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
@@ -7,6 +9,12 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from doc_service.app.api.errors import ErrorResponse, ServiceError
+from doc_service.app.api.routes import router
+from doc_service.app.config import Settings
+from doc_service.app.extraction.ocr import OcrEngine
+from doc_service.app.store import DocumentStore
+
+logger = logging.getLogger("doc_service")
 
 SERVICE_NAME = "doc_service"
 SERVICE_VERSION = "0.1.0"
@@ -38,8 +46,31 @@ async def _http_error(request: Request, exc: StarletteHTTPException) -> JSONResp
     return _json(exc.status_code, code, str(exc.detail))
 
 
-def create_app() -> FastAPI:
-    """Build the FastAPI application."""
+async def _unexpected_error(request: Request, exc: Exception) -> JSONResponse:
+    """Anything else: logged with its trace, reported without internals."""
+    logger.exception("unexpected error on %s %s", request.method, request.url.path)
+    return _json(500, "internal_error", "Unexpected error; see the service log.")
+
+
+def _configure_logging() -> None:
+    """Show the service's own log lines (uvicorn only configures its loggers). No file
+    content or field value is logged: ids, types, counts and durations only."""
+    if not logger.handlers:
+        handler = logging.StreamHandler()
+        handler.setFormatter(logging.Formatter("%(levelname)s:     [doc_service] %(message)s"))
+        logger.addHandler(handler)
+        logger.setLevel(logging.INFO)
+        logger.propagate = False
+
+
+def create_app(settings: Settings | None = None, ocr_engine: OcrEngine | None = None) -> FastAPI:
+    """Build the FastAPI application.
+
+    ``settings`` default to the environment (``Settings.from_env``); ``ocr_engine`` defaults to
+    the shared RapidOCR engine, loaded on the first scanned page.
+    """
+    settings = settings or Settings.from_env()
+    _configure_logging()
     application = FastAPI(
         title="OmniAudit doc_service",
         version=SERVICE_VERSION,
@@ -51,6 +82,11 @@ def create_app() -> FastAPI:
     application.add_exception_handler(ServiceError, _service_error)
     application.add_exception_handler(RequestValidationError, _validation_error)
     application.add_exception_handler(StarletteHTTPException, _http_error)
+    application.add_exception_handler(Exception, _unexpected_error)
+    application.state.settings = settings
+    application.state.store = DocumentStore(settings.store_size)
+    application.state.ocr_engine = ocr_engine
+    application.include_router(router)
 
     @application.get("/health", tags=["system"])
     def health() -> dict:
