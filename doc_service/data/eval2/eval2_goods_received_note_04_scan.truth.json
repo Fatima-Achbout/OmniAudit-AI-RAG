@@ -1,0 +1,418 @@
+{
+  "document_id": "EVAL2-GRN-04-SCAN",
+  "file": "eval2_goods_received_note_04_scan.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "ocr",
+  "page_count": 1,
+  "bbox_tolerance": 3.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "GRN-4553",
+      "raw_text": "GRN-4553",
+      "page": 1,
+      "bbox": [
+        457.1,
+        84.12,
+        502.85,
+        98.43
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-10-03",
+      "raw_text": "03/10/26",
+      "page": 1,
+      "bbox": [
+        456.7,
+        98.62,
+        494.02,
+        112.69
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "CMD-00835",
+      "raw_text": "CMD-00835",
+      "page": 1,
+      "bbox": [
+        456.29,
+        113.11,
+        507.84,
+        127.58
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Cèdre Logistique SARL",
+      "raw_text": "Cèdre Logistique SARL",
+      "page": 1,
+      "bbox": [
+        46.07,
+        184.09,
+        174.9,
+        203.51
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "009188914118474",
+      "raw_text": "009188914118474",
+      "page": 1,
+      "bbox": [
+        81.98,
+        228.7,
+        161.54,
+        243.96
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Parc d'activités Ouled Saleh, lot 9 27182 Bouskoura",
+      "raw_text": "Parc d'activités Ouled Saleh, lot 9 27182 Bouskoura",
+      "page": 1,
+      "bbox": [
+        45.31,
+        200.68,
+        187.74,
+        231.18
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "PAP-A3-90",
+      "raw_text": "PAP-A3-90",
+      "page": 1,
+      "bbox": [
+        43.57,
+        276.65,
+        91.43,
+        291.02
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Papier A3 90 g, ramette de 500",
+      "raw_text": "Papier A3 90 g, ramette de 500",
+      "page": 1,
+      "bbox": [
+        159.6,
+        279.89,
+        291.93,
+        296.62
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "1",
+      "raw_text": "1",
+      "page": 1,
+      "bbox": [
+        474.62,
+        288.69,
+        480.26,
+        301.88
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "ramette",
+      "raw_text": "ramette",
+      "page": 1,
+      "bbox": [
+        487.89,
+        289.06,
+        520.44,
+        303.0
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "CAB-RJ45-5",
+      "raw_text": "CAB-RJ45-5",
+      "page": 1,
+      "bbox": [
+        43.13,
+        292.14,
+        96.79,
+        306.68
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Câble réseau RJ45 cat. 6, 5 m",
+      "raw_text": "Câble réseau RJ45 cat. 6, 5 m",
+      "page": 1,
+      "bbox": [
+        159.17,
+        295.38,
+        287.79,
+        312.01
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "3",
+      "raw_text": "3",
+      "page": 1,
+      "bbox": [
+        474.18,
+        304.18,
+        479.83,
+        317.38
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        487.46,
+        304.55,
+        508.42,
+        318.17
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "TON-HP-26X",
+      "raw_text": "TON-HP-26X",
+      "page": 1,
+      "bbox": [
+        42.7,
+        307.64,
+        99.52,
+        322.26
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Toner noir HP 26X",
+      "raw_text": "Toner noir HP 26X",
+      "page": 1,
+      "bbox": [
+        158.73,
+        310.88,
+        237.74,
+        326.12
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "19",
+      "raw_text": "19",
+      "page": 1,
+      "bbox": [
+        468.47,
+        319.53,
+        479.39,
+        332.87
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        487.03,
+        320.05,
+        507.98,
+        333.67
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "DET-SOL-5L",
+      "raw_text": "DET-SOL-5L",
+      "page": 1,
+      "bbox": [
+        42.27,
+        323.13,
+        97.51,
+        337.71
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Détergent sols, bidon 5 L",
+      "raw_text": "Détergent sols, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        158.3,
+        326.37,
+        264.24,
+        342.37
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity_received",
+      "value": "46",
+      "raw_text": "46",
+      "page": 1,
+      "bbox": [
+        468.04,
+        335.02,
+        478.96,
+        348.36
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        486.59,
+        335.54,
+        510.19,
+        349.24
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "GAN-NIT-M",
+      "raw_text": "GAN-NIT-M",
+      "page": 1,
+      "bbox": [
+        41.83,
+        338.63,
+        92.31,
+        353.07
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Gants nitrile taille M, boîte de 100",
+      "raw_text": "Gants nitrile taille M, boîte de 100",
+      "page": 1,
+      "bbox": [
+        157.87,
+        341.87,
+        299.69,
+        358.86
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity_received",
+      "value": "37",
+      "raw_text": "37",
+      "page": 1,
+      "bbox": [
+        467.61,
+        350.52,
+        478.53,
+        363.86
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        486.16,
+        351.04,
+        507.65,
+        364.67
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": "DIS-SSD-1T",
+      "raw_text": "DIS-SSD-1T",
+      "page": 1,
+      "bbox": [
+        41.4,
+        354.12,
+        94.53,
+        368.64
+      ]
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "Disque SSD 1 To",
+      "raw_text": "Disque SSD 1 To",
+      "page": 1,
+      "bbox": [
+        157.44,
+        357.36,
+        231.16,
+        372.45
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity_received",
+      "value": "8",
+      "raw_text": "8",
+      "page": 1,
+      "bbox": [
+        472.45,
+        366.16,
+        478.1,
+        379.35
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        485.73,
+        366.53,
+        506.68,
+        380.15
+      ]
+    },
+    {
+      "path": "document.lines[6].reference",
+      "value": "ECR-24-FHD",
+      "raw_text": "ECR-24-FHD",
+      "page": 1,
+      "bbox": [
+        40.97,
+        369.61,
+        97.78,
+        384.24
+      ]
+    },
+    {
+      "path": "document.lines[6].description",
+      "value": "Écran 24 pouces Full HD",
+      "raw_text": "Écran 24 pouces Full HD",
+      "page": 1,
+      "bbox": [
+        157.0,
+        372.85,
+        262.92,
+        388.85
+      ]
+    },
+    {
+      "path": "document.lines[6].quantity_received",
+      "value": "50",
+      "raw_text": "50",
+      "page": 1,
+      "bbox": [
+        466.74,
+        381.51,
+        477.66,
+        394.85
+      ]
+    },
+    {
+      "path": "document.lines[6].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        485.3,
+        382.02,
+        506.25,
+        395.64
+      ]
+    }
+  ]
+}

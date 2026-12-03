@@ -1,0 +1,430 @@
+{
+  "document_id": "EVAL2-INV-02",
+  "file": "eval2_invoice_02.pdf",
+  "document_type": "invoice",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.invoice_number",
+      "value": "FA-2026-6390",
+      "raw_text": "FA-2026-6390",
+      "page": 1,
+      "bbox": [
+        448.0,
+        80.86,
+        502.33,
+        92.54
+      ]
+    },
+    {
+      "path": "document.invoice_date",
+      "value": "2026-09-17",
+      "raw_text": "2026-09-17",
+      "page": 1,
+      "bbox": [
+        448.0,
+        94.36,
+        491.47,
+        106.04
+      ]
+    },
+    {
+      "path": "document.due_date",
+      "value": "2026-11-01",
+      "raw_text": "2026-11-01",
+      "page": 1,
+      "bbox": [
+        448.0,
+        107.86,
+        491.47,
+        119.54
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "PO/26/0564",
+      "raw_text": "PO/26/0564",
+      "page": 1,
+      "bbox": [
+        448.0,
+        121.36,
+        493.36,
+        133.04
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Argan Services SARL",
+      "raw_text": "Argan Services SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        191.26,
+        147.95,
+        205.72
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "000365790818013",
+      "raw_text": "000365790818013",
+      "page": 1,
+      "bbox": [
+        58.9,
+        219.36,
+        129.79,
+        231.04
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "3 avenue Moulay Youssef, 10000 Rabat",
+      "raw_text": "3 avenue Moulay Youssef, 10000 Rabat",
+      "page": 1,
+      "bbox": [
+        40.0,
+        206.86,
+        191.2,
+        218.54
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Rif Textile SARL",
+      "raw_text": "Rif Textile SARL",
+      "page": 1,
+      "bbox": [
+        320.0,
+        191.26,
+        401.68,
+        205.72
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": "000467774019410",
+      "raw_text": "000467774019410",
+      "page": 1,
+      "bbox": [
+        338.9,
+        219.36,
+        409.79,
+        231.04
+      ]
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "25 rue de Fès, 93000 Tétouan",
+      "raw_text": "25 rue de Fès, 93000 Tétouan",
+      "page": 1,
+      "bbox": [
+        320.0,
+        206.86,
+        434.35,
+        218.54
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "MAD",
+      "page": 1,
+      "bbox": [
+        448.0,
+        134.86,
+        466.89,
+        146.54
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "TON-HP-26X",
+      "raw_text": "TON-HP-26X",
+      "page": 1,
+      "bbox": [
+        40.0,
+        266.36,
+        90.53,
+        278.04
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "HP 26X black toner",
+      "raw_text": "HP 26X black toner",
+      "page": 1,
+      "bbox": [
+        120.48,
+        266.36,
+        193.71,
+        278.04
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "20",
+      "raw_text": "20",
+      "page": 1,
+      "bbox": [
+        304.23,
+        266.36,
+        313.69,
+        278.04
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "unit",
+      "raw_text": "unit",
+      "page": 1,
+      "bbox": [
+        321.69,
+        266.36,
+        335.39,
+        278.04
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "1249.00",
+      "raw_text": "1249.00",
+      "page": 1,
+      "bbox": [
+        396.82,
+        266.36,
+        427.54,
+        278.04
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        453.32,
+        266.36,
+        472.69,
+        278.04
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "24980.00",
+      "raw_text": "24980.00",
+      "page": 1,
+      "bbox": [
+        511.84,
+        266.36,
+        547.28,
+        278.04
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "HUI-15W40",
+      "raw_text": "HUI-15W40",
+      "page": 1,
+      "bbox": [
+        40.0,
+        280.86,
+        84.4,
+        292.54
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "15W40 engine oil, 5 L can",
+      "raw_text": "15W40 engine oil, 5 L can",
+      "page": 1,
+      "bbox": [
+        120.48,
+        280.86,
+        218.76,
+        292.54
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "5",
+      "raw_text": "5",
+      "page": 1,
+      "bbox": [
+        308.96,
+        280.86,
+        313.69,
+        292.54
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "can",
+      "raw_text": "can",
+      "page": 1,
+      "bbox": [
+        321.69,
+        280.86,
+        335.39,
+        292.54
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "215.00",
+      "raw_text": "215.00",
+      "page": 1,
+      "bbox": [
+        401.55,
+        280.86,
+        427.54,
+        292.54
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        453.32,
+        280.86,
+        472.69,
+        292.54
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "1075.00",
+      "raw_text": "1075.00",
+      "page": 1,
+      "bbox": [
+        516.56,
+        280.86,
+        547.28,
+        292.54
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "ENV-C4-250",
+      "raw_text": "ENV-C4-250",
+      "page": 1,
+      "bbox": [
+        40.0,
+        295.36,
+        88.18,
+        307.04
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "C4 kraft envelopes, pack of 250",
+      "raw_text": "C4 kraft envelopes, pack of 250",
+      "page": 1,
+      "bbox": [
+        120.48,
+        295.36,
+        240.02,
+        307.04
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "120",
+      "raw_text": "120",
+      "page": 1,
+      "bbox": [
+        299.51,
+        295.36,
+        313.69,
+        307.04
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "pack",
+      "raw_text": "pack",
+      "page": 1,
+      "bbox": [
+        321.69,
+        295.36,
+        339.64,
+        307.04
+      ]
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "143.20",
+      "raw_text": "143.20",
+      "page": 1,
+      "bbox": [
+        401.55,
+        295.36,
+        427.54,
+        307.04
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        453.32,
+        295.36,
+        472.69,
+        307.04
+      ]
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "17184.00",
+      "raw_text": "17184.00",
+      "page": 1,
+      "bbox": [
+        511.84,
+        295.36,
+        547.28,
+        307.04
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "43239.00",
+      "raw_text": "43239.00 MAD",
+      "page": 1,
+      "bbox": [
+        498.59,
+        323.86,
+        555.28,
+        335.54
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "8647.80",
+      "raw_text": "8647.80 MAD",
+      "page": 1,
+      "bbox": [
+        503.31,
+        338.36,
+        555.28,
+        350.04
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "51886.80",
+      "raw_text": "51886.80 MAD",
+      "page": 1,
+      "bbox": [
+        498.12,
+        352.9,
+        555.28,
+        364.61
+      ]
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+{
+  "document_id": "EVAL2-PO-08",
+  "file": "eval2_purchase_order_08.pdf",
+  "document_type": "purchase_order",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.po_number",
+      "value": "PO/26/3750",
+      "raw_text": "PO/26/3750",
+      "page": 1,
+      "bbox": [
+        158.0,
+        149.79,
+        208.7,
+        162.84
+      ]
+    },
+    {
+      "path": "document.po_date",
+      "value": "2026-10-04",
+      "raw_text": "4 oct. 2026",
+      "page": 1,
+      "bbox": [
+        158.0,
+        164.29,
+        205.01,
+        177.34
+      ]
+    },
+    {
+      "path": "document.expected_delivery_date",
+      "value": "2026-10-19",
+      "raw_text": "19 oct. 2026",
+      "page": 1,
+      "bbox": [
+        158.0,
+        178.79,
+        210.29,
+        191.84
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Oriental Matériaux SARL",
+      "raw_text": "Oriental Matériaux SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        235.19,
+        174.84,
+        251.03
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "003321286486439",
+      "raw_text": "003321286486439",
+      "page": 1,
+      "bbox": [
+        63.76,
+        278.79,
+        142.99,
+        291.84
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Route de Taourirt km 4 60000 Oujda",
+      "raw_text": "Route de Taourirt km 4 60000 Oujda",
+      "page": 1,
+      "bbox": [
+        40.0,
+        251.79,
+        137.15,
+        278.34
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Imperial Hôtels Maroc SA",
+      "raw_text": "Imperial Hôtels Maroc SA",
+      "page": 1,
+      "bbox": [
+        320.0,
+        235.19,
+        458.68,
+        251.03
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "Boulevard de la Corniche 20180 Casablanca",
+      "raw_text": "Boulevard de la Corniche 20180 Casablanca",
+      "page": 1,
+      "bbox": [
+        320.0,
+        251.79,
+        426.66,
+        278.34
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "Dhs",
+      "page": 1,
+      "bbox": [
+        158.0,
+        193.29,
+        174.89,
+        206.34
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Enveloppes C4 kraft, paquet de 250",
+      "raw_text": "Enveloppes C4 kraft, paquet de 250",
+      "page": 1,
+      "bbox": [
+        68.57,
+        327.79,
+        220.13,
+        340.84
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "24",
+      "raw_text": "24",
+      "page": 1,
+      "bbox": [
+        330.16,
+        327.79,
+        340.73,
+        340.84
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "paquet",
+      "raw_text": "paquet",
+      "page": 1,
+      "bbox": [
+        244.35,
+        327.79,
+        273.41,
+        340.84
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "143.20",
+      "raw_text": "143,20",
+      "page": 1,
+      "bbox": [
+        384.19,
+        327.79,
+        413.24,
+        340.84
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00",
+      "page": 1,
+      "bbox": [
+        440.01,
+        327.79,
+        463.78,
+        340.84
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "3436.80",
+      "raw_text": "3436,80",
+      "page": 1,
+      "bbox": [
+        512.95,
+        327.79,
+        547.28,
+        340.84
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Écran 24 pouces Full HD",
+      "raw_text": "Écran 24 pouces Full HD",
+      "page": 1,
+      "bbox": [
+        68.57,
+        343.29,
+        174.16,
+        356.34
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "1",
+      "raw_text": "1",
+      "page": 1,
+      "bbox": [
+        335.45,
+        343.29,
+        340.73,
+        356.34
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        244.35,
+        343.29,
+        264.95,
+        356.34
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "1375.00",
+      "raw_text": "1375,00",
+      "page": 1,
+      "bbox": [
+        378.91,
+        343.29,
+        413.24,
+        356.34
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00",
+      "page": 1,
+      "bbox": [
+        440.01,
+        343.29,
+        463.78,
+        356.34
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "1375.00",
+      "raw_text": "1375,00",
+      "page": 1,
+      "bbox": [
+        512.95,
+        343.29,
+        547.28,
+        356.34
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "4811.80",
+      "raw_text": "4811,80",
+      "page": 1,
+      "bbox": [
+        520.95,
+        372.79,
+        555.28,
+        385.84
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "962.36",
+      "raw_text": "962,36",
+      "page": 1,
+      "bbox": [
+        526.23,
+        388.29,
+        555.28,
+        401.34
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "5774.16",
+      "raw_text": "5774,16",
+      "page": 1,
+      "bbox": [
+        520.95,
+        403.83,
+        555.28,
+        416.92
+      ]
+    }
+  ]
+}

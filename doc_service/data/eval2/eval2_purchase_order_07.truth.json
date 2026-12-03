@@ -1,0 +1,605 @@
+{
+  "document_id": "EVAL2-PO-07",
+  "file": "eval2_purchase_order_07.pdf",
+  "document_type": "purchase_order",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.po_number",
+      "value": "OA-26-6960",
+      "raw_text": "OA-26-6960",
+      "page": 1,
+      "bbox": [
+        364.42,
+        79.79,
+        416.16,
+        92.84
+      ]
+    },
+    {
+      "path": "document.po_date",
+      "value": "2026-10-18",
+      "raw_text": "18/10/2026",
+      "page": 1,
+      "bbox": [
+        405.2,
+        94.29,
+        452.74,
+        107.34
+      ]
+    },
+    {
+      "path": "document.expected_delivery_date",
+      "value": "2026-11-08",
+      "raw_text": "08/11/2026",
+      "page": 1,
+      "bbox": [
+        407.61,
+        108.79,
+        455.15,
+        121.84
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Médina Papeterie SARL",
+      "raw_text": "Médina Papeterie SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        191.19,
+        169.09,
+        207.03
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "003729554613552",
+      "raw_text": "003729554613552",
+      "page": 1,
+      "bbox": [
+        71.78,
+        234.79,
+        151.01,
+        247.84
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "7 place du 9 Avril 93000 Tétouan",
+      "raw_text": "7 place du 9 Avril 93000 Tétouan",
+      "page": 1,
+      "bbox": [
+        40.0,
+        207.79,
+        112.86,
+        234.34
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Tanja Agro SA",
+      "raw_text": "Tanja Agro SA",
+      "page": 1,
+      "bbox": [
+        40.0,
+        37.55,
+        133.01,
+        56.14
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "Zone industrielle Mghogha, lot 120, 90000 Tanger",
+      "raw_text": "Zone industrielle Mghogha, lot 120, 90000 Tanger",
+      "page": 1,
+      "bbox": [
+        40.0,
+        57.29,
+        250.17,
+        70.34
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "DH",
+      "page": 1,
+      "bbox": [
+        374.36,
+        123.29,
+        388.07,
+        136.34
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "TON-HP-26X",
+      "raw_text": "TON-HP-26X",
+      "page": 1,
+      "bbox": [
+        69.44,
+        283.79,
+        125.92,
+        296.84
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Toner noir HP 26X",
+      "raw_text": "Toner noir HP 26X",
+      "page": 1,
+      "bbox": [
+        162.31,
+        283.79,
+        240.98,
+        296.84
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "1",
+      "raw_text": "1",
+      "page": 1,
+      "bbox": [
+        381.19,
+        283.79,
+        386.47,
+        296.84
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "1249.00",
+      "raw_text": "1.249,00",
+      "page": 1,
+      "bbox": [
+        424.24,
+        283.79,
+        461.21,
+        296.84
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "1249.00",
+      "raw_text": "1.249,00",
+      "page": 1,
+      "bbox": [
+        510.31,
+        283.79,
+        547.28,
+        296.84
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "PAL-1208",
+      "raw_text": "PAL-1208",
+      "page": 1,
+      "bbox": [
+        69.44,
+        299.29,
+        111.69,
+        312.34
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Palette bois 1200 x 800",
+      "raw_text": "Palette bois 1200 x 800",
+      "page": 1,
+      "bbox": [
+        162.31,
+        299.29,
+        261.59,
+        312.34
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "100",
+      "raw_text": "100",
+      "page": 1,
+      "bbox": [
+        370.62,
+        299.29,
+        386.47,
+        312.34
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "95.00",
+      "raw_text": "95,00",
+      "page": 1,
+      "bbox": [
+        437.44,
+        299.29,
+        461.21,
+        312.34
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "9500.00",
+      "raw_text": "9.500,00",
+      "page": 1,
+      "bbox": [
+        510.31,
+        299.29,
+        547.28,
+        312.34
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "CHA-ERG-02",
+      "raw_text": "CHA-ERG-02",
+      "page": 1,
+      "bbox": [
+        69.44,
+        314.79,
+        126.98,
+        327.84
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Chaise de bureau ergonomique",
+      "raw_text": "Chaise de bureau ergonomique",
+      "page": 1,
+      "bbox": [
+        162.31,
+        314.79,
+        295.37,
+        327.84
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "8",
+      "raw_text": "8",
+      "page": 1,
+      "bbox": [
+        381.19,
+        314.79,
+        386.47,
+        327.84
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "1890.00",
+      "raw_text": "1.890,00",
+      "page": 1,
+      "bbox": [
+        424.24,
+        314.79,
+        461.21,
+        327.84
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "15120.00",
+      "raw_text": "15.120,00",
+      "page": 1,
+      "bbox": [
+        505.02,
+        314.79,
+        547.28,
+        327.84
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "ROU-6205",
+      "raw_text": "ROU-6205",
+      "page": 1,
+      "bbox": [
+        69.44,
+        330.29,
+        114.85,
+        343.34
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Roulement à billes 6205-2RS",
+      "raw_text": "Roulement à billes 6205-2RS",
+      "page": 1,
+      "bbox": [
+        162.31,
+        330.29,
+        285.86,
+        343.34
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity",
+      "value": "2",
+      "raw_text": "2",
+      "page": 1,
+      "bbox": [
+        381.19,
+        330.29,
+        386.47,
+        343.34
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[3].unit_price",
+      "value": "31.80",
+      "raw_text": "31,80",
+      "page": 1,
+      "bbox": [
+        437.44,
+        330.29,
+        461.21,
+        343.34
+      ]
+    },
+    {
+      "path": "document.lines[3].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[3].line_total_excl_tax",
+      "value": "63.60",
+      "raw_text": "63,60",
+      "page": 1,
+      "bbox": [
+        523.51,
+        330.29,
+        547.28,
+        343.34
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "DIS-SSD-1T",
+      "raw_text": "DIS-SSD-1T",
+      "page": 1,
+      "bbox": [
+        69.44,
+        345.79,
+        122.23,
+        358.84
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Disque SSD 1 To",
+      "raw_text": "Disque SSD 1 To",
+      "page": 1,
+      "bbox": [
+        162.31,
+        345.79,
+        235.7,
+        358.84
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity",
+      "value": "12",
+      "raw_text": "12",
+      "page": 1,
+      "bbox": [
+        375.9,
+        345.79,
+        386.47,
+        358.84
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[4].unit_price",
+      "value": "689.00",
+      "raw_text": "689,00",
+      "page": 1,
+      "bbox": [
+        432.16,
+        345.79,
+        461.21,
+        358.84
+      ]
+    },
+    {
+      "path": "document.lines[4].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[4].line_total_excl_tax",
+      "value": "8268.00",
+      "raw_text": "8.268,00",
+      "page": 1,
+      "bbox": [
+        510.31,
+        345.79,
+        547.28,
+        358.84
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": "CLE-USB-64",
+      "raw_text": "CLE-USB-64",
+      "page": 1,
+      "bbox": [
+        69.44,
+        361.29,
+        124.35,
+        374.34
+      ]
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "Clé USB 64 Go",
+      "raw_text": "Clé USB 64 Go",
+      "page": 1,
+      "bbox": [
+        162.31,
+        361.29,
+        227.25,
+        374.34
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity",
+      "value": "20",
+      "raw_text": "20",
+      "page": 1,
+      "bbox": [
+        375.9,
+        361.29,
+        386.47,
+        374.34
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[5].unit_price",
+      "value": "79.50",
+      "raw_text": "79,50",
+      "page": 1,
+      "bbox": [
+        437.44,
+        361.29,
+        461.21,
+        374.34
+      ]
+    },
+    {
+      "path": "document.lines[5].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[5].line_total_excl_tax",
+      "value": "1590.00",
+      "raw_text": "1.590,00",
+      "page": 1,
+      "bbox": [
+        510.31,
+        361.29,
+        547.28,
+        374.34
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "35790.60",
+      "raw_text": "35.790,60",
+      "page": 1,
+      "bbox": [
+        513.02,
+        390.79,
+        555.28,
+        403.84
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "7158.12",
+      "raw_text": "7.158,12",
+      "page": 1,
+      "bbox": [
+        518.31,
+        406.29,
+        555.28,
+        419.34
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "42948.72",
+      "raw_text": "42.948,72",
+      "page": 1,
+      "bbox": [
+        513.02,
+        421.83,
+        555.28,
+        434.92
+      ]
+    }
+  ]
+}

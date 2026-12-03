@@ -1,15 +1,22 @@
-"""Generate the evaluation set: documents unlike the development samples, with their truth.
+"""Generate the evaluation sets: documents unlike the development samples, with their truth.
 
-The development samples (``make_samples.py``) were seen while writing the rules. This set is
-built differently: other companies, numbers and items; layouts, labels, formats and options
-drawn at random (fixed seed) from variants seen on real French, Moroccan and English business
-documents; and realistic traps (letterhead of the buyer on orders and receipts, ordered and
-received quantities side by side, phone and bank lines, wrapped descriptions, tables over
-several pages, a blank page, labels the rules may not know).
+The development samples (``make_samples.py``) were seen while writing the rules. These sets
+are built differently: other companies, numbers and items; layouts, labels, formats and
+options drawn at random (fixed seed) from variants seen on real French, Moroccan and English
+business documents; and realistic traps (letterhead of the buyer on orders and receipts,
+ordered and received quantities side by side, phone and bank lines, wrapped descriptions,
+tables over several pages, a blank page, labels the rules may not know).
 
-It was frozen before the extraction was ever run on it (see ``docs/evaluation.md``): the
-rules must not be tuned on it. Only the page drawing and the scan simulation are shared with
-``make_samples.py``. Run from the repository root::
+- ``data/eval`` (set 1): frozen before the first run. Its errors were then studied to improve
+  the rules, so it is a development set since then.
+- ``data/eval2`` (set 2): another seed, and new variants added to every pool (labels,
+  headings, companies, items, date format, line-number column, currency after the totals,
+  a registry number after the tax id). Frozen before the rules were changed; the rules must
+  not be tuned on it.
+
+Set 1 is drawn exactly as before: the new variants only exist in set 2 and never consume a
+random draw in set 1. See ``docs/evaluation.md``. Only the page drawing and the scan
+simulation are shared with ``make_samples.py``. Run from the repository root::
 
     doc_service\\.venv\\Scripts\\python.exe -m doc_service.tools.make_eval_set
 
@@ -41,12 +48,31 @@ from doc_service.tools.make_samples import (
     truth_json,
 )
 
-EVAL_DIR = Path(__file__).resolve().parents[1] / "data" / "eval"
-SEED = 20261203
+DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 CENT = Decimal("0.01")
 COUNTS = {"invoice": 14, "purchase_order": 8, "goods_received_note": 8}
 SCANNED = 8
 """Native documents of each type, then scanned copies of some of them."""
+
+
+@dataclass(frozen=True)
+class EvalSpec:
+    """One evaluation set: its folder, seed, id prefix, and whether it has the new variants."""
+
+    name: str
+    seed: int
+    id_prefix: str
+    extended: bool
+
+    @property
+    def directory(self) -> Path:
+        return DATA_DIR / self.name
+
+
+SET_1 = EvalSpec("eval", 20261203, "EVAL", extended=False)
+SET_2 = EvalSpec("eval2", 20261204, "EVAL2", extended=True)
+SETS = {spec.name: spec for spec in (SET_1, SET_2)}
+EVAL_DIR = SET_1.directory
 
 # --------------------------------------------------------------------------- data
 
@@ -290,6 +316,147 @@ CURRENCY_PRINTS = {
 }
 """Printed currency. No "€": the base-14 Helvetica used to draw cannot print it."""
 
+# New variants of set 2, added to the pools above (set 1 never draws them).
+NEW_SUPPLIERS = [
+    ("Souss Emballages SARL", ["Parc industriel Aït Melloul, lot 18", "80150 Agadir"]),
+    ("Fès Électro Distribution SA", ["45 avenue des Almohades", "30000 Fès"]),
+    ("Oriental Matériaux SARL", ["Route de Taourirt km 4", "60000 Oujda"]),
+]
+NEW_BUYERS = [
+    ("Imperial Hôtels Maroc SA", ["Boulevard de la Corniche", "20180 Casablanca"]),
+    ("Coopérative Laitière Saïss", ["Route d'Imouzzer km 6", "30000 Fès"]),
+]
+NEW_CATALOGUE = [
+    (
+        "VIS-M8-40",
+        "Vis inox M8 x 40, boîte de 200",
+        "Stainless screws M8 x 40, box of 200",
+        "boîte",
+        "box",
+        "37.50",
+    ),
+    ("DIS-SSD-1T", "Disque SSD 1 To", "1 TB SSD drive", "unité", "unit", "689.00"),
+    ("PAL-1208", "Palette bois 1200 x 800", "Wooden pallet 1200 x 800", "pièce", "piece", "95.00"),
+    (
+        "SAC-PP-50",
+        "Sacs polypropylène 50 kg, lot de 100",
+        "50 kg PP bags, lot of 100",
+        "lot",
+        "lot",
+        "310.00",
+    ),
+]
+NEW_VARIANTS: dict[str, dict[tuple[str, str], list[str]]] = {
+    "titles": {
+        ("invoice", "fr"): ["Facture commerciale"],
+        ("invoice", "en"): ["Commercial Invoice"],
+        ("purchase_order", "fr"): ["ORDRE D'ACHAT"],
+        ("purchase_order", "en"): ["Purchase Order Form"],
+        ("goods_received_note", "fr"): ["RÉCEPTION DE MARCHANDISES"],
+        ("goods_received_note", "en"): ["Receiving Slip"],
+    },
+    "header_labels": {
+        ("invoice_number", "fr"): ["N° Facture", "Facture No", "Pièce N°"],
+        ("invoice_number", "en"): ["Invoice Ref.", "Bill No."],
+        ("invoice_date", "fr"): ["Date de la facture", "Émise le"],
+        ("invoice_date", "en"): ["Issued", "Billing date"],
+        ("due_date", "fr"): ["Date d'échéance de paiement", "Payable le", "Paiement avant le"],
+        ("due_date", "en"): ["Pay by", "Payment due date"],
+        ("po_reference", "fr"): ["Réf. BC", "N° BC", "Commande client"],
+        ("po_reference", "en"): ["P.O. No.", "Purchase order", "Your PO"],
+        ("po_number", "fr"): ["N° BC", "Ordre d'achat N°", "Numéro BC"],
+        ("po_number", "en"): ["P.O. No.", "Purchase Order #"],
+        ("po_date", "fr"): ["Date BC", "Date d'émission"],
+        ("po_date", "en"): ["Issue date", "Dated"],
+        ("expected_delivery_date", "fr"): ["Date de livraison prévue", "À livrer le"],
+        ("expected_delivery_date", "en"): ["Deliver by", "Delivery due"],
+        ("grn_number", "fr"): ["N° bon de réception", "Bon N°", "BR N°"],
+        ("grn_number", "en"): ["Receipt #", "Receiving No."],
+        ("receipt_date", "fr"): ["Date d'entrée", "Réceptionné le"],
+        ("receipt_date", "en"): ["Date received", "Receiving date"],
+        ("currency", "fr"): ["Devise de facturation"],
+        ("currency", "en"): ["Currency code"],
+    },
+    "supplier_headings": {("fr", ""): ["Prestataire", "Expéditeur"], ("en", ""): ["Seller"]},
+    "buyer_headings": {("fr", ""): ["Facturer à", "Client facturé"], ("en", ""): ["Invoice to"]},
+    "po_buyer_headings": {
+        ("fr", ""): ["Donneur d'ordre", "Société acheteuse"],
+        ("en", ""): ["Purchaser", "Issued by"],
+    },
+    "tax_labels": {("fr", ""): ["N° ICE :", "Identifiant ICE :"], ("en", ""): ["Tax No.:"]},
+    "column_headers": {
+        ("reference", "fr"): ["Réf. article", "N° article"],
+        ("reference", "en"): ["Code", "Part No."],
+        ("description", "fr"): ["Libellé article", "Désignation des articles"],
+        ("description", "en"): ["Item description", "Product"],
+        ("quantity", "fr"): ["Qté fact.", "Nombre"],
+        ("quantity", "en"): ["Qty.", "No. of units"],
+        ("unit", "fr"): ["U.M.", "U.V."],
+        ("unit", "en"): ["UOM", "Pack"],
+        ("unit_price", "fr"): ["Prix unit. HT", "P.U.", "PU"],
+        ("unit_price", "en"): ["Rate", "Unit cost"],
+        ("tax_rate_percent", "fr"): ["Taux", "% TVA"],
+        ("tax_rate_percent", "en"): ["Tax %", "VAT rate"],
+        ("line_total_excl_tax", "fr"): ["Montant total HT", "Total ligne"],
+        ("line_total_excl_tax", "en"): ["Total", "Net amount"],
+        ("quantity_ordered", "fr"): ["Commandé", "Qté BC"],
+        ("quantity_ordered", "en"): ["Ordered qty", "PO qty"],
+        ("quantity_received", "fr"): ["Qté livrée", "Livré", "Qté réceptionnée"],
+        ("quantity_received", "en"): ["Qty rec'd", "Delivered"],
+    },
+    "total_labels": {
+        ("total_excl_tax", "fr"): ["Total H.T.", "Base HT"],
+        ("total_excl_tax", "en"): ["Total before tax", "Net amount"],
+        ("total_tax", "fr"): ["Montant de la TVA", "T.V.A."],
+        ("total_tax", "en"): ["Total tax", "VAT amount"],
+        ("total_incl_tax", "fr"): ["Total T.T.C.", "Montant à payer"],
+        ("total_incl_tax", "en"): ["Total amount", "Balance due"],
+    },
+}
+LINE_NUMBER_HEADERS = {"fr": ["N°", "#", "Ligne"], "en": ["#", "No.", "Line"]}
+REGISTRY_TEXT = {"fr": "- RC : 48213", "en": "- Reg. No. 48213"}
+"""Printed after the tax id on some documents of set 2 (another identifier on the same line)."""
+MONTHS_SHORT = {
+    "fr": (
+        "janv.", "févr.", "mars", "avr.", "mai", "juin",
+        "juil.", "août", "sept.", "oct.", "nov.", "déc.",
+    ),
+    "en": (
+        "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+    ),
+}  # fmt: skip
+
+_BASE_POOLS = {
+    "titles": TITLES,
+    "header_labels": HEADER_LABELS,
+    "column_headers": COLUMN_HEADERS,
+    "total_labels": TOTAL_LABELS,
+}
+_BASE_BY_LANG = {
+    "supplier_headings": SUPPLIER_HEADINGS,
+    "buyer_headings": BUYER_HEADINGS,
+    "po_buyer_headings": PO_BUYER_HEADINGS,
+    "tax_labels": TAX_LABELS,
+}
+
+
+class Pools:
+    """Variant pools of one set: the base pools, plus the new variants in set 2."""
+
+    def __init__(self, extended: bool) -> None:
+        self.extended = extended
+        self.suppliers = SUPPLIERS + (NEW_SUPPLIERS if extended else [])
+        self.buyers = BUYERS + (NEW_BUYERS if extended else [])
+        self.catalogue = CATALOGUE + (NEW_CATALOGUE if extended else [])
+
+    def __call__(self, table: str, key) -> list[str]:
+        if table in _BASE_BY_LANG:
+            base, new_key = _BASE_BY_LANG[table][key], (key, "")
+        else:
+            base, new_key = _BASE_POOLS[table][key], key
+        new = NEW_VARIANTS[table].get(new_key, []) if self.extended else []
+        return base + new
+
 
 # --------------------------------------------------------------------------- formats
 
@@ -333,6 +500,9 @@ def fmt_date(day: date, style: str, lang: str) -> str:
         return day.strftime("%d/%m/%y")
     if style == "iso":
         return day.isoformat()
+    if style == "short_month":  # set 2 only: 3 déc. 2026, 03 Dec 2026
+        short = MONTHS_SHORT[lang][day.month - 1]
+        return f"{day.day} {short} {day.year}" if lang == "fr" else f"{day:%d} {short} {day.year}"
     month = MONTHS[lang][day.month - 1]
     if lang == "en":
         return f"{month} {day.day}, {day.year}"
@@ -383,6 +553,10 @@ class Style:
     wrap_long: bool
     blank_last_page: bool
     size: float = 9.0
+    # Set 2 only:
+    line_numbers: str | None = None  # header of a first column numbering the lines
+    currency_after_totals: bool = False  # "130 348,08 MAD"
+    registry_after_tax_id: bool = False  # "ICE 001234567000089 - RC : 48213"
 
 
 @dataclass
@@ -409,11 +583,12 @@ def _ice(rng: random.Random) -> str:
 
 
 def _lines(
-    rng: random.Random, kind: str, lang: str, count: int, rates: list[Decimal]
+    rng: random.Random, kind: str, lang: str, count: int, rates: list[Decimal], pools: Pools
 ) -> list[Line]:
-    items = rng.sample(CATALOGUE, min(count, len(CATALOGUE)))
+    catalogue = pools.catalogue
+    items = rng.sample(catalogue, min(count, len(catalogue)))
     while len(items) < count:
-        items.append(rng.choice(CATALOGUE))
+        items.append(rng.choice(catalogue))
     lines = []
     for index, (ref, desc_fr, desc_en, unit_fr, unit_en, price) in enumerate(items):
         quantity = Decimal(
@@ -422,7 +597,7 @@ def _lines(
         if unit_fr in ("bidon", "rouleau") and rng.random() < 0.3:
             quantity = Decimal(rng.choice(["2.5", "7.5", "12.5"]))
         description = desc_fr if lang == "fr" else desc_en
-        reference = ref if count <= len(CATALOGUE) else f"{ref}-{index + 1:02d}"
+        reference = ref if count <= len(catalogue) else f"{ref}-{index + 1:02d}"
         line = Line(
             reference=reference,
             description=description,
@@ -439,14 +614,14 @@ def _lines(
     return lines
 
 
-def _style(rng: random.Random, kind: str, lang: str, many_lines: bool) -> Style:
+def _style(rng: random.Random, kind: str, lang: str, many_lines: bool, pools: Pools) -> Style:
     pick = rng.choice
     header_fields = {
         "invoice": ["invoice_number", "invoice_date", "due_date", "po_reference", "currency"],
         "purchase_order": ["po_number", "po_date", "expected_delivery_date", "currency"],
         "goods_received_note": ["grn_number", "receipt_date", "po_reference"],
     }[kind]
-    labels = {name: pick(HEADER_LABELS[(name, lang)]) for name in header_fields}
+    labels = {name: pick(pools("header_labels", (name, lang))) for name in header_fields}
     amounts = (
         pick(["fr_space", "fr_space", "fr_dot", "plain_comma"])
         if lang == "fr"
@@ -454,11 +629,11 @@ def _style(rng: random.Random, kind: str, lang: str, many_lines: bool) -> Style:
     )
     if kind == "goods_received_note":
         columns = [
-            ("reference", pick(COLUMN_HEADERS[("reference", lang)])),
-            ("description", pick(COLUMN_HEADERS[("description", lang)])),
-            ("quantity_ordered", pick(COLUMN_HEADERS[("quantity_ordered", lang)])),
-            ("quantity_received", pick(COLUMN_HEADERS[("quantity_received", lang)])),
-            ("unit", pick(COLUMN_HEADERS[("unit", lang)])),
+            ("reference", pick(pools("column_headers", ("reference", lang)))),
+            ("description", pick(pools("column_headers", ("description", lang)))),
+            ("quantity_ordered", pick(pools("column_headers", ("quantity_ordered", lang)))),
+            ("quantity_received", pick(pools("column_headers", ("quantity_received", lang)))),
+            ("unit", pick(pools("column_headers", ("unit", lang)))),
         ]
         if rng.random() < 0.3:
             columns = [c for c in columns if c[0] != "quantity_ordered"]
@@ -481,36 +656,39 @@ def _style(rng: random.Random, kind: str, lang: str, many_lines: bool) -> Style:
         if rng.random() < 0.3 and "unit" in keys:  # unit before quantity
             keys.remove("unit")
             keys.insert(keys.index("quantity"), "unit")
-        columns = [(key, pick(COLUMN_HEADERS[(key, lang)])) for key in keys]
+        columns = [(key, pick(pools("column_headers", (key, lang)))) for key in keys]
     totals = {
-        name: pick(TOTAL_LABELS[(name, lang)])
+        name: pick(pools("total_labels", (name, lang)))
         for name in ("total_excl_tax", "total_tax", "total_incl_tax")
     }
     by_rate = rng.random() < 0.4
     return Style(
         lang=lang,
-        title=pick(TITLES[(kind, lang)]),
+        title=pick(pools("titles", (kind, lang))),
         amounts=amounts,
-        dates=pick(["slash", "slash", "dash", "dot", "short", "iso", "long"]),
+        dates=pick(
+            ["slash", "slash", "dash", "dot", "short", "iso", "long"]
+            + (["short_month", "short_month"] if pools.extended else [])
+        ),
         rates=pick(["int_space", "int", "two_space", "two"]),
         header_mode=pick(["inline", "right", "grid"]),
         header_side=pick(["left", "right"]),
         labels=labels,
         supplier_heading=None
         if (kind == "invoice" and rng.random() < 0.6)
-        else pick(SUPPLIER_HEADINGS[lang]),
+        else pick(pools("supplier_headings", lang)),
         # Orders: the buyer (issuer) under a heading, or only as the letterhead. Receipts: the
         # receiving company is always the letterhead (a receipt has no buyer field).
         buyer_heading=(
-            pick(BUYER_HEADINGS[lang])
+            pick(pools("buyer_headings", lang))
             if kind == "invoice"
             else (
-                pick(PO_BUYER_HEADINGS[lang])
+                pick(pools("po_buyer_headings", lang))
                 if kind == "purchase_order" and rng.random() < 0.5
                 else None
             )
         ),
-        tax_label=pick(TAX_LABELS[lang]),
+        tax_label=pick(pools("tax_labels", lang)),
         columns=columns,
         totals=totals,
         vat_by_rate=by_rate,
@@ -524,17 +702,28 @@ def _style(rng: random.Random, kind: str, lang: str, many_lines: bool) -> Style:
         wrap_long=rng.random() < 0.3,
         blank_last_page=False,
         size=pick([8.5, 9.0, 9.5]),
+        # Set 2 only; "pools.extended and ..." draws nothing in set 1.
+        line_numbers=(
+            pick(LINE_NUMBER_HEADERS[lang]) if pools.extended and rng.random() < 0.3 else None
+        ),
+        currency_after_totals=pools.extended and rng.random() < 0.3,
+        registry_after_tax_id=pools.extended and rng.random() < 0.3,
     )
 
 
-def build_docs() -> list[Doc]:
-    rng = random.Random(SEED)
+def build_docs(spec: EvalSpec = SET_1) -> list[Doc]:
+    rng = random.Random(spec.seed)
+    pools = Pools(spec.extended)
     prefixes = {"invoice": "INV", "purchase_order": "PO", "goods_received_note": "GRN"}
     numbers = {
         "invoice": ["FA-2026-{:04d}", "F2026/{:05d}", "INV-{:05d}", "2026-FAC-{:04d}"],
         "purchase_order": ["BC-2026-{:03d}", "PO/26/{:04d}", "CMD-{:05d}"],
         "goods_received_note": ["BR-2026-{:04d}", "REC-26-{:04d}", "GRN-{:04d}"],
     }
+    if spec.extended:
+        numbers["invoice"].append("FCT{:06d}")
+        numbers["purchase_order"].append("OA-26-{:04d}")
+        numbers["goods_received_note"].append("RM{:05d}")
     docs = []
     for kind, count in COUNTS.items():
         for index in range(1, count + 1):
@@ -542,7 +731,7 @@ def build_docs() -> list[Doc]:
             many = index == 3 or (kind == "invoice" and index == 9)
             line_count = rng.randrange(34, 46) if many else rng.randrange(2, 9)
             rates = [Decimal("20")] if rng.random() < 0.6 else rng.sample(sorted(set(RATES)), 2)
-            style = _style(rng, kind, lang, many)
+            style = _style(rng, kind, lang, many, pools)
             issued = date(2026, rng.randrange(9, 12), rng.randrange(1, 29))
             if kind == "invoice":
                 other = (
@@ -561,12 +750,12 @@ def build_docs() -> list[Doc]:
             currency = "EUR" if rng.random() < 0.15 else "MAD"
             if kind != "goods_received_note" and rng.random() < 0.8:
                 style.currency_print = rng.choice(CURRENCY_PRINTS[(currency, lang)])
-            supplier = rng.choice(SUPPLIERS)
-            buyer = rng.choice(BUYERS)
+            supplier = rng.choice(pools.suppliers)
+            buyer = rng.choice(pools.buyers)
             doc = Doc(
                 kind=kind,
-                name=f"eval_{kind}_{index:02d}",
-                document_id=f"EVAL-{prefixes[kind]}-{index:02d}",
+                name=f"{spec.name}_{kind}_{index:02d}",
+                document_id=f"{spec.id_prefix}-{prefixes[kind]}-{index:02d}",
                 number=rng.choice(numbers[kind]).format(rng.randrange(1, 9999)),
                 issued=issued,
                 other_date=other,
@@ -580,7 +769,7 @@ def build_docs() -> list[Doc]:
                 buyer=buyer,
                 buyer_tax_id=_ice(rng) if rng.random() < 0.7 else None,
                 currency=currency,
-                lines=_lines(rng, kind, lang, line_count, rates),
+                lines=_lines(rng, kind, lang, line_count, rates, pools),
                 style=style,
             )
             if style.wrap_long and kind != "goods_received_note":
@@ -702,8 +891,15 @@ def _party(page: Page, x: float, y: float, party, tax_id, prefix, *, heading) ->
     if tax_id is None:
         _absent(page.doc, f"{prefix}.tax_id")
         return y
+    gap = text_width(" ", size=page.size)
     end = page.text(x, y, style.tax_label)
-    page.value(end + text_width(" ", size=page.size), y, tax_id, f"{prefix}.tax_id", tax_id)
+    page.value(end + gap, y, tax_id, f"{prefix}.tax_id", tax_id)
+    if style.registry_after_tax_id:
+        extra_x = end + gap + text_width(tax_id, size=page.size) + gap
+        extra = REGISTRY_TEXT[style.lang]
+        if extra_x + text_width(extra, size=page.size) > RIGHT:
+            raise AssertionError(f"{page.doc.name}: '{extra}' goes past the right margin")
+        page.text(extra_x, y, extra)
     return y + step
 
 
@@ -766,11 +962,11 @@ def _header(page: Page, x: float, y: float) -> float:
 WIDTHS = {
     "reference": 82, "description": 160, "quantity": 45, "unit": 50, "unit_price": 66,
     "tax_rate_percent": 46, "line_total_excl_tax": 76, "quantity_ordered": 72,
-    "quantity_received": 72,
+    "quantity_received": 72, "line_no": 26,
 }  # fmt: skip
 NUMERIC = {
     "quantity", "unit_price", "tax_rate_percent", "line_total_excl_tax", "quantity_ordered",
-    "quantity_received",
+    "quantity_received", "line_no",
 }  # fmt: skip
 LINE_FIELDS = {
     "invoice": [
@@ -795,12 +991,13 @@ def _columns(keys: list[str]) -> dict[str, tuple[float, float, bool]]:
 
 def _table(sheet: Sheet, doc: Doc, page: Page, y: float, pages: list[Page]) -> tuple[Page, float]:
     style = doc.style
-    keys = [key for key, _ in style.columns]
+    titles = ([("line_no", style.line_numbers)] if style.line_numbers else []) + style.columns
+    keys = [key for key, _ in titles]
     columns = _columns(keys)
     step = page.size + 6
 
     def header(target: Page, top: float) -> float:
-        for key, title in style.columns:
+        for key, title in titles:
             left, right, numeric = columns[key]
             size = fit(title, right - left, target.size, bold=True)
             target.text(right if numeric else left, top, title, bold=True, right=numeric, size=size)
@@ -833,6 +1030,9 @@ def _table(sheet: Sheet, doc: Doc, page: Page, y: float, pages: list[Page]) -> t
             left, right, numeric = columns[key]
             if key == "quantity_ordered":
                 page.text(right, y, fmt_quantity(line.ordered, style.lang), right=True)
+                continue
+            if key == "line_no":  # not a field of the contract
+                page.text(right, y, str(index + 1), right=True)
                 continue
             text, value = printed[key]
             if key == "description":
@@ -870,15 +1070,16 @@ def _totals(sheet: Sheet, doc: Doc, page: Page, y: float, pages: list[Page]) -> 
     ]
     if style.vat_by_rate:
         word = "TVA" if style.lang == "fr" else "VAT"
+        # With a single rate and no VAT total row, the one VAT row is the VAT total.
+        single = len(taxes) == 1 and not style.vat_total_row
         for rate in sorted(taxes):
-            rows.append(
-                (f"{word} {fmt_rate(rate, 'int_space', style.lang)}", taxes[rate], None, False)
-            )
+            label = f"{word} {fmt_rate(rate, 'int_space', style.lang)}"
+            rows.append((label, taxes[rate], "total_tax" if single else None, False))
         if style.vat_total_row:
             rows.append(
                 ("Total TVA" if style.lang == "fr" else "Total VAT", tax, "total_tax", False)
             )
-        else:
+        elif not single:
             _absent(doc, "document.totals.total_tax")
     else:
         rows.append((style.totals["total_tax"], tax, "total_tax", False))
@@ -887,6 +1088,8 @@ def _totals(sheet: Sheet, doc: Doc, page: Page, y: float, pages: list[Page]) -> 
         row_y = y + step * offset
         page.text(370, row_y, label, bold=bold)
         printed = fmt_amount(amount, style.amounts)
+        if style.currency_after_totals and style.currency_print:
+            printed = f"{printed} {style.currency_print}"
         if name is None:
             page.text(RIGHT, row_y, printed, bold=bold, right=True)
         else:
@@ -988,20 +1191,20 @@ class EvalDocument:
     truth: GroundTruth
 
 
-def build_eval_set() -> list[EvalDocument]:
+def build_eval_set(spec: EvalSpec = SET_1) -> list[EvalDocument]:
     built = []
-    for doc in build_docs():
+    for doc in build_docs(spec):
         pdf, values = render(doc)
         truth = _truth(
             doc.name, doc.document_id, doc.kind, "native_text", pdf, _ordered(doc, values)
         )
         built.append(EvalDocument(doc.name, pdf, truth))
-    rng = random.Random(SEED + 1)
+    rng = random.Random(spec.seed + 1)
     single_page = [item for item in built if item.truth.page_count == 1]
     for index, source in enumerate(sorted(rng.sample(single_page, SCANNED), key=lambda d: d.name)):
         angle = round(rng.uniform(-2.5, 2.5), 1)
         name = f"{source.name}_scan"
-        pdf = scan(source.pdf, angle, seed=SEED + 10 + index)
+        pdf = scan(source.pdf, angle, seed=spec.seed + 10 + index)
         values = [_rotated(item, angle) for item in source.truth.values]
         truth = _truth(
             name,
@@ -1033,13 +1236,15 @@ def _ordered(doc: Doc, values: list[TruthValue]) -> list[TruthValue]:
     return [by_path[path] for path in paths]
 
 
-def write_eval_set(target: Path = EVAL_DIR) -> None:
+def write_eval_set(spec: EvalSpec) -> None:
+    target = spec.directory
     target.mkdir(parents=True, exist_ok=True)
-    for item in build_eval_set():
+    for item in build_eval_set(spec):
         (target / f"{item.name}.pdf").write_bytes(item.pdf)
         (target / f"{item.name}.truth.json").write_text(truth_json(item.truth), encoding="utf-8")
-        print(f"wrote {item.name}.pdf ({len(item.pdf) // 1024} KB)")
+        print(f"wrote {spec.name}/{item.name}.pdf ({len(item.pdf) // 1024} KB)")
 
 
 if __name__ == "__main__":
-    write_eval_set()
+    for each in SETS.values():
+        write_eval_set(each)

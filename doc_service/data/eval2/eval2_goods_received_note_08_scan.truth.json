@@ -1,0 +1,322 @@
+{
+  "document_id": "EVAL2-GRN-08-SCAN",
+  "file": "eval2_goods_received_note_08_scan.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "ocr",
+  "page_count": 1,
+  "bbox_tolerance": 3.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "BR-2026-3757",
+      "raw_text": "BR-2026-3757",
+      "page": 1,
+      "bbox": [
+        32.93,
+        169.86,
+        95.05,
+        184.63
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-10-19",
+      "raw_text": "19/10/2026",
+      "page": 1,
+      "bbox": [
+        204.63,
+        165.46,
+        252.51,
+        179.83
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "PO/26/0978",
+      "raw_text": "PO/26/0978",
+      "page": 1,
+      "bbox": [
+        376.32,
+        160.58,
+        427.36,
+        175.04
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Sahara Bureautique SARL",
+      "raw_text": "Sahara Bureautique SARL",
+      "page": 1,
+      "bbox": [
+        34.1,
+        209.47,
+        177.63,
+        229.3
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "002899438223578",
+      "raw_text": "002899438223578",
+      "page": 1,
+      "bbox": [
+        67.37,
+        267.45,
+        146.93,
+        282.71
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "N° 14, rue Ibn Battouta 90000 Tanger",
+      "raw_text": "N° 14, rue Ibn Battouta 90000 Tanger",
+      "page": 1,
+      "bbox": [
+        34.57,
+        227.36,
+        132.02,
+        256.6
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "FIL-PET-1K",
+      "raw_text": "FIL-PET-1K",
+      "page": 1,
+      "bbox": [
+        37.07,
+        318.13,
+        87.56,
+        332.57
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Film étirable 500 mm, rouleau",
+      "raw_text": "Film étirable 500 mm, rouleau",
+      "page": 1,
+      "bbox": [
+        153.1,
+        312.78,
+        279.07,
+        329.33
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "12.5",
+      "raw_text": "12,5",
+      "page": 1,
+      "bbox": [
+        454.91,
+        307.34,
+        473.76,
+        320.9
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "rouleau",
+      "raw_text": "rouleau",
+      "page": 1,
+      "bbox": [
+        481.39,
+        306.23,
+        513.43,
+        320.16
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "MAS-FFP2",
+      "raw_text": "MAS-FFP2",
+      "page": 1,
+      "bbox": [
+        37.5,
+        333.71,
+        84.83,
+        348.06
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Masques FFP2, boîte de 20",
+      "raw_text": "Masques FFP2, boîte de 20",
+      "page": 1,
+      "bbox": [
+        153.53,
+        328.51,
+        271.08,
+        344.82
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "119",
+      "raw_text": "119",
+      "page": 1,
+      "bbox": [
+        457.99,
+        322.83,
+        474.19,
+        336.32
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        481.83,
+        322.02,
+        503.31,
+        335.65
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "ENV-C4-250",
+      "raw_text": "ENV-C4-250",
+      "page": 1,
+      "bbox": [
+        37.93,
+        349.01,
+        92.13,
+        363.56
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Enveloppes C4 kraft, paquet de 250",
+      "raw_text": "Enveloppes C4 kraft, paquet de 250",
+      "page": 1,
+      "bbox": [
+        153.97,
+        343.04,
+        305.83,
+        360.32
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "30",
+      "raw_text": "30",
+      "page": 1,
+      "bbox": [
+        463.71,
+        338.33,
+        474.63,
+        351.67
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "paquet",
+      "raw_text": "paquet",
+      "page": 1,
+      "bbox": [
+        482.26,
+        337.29,
+        511.66,
+        351.15
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "GAN-NIT-M",
+      "raw_text": "GAN-NIT-M",
+      "page": 1,
+      "bbox": [
+        38.36,
+        364.61,
+        88.84,
+        379.05
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Gants nitrile taille M, boîte de 100",
+      "raw_text": "Gants nitrile taille M, boîte de 100",
+      "page": 1,
+      "bbox": [
+        154.4,
+        358.82,
+        296.22,
+        375.81
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity_received",
+      "value": "98",
+      "raw_text": "98",
+      "page": 1,
+      "bbox": [
+        464.14,
+        353.82,
+        475.06,
+        367.16
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        482.69,
+        353.01,
+        504.18,
+        366.64
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "HUI-15W40",
+      "raw_text": "HUI-15W40",
+      "page": 1,
+      "bbox": [
+        38.8,
+        380.12,
+        88.76,
+        394.55
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Huile moteur 15W40, bidon 5 L",
+      "raw_text": "Huile moteur 15W40, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        154.83,
+        374.6,
+        286.1,
+        391.31
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity_received",
+      "value": "97",
+      "raw_text": "97",
+      "page": 1,
+      "bbox": [
+        464.57,
+        369.31,
+        475.49,
+        382.65
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        483.12,
+        368.44,
+        506.72,
+        382.14
+      ]
+    }
+  ]
+}

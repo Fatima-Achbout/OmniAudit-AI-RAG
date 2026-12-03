@@ -1,0 +1,336 @@
+{
+  "document_id": "EVAL2-INV-01-SCAN",
+  "file": "eval2_invoice_01_scan.pdf",
+  "document_type": "invoice",
+  "text_source": "ocr",
+  "page_count": 1,
+  "bbox_tolerance": 3.0,
+  "values": [
+    {
+      "path": "document.invoice_number",
+      "value": "FCT007975",
+      "raw_text": "FCT007975",
+      "page": 1,
+      "bbox": [
+        154.23,
+        151.07,
+        204.57,
+        164.81
+      ]
+    },
+    {
+      "path": "document.invoice_date",
+      "value": "2026-09-05",
+      "raw_text": "05/09/2026",
+      "page": 1,
+      "bbox": [
+        154.43,
+        165.6,
+        202.15,
+        179.31
+      ]
+    },
+    {
+      "path": "document.due_date",
+      "value": "2026-10-05",
+      "raw_text": "05/10/2026",
+      "page": 1,
+      "bbox": [
+        154.63,
+        180.1,
+        202.35,
+        193.81
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "BC-2026-948",
+      "raw_text": "BC-2026-948",
+      "page": 1,
+      "bbox": [
+        154.84,
+        194.47,
+        211.51,
+        208.31
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Oriental Matériaux SARL",
+      "raw_text": "Oriental Matériaux SARL",
+      "page": 1,
+      "bbox": [
+        34.7,
+        41.44,
+        169.75,
+        59.16
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "005285231091592",
+      "raw_text": "005285231091592",
+      "page": 1,
+      "bbox": [
+        102.89,
+        84.87,
+        182.3,
+        99.03
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Route de Taourirt km 4, 60000 Oujda",
+      "raw_text": "Route de Taourirt km 4, 60000 Oujda",
+      "page": 1,
+      "bbox": [
+        34.93,
+        57.73,
+        191.93,
+        72.97
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Rif Textile SARL",
+      "raw_text": "Rif Textile SARL",
+      "page": 1,
+      "bbox": [
+        317.61,
+        248.15,
+        407.28,
+        265.23
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": "007498983043364",
+      "raw_text": "007498983043364",
+      "page": 1,
+      "bbox": [
+        385.61,
+        277.44,
+        465.01,
+        291.6
+      ]
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "25 rue de Fès, 93000 Tétouan",
+      "raw_text": "25 rue de Fès, 93000 Tétouan",
+      "page": 1,
+      "bbox": [
+        317.84,
+        264.21,
+        445.81,
+        279.04
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "EUR",
+      "raw_text": "Euro",
+      "page": 1,
+      "bbox": [
+        155.04,
+        209.48,
+        175.28,
+        222.81
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "DIS-SSD-1T",
+      "raw_text": "DIS-SSD-1T",
+      "page": 1,
+      "bbox": [
+        38.74,
+        331.66,
+        91.7,
+        345.44
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Disque SSD 1 To",
+      "raw_text": "Disque SSD 1 To",
+      "page": 1,
+      "bbox": [
+        126.94,
+        330.14,
+        200.5,
+        344.21
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "10",
+      "raw_text": "10",
+      "page": 1,
+      "bbox": [
+        328.88,
+        328.2,
+        339.63,
+        341.39
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        347.45,
+        327.8,
+        368.22,
+        341.13
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "689.00",
+      "raw_text": "689,00",
+      "page": 1,
+      "bbox": [
+        435.17,
+        326.46,
+        464.4,
+        339.91
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "6890.00",
+      "raw_text": "6 890,00",
+      "page": 1,
+      "bbox": [
+        509.0,
+        325.31,
+        546.15,
+        338.88
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "PAL-1208",
+      "raw_text": "PAL-1208",
+      "page": 1,
+      "bbox": [
+        38.95,
+        347.3,
+        81.38,
+        360.94
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Palette bois 1200 x 800",
+      "raw_text": "Palette bois 1200 x 800",
+      "page": 1,
+      "bbox": [
+        127.16,
+        345.28,
+        226.62,
+        359.71
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "12",
+      "raw_text": "12",
+      "page": 1,
+      "bbox": [
+        329.1,
+        343.7,
+        339.85,
+        356.89
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "pièce",
+      "raw_text": "pièce",
+      "page": 1,
+      "bbox": [
+        347.66,
+        343.27,
+        370.54,
+        356.63
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "95.00",
+      "raw_text": "95,00",
+      "page": 1,
+      "bbox": [
+        440.67,
+        341.95,
+        464.62,
+        355.33
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "1140.00",
+      "raw_text": "1 140,00",
+      "page": 1,
+      "bbox": [
+        509.22,
+        340.81,
+        546.37,
+        354.38
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "8030.00",
+      "raw_text": "8 030,00",
+      "page": 1,
+      "bbox": [
+        517.63,
+        370.2,
+        554.78,
+        383.76
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "1606.00",
+      "raw_text": "1 606,00",
+      "page": 1,
+      "bbox": [
+        517.85,
+        385.7,
+        555.0,
+        399.26
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "9636.00",
+      "raw_text": "9 636,00",
+      "page": 1,
+      "bbox": [
+        518.06,
+        401.23,
+        555.21,
+        414.84
+      ]
+    }
+  ]
+}

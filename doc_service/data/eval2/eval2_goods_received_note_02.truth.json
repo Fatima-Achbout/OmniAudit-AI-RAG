@@ -1,0 +1,370 @@
+{
+  "document_id": "EVAL2-GRN-02",
+  "file": "eval2_goods_received_note_02.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "RM00059",
+      "raw_text": "RM00059",
+      "page": 1,
+      "bbox": [
+        40.0,
+        164.36,
+        76.85,
+        176.04
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-09-25",
+      "raw_text": "25-09-2026",
+      "page": 1,
+      "bbox": [
+        211.76,
+        164.36,
+        255.23,
+        176.04
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "OA-26-0095",
+      "raw_text": "OA-26-0095",
+      "page": 1,
+      "bbox": [
+        383.52,
+        164.36,
+        429.82,
+        176.04
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Cèdre Logistique SARL",
+      "raw_text": "Cèdre Logistique SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        204.26,
+        157.26,
+        218.72
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "001550177855467",
+      "raw_text": "001550177855467",
+      "page": 1,
+      "bbox": [
+        61.26,
+        244.86,
+        132.15,
+        256.54
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Parc d'activités Ouled Saleh, lot 9 27182 Bouskoura",
+      "raw_text": "Parc d'activités Ouled Saleh, lot 9 27182 Bouskoura",
+      "page": 1,
+      "bbox": [
+        40.0,
+        219.86,
+        166.82,
+        244.04
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "CAF-GR-1K",
+      "raw_text": "CAF-GR-1K",
+      "page": 1,
+      "bbox": [
+        40.0,
+        291.86,
+        85.81,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Café en grains, sachet 1 kg",
+      "raw_text": "Café en grains, sachet 1 kg",
+      "page": 1,
+      "bbox": [
+        156.08,
+        291.86,
+        259.55,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "25",
+      "raw_text": "25",
+      "page": 1,
+      "bbox": [
+        467.05,
+        291.86,
+        476.5,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "sachet",
+      "raw_text": "sachet",
+      "page": 1,
+      "bbox": [
+        484.5,
+        291.86,
+        509.54,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "CAB-RJ45-5",
+      "raw_text": "CAB-RJ45-5",
+      "page": 1,
+      "bbox": [
+        40.0,
+        306.36,
+        87.7,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Câble réseau RJ45 cat. 6, 5 m",
+      "raw_text": "Câble réseau RJ45 cat. 6, 5 m",
+      "page": 1,
+      "bbox": [
+        156.08,
+        306.36,
+        270.88,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "25",
+      "raw_text": "25",
+      "page": 1,
+      "bbox": [
+        467.05,
+        306.36,
+        476.5,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        484.5,
+        306.36,
+        502.93,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "SAC-PP-50",
+      "raw_text": "SAC-PP-50",
+      "page": 1,
+      "bbox": [
+        40.0,
+        320.86,
+        83.93,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Sacs polypropylène 50 kg, lot de 100",
+      "raw_text": "Sacs polypropylène 50 kg, lot de 100",
+      "page": 1,
+      "bbox": [
+        156.08,
+        320.86,
+        295.46,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "12",
+      "raw_text": "12",
+      "page": 1,
+      "bbox": [
+        467.05,
+        320.86,
+        476.5,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "lot",
+      "raw_text": "lot",
+      "page": 1,
+      "bbox": [
+        484.5,
+        320.86,
+        493.48,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "FIL-PET-1K",
+      "raw_text": "FIL-PET-1K",
+      "page": 1,
+      "bbox": [
+        40.0,
+        335.36,
+        84.87,
+        347.04
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Film étirable 500 mm, rouleau",
+      "raw_text": "Film étirable 500 mm, rouleau",
+      "page": 1,
+      "bbox": [
+        156.08,
+        335.36,
+        268.5,
+        347.04
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity_received",
+      "value": "4.5",
+      "raw_text": "4,5",
+      "page": 1,
+      "bbox": [
+        464.68,
+        335.36,
+        476.5,
+        347.04
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "rouleau",
+      "raw_text": "rouleau",
+      "page": 1,
+      "bbox": [
+        484.5,
+        335.36,
+        512.85,
+        347.04
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "ROU-6205",
+      "raw_text": "ROU-6205",
+      "page": 1,
+      "bbox": [
+        40.0,
+        349.86,
+        80.62,
+        361.54
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Roulement à billes 6205-2RS",
+      "raw_text": "Roulement à billes 6205-2RS",
+      "page": 1,
+      "bbox": [
+        156.08,
+        349.86,
+        266.62,
+        361.54
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity_received",
+      "value": "30",
+      "raw_text": "30",
+      "page": 1,
+      "bbox": [
+        467.05,
+        349.86,
+        476.5,
+        361.54
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "pièce",
+      "raw_text": "pièce",
+      "page": 1,
+      "bbox": [
+        484.5,
+        349.86,
+        504.81,
+        361.54
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": "VIS-M8-40",
+      "raw_text": "VIS-M8-40",
+      "page": 1,
+      "bbox": [
+        40.0,
+        364.36,
+        80.62,
+        376.04
+      ]
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "Vis inox M8 x 40, boîte de 200",
+      "raw_text": "Vis inox M8 x 40, boîte de 200",
+      "page": 1,
+      "bbox": [
+        156.08,
+        364.36,
+        270.42,
+        376.04
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity_received",
+      "value": "100",
+      "raw_text": "100",
+      "page": 1,
+      "bbox": [
+        462.32,
+        364.36,
+        476.5,
+        376.04
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        484.5,
+        364.36,
+        503.4,
+        376.04
+      ]
+    }
+  ]
+}

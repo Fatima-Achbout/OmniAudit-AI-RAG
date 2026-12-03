@@ -1,0 +1,716 @@
+{
+  "document_id": "EVAL2-INV-13",
+  "file": "eval2_invoice_13.pdf",
+  "document_type": "invoice",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.invoice_number",
+      "value": "INV-08996",
+      "raw_text": "INV-08996",
+      "page": 1,
+      "bbox": [
+        40.0,
+        164.32,
+        83.02,
+        176.69
+      ]
+    },
+    {
+      "path": "document.invoice_date",
+      "value": "2026-11-14",
+      "raw_text": "14 nov. 2026",
+      "page": 1,
+      "bbox": [
+        297.64,
+        164.32,
+        349.68,
+        176.69
+      ]
+    },
+    {
+      "path": "document.due_date",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.po_reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Oriental Matériaux SARL",
+      "raw_text": "Oriental Matériaux SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        40.23,
+        168.97,
+        55.38
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "003210545771252",
+      "raw_text": "003210545771252",
+      "page": 1,
+      "bbox": [
+        62.51,
+        95.32,
+        137.57,
+        107.69
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Route de Taourirt km 4 60000 Oujda",
+      "raw_text": "Route de Taourirt km 4 60000 Oujda",
+      "page": 1,
+      "bbox": [
+        40.0,
+        56.32,
+        132.03,
+        81.69
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Tanja Agro SA",
+      "raw_text": "Tanja Agro SA",
+      "page": 1,
+      "bbox": [
+        320.0,
+        205.23,
+        395.79,
+        220.38
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": "002178844422888",
+      "raw_text": "002178844422888",
+      "page": 1,
+      "bbox": [
+        342.51,
+        247.32,
+        417.57,
+        259.69
+      ]
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "Zone industrielle Mghogha, lot 120 90000 Tanger",
+      "raw_text": "Zone industrielle Mghogha, lot 120 90000 Tanger",
+      "page": 1,
+      "bbox": [
+        320.0,
+        221.32,
+        458.07,
+        246.69
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "GAN-NIT-M",
+      "raw_text": "GAN-NIT-M",
+      "page": 1,
+      "bbox": [
+        40.0,
+        295.32,
+        87.49,
+        307.69
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Gants nitrile taille M, boîte de 100",
+      "raw_text": "Gants nitrile taille M, boîte de 100",
+      "page": 1,
+      "bbox": [
+        128.95,
+        295.32,
+        263.02,
+        307.69
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "120",
+      "raw_text": "120",
+      "page": 1,
+      "bbox": [
+        328.33,
+        295.32,
+        343.34,
+        307.69
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "56.00",
+      "raw_text": "56,00",
+      "page": 1,
+      "bbox": [
+        392.42,
+        295.32,
+        414.93,
+        307.69
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00 %",
+      "page": 1,
+      "bbox": [
+        431.81,
+        295.32,
+        464.84,
+        307.69
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "6720.00",
+      "raw_text": "6720,00",
+      "page": 1,
+      "bbox": [
+        514.75,
+        295.32,
+        547.28,
+        307.69
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "DET-SOL-5L",
+      "raw_text": "DET-SOL-5L",
+      "page": 1,
+      "bbox": [
+        40.0,
+        310.32,
+        92.01,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Détergent sols, bidon 5 L",
+      "raw_text": "Détergent sols, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        128.95,
+        310.32,
+        229.01,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "60",
+      "raw_text": "60",
+      "page": 1,
+      "bbox": [
+        333.33,
+        310.32,
+        343.34,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "64.90",
+      "raw_text": "64,90",
+      "page": 1,
+      "bbox": [
+        392.42,
+        310.32,
+        414.93,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00 %",
+      "page": 1,
+      "bbox": [
+        431.81,
+        310.32,
+        464.84,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "3894.00",
+      "raw_text": "3894,00",
+      "page": 1,
+      "bbox": [
+        514.75,
+        310.32,
+        547.28,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "VIS-M8-40",
+      "raw_text": "VIS-M8-40",
+      "page": 1,
+      "bbox": [
+        40.0,
+        325.32,
+        83.01,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Vis inox M8 x 40, boîte de 200",
+      "raw_text": "Vis inox M8 x 40, boîte de 200",
+      "page": 1,
+      "bbox": [
+        128.95,
+        325.32,
+        250.02,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "4",
+      "raw_text": "4",
+      "page": 1,
+      "bbox": [
+        338.33,
+        325.32,
+        343.34,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "37.50",
+      "raw_text": "37,50",
+      "page": 1,
+      "bbox": [
+        392.42,
+        325.32,
+        414.93,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00 %",
+      "page": 1,
+      "bbox": [
+        431.81,
+        325.32,
+        464.84,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "150.00",
+      "raw_text": "150,00",
+      "page": 1,
+      "bbox": [
+        519.76,
+        325.32,
+        547.28,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "STY-BL-50",
+      "raw_text": "STY-BL-50",
+      "page": 1,
+      "bbox": [
+        40.0,
+        340.32,
+        84.51,
+        352.69
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Stylos bille bleus, boîte de 50",
+      "raw_text": "Stylos bille bleus, boîte de 50",
+      "page": 1,
+      "bbox": [
+        128.95,
+        340.32,
+        246.02,
+        352.69
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity",
+      "value": "15",
+      "raw_text": "15",
+      "page": 1,
+      "bbox": [
+        333.33,
+        340.32,
+        343.34,
+        352.69
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[3].unit_price",
+      "value": "38.90",
+      "raw_text": "38,90",
+      "page": 1,
+      "bbox": [
+        392.42,
+        340.32,
+        414.93,
+        352.69
+      ]
+    },
+    {
+      "path": "document.lines[3].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00 %",
+      "page": 1,
+      "bbox": [
+        431.81,
+        340.32,
+        464.84,
+        352.69
+      ]
+    },
+    {
+      "path": "document.lines[3].line_total_excl_tax",
+      "value": "583.50",
+      "raw_text": "583,50",
+      "page": 1,
+      "bbox": [
+        519.76,
+        340.32,
+        547.28,
+        352.69
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "PAL-1208",
+      "raw_text": "PAL-1208",
+      "page": 1,
+      "bbox": [
+        40.0,
+        355.32,
+        80.02,
+        367.69
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Palette bois 1200 x 800",
+      "raw_text": "Palette bois 1200 x 800",
+      "page": 1,
+      "bbox": [
+        128.95,
+        355.32,
+        223.01,
+        367.69
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity",
+      "value": "40",
+      "raw_text": "40",
+      "page": 1,
+      "bbox": [
+        333.33,
+        355.32,
+        343.34,
+        367.69
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[4].unit_price",
+      "value": "95.00",
+      "raw_text": "95,00",
+      "page": 1,
+      "bbox": [
+        392.42,
+        355.32,
+        414.93,
+        367.69
+      ]
+    },
+    {
+      "path": "document.lines[4].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00 %",
+      "page": 1,
+      "bbox": [
+        431.81,
+        355.32,
+        464.84,
+        367.69
+      ]
+    },
+    {
+      "path": "document.lines[4].line_total_excl_tax",
+      "value": "3800.00",
+      "raw_text": "3800,00",
+      "page": 1,
+      "bbox": [
+        514.75,
+        355.32,
+        547.28,
+        367.69
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": "FIL-PET-1K",
+      "raw_text": "FIL-PET-1K",
+      "page": 1,
+      "bbox": [
+        40.0,
+        370.32,
+        87.51,
+        382.69
+      ]
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "Film étirable 500 mm, rouleau",
+      "raw_text": "Film étirable 500 mm, rouleau",
+      "page": 1,
+      "bbox": [
+        128.95,
+        370.32,
+        247.99,
+        382.69
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity",
+      "value": "20",
+      "raw_text": "20",
+      "page": 1,
+      "bbox": [
+        333.33,
+        370.32,
+        343.34,
+        382.69
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[5].unit_price",
+      "value": "88.60",
+      "raw_text": "88,60",
+      "page": 1,
+      "bbox": [
+        392.42,
+        370.32,
+        414.93,
+        382.69
+      ]
+    },
+    {
+      "path": "document.lines[5].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00 %",
+      "page": 1,
+      "bbox": [
+        431.81,
+        370.32,
+        464.84,
+        382.69
+      ]
+    },
+    {
+      "path": "document.lines[5].line_total_excl_tax",
+      "value": "1772.00",
+      "raw_text": "1772,00",
+      "page": 1,
+      "bbox": [
+        514.75,
+        370.32,
+        547.28,
+        382.69
+      ]
+    },
+    {
+      "path": "document.lines[6].reference",
+      "value": "HUI-15W40",
+      "raw_text": "HUI-15W40",
+      "page": 1,
+      "bbox": [
+        40.0,
+        385.32,
+        87.01,
+        397.69
+      ]
+    },
+    {
+      "path": "document.lines[6].description",
+      "value": "Huile moteur 15W40, bidon 5 L",
+      "raw_text": "Huile moteur 15W40, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        128.95,
+        385.32,
+        253.01,
+        397.69
+      ]
+    },
+    {
+      "path": "document.lines[6].quantity",
+      "value": "60",
+      "raw_text": "60",
+      "page": 1,
+      "bbox": [
+        333.33,
+        385.32,
+        343.34,
+        397.69
+      ]
+    },
+    {
+      "path": "document.lines[6].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[6].unit_price",
+      "value": "215.00",
+      "raw_text": "215,00",
+      "page": 1,
+      "bbox": [
+        387.41,
+        385.32,
+        414.93,
+        397.69
+      ]
+    },
+    {
+      "path": "document.lines[6].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00 %",
+      "page": 1,
+      "bbox": [
+        431.81,
+        385.32,
+        464.84,
+        397.69
+      ]
+    },
+    {
+      "path": "document.lines[6].line_total_excl_tax",
+      "value": "12900.00",
+      "raw_text": "12900,00",
+      "page": 1,
+      "bbox": [
+        509.75,
+        385.32,
+        547.28,
+        397.69
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "29819.50",
+      "raw_text": "29819,50",
+      "page": 1,
+      "bbox": [
+        517.75,
+        414.32,
+        555.28,
+        426.69
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "5963.90",
+      "raw_text": "5963,90",
+      "page": 1,
+      "bbox": [
+        522.75,
+        429.32,
+        555.28,
+        441.69
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "35783.40",
+      "raw_text": "35783,40",
+      "page": 1,
+      "bbox": [
+        517.75,
+        444.37,
+        555.28,
+        456.76
+      ]
+    }
+  ]
+}

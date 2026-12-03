@@ -735,10 +735,15 @@
     },
     {
       "path": "document.totals.total_tax",
-      "value": null,
-      "raw_text": null,
-      "page": null,
-      "bbox": null
+      "value": "21724.68",
+      "raw_text": "21.724,68",
+      "page": 1,
+      "bbox": [
+        515.25,
+        444.32,
+        555.28,
+        456.69
+      ]
     },
     {
       "path": "document.totals.total_incl_tax",
