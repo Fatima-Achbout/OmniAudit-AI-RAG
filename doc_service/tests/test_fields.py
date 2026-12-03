@@ -296,6 +296,72 @@ def test_hash_sign_means_number():
     assert fields["document.po_number"] == "PO/26/0042"
 
 
+@pytest.mark.parametrize(
+    ("printed", "tax_id"),
+    [
+        ("001234567000089 - RC : 48213", "001234567000089"),
+        ("001234567000089-RC:48213", "001234567000089"),  # OCR lost the spaces
+        ("001234567000089 / Patente 2510", "001234567000089"),
+        ("MA-001234567", "MA-001234567"),  # a dash inside the id is kept
+        ("FR 12 345678901", "FR 12 345678901"),
+    ],
+)
+def test_another_identifier_after_the_tax_id_is_left_out(printed, tax_id):
+    fields, result = run("invoice", [("Atlas SARL", 40, 50), (f"ICE : {printed}", 40, 64)])
+
+    assert fields["document.supplier.tax_id"] == tax_id
+    cut = tax_id != printed  # the box is then cut by characters: lower confidence
+    expected = 0.85 * (0.9 if cut else 1.0)
+    assert result.fields["document.supplier.tax_id"].confidence == pytest.approx(expected)
+
+
+@pytest.mark.parametrize(
+    "top",
+    [
+        [("Référence interne N°", 40, 60)],  # ends like a label
+        [("Dossier", 40, 60), ("D-2026-17", 120, 60)],  # a value on its right
+    ],
+)
+def test_an_unknown_label_at_the_top_is_not_the_letterhead(top):
+    fields, result = run("invoice", top)
+
+    assert "document.supplier.name" not in fields
+    assert any("No heading and no letterhead" in n.message for n in result.notes)
+
+
+def test_the_letterhead_is_above_the_document_header():
+    fields, _ = run(
+        "invoice",
+        [
+            ("Facture N° : F-1", 40, 120),
+            ("Partenaire", 40, 200),  # a heading the rules do not know
+            ("Atlas SARL", 40, 214),
+        ],
+    )
+
+    assert fields["document.invoice_number"] == "F-1"
+    assert "document.supplier.name" not in fields  # missing, not "Partenaire"
+
+
+def test_order_letterhead_is_not_the_supplier_when_another_company_block_is_unnamed():
+    letterhead = [("Nordia SA", 40, 50), ("Zone industrielle, lot 12", 40, 64)]
+    other = [
+        ("Partenaire", 300, 150),  # a heading the rules do not know
+        ("Atlas SARL", 300, 164),
+        ("ICE : 001234567000089", 300, 178),
+    ]
+    for kind in ("purchase_order", "goods_received_note"):
+        fields, result = run(kind, letterhead + other)
+        assert "document.supplier.name" not in fields
+        assert "document.supplier.tax_id" not in fields
+        assert any("may not be the supplier" in n.message for n in result.notes)
+
+    # Without another company block, the letterhead is the supplier (as in the samples).
+    fields, _ = run("purchase_order", [*letterhead, ("ICE : 009876543000021", 40, 78)])
+    assert fields["document.supplier.name"] == "Nordia SA"
+    assert fields["document.supplier.tax_id"] == "009876543000021"
+
+
 def test_address_lines_are_joined_and_stop_at_a_label():
     fields, _ = run(
         "purchase_order",
@@ -390,6 +456,61 @@ def test_grn_columns():
     assert result.line_count == 1
     assert fields["document.lines[0].quantity_received"] == "50"
     assert fields["document.lines[0].unit"] == "boîte"
+
+
+def test_an_amount_alone_below_the_lines_is_a_totals_row_not_a_line():
+    fields, result = run(
+        "invoice",
+        [
+            *HEADER,
+            *item(320),
+            ("Base imposable", 110, 350),  # totals labels the rules do not know
+            ("25,00", 525, 350),
+            ("Net dû", 110, 365),
+            ("30,00", 525, 365),
+        ],
+    )
+
+    assert result.line_count == 1
+    assert "document.lines[1].line_total_excl_tax" not in fields
+
+
+def test_a_line_whose_quantity_was_not_read_is_still_a_line():
+    fields, result = run(
+        "invoice",
+        [*HEADER, *[c for c in item(320) if c[0] != "10"], *item(338, ref="A-2")],
+    )
+
+    assert result.line_count == 2
+    assert "document.lines[0].quantity" not in fields
+    assert fields["document.lines[0].line_total_excl_tax"] == "25,00"
+    assert fields["document.lines[1].reference"] == "A-2"
+
+
+def test_a_line_number_column_read_with_its_neighbour_is_split_and_left_out():
+    # OCR reads "# Réf." and "1 A-1" as one line each.
+    header = [cell(*c) for c in HEADER[1:]]
+    row = [cell(*c) for c in item(320)[1:]]
+    fields, result = run_lines(
+        "invoice",
+        [
+            words_line(300, ("#", 22), ("Réf.", 40)),
+            *header,
+            words_line(320, ("1", 22), ("A-1", 40)),
+            *row,
+        ],
+    )
+
+    assert result.line_count == 1
+    assert fields["document.lines[0].reference"] == "A-1"
+    assert not any(path.endswith("line_number") for path in fields)
+
+
+def test_column_labels_ignore_spaces_and_dots():
+    header = [("U.M.", c[1], c[2]) if c[0] == "Unité" else c for c in HEADER]
+    fields, _ = run("invoice", [*header, *item(320)])
+
+    assert fields["document.lines[0].unit"] == "unité"
 
 
 def words_line(top, *words, height=12.0) -> TextLine:

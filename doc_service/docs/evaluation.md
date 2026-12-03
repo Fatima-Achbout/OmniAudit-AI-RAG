@@ -13,7 +13,7 @@ the protocol, and their results:
   changed, run once on the improved rules (66.8 %, target not met). Its errors are now used to
   improve the rules again, so it is a development set too;
 - **set 3** (`data/eval3/`): another seed and its own new variants, frozen **before** the
-  rules are changed on set 2, to be run once on those rules.
+  rules were changed on set 2, run once on those rules.
 
 ## Set 1 (`data/eval/`)
 
@@ -283,6 +283,38 @@ next measure needs a set frozen before that change and never seen while making i
 below), or real documents. The specification's
 second stage (a local LLM for the fields the rules miss) addresses cause 1 and 2, not the
 silent errors of causes 3 to 5, which need rules that refuse a doubtful value.
+
+## Rules improved on set 2 (development)
+
+After set 3 was frozen and pushed (commit `ff11565`), the causes of set 2 were fixed. Labels
+were added for causes 1 and 2; causes 3 to 5, the silent errors, got general rules that hold
+for labels the rules do not know (details in [fields.md](fields.md)):
+
+| Cause | Change |
+|---|---|
+| 1, 2. Unknown labels and titles | Set 2's labels added (columns, header fields, totals, party headings, tax labels, `Réception de marchandises`, `Receiving Slip`); column labels compared without spaces and dots (`U.M.` is `UM`); a line-number column (`N°`, `#`, `Ligne`) recognised and left out |
+| 3. Totals read as lines | In a priced table with a quantity column, a row without a quantity needs two amounts to be a line: a label with one amount below the lines closes the table, whatever its label |
+| 4. Unknown party headings | The letterhead must be above the document header, and is never a text ending like a label or followed by a value; on an order or a receipt, the letterhead is not used as the supplier while another company block (an unclaimed tax id line) is on the page |
+| 5. Registry number in the tax id | The tax id stops at a separator before another identifier (`- RC : ...`, `-RC:...`) |
+
+Each of these 8 rules has a built test that fails without it (21 rules checked one at a time
+in all, with those of set 1). Results on the development data:
+
+| | Set 1 | Set 2 |
+|---|---:|---:|
+| native | 1,270/1,270 (100 %) | 1,272/1,272 (100 %) |
+| scan | 227/229 (99.1 %) | 178/178 (100 %) |
+| silent errors / invented | 0 / 0 | 0 / 0 |
+
+Development samples: 283/283 native and 53/53 OCR fields, 0 silent errors on values. As for
+set 1, these figures show that the rules fit the data they were fixed on, not the target.
+
+**What the author of the rules knows about set 3.** The rules and set 3's variants were
+written by the same person, after seeing set 2's errors. No set-3 string is in the
+dictionaries (checked by a test), but some general rules can apply to set-3 variants known to
+their author: the tax-id separators include `/`, which set 3 uses before its registry number
+(`/` is a usual separator, listed with `-`, `|`, `;` and `,`). Set 3's result is therefore an
+optimistic estimate for that cause; documents from real suppliers remain the fair measure.
 
 ## Set 3 (`data/eval3/`)
 

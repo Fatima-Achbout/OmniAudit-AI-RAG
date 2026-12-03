@@ -11,7 +11,6 @@ from dataclasses import dataclass
 from typing import Literal
 
 from doc_service.app.classification.classifier import Classification
-from doc_service.app.classification.rules import normalise
 from doc_service.app.extraction.models import DocumentContent
 from doc_service.app.fields import labels as L
 from doc_service.app.fields.layout import (
@@ -19,6 +18,7 @@ from doc_service.app.fields.layout import (
     Segment,
     Value,
     has_digit,
+    label_key,
     match_label,
     page_rows,
     union,
@@ -62,7 +62,19 @@ _PAGE_NUMBER = re.compile(r"page \d+( (sur|of) \d+| \d+)?")
 _CURRENCY = re.compile(r"[A-Za-z]{2,4}|[€$£]")
 _KEY_COLUMNS = frozenset({"quantity", "quantity_received", "line_total_excl_tax"})
 """A table row is a line item when it has a cell in one of these columns."""
-_EXPLICIT_TAX_TOTAL = ("total tva", "montant tva", "montant de la tva", "total vat", "total tax")
+_TAX_ID_END = re.compile(r"\s+[-–/|•;,]|[-–/|•;,]\s*(?=[^\W\d_])")
+"""Where a tax id stops when another identifier follows on its line: a separator with a space
+before it (``001234567000089 - RC : 48213``), or glued to a label (``...089-RC:48213``)."""
+_LABEL_END = re.compile(r"(:|°|º|#|\bno\.?|\bn)\s*$", re.IGNORECASE)
+"""Text ending like a label (``Facture No``, ``N° BC``, ``Total :``): never a company name."""
+_EXPLICIT_TAX_TOTAL = (
+    "total tva",
+    "montant tva",
+    "montant de la tva",
+    "total vat",
+    "total tax",
+    "vat amount",
+)
 
 
 @dataclass(frozen=True)
@@ -81,6 +93,7 @@ class _Builder:
         self.fields: dict[str, FieldCandidate] = {}
         self.notes: list[Note] = []
         self.used: set[int] = set()  # id() of segments already used as labels or values
+        self.header_top: float | None = None  # top of the first header-field label, page 1
         self.line_count = 0
         header_phrases: dict[str, tuple[str, L.ValueKind]] = {}
         for path, kind, phrases in L.HEADER_FIELDS[self.kind]:
@@ -181,6 +194,7 @@ class _Builder:
                     continue  # another label sharing the start ("Date de livraison")
                 self.used.add(id(segment))
                 self.put(path, rest, "label_inline", split)
+                self._header_label_at(segment)
                 continue
             value = self.right_of(row, segment)
             method: Method = "label_right"
@@ -191,13 +205,26 @@ class _Builder:
             if value is not None and _valid(kind, value.text):
                 self.used.update((id(segment), id(value)))
                 self.put(path, whole(value), method)
+                self._header_label_at(segment)
+
+    def _header_label_at(self, segment: Segment) -> None:
+        """Record where the document header starts on page 1 (see ``_letterhead``)."""
+        if segment.page == 1 and (self.header_top is None or segment.bbox[1] < self.header_top):
+            self.header_top = segment.bbox[1]
 
     # ------------------------------------------------------------------ parties
 
     def parties(self) -> None:
         """Parties under their headings; the letterhead is the supplier, except on a purchase
         order whose supplier is under a heading and whose buyer is not: the buyer issues the
-        order, so its letterhead is the buyer."""
+        order, so its letterhead is the buyer.
+
+        On a purchase order or a goods received note, the letterhead may be either company (the
+        buyer issues an order, the receiver writes a receipt, but suppliers print them too). It
+        is kept as the supplier only if no other company block remains on page 1, that is no
+        tax id line left unclaimed: a block under a heading the rules do not know would mean the
+        letterhead is the other party.
+        """
         wanted = L.PARTIES[self.kind]
         buyer_heading = self._heading(L.BUYER_HEADINGS) if "buyer" in wanted else None
         if buyer_heading is not None:
@@ -207,8 +234,24 @@ class _Builder:
             self._block("supplier", *heading)
             if self.kind == "purchase_order" and buyer_heading is None:
                 self._letterhead("buyer")
-        else:
-            self._letterhead("supplier")
+            return
+        self._letterhead("supplier")
+        if self.kind != "invoice" and self._unclaimed_tax_id():
+            for field in ("name", "address", "tax_id"):
+                self.fields.pop(f"document.supplier.{field}", None)
+            self.note(
+                "supplier",
+                "Another company block without a known heading is on page 1; the letterhead "
+                "may not be the supplier, so it is not used.",
+            )
+
+    def _unclaimed_tax_id(self) -> bool:
+        """A tax id line on page 1 that no party block has taken."""
+        return any(
+            id(segment) not in self.used and match_label(segment, L.TAX_ID_LABELS) is not None
+            for row in (self.rows[0] if self.rows else [])
+            for segment in row.segments
+        )
 
     def _heading(self, phrases) -> tuple[Segment, Value | None] | None:
         for _, segment in self.segments():
@@ -246,18 +289,31 @@ class _Builder:
         if not self.rows or not self.rows[0]:
             return
         limit = LETTERHEAD_ZONE * self.page_height[1]
+        if self.header_top is not None:
+            limit = min(limit, self.header_top)  # the letterhead is above the document header
         title = self.title.bbox if self.title is not None and self.title.page == 1 else None
         for row in self.rows[0]:
-            if row.top > limit:
+            if row.top >= limit:
                 break
             for segment in row.segments:
                 if id(segment) in self.used or segment.page_bbox == title or self.is_label(segment):
+                    continue
+                if _LABEL_END.search(segment.text) or self._has_value_right(row, segment):
+                    # An unknown label ("Facture No : ..."), not a company name; its value
+                    # on the right is not one either.
+                    neighbour = self.right_of(row, segment)
+                    if neighbour is not None:
+                        self.used.add(id(neighbour))
                     continue
                 self.used.add(id(segment))
                 self.put(f"{party}.name", whole(segment), "letterhead")
                 self._block_lines(party, segment, (segment.bbox[0], segment.bbox[2]), "letterhead")
                 return
         self.note(party, "No heading and no letterhead found at the top of page 1.")
+
+    def _has_value_right(self, row: Row, segment: Segment) -> bool:
+        neighbour = self.right_of(row, segment)
+        return neighbour is not None and has_digit(neighbour.text)
 
     def _block_lines(self, party: str, last: Segment, span, method: Method) -> None:
         """Address lines and tax id under a party name, while the block stays aligned.
@@ -285,8 +341,9 @@ class _Builder:
                     if neighbour is not None:
                         self.used.add(id(neighbour))
                 if value is not None and has_digit(value.text):
+                    value, cut = _tax_id_only(value)
                     self.used.add(id(first))
-                    self.put(f"{party}.tax_id", value, method, split)
+                    self.put(f"{party}.tax_id", value, method, split or cut)
                 break
             if self.is_label(first) or ":" in first.text or len(address) == MAX_ADDRESS_LINES:
                 break
@@ -365,7 +422,7 @@ class _Builder:
             if ending == "page_number" or gap > TABLE_GAP * pitch:
                 return index, (row.page, row.top), True
             cells = _cells(row, header)
-            if _KEY_COLUMNS & cells.keys():
+            if _is_item(cells, header):
                 last_item = cells
                 self._put_item(index, cells)
                 index += 1
@@ -504,14 +561,13 @@ def _header_columns(row: Row, columns: dict[str, tuple[str, ...]]) -> list[Colum
     """Every segment of a header row is a column. A label the rules do not know gives a column
     without name: its cells are left out instead of being merged into a neighbouring column.
     Two labels read as one segment (OCR: ``Quantity Unit``) are split, see ``_split_labels``."""
-    known = {phrase for phrases in columns.values() for phrase in phrases}
+    keys = {name: {label_key(p) for p in phrases} for name, phrases in columns.items()}
+    known = set().union(*keys.values())
     found: list[Column] = []
     named: set[str] = set()
     for segment in (part for s in row.segments for part in _split_labels(s, known)):
-        name = next(
-            (n for n, phrases in columns.items() if n not in named and segment.norm in phrases),
-            None,
-        )
+        key = label_key(segment.text)
+        name = next((n for n in columns if n not in named and key in keys[n]), None)
         if name is not None:
             named.add(name)
         found.append(Column(name, segment.bbox[0], segment.bbox[2]))
@@ -575,7 +631,7 @@ def _split_labels(segment: Segment, known: set[str]) -> list[Segment]:
     """A header segment that is not a known label but is made of known labels only, split into
     them (fewest parts): OCR reads ``Qté reçue Unité`` as one line. Otherwise unchanged."""
     words = segment.words
-    if segment.norm in known or len(words) < 2:
+    if label_key(segment.text) in known or len(words) < 2:
         return [segment]
     # best[j]: fewest known labels spelling words[:j], with the start of the last one.
     best: list[tuple[int, int] | None] = [(0, 0)] + [None] * len(words)
@@ -584,7 +640,7 @@ def _split_labels(segment: Segment, known: set[str]) -> list[Segment]:
             previous = best[start]
             if previous is None:
                 continue
-            if normalise(" ".join(w.text for w in words[start:end])) not in known:
+            if label_key(" ".join(w.text for w in words[start:end])) not in known:
                 continue
             if best[end] is None or previous[0] + 1 < best[end][0]:
                 best[end] = (previous[0] + 1, start)
@@ -596,6 +652,38 @@ def _split_labels(segment: Segment, known: set[str]) -> list[Segment]:
         cuts.append(words[start:end])
         end = start
     return [Segment(segment.page, tuple(part), segment.source) for part in reversed(cuts)]
+
+
+def _is_item(cells: dict[str, list[Segment]], header: list[Column]) -> bool:
+    """A table row is a line item when it has a cell in a quantity or line-total column.
+
+    In a priced table with a quantity column, a row without a quantity must also have at least
+    two amounts (unit price, VAT rate, line total): a label with one amount below the lines is
+    a totals row (``Base HT 26 608,40``) even when its label is not known.
+    """
+    if not _KEY_COLUMNS & cells.keys():
+        return False
+    names = {column.name for column in header}
+    if not (L.QUANTITY_COLUMNS & names and L.PRICE_COLUMNS & names):
+        return True
+    if any(has_digit(s.text) for name in L.QUANTITY_COLUMNS & cells.keys() for s in cells[name]):
+        return True
+    amounts = [name for name in L.PRICE_COLUMNS & cells.keys() if has_digit(cells[name][0].text)]
+    return len(amounts) >= 2
+
+
+def _tax_id_only(value: Value) -> tuple[Value, bool]:
+    """The tax id without another identifier printed after it on the same line; True if cut.
+
+    The box is cut in proportion to the characters, like a value glued to its label.
+    """
+    match = _TAX_ID_END.search(value.text)
+    if match is None or match.start() == 0:
+        return value, False
+    text = value.text[: match.start()].rstrip()
+    x0, y0, x1, y1 = value.bbox
+    right = round(x0 + (x1 - x0) * len(text) / len(value.text), 2)
+    return Value(text, (x0, y0, right, y1), value.page, value.source, value.confidence), True
 
 
 def _continuation(rows: list[Row], header: list[Column]) -> int | None:

@@ -22,11 +22,13 @@ TITLES: dict[DocumentType, tuple[str, ...]] = {
         "bon de reception",
         "bon de livraison",
         "proces verbal de reception",
+        "reception de marchandises",
         "goods received note",
         "goods receipt note",
         "goods receipt",
         "delivery note",
         "receiving report",
+        "receiving slip",
     ),
     "contract": (
         "contrat",

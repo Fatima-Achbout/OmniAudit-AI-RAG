@@ -202,5 +202,11 @@ def whole(segment: Segment) -> Value:
     return Value(segment.text, segment.page_bbox, segment.page, segment.source, segment.confidence)
 
 
+def label_key(text: str) -> str:
+    """Normalised text without spaces, ``#`` read as ``n``: how column labels are compared, so
+    that ``U.M.`` is ``UM`` and ``#`` is ``N°`` (the same tolerance as ``match_label``)."""
+    return normalise(text.replace("#", " n ")).replace(" ", "")
+
+
 def has_digit(text: str) -> bool:
     return any(char.isdigit() for char in text)

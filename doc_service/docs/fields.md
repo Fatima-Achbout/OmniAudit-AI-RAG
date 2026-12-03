@@ -40,7 +40,7 @@ sits a few points above or below its label; rows are rebuilt from geometry for b
 |---|---|---|
 | Numbers, dates, PO reference, currency | Label at the start of a segment (e.g. `Facture N°`, `Date d'échéance`, `Votre commande`, `Devise`); the value follows on the same segment (`Facture n° : FAC/1`), else is the next segment to its right, else the aligned segment just below | `label_inline`, `label_right`, `label_below` |
 | Buyer | Heading `Client`, `Facturé à`, `Acheteur`, `Bill to`, `Commandé par`, ... (or `Client : Name`); name below, then address lines and tax id while the block stays aligned | `party_block` |
-| Supplier | Heading `Fournisseur`, `Vendeur`, `Supplier`, ... if present; otherwise the letterhead: first text at the top 30 % of page 1 that is not the title or a label. On a purchase order with a supplier heading and no buyer heading, the letterhead is the **buyer** (the company that issues the order) | `party_block`, `letterhead` |
+| Supplier | Heading `Fournisseur`, `Vendeur`, `Prestataire`, `Supplier`, ... if present; otherwise the letterhead: first text in the top 30 % of page 1, above the document header (the first header-field label), that is not the title, a label, or text ending like a label or followed by a value (`Facture No  FCT-1`). On a purchase order with a supplier heading and no buyer heading, the letterhead is the **buyer** (the company that issues the order). On an order or a receipt without a supplier heading, the letterhead is kept as the supplier only if no tax id line is left unclaimed on page 1 (otherwise another company block, under a heading the rules do not know, may be the supplier: the field is left missing, with a note) | `party_block`, `letterhead` |
 | Line items | Header row naming at least 3 columns (`Réf.`, `Désignation`, `Qté`, `Unité`, `P.U. HT`, `TVA`, `Total HT`, `Qté reçue`, `Qté commandée`, ...); each cell goes to the column it overlaps most (else the nearest one within 30 pt); a row is an item if it has a quantity or a line total; a description-only row right under an item continues its description; on the next page the table goes on after a repeated header, or without one if it was not closed by its totals | `table` |
 | Totals | Totals label (`Total HT`, `TVA`, `Total TTC`, `Net à payer`, `Subtotal`, ...) below the table; the value is the rightmost amount on its row | `totals` |
 
@@ -74,6 +74,16 @@ Rules that keep wrong values out:
 - a segment that spans two columns is split where its words change column, if the gap
   between them is wider than 0.6 line height (0.3 after a number: `2,5 rouleau`), so a
   wrapped description stays whole;
+- a tax id stops before another identifier printed after it on its line, at a separator with
+  a space before it or glued to a label (`001234567000089 - RC : 48213`,
+  `...089-RC:48213`); the box is then cut by characters (confidence × 0.9); a dash inside the
+  id (`MA-001234567`) is kept;
+- in a priced table with a quantity column, a row without a quantity is a line only if it has
+  at least two amounts (unit price, VAT rate, line total): a label with a single amount below
+  the lines (`Base HT  26 608,40`) is a totals row, even when its label is not known, and
+  closes the table; a line whose quantity OCR did not read keeps its other cells;
+- a first column numbering the lines (`N°`, `#`, `Ligne`, `Line`) is recognised and left out;
+- column labels are compared without spaces and dots, `#` read as `N°` (`U.M.` is `UM`);
 - a party block skips contact lines (`Tél`, `Fax`, `GSM`, `Email`, `Web`) without stopping, so
   the tax id printed below them is still found; it stops at another label and takes at most 3
   address lines, joined with spaces;
@@ -129,17 +139,20 @@ their spaces). An independent annotated set (other layouts, real documents if av
 needed to measure the specification's target (≥ 95 % of mandatory fields). On the first test
 set of step 9 the rules first reached 72.2 %. They were then improved on that set, which is
 therefore development data too. On the second set, frozen before the improvement and run
-once, they reach **66.8 %, with 20 silent errors and 12 invented values**: labels the
-dictionaries do not know are the main cause (see [evaluation.md](evaluation.md)).
+once, they reached **66.8 %, with 20 silent errors and 12 invented values**: labels the
+dictionaries did not know were the main cause. They were improved again on set 2 (now
+development data too); the third set, frozen before that, gives the independent figure (see
+[evaluation.md](evaluation.md)).
 
 The rules are also checked on built cases (`tests/test_fields.py`): label variants, glued and
 spaceless labels, longer labels mistaken for values, values of the wrong kind, parties with and
 without headings, address stops, table ends (totals, page number, gap), wrapped descriptions,
 tables over two pages (with and without a repeated header), goods received notes, ordered
 and received quantities, unknown columns, merged header labels, cells read as one segment,
-contact lines, purchase-order letterheads, `#`, VAT never added up, absent totals. Disabling
-any of these rules makes at least one test fail (checked by removing each of the 13 rules
-added at step 9, one at a time).
+contact lines, purchase-order letterheads, `#`, identifiers after the tax id, totals rows
+with unknown labels, line-number columns, labels at the top that are not a letterhead, VAT
+never added up, absent totals. Disabling any of these rules makes at least one test fail
+(checked by removing each of the 21 rules added at step 9, one at a time).
 
 ## Limits
 
@@ -148,12 +161,15 @@ added at step 9, one at a time).
 - Cells are assigned by horizontal overlap with the header; strongly misaligned columns or
   merged cells can go to the wrong column. A digit that OCR does not read leaves its cell
   empty: the field is reported missing, not guessed.
-- The letterhead rule assumes the supplier is printed first at the top of page 1; a logo
-  without text, or a buyer printed above the supplier without headings, defeats it.
+- The letterhead rule assumes the issuing company is printed first at the top of page 1; a
+  logo without text defeats it. On an order or a receipt without headings, whether the
+  letterhead is the buyer or the supplier cannot be told from the layout: it is taken as the
+  supplier (as in the development samples) unless another company block is on the page.
 - A multi-line address is joined with spaces; a block without alignment is not followed.
-- French and English labels only. A label spelled differently (`Nº de pièce`) is not found and
-  the field is missed (never invented). The labels added at step 9 come from the first test set
-  and the development samples only, never from the second test set. The specification's next stage, a local
-  LLM (Ollama) for the fields the rules miss, is not implemented yet.
+- French and English labels only. A label spelled differently is not found and the field is
+  missed (never invented). The labels added at step 9 come from test sets 1 and 2 (after their
+  single run) and the development samples, never from test set 3 (a test checks it). The
+  specification's next stage, a local LLM (Ollama) for the fields the rules miss, is not
+  implemented yet.
 - `raw_text` is the printed text; the values (`7 428,00` → `7428.00`, `5 décembre 2026` →
   `2026-12-05`) are parsed at step 7 ([validation.md](validation.md)).
