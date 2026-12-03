@@ -36,12 +36,20 @@ class FieldCandidate(SchemaModel):
     method: Method
 
 
+class Note(SchemaModel):
+    """Why something was not filled, for the reviewer."""
+
+    field_path: str | None
+    """Field or group concerned (``document.totals.total_tax``, ``document.lines``)."""
+    message: str
+
+
 class FieldExtraction(SchemaModel):
     document_type: DocumentType
     fields: dict[str, FieldCandidate]
     """Found fields by path from the result root, e.g. ``document.lines[0].quantity``."""
     line_count: int
-    notes: list[str]
+    notes: list[Note]
     """Why something was not filled (e.g. several VAT amounts without a VAT total)."""
 
 
@@ -54,21 +62,28 @@ MODELS: dict[str, type[BaseModel]] = {
 
 def field_paths(document_type: str, line_count: int) -> list[str]:
     """Every field path of the contract model for this type, lines included."""
-    paths: list[str] = []
-    _collect(MODELS[document_type], "document", line_count, paths)
-    return paths
+    return list(field_types(document_type, line_count))
 
 
-def _collect(model: type[BaseModel], prefix: str, line_count: int, paths: list[str]) -> None:
+def field_types(document_type: str, line_count: int) -> dict[str, type[ExtractedField]]:
+    """Field class (``TextField``, ``AmountField``, ...) of every path, in contract order."""
+    types: dict[str, type[ExtractedField]] = {}
+    _collect(MODELS[document_type], "document", line_count, types)
+    return types
+
+
+def _collect(
+    model: type[BaseModel], prefix: str, line_count: int, types: dict[str, type[ExtractedField]]
+) -> None:
     for name, info in model.model_fields.items():
         annotation = info.annotation
         if name in ("document_type", "line_number"):
             continue
         if isinstance(annotation, type) and issubclass(annotation, ExtractedField):
-            paths.append(f"{prefix}.{name}")
+            types[f"{prefix}.{name}"] = annotation
         elif isinstance(annotation, type) and issubclass(annotation, BaseModel):
-            _collect(annotation, f"{prefix}.{name}", line_count, paths)
+            _collect(annotation, f"{prefix}.{name}", line_count, types)
         else:  # list[LineItem] or list[ReceivedLineItem]
             (item,) = get_args(annotation)
             for index in range(line_count):
-                _collect(item, f"{prefix}.{name}[{index}]", line_count, paths)
+                _collect(item, f"{prefix}.{name}[{index}]", line_count, types)

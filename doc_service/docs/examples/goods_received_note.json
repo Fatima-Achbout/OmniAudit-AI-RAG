@@ -2,7 +2,7 @@
   "schema_version": "0.1",
   "document_id": "DOC-GRN-0001",
   "document_type": "goods_received_note",
-  "type_confidence": 0.99,
+  "type_confidence": 0.95,
   "pages": [
     {
       "number": 1,
@@ -16,7 +16,7 @@
     "grn_number": {
       "value": "BR-2026-0107",
       "raw_text": "BR-2026-0107",
-      "confidence": 0.98,
+      "confidence": 1.0,
       "status": "ok",
       "evidence": {
         "document_id": "DOC-GRN-0001",
@@ -33,7 +33,7 @@
     "receipt_date": {
       "value": "2026-11-14",
       "raw_text": "14/11/2026",
-      "confidence": 0.98,
+      "confidence": 1.0,
       "status": "ok",
       "evidence": {
         "document_id": "DOC-GRN-0001",
@@ -50,7 +50,7 @@
     "po_reference": {
       "value": "PO-2026-0042",
       "raw_text": "PO-2026-0042",
-      "confidence": 0.98,
+      "confidence": 1.0,
       "status": "ok",
       "evidence": {
         "document_id": "DOC-GRN-0001",
@@ -68,7 +68,7 @@
       "name": {
         "value": "Atlas Fournitures SARL",
         "raw_text": "Atlas Fournitures SARL",
-        "confidence": 0.98,
+        "confidence": 0.85,
         "status": "ok",
         "evidence": {
           "document_id": "DOC-GRN-0001",
@@ -85,7 +85,7 @@
       "tax_id": {
         "value": "001234567000089",
         "raw_text": "001234567000089",
-        "confidence": 0.98,
+        "confidence": 0.85,
         "status": "ok",
         "evidence": {
           "document_id": "DOC-GRN-0001",
@@ -102,14 +102,14 @@
       "address": {
         "value": "12 rue des Orangers, 90000 Tanger",
         "raw_text": "12 rue des Orangers, 90000 Tanger",
-        "confidence": 0.98,
+        "confidence": 0.85,
         "status": "ok",
         "evidence": {
           "document_id": "DOC-GRN-0001",
           "page": 1,
           "bbox": [
             40.0,
-            63.32,
+            63.33,
             183.58,
             75.69
           ],
@@ -123,14 +123,14 @@
         "reference": {
           "value": "PAP-A4-80",
           "raw_text": "PAP-A4-80",
-          "confidence": 0.98,
+          "confidence": 1.0,
           "status": "ok",
           "evidence": {
             "document_id": "DOC-GRN-0001",
             "page": 1,
             "bbox": [
               40.0,
-              286.32,
+              286.33,
               85.02,
               298.69
             ],
@@ -140,14 +140,14 @@
         "description": {
           "value": "Ramette papier A4 80 g",
           "raw_text": "Ramette papier A4 80 g",
-          "confidence": 0.98,
+          "confidence": 1.0,
           "status": "ok",
           "evidence": {
             "document_id": "DOC-GRN-0001",
             "page": 1,
             "bbox": [
               110.0,
-              286.32,
+              286.33,
               205.05,
               298.69
             ],
@@ -157,14 +157,14 @@
         "quantity_received": {
           "value": "50",
           "raw_text": "50",
-          "confidence": 0.98,
+          "confidence": 1.0,
           "status": "ok",
           "evidence": {
             "document_id": "DOC-GRN-0001",
             "page": 1,
             "bbox": [
               409.99,
-              286.32,
+              286.33,
               420.0,
               298.69
             ],
@@ -174,14 +174,14 @@
         "unit": {
           "value": "ramette",
           "raw_text": "ramette",
-          "confidence": 0.98,
+          "confidence": 1.0,
           "status": "ok",
           "evidence": {
             "document_id": "DOC-GRN-0001",
             "page": 1,
             "bbox": [
               435.0,
-              286.32,
+              286.33,
               465.51,
               298.69
             ],
@@ -194,14 +194,14 @@
         "reference": {
           "value": "ENC-NOIR-12",
           "raw_text": "ENC-NOIR-12",
-          "confidence": 0.98,
+          "confidence": 1.0,
           "status": "ok",
           "evidence": {
             "document_id": "DOC-GRN-0001",
             "page": 1,
             "bbox": [
               40.0,
-              304.32,
+              304.33,
               97.5,
               316.69
             ],
@@ -211,14 +211,14 @@
         "description": {
           "value": "Cartouche d'encre noire",
           "raw_text": "Cartouche d'encre noire",
-          "confidence": 0.98,
+          "confidence": 1.0,
           "status": "ok",
           "evidence": {
             "document_id": "DOC-GRN-0001",
             "page": 1,
             "bbox": [
               110.0,
-              304.32,
+              304.33,
               205.76,
               316.69
             ],
@@ -228,14 +228,14 @@
         "quantity_received": {
           "value": "10",
           "raw_text": "10",
-          "confidence": 0.98,
+          "confidence": 1.0,
           "status": "ok",
           "evidence": {
             "document_id": "DOC-GRN-0001",
             "page": 1,
             "bbox": [
               409.99,
-              304.32,
+              304.33,
               420.0,
               316.69
             ],
@@ -245,14 +245,14 @@
         "unit": {
           "value": "unité",
           "raw_text": "unité",
-          "confidence": 0.98,
+          "confidence": 1.0,
           "status": "ok",
           "evidence": {
             "document_id": "DOC-GRN-0001",
             "page": 1,
             "bbox": [
               435.0,
-              304.32,
+              304.33,
               454.51,
               316.69
             ],
@@ -265,14 +265,14 @@
         "reference": {
           "value": "CLS-LEV-75",
           "raw_text": "CLS-LEV-75",
-          "confidence": 0.98,
+          "confidence": 1.0,
           "status": "ok",
           "evidence": {
             "document_id": "DOC-GRN-0001",
             "page": 1,
             "bbox": [
               40.0,
-              322.32,
+              322.33,
               90.52,
               334.69
             ],
@@ -282,14 +282,14 @@
         "description": {
           "value": "Classeur à levier 75 mm",
           "raw_text": "Classeur à levier 75 mm",
-          "confidence": 0.98,
+          "confidence": 1.0,
           "status": "ok",
           "evidence": {
             "document_id": "DOC-GRN-0001",
             "page": 1,
             "bbox": [
               110.0,
-              322.32,
+              322.33,
               207.02,
               334.69
             ],
@@ -299,14 +299,14 @@
         "quantity_received": {
           "value": "40",
           "raw_text": "40",
-          "confidence": 0.98,
+          "confidence": 1.0,
           "status": "ok",
           "evidence": {
             "document_id": "DOC-GRN-0001",
             "page": 1,
             "bbox": [
               409.99,
-              322.32,
+              322.33,
               420.0,
               334.69
             ],
@@ -316,14 +316,14 @@
         "unit": {
           "value": "unité",
           "raw_text": "unité",
-          "confidence": 0.98,
+          "confidence": 1.0,
           "status": "ok",
           "evidence": {
             "document_id": "DOC-GRN-0001",
             "page": 1,
             "bbox": [
               435.0,
-              322.32,
+              322.33,
               454.51,
               334.69
             ],

@@ -338,7 +338,9 @@ def test_no_table_header_gives_no_lines_and_a_note():
     _, result = run("invoice", [("Stylo bleu 10 2,50", 40, 300)])
 
     assert result.line_count == 0
-    assert "lines: no table header row found" in result.notes
+    assert ("document.lines", "No table header row found.") in [
+        (n.field_path, n.message) for n in result.notes
+    ]
 
 
 # --------------------------------------------------------------------------- totals
@@ -351,7 +353,10 @@ def test_several_vat_amounts_are_never_added_up():
     )
 
     assert "document.totals.total_tax" not in fields
-    assert any("not added up" in note for note in result.notes)
+    assert any(
+        n.field_path == "document.totals.total_tax" and "not added up" in n.message
+        for n in result.notes
+    )
 
 
 def test_explicit_vat_total_is_used_among_rate_lines():

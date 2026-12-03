@@ -22,7 +22,7 @@ from doc_service.app.fields.layout import (
     union,
     whole,
 )
-from doc_service.app.fields.models import FieldCandidate, FieldExtraction, Method
+from doc_service.app.fields.models import FieldCandidate, FieldExtraction, Method, Note
 
 FACTORS: dict[Method, float] = {
     "label_inline": 1.0,
@@ -68,7 +68,7 @@ class _Builder:
         self.rows = page_rows(content)
         self.page_height = {page.number: page.height for page in content.pages}
         self.fields: dict[str, FieldCandidate] = {}
-        self.notes: list[str] = []
+        self.notes: list[Note] = []
         self.used: set[int] = set()  # id() of segments already used as labels or values
         self.line_count = 0
         header_phrases: dict[str, tuple[str, L.ValueKind]] = {}
@@ -99,6 +99,9 @@ class _Builder:
             confidence=round(confidence, 4),
             method=method,
         )
+
+    def note(self, path: str, message: str) -> None:
+        self.notes.append(Note(field_path=f"document.{path}", message=message))
 
     def has(self, path: str) -> bool:
         return f"document.{path}" in self.fields
@@ -212,7 +215,7 @@ class _Builder:
         else:
             below = [s for s in self.below(heading) if not self.is_label(s)]
             if not below:
-                self.notes.append(f"{party}: heading '{heading.text}' without a name below it")
+                self.note(party, f"Heading '{heading.text}' without a name below it.")
                 return
             first = below[0]
             self.used.add(id(first))
@@ -237,7 +240,7 @@ class _Builder:
                     "supplier", segment, (segment.bbox[0], segment.bbox[2]), "letterhead"
                 )
                 return
-        self.notes.append("supplier: no heading and no letterhead found at the top of page 1")
+        self.note("supplier", "No heading and no letterhead found at the top of page 1.")
 
     def _block_lines(self, party: str, last: Segment, span, method: Method) -> None:
         """Address lines and tax id under a party name, while the block stays aligned."""
@@ -328,7 +331,7 @@ class _Builder:
                 end = (row.page, row.bottom)
         self.line_count = index
         if end is None:
-            self.notes.append("lines: no table header row found")
+            self.note("lines", "No table header row found.")
         return end
 
     def _put_item(self, index: int, cells: dict[str, list[Segment]], replace=()) -> None:
@@ -383,13 +386,13 @@ class _Builder:
                 if len(explicit) == 1:
                     self.put(f"totals.{name}", explicit[0][1], "totals")
                 else:
-                    self.notes.append(
-                        f"totals.total_tax: {len(hits)} VAT amounts and no single VAT total; "
-                        "not added up"
+                    self.note(
+                        "totals.total_tax",
+                        f"{len(hits)} VAT amounts and no single VAT total; they are not added up.",
                     )
             else:
                 self.put(f"totals.{name}", hits[-1][1], "totals")
-                self.notes.append(f"totals.{name}: {len(hits)} occurrences, the last one kept")
+                self.note(f"totals.{name}", f"{len(hits)} occurrences; the last one is kept.")
 
 
 def extract_fields(content: DocumentContent, classification: Classification) -> FieldExtraction:
@@ -400,7 +403,9 @@ def extract_fields(content: DocumentContent, classification: Classification) -> 
             document_type=kind,
             fields={},
             line_count=0,
-            notes=[f"no fields are extracted for a {kind} document"],
+            notes=[
+                Note(field_path=None, message=f"No fields are extracted for a {kind} document.")
+            ],
         )
     builder = _Builder(content, classification)
     table_end = builder.table()

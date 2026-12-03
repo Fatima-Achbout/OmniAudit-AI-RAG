@@ -1,5 +1,8 @@
 # Field extraction (step 6)
 
+The values, statuses and checks built from this output (step 7) are in
+[validation.md](validation.md).
+
 `extract_fields` (`app/fields/extract.py`) takes the reading layer's output (native text or
 OCR) and the document type (step 5), and returns, for every field it finds, the **printed
 text**, its page and box, the text source, a confidence and the method used.
@@ -19,8 +22,9 @@ result.notes  # why something was left out, e.g. several VAT amounts without a t
 ```
 
 Paths follow the contract (`document.lines[1].quantity`) and are derived from the Pydantic
-models, so the extractor and the contract cannot drift apart. Step 7 turns the printed text
-into typed values (`Decimal`, dates, ISO currency), sets the statuses and checks consistency.
+models, so the extractor and the contract cannot drift apart. Step 7
+([validation.md](validation.md)) turns the printed text into typed values (`Decimal`, dates,
+ISO currency), sets the statuses and checks consistency.
 
 **Nothing is computed or guessed.** A field without a printed value is absent from `fields`
 (it becomes `missing` at step 7, never zero); totals are never recomputed from the lines; two
@@ -65,8 +69,8 @@ Rules that keep wrong values out:
 `confidence` = reading confidence (lowest word score; 1.0 for native text) × method factor:
 1.0 for labels on the same row, table cells and totals; 0.95 for a party block; 0.9 for a value
 below its label; 0.85 for the letterhead; × 0.9 again for a value glued to its label. These are
-provisional constants that rank the methods, not measured probabilities; step 7 combines them
-with the consistency checks.
+provisional constants that rank the methods, not measured probabilities; at step 7 a field below
+0.80 is `uncertain` ([validation.md](validation.md)).
 
 ## Measured result
 
@@ -114,7 +118,7 @@ of these rules makes at least one test fail.
 ## Limits
 
 - Tables need a header row naming 3 columns; a table without a header, or continued on a page
-  without a repeated header, is not read (note `lines: no table header row found`).
+  without a repeated header, is not read (note `document.lines: No table header row found.`).
 - Cells are assigned by horizontal overlap with the header; strongly misaligned columns or
   merged cells can go to the wrong column.
 - The letterhead rule assumes the supplier is printed first at the top of page 1; a logo
@@ -124,4 +128,4 @@ of these rules makes at least one test fail.
   is not found and the field is missed (never invented). The specification's next stage, a local
   LLM (Ollama) for the fields the rules miss, is not implemented yet.
 - `raw_text` is the printed text; the values (`7 428,00` → `7428.00`, `5 décembre 2026` →
-  `2026-12-05`) are parsed at step 7.
+  `2026-12-05`) are parsed at step 7 ([validation.md](validation.md)).

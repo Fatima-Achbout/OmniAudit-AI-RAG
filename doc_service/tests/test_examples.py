@@ -1,12 +1,19 @@
 """The published examples are what the other engineers code against: valid and exact."""
 
+import json
 from decimal import ROUND_HALF_UP, Decimal
 
 import pytest
 
+from doc_service.app.classification.classifier import Classification
 from doc_service.app.evaluation.ground_truth import GroundTruth
+from doc_service.app.evaluation.text_recall import BASE_TOLERANCE
+from doc_service.app.extraction.models import DocumentContent, PageContent
+from doc_service.app.fields.models import FieldCandidate, FieldExtraction
 from doc_service.app.schemas import ExtractionResult
+from doc_service.app.validation.build import build_result
 from doc_service.tests.helpers import EXAMPLE_FILES, EXAMPLES_DIR, load_example
+from doc_service.tools.make_examples import GENERATED, build_example
 from doc_service.tools.make_samples import SAMPLES_DIR
 
 CENT = Decimal("0.01")
@@ -41,6 +48,7 @@ def test_example_is_the_expected_output_of_its_sample_pdf(name, sample):
         (SAMPLES_DIR / f"{sample}.truth.json").read_text(encoding="utf-8")
     )
     truth = ground_truth.value_map()
+    tolerance = ground_truth.bbox_tolerance + BASE_TOLERANCE
     assert data["document_id"] == ground_truth.document_id
     fields = dict(_fields(data["document"], "document"))
     assert set(fields) == set(truth)
@@ -49,9 +57,54 @@ def test_example_is_the_expected_output_of_its_sample_pdf(name, sample):
         if field["status"] == "missing":
             continue
         assert field["evidence"]["page"] == expected.page, path
-        assert tuple(field["evidence"]["bbox"]) == expected.bbox, path
+        for found, printed in zip(field["evidence"]["bbox"], expected.bbox, strict=True):
+            assert abs(found - printed) <= tolerance, path
         if field["status"] == "ok":
             assert (field["value"], field["raw_text"]) == (expected.value, expected.raw_text), path
+
+
+@pytest.mark.parametrize("name", sorted(GENERATED))
+def test_clean_example_is_exactly_what_the_service_returns(name):
+    """Regenerate with ``python -m doc_service.tools.make_examples`` after a deliberate change."""
+    assert json.loads(build_example(name)) == load_example(name)
+
+
+def test_scanned_illustration_follows_the_validation_rules():
+    """Given the printed text, confidences and boxes it shows, ``build_result`` produces exactly
+    its statuses, values and issues (the failures themselves are illustrated, not measured)."""
+    data = load_example("invoice_scanned_with_issues.json")
+    fields = {
+        path: FieldCandidate(
+            raw_text=field["raw_text"],
+            page=field["evidence"]["page"],
+            bbox=tuple(field["evidence"]["bbox"]),
+            source=field["evidence"]["source"],
+            confidence=field["confidence"],
+            method="label_right",
+        )
+        for path, field in _fields(data["document"], "document")
+        if field["status"] != "missing"
+    }
+    pages = [
+        PageContent(**page, kind="scanned", lines=[], image_coverage=1.0) for page in data["pages"]
+    ]
+    classification = Classification(
+        document_type=data["document_type"],
+        confidence=data["type_confidence"],
+        reason="illustration",
+        title=None,
+        labels=[],
+    )
+    extraction = FieldExtraction(
+        document_type=data["document_type"],
+        fields=fields,
+        line_count=len(data["document"]["lines"]),
+        notes=[],
+    )
+    result = build_result(
+        data["document_id"], DocumentContent(pages=pages), classification, extraction
+    )
+    assert result.model_dump(mode="json") == data
 
 
 @pytest.mark.parametrize("name", CLEAN_PRICED)

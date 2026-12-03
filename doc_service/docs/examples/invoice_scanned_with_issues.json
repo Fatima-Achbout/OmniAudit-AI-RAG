@@ -2,7 +2,7 @@
   "schema_version": "0.1",
   "document_id": "DOC-INV-0001-SCAN",
   "document_type": "invoice",
-  "type_confidence": 0.94,
+  "type_confidence": 0.95,
   "pages": [
     {
       "number": 1,
@@ -608,18 +608,6 @@
   },
   "issues": [
     {
-      "code": "low_confidence",
-      "severity": "warning",
-      "message": "Quantity read as '1O' by OCR, interpreted as 10; please check.",
-      "field_path": "document.lines[1].quantity"
-    },
-    {
-      "code": "unparsable_amount",
-      "severity": "error",
-      "message": "Total including tax '7 42B,00' could not be read as an amount.",
-      "field_path": "document.totals.total_incl_tax"
-    },
-    {
       "code": "missing_field",
       "severity": "warning",
       "message": "Due date not found on the document.",
@@ -630,6 +618,24 @@
       "severity": "info",
       "message": "Buyer tax identifier not found on the document.",
       "field_path": "document.buyer.tax_id"
+    },
+    {
+      "code": "ocr_correction",
+      "severity": "warning",
+      "message": "Line 2 quantity read as '1O' by OCR, interpreted as 10; please check.",
+      "field_path": "document.lines[1].quantity"
+    },
+    {
+      "code": "low_confidence",
+      "severity": "warning",
+      "message": "Line 2 quantity '1O' read with confidence 0.62; please check.",
+      "field_path": "document.lines[1].quantity"
+    },
+    {
+      "code": "unparsable_amount",
+      "severity": "error",
+      "message": "Total including tax '7 42B,00' could not be read as an amount.",
+      "field_path": "document.totals.total_incl_tax"
     }
   ]
 }

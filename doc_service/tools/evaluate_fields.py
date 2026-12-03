@@ -35,7 +35,7 @@ def main() -> None:
                 f"found {error.found!r}"
             )
         for note in extraction.notes:
-            print(f"    note: {note}")
+            print(f"    note: {note.field_path}: {note.message}")
         for outcome, count in counts.items():
             totals[truth.text_source][outcome] += count
     for source, counts in totals.items():

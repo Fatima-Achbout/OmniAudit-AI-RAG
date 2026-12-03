@@ -1,21 +1,22 @@
 # Document JSON contract — version 0.1 (proposal)
 
 What `doc_service` returns for each PDF. Engineer 3 consumes it for reconciliation; it is a
-**proposal to confirm in the joint schema meeting**. Until the extraction is implemented, code
-against the examples below: they are exactly what the service will send.
+**proposal to confirm in the joint schema meeting**. The three clean examples below are the
+service's own output on the sample PDFs (a test fails if they differ); code against them.
 
 | File | Content |
 |---|---|
-| [`examples/invoice.json`](examples/invoice.json) | Expected output for `data/samples/invoice_001.pdf`, every field read cleanly |
-| [`examples/purchase_order.json`](examples/purchase_order.json) | Expected output for `purchase_order_001.pdf` |
-| [`examples/goods_received_note.json`](examples/goods_received_note.json) | Expected output for `goods_received_note_001.pdf` |
-| [`examples/invoice_scanned_with_issues.json`](examples/invoice_scanned_with_issues.json) | Illustrative OCR output for `invoice_001_scan.pdf` with typical failures: `uncertain`, `missing` and `invalid` fields and their issues |
+| [`examples/invoice.json`](examples/invoice.json) | Output for `data/samples/invoice_001.pdf`, every field read cleanly |
+| [`examples/purchase_order.json`](examples/purchase_order.json) | Output for `purchase_order_001.pdf` |
+| [`examples/goods_received_note.json`](examples/goods_received_note.json) | Output for `goods_received_note_001.pdf` |
+| [`examples/invoice_scanned_with_issues.json`](examples/invoice_scanned_with_issues.json) | Illustrative OCR output for `invoice_001_scan.pdf` with typical failures: `uncertain`, `missing` and `invalid` fields and their issues (written by hand; a test checks the rules produce exactly these statuses and issues) |
 | [`document_schema.json`](document_schema.json) | Generated JSON Schema (source of truth: `app/schemas/`) |
 
 The three clean documents form one **nominal matching case** (same order `PO-2026-0042`,
 same supplier, lines, prices and quantities; totals are arithmetically exact). Seeded
-mismatches belong to the audit test cases. The values, printed texts, pages and boxes of the
-examples match the sample PDFs exactly (checked by the tests; see [samples.md](samples.md)).
+mismatches belong to the audit test cases. The values, printed texts and pages of the
+examples match the sample PDFs exactly, the boxes within 0.5 pt (checked by the tests; see
+[samples.md](samples.md)).
 
 ## Top level: `ExtractionResult`
 
@@ -38,9 +39,9 @@ examples match the sample PDFs exactly (checked by the tests; see [samples.md](s
 {
   "value": "6190.00",
   "raw_text": "6 190,00",
-  "confidence": 0.98,
+  "confidence": 1.0,
   "status": "ok",
-  "evidence": {"document_id": "DOC-INV-0001", "page": 1, "bbox": [519.97, 352.32, 555.0, 364.69], "source": "native_text"}
+  "evidence": {"document_id": "DOC-INV-0001", "page": 1, "bbox": [519.97, 352.33, 555.0, 364.69], "source": "native_text"}
 }
 ```
 
@@ -53,7 +54,29 @@ examples match the sample PDFs exactly (checked by the tests; see [samples.md](s
 | `missing` | `null` | `null` | `null` | 0 | Not found; **never treat as zero** |
 | `invalid` | `null` | text that failed | required | any | Found but unreadable; needs review |
 
-These rules are enforced by the models: a payload that breaks them is rejected.
+These rules are enforced by the models: a payload that breaks them is rejected. How the
+service decides each status, and which fields are required, is in [validation.md](validation.md).
+
+## Issues
+
+Every non-`ok` field has at least one issue with its `field_path`. `severity` is `error` for a
+value that could not be read, `warning` for something to review, `info` for what is only worth
+knowing (an optional field absent).
+
+| Code | Severity | Meaning |
+|---|---|---|
+| `missing_field` | `warning` (required field) / `info` | Field not found |
+| `unparsable_amount`, `unparsable_date`, `unknown_currency` | `error` | Printed text found but not readable as its type (`invalid`) |
+| `ocr_correction` | `warning` | OCR letters read as digits (`1O` → `10`) |
+| `ambiguous_value` | `warning` | Two readings possible (`1,250`, `12/25/2026`, `$`); the documented one is kept |
+| `low_confidence` | `warning` | Confidence below 0.80 |
+| `line_total_mismatch`, `subtotal_mismatch`, `tax_mismatch`, `total_mismatch` | `warning` | Printed amounts do not add up; values are kept as printed, the fields involved are `uncertain` |
+| `date_order` | `warning` | Due date before invoice date, or delivery before order |
+| `unknown_document_type`, `low_type_confidence` | `warning` | Type not recognised, or recognised with confidence below 0.80 |
+| `no_lines` | `warning` | No line item found |
+| `extraction_note` | `info` | Why a field was left out (e.g. several VAT amounts without a total) |
+
+New codes may be added; a consumer should treat an unknown code by its `severity`.
 
 ## Conventions
 

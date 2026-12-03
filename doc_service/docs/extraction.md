@@ -54,8 +54,9 @@ at 1). A scanned page where OCR finds nothing keeps `text_source == "ocr"` and n
 ## Confidence
 
 `Word.confidence` is 1.0 for a native text layer and the engine score (0 to 1) for OCR.
-Step 7 uses it in the field confidence. On the invoice scan, the lowest scores were on amounts
-(0.53 to 0.70), which are exactly the words to check.
+It becomes the field confidence (step 6); below 0.80 the field is `uncertain` (step 7). On the
+invoice scan, the lowest scores were on amounts (0.53 to 0.70), which are exactly the words to
+check.
 
 ## Refused files
 
@@ -114,8 +115,9 @@ and real scans remain to be measured.
   `blank` or `native` with little text, and are not sent to OCR.
 - A page with a real text layer and a scanned image (for example a digital stamp on a scan)
   is `native` if the text has 20 characters or more; the image part is then not read.
-- Fonts without a Unicode mapping can produce unreadable characters; these are kept as read
-  and will lower field confidence at step 7.
+- Fonts without a Unicode mapping can produce unreadable characters; these are kept
+  as read: an amount or a date containing them is `invalid` at step 7, a text field keeps them
+  (not detected).
 - OCR: scans rotated by 90° inside the image (not by the page rotation) are not
   straightened; only upside-down lines are corrected by the engine. Handwriting, photos and
   faxes were not evaluated.
