@@ -272,7 +272,7 @@ def test_concurrent_requests_for_one_id_keep_the_first_result(client, invoice, o
         client.app.state.store.put(
             document_id,
             routes.StoredDocument(
-                sha256=hashlib.sha256(order).hexdigest(), result=other.result, pages=()
+                sha256=hashlib.sha256(order).hexdigest(), result=other.result, pages=None
             ),
         )
         return processed

@@ -8,7 +8,7 @@ import threading
 from collections import OrderedDict
 from dataclasses import dataclass
 
-from doc_service.app.schemas.pages import PageText
+from doc_service.app.schemas.pages import DocumentPages
 from doc_service.app.schemas.result import ExtractionResult
 
 
@@ -17,7 +17,8 @@ class StoredDocument:
     sha256: str
     """Hash of the PDF bytes: the same id may only be reused for the same file."""
     result: ExtractionResult
-    pages: tuple[PageText, ...]
+    pages: DocumentPages | None
+    """Page text, masked unless masking is off; ``None`` when masking failed (text withheld)."""
 
 
 class DocumentStore:

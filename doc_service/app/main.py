@@ -12,6 +12,8 @@ from doc_service.app.api.errors import ErrorResponse, ServiceError
 from doc_service.app.api.routes import router
 from doc_service.app.config import Settings
 from doc_service.app.extraction.ocr import OcrEngine
+from doc_service.app.privacy.detector import PiiDetector, default_detector
+from doc_service.app.privacy.masking import PiiVault
 from doc_service.app.store import DocumentStore
 
 logger = logging.getLogger("doc_service")
@@ -63,11 +65,17 @@ def _configure_logging() -> None:
         logger.propagate = False
 
 
-def create_app(settings: Settings | None = None, ocr_engine: OcrEngine | None = None) -> FastAPI:
+def create_app(
+    settings: Settings | None = None,
+    ocr_engine: OcrEngine | None = None,
+    pii_detector: PiiDetector | None = None,
+) -> FastAPI:
     """Build the FastAPI application.
 
     ``settings`` default to the environment (``Settings.from_env``); ``ocr_engine`` defaults to
-    the shared RapidOCR engine, loaded on the first scanned page.
+    the shared RapidOCR engine, loaded on the first scanned page; ``pii_detector`` defaults to
+    the shared personal-data detector, loaded on the first extraction (unused when
+    ``settings.pii_masking`` is off).
     """
     settings = settings or Settings.from_env()
     _configure_logging()
@@ -86,6 +94,10 @@ def create_app(settings: Settings | None = None, ocr_engine: OcrEngine | None = 
     application.state.settings = settings
     application.state.store = DocumentStore(settings.store_size)
     application.state.ocr_engine = ocr_engine
+    application.state.pii_detector = (
+        (pii_detector or default_detector()) if settings.pii_masking else None
+    )
+    application.state.pii_vault = PiiVault(settings.store_size)
     application.include_router(router)
 
     @application.get("/health", tags=["system"])

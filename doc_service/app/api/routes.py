@@ -1,15 +1,19 @@
-"""REST endpoints: extract a PDF, read a stored result, read the text of its pages."""
+"""REST endpoints: extract a PDF, read a stored result, read the (masked) text of its pages."""
 
 import hashlib
 import logging
 import time
+from collections.abc import Sequence
 from typing import Annotated
 
 from fastapi import APIRouter, File, Form, Path, Request, UploadFile
 
 from doc_service.app.api.errors import ErrorResponse, ServiceError
 from doc_service.app.extraction.errors import ExtractionError
+from doc_service.app.extraction.models import PageContent
 from doc_service.app.pipeline import run_pipeline
+from doc_service.app.privacy.detector import PiiDetectionError
+from doc_service.app.privacy.masking import PiiMapping, mask_texts
 from doc_service.app.schemas.pages import DocumentPages, PageText
 from doc_service.app.schemas.result import ExtractionResult
 from doc_service.app.store import DocumentStore, StoredDocument
@@ -100,24 +104,18 @@ def extract_document(
     elapsed_ms = round((time.perf_counter() - started) * 1000)
 
     result = processed.result
-    pages = tuple(
-        PageText(
-            number=page.number,
-            width=page.width,
-            height=page.height,
-            kind=page.kind,
-            text_source=page.text_source,
-            text=page.text,
-        )
-        for page in processed.content.pages
-    )
-    stored = store.put(document_id, StoredDocument(sha256=sha256, result=result, pages=pages))
+    pages, mapping = _page_text(request, document_id, processed.content.pages)
+    new = StoredDocument(sha256=sha256, result=result, pages=pages)
+    stored = store.put(document_id, new)
+    if stored is new and mapping is not None:
+        request.app.state.pii_vault.put(document_id, mapping)
     logger.info(
-        "extracted %s: %s, %d page(s), %d issue(s), %d ms",
+        "extracted %s: %s, %d page(s), %d issue(s), %s, %d ms",
         document_id,
         result.document_type,
         len(result.pages),
         len(result.issues),
+        _masking_note(pages),
         elapsed_ms,
     )
     return _same_file(stored, document_id, sha256).result
@@ -139,13 +137,74 @@ def get_document(request: Request, document_id: DocumentIdPath) -> ExtractionRes
     summary="Text of each page",
     description=(
         "Text of every page as read (native text or OCR), 1-based, for services that reuse "
-        "the reading layer (e.g. rag_service for a scanned contract)."
+        "the reading layer (e.g. rag_service for a scanned contract). Personal data (names, "
+        "phones, e-mail addresses, bank accounts) is replaced by placeholders such as "
+        "`<PERSON_1>` before the text leaves the service; `masked` says whether it was. The "
+        "correspondence is kept apart and is not returned."
     ),
-    responses={**_NOT_FOUND, **_VALIDATION},
+    responses={
+        **_NOT_FOUND,
+        **_VALIDATION,
+        503: {
+            "model": ErrorResponse,
+            "description": "Masking could not run when the document was extracted "
+            "(pii_masking_unavailable): the text is withheld rather than sent unmasked.",
+        },
+    },
 )
 def get_pages(request: Request, document_id: DocumentIdPath) -> DocumentPages:
     stored = _stored(request, document_id)
-    return DocumentPages(document_id=document_id, pages=list(stored.pages))
+    if stored.pages is None:
+        raise ServiceError(
+            503,
+            "pii_masking_unavailable",
+            "The page text is withheld: personal data masking could not run for this document.",
+            {"document_id": document_id},
+        )
+    return stored.pages
+
+
+def _page_text(
+    request: Request, document_id: str, read: Sequence[PageContent]
+) -> tuple[DocumentPages | None, PiiMapping | None]:
+    """Page text masked with the service's detector (``None`` if it cannot load), or as read
+    when masking is off."""
+    texts = [page.text for page in read]
+    mapping = None
+    detector = request.app.state.pii_detector
+    if detector is not None:
+        try:
+            masked = mask_texts(texts, detector)
+        except PiiDetectionError as exc:
+            logger.warning("page text of %s withheld: %s", document_id, exc)
+            return None, None
+        texts, mapping = list(masked.texts), masked.mapping
+    pages = DocumentPages(
+        document_id=document_id,
+        masked=mapping is not None,
+        masked_values=mapping.counts() if mapping is not None else {},
+        pages=[
+            PageText(
+                number=page.number,
+                width=page.width,
+                height=page.height,
+                kind=page.kind,
+                text_source=page.text_source,
+                text=text,
+            )
+            for page, text in zip(read, texts, strict=True)
+        ],
+    )
+    return pages, mapping
+
+
+def _masking_note(pages: DocumentPages | None) -> str:
+    """Counts only: no masked value is ever logged."""
+    if pages is None:
+        return "page text withheld"
+    if not pages.masked:
+        return "masking off"
+    return f"{sum(pages.masked_values.values())} personal value(s) masked"
 
 
 def _stored(request: Request, document_id: str) -> StoredDocument:

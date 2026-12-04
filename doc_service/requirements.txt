@@ -14,3 +14,11 @@ pymupdf>=2.2
 rapidocr>=3.10,<4
 # Straightening of skewed scans before OCR (Apache-2.0); also installed by rapidocr.
 opencv-python-headless>=4.8
+# Personal data masking of the page text (docs/privacy.md, docs/decisions/pii_masking.md):
+# Presidio (MIT) with spaCy (MIT); the phone numbers come from phonenumbers (Apache-2.0).
+presidio-analyzer>=2.2.366,<2.3
+spacy>=3.8,<3.9
+# spaCy models, installed with the service and never downloaded at run time: French
+# (LGPL-LR, linguistic resources) and English (MIT), about 15 MB each.
+fr_core_news_sm @ https://github.com/explosion/spacy-models/releases/download/fr_core_news_sm-3.8.0/fr_core_news_sm-3.8.0-py3-none-any.whl#sha256=7d6ad14cd5078e53147bfbf70fb9d433c6a3865b695fda2657140bbc59a27e29
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl#sha256=1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85
