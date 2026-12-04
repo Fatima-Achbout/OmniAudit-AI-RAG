@@ -21,7 +21,9 @@ Method = Literal[
     "label_below",  # label, value on the next line
     "party_block",  # line of a block under a heading such as "Client" or "Facturé à"
     "letterhead",  # supplier block at the top of page 1, without heading
-    "table",  # cell of the line-item table
+    "table",  # cell of the line-item table, under a title the rules know
+    "table_content",  # cell under an unknown title, column named by its content (columns.py)
+    "table_guessed",  # same, column named by an assumed position: always uncertain
     "totals",  # amount on the row of a totals label
     "model",  # proposed by the local model, printed and labelled (app/assist/fallback.py)
 ]

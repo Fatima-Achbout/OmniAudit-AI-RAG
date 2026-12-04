@@ -45,6 +45,7 @@ stay doubtful, so `7 42B,00` is `invalid`.
 | Found but unreadable as its type | `invalid` (printed text and box kept) | `unparsable_amount`, `unparsable_date`, `unknown_currency` (`error`) |
 | Read with an interpretation (table above) | `uncertain` | `ocr_correction` or `ambiguous_value` (`warning`) |
 | Proposed by the local model ([assist.md](assist.md)) | `uncertain` (confidence 0.5 or less) | `model_proposed_value` (`warning`), instead of `low_confidence` |
+| Table cell of a column named by an assumed position ([fields.md](fields.md)) | `uncertain` | `column_guessed` (`warning`), instead of `low_confidence` |
 | Confidence below 0.80 | `uncertain` | `low_confidence` (`warning`) |
 | Involved in a failed check (below) | `uncertain` | the check's issue (`warning`) |
 | Otherwise | `ok` | |

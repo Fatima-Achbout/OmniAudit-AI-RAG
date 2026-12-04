@@ -715,6 +715,144 @@ def test_no_table_header_gives_no_lines_and_a_note():
     ]
 
 
+UNKNOWN_TITLES = [  # only "Code" is a title the rules know
+    ("Code", 40, 300),
+    ("Nature", 110, 300),
+    ("Cpt", 315, 300),
+    ("Emb.", 340, 300),
+    ("Px", 440, 300),
+    ("Imp.", 470, 300),
+    ("Somme", 510, 300),
+]
+
+
+def test_a_header_of_unknown_titles_is_found_by_the_lines_that_multiply():
+    rows = item(320) + item(340, "B-2", "Cahier", "4", "lot", "12,00", "10 %", "48,00")
+    fields, result = run("invoice", UNKNOWN_TITLES + rows)
+
+    assert result.line_count == 2
+    line = {k.split(".", 2)[2]: v for k, v in fields.items() if ".lines[1]." in k}
+    assert line == {
+        "reference": "B-2",
+        "description": "Cahier",
+        "quantity": "4",
+        "unit": "lot",
+        "unit_price": "12,00",
+        "tax_rate_percent": "10 %",
+        "line_total_excl_tax": "48,00",
+    }
+    methods = {k.split(".", 2)[2]: v.method for k, v in result.fields.items() if "[0]" in k}
+    assert methods["reference"] == "table"
+    assert {methods[n] for n in methods if n != "reference"} == {"table_content"}
+
+
+def test_cells_under_an_unknown_title_are_named_by_their_content():
+    titles = [t if t[0] != "Désignation" else ("Nature", 110, 300) for t in HEADER]
+    fields, result = run("invoice", titles + item(320))
+
+    assert result.line_count == 1
+    assert fields["document.lines[0].description"] == "Stylo bleu"
+    assert result.fields["document.lines[0].description"].method == "table_content"
+
+
+@pytest.mark.parametrize("long_code_x", [None, 70])
+def test_a_title_made_of_two_known_labels_stays_whole_when_its_parts_never_share_a_row(
+    long_code_x,
+):
+    """``Article code`` is one column of codes, not a description and a reference: a code
+    falls under one part or the other, never under both on the same row."""
+    titles = [("Article code", 40, 300)] + [t for t in UNKNOWN_TITLES if t[0] != "Code"]
+    second = item(340, "BCDE-23456", "Cahier", "4", "lot", "12,00", "10 %", "48,00")
+    if long_code_x is not None:  # under "code" rather than "Article"
+        second[0] = ("BCDE-23456", long_code_x, 340)
+    fields, result = run("invoice", titles + item(320, "A-100") + second)
+
+    assert result.line_count == 2
+    assert fields["document.lines[0].reference"] == "A-100"
+    assert fields["document.lines[1].reference"] == "BCDE-23456"
+    assert fields["document.lines[0].description"] == "Stylo bleu"
+    assert fields["document.lines[1].description"] == "Cahier"
+
+
+def test_a_column_titled_like_a_totals_label_does_not_hide_the_header():
+    """``Total HT`` is a column title here, not the totals row."""
+    titles = [t if t[0] != "Somme" else ("Total HT", 510, 300) for t in UNKNOWN_TITLES]
+    fields, result = run("invoice", titles + item(320))
+
+    assert result.line_count == 1
+    assert fields["document.lines[0].quantity"] == "10"
+    assert fields["document.lines[0].line_total_excl_tax"] == "25,00"
+
+
+def test_a_totals_row_with_an_unknown_label_does_not_spoil_the_column_naming():
+    """``Base imposable`` falls under the unit-price column, right below the lines."""
+    titles = [t if t[0] != "Total HT" else ("Somme", 510, 300) for t in HEADER]
+    fields, result = run(
+        "invoice", titles + item(320) + [("Base imposable", 400, 340), ("25,00", 527, 340)]
+    )
+
+    assert result.line_count == 1
+    assert fields["document.lines[0].line_total_excl_tax"] == "25,00"
+    assert result.fields["document.lines[0].line_total_excl_tax"].method == "table_content"
+
+
+def test_a_line_number_glued_to_the_description_is_left_out():
+    """OCR read ``Ord.`` and ``Nature`` as one title, and each number with its description."""
+    titles = [("Ord. Nature", 40, 300)] + [
+        t for t in UNKNOWN_TITLES if t[0] not in ("Code", "Nature")
+    ]
+    first = [("1", 40, 320), ("Stylo bleu", 52, 320)] + item(320)[2:]  # or a segment of its own
+    second = [("2 Cahier", 40, 340)] + item(
+        340, "B-2", "Cahier", "4", "lot", "12,00", "10 %", "48,00"
+    )[2:]
+    wrapped = [("300 feuilles", 52, 354)]  # a continuation keeps its leading number
+    fields, result = run("invoice", titles + first + second + wrapped)
+
+    assert result.line_count == 2
+    assert fields["document.lines[0].description"] == "Stylo bleu"
+    assert fields["document.lines[1].description"] == "Cahier 300 feuilles"
+
+
+def test_unknown_titles_over_numbers_that_do_not_multiply_are_not_a_table():
+    fields, result = run(
+        "invoice",
+        [
+            ("Nature", 40, 300),
+            ("Cpt", 150, 300),
+            ("Somme", 300, 300),
+            ("Imp.", 400, 300),
+            ("Stylo", 40, 320),
+            ("3", 150, 320),
+            ("7,00", 300, 320),
+            ("20 %", 400, 320),
+        ],
+    )
+
+    assert result.line_count == 0
+    assert not any(".lines[" in path for path in fields)
+
+
+@pytest.mark.parametrize(
+    ("titles", "lines"),
+    [
+        (["Code", "Nature", "Attendu", "Pièces"], 1),
+        (["Réf. int.", "Nature", "Attendu", "Pièces"], 0),
+    ],
+)
+def test_a_receipt_header_of_unknown_titles_needs_one_known_title(titles, lines):
+    fields, result = run(
+        "goods_received_note",
+        [(t, x, 300) for t, x in zip(titles, (40, 110, 250, 340), strict=True)]
+        + [("A-1", 40, 320), ("Stylo bleu", 110, 320), ("50", 280, 320), ("45", 370, 320)],
+    )
+
+    assert result.line_count == lines
+    if lines:
+        assert fields["document.lines[0].quantity_received"] == "45"
+        assert result.fields["document.lines[0].quantity_received"].method == "table_guessed"
+        assert "50" not in fields.values()
+
+
 # --------------------------------------------------------------------------- totals
 
 

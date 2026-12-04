@@ -11,6 +11,9 @@ of each field) into the ``ExtractionResult`` returned to the other services:
   with a ``warning`` issue;
 - a value proposed by the local model (``app/assist/``) is always ``uncertain``, with a
   ``model_proposed_value`` warning;
+- a table cell under a title the rules do not know, whose column was named by an assumed
+  position (``app/fields/columns.py``), is always ``uncertain``, with a ``column_guessed``
+  warning;
 - the consistency checks (``checks.py``) may lower ``ok`` fields to ``uncertain``;
 - everything else is ``ok``.
 """
@@ -179,6 +182,16 @@ def _draft(
                 severity="warning",
                 message=f"{label} '{raw}' was proposed by the local model, under a label the "
                 "rules do not know; please check.",
+                field_path=path,
+            )
+        )
+    elif candidate.method == "table_guessed":
+        issues.append(
+            Issue(
+                code="column_guessed",
+                severity="warning",
+                message=f"{label} '{raw}' is in a table column whose title is not known; the "
+                "column was named by its position; please check.",
                 field_path=path,
             )
         )

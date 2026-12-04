@@ -544,3 +544,55 @@ the registry number) were replaced before the set was generated. Generating it l
 4. Same metric as sets 1 to 4 (mandatory-field accuracy, silent errors, invented values, type,
    time), plus the split between line items and header fields.
 5. No change is made between the two runs or after them on set 5's account.
+
+### Table reading developed on sets 1 to 4 (before the run)
+
+Written after the freeze, on the development samples and sets 1 to 4 only; set 5 was not run
+or opened. The field dictionaries (`app/fields/labels.py`) and the classifier were **not
+changed**: the new reading names columns from their content, never from new titles (rules in
+[fields.md](fields.md#columns-with-unknown-titles), code in `app/fields/columns.py`).
+
+Diagnosis on the native documents of sets 3 and 4 (development data since their runs): most
+lost line items came from column titles the dictionaries do not know: either the header row
+was not found (fewer than 3 known titles, e.g. a set 4 invoice with 1 known title of 5), or
+the cells under an unknown title were left out (an unknown description title loses every
+description). A second cause, found while measuring the first changes: a title split into two
+known labels (`Product code` read as a description and a reference) put product codes in the
+description, a **silent** error already present before (19 on set 3).
+
+What was changed, each covered by a test that fails when the rule is switched off:
+
+1. a column with an unknown title is named by its content (quantity × unit price = line
+   total, `%`, line numbers, longest text, codes, short words); a name that rests on an
+   assumed position is reported `uncertain` with the new issue `column_guessed`;
+2. a header row with fewer than 3 known titles is accepted when its columns, named this way,
+   give a complete line that multiplies (a description and a received quantity plus one known
+   title on a goods received note);
+3. a title split into known labels is kept whole when its parts never have a cell on the same
+   row;
+4. the rows used for naming leave out totals rows with an unknown label, and a column title
+   may be a totals label (`Total HT`);
+5. on a goods received note, a lone numeric column is not taken as the received quantity when
+   another column starts with numbers (`1,5 bidon`: OCR glued the received quantity to the
+   unit);
+6. line numbers that OCR glued to the description (`1 Toner noir`, 1, 2, 3 ... on every item
+   row) are left out of it.
+
+Measured with `tools/evaluate_eval_set.py`, rules only, before (freeze commit `58f935f`) and
+after, on development data (sets 1 to 4 have all been looked at, so these numbers show the
+effect on known layouts, not how the reading generalises; that is what set 5 measures):
+
+| Set | Mandatory fields | Line items | Header fields and totals | Silent errors |
+|---|---|---|---|---|
+| 1 | 1,497/1,499 → 1,497/1,499 | 99.8 % → 99.8 % | 100 % → 100 % | 0 → 0 |
+| 2 | 1,450/1,450 → 1,450/1,450 | 100 % → 100 % | 100 % → 100 % | 0 → 0 |
+| 3 | 687/1,486 (46.2 %) → 1,166/1,486 (78.5 %) | 44.0 % → 84.9 % | 54.4 % → 54.7 % | 21 → 2 |
+| 4 | 511/1,462 (35.0 %) → 1,108/1,462 (75.8 %) | 26.1 % → 78.7 % | 65.6 % → 65.6 % | 9 → 7 |
+
+No silent error appeared that was not there before; the samples are unchanged (283/283 native
+fields, 53/53 OCR fields). What is left on sets 3 and 4 is mostly outside the table reading:
+documents not classified (11 native documents of sets 3 and 4 read as `unknown`, so no field
+at all), and header fields under labels the dictionaries do not know. Examples quoted in the
+documentation first used three set 5 column titles (from the list above); they were replaced
+by titles of the tests before the run, and the test titles were renamed away from words close
+to set 5 titles. Neither touched a rule.

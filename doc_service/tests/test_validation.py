@@ -54,11 +54,13 @@ def build(
     source="native_text",
     confidence=1.0,
     confidences=None,
+    methods=None,
     type_confidence=0.95,
     notes=(),
 ):
     """Result for fields given as {path below 'document.': printed text}."""
     confidences = confidences or {}
+    methods = methods or {}
     scanned = source == "ocr"
     page = PageContent(
         number=1,
@@ -76,7 +78,7 @@ def build(
             bbox=BOX,
             source=source,
             confidence=confidences.get(path, confidence),
-            method="label_right",
+            method=methods.get(path, "label_right"),
         )
         for path, text in printed.items()
     }
@@ -234,6 +236,17 @@ def test_low_confidence_and_interpretation_are_both_reported():
         ("ocr_correction", "document.lines[1].quantity"),
         ("low_confidence", "document.lines[1].quantity"),
     ]
+
+
+def test_a_cell_of_a_guessed_column_is_uncertain_one_named_by_content_is_not():
+    result = build(
+        CLEAN_INVOICE,
+        methods={"lines[0].quantity": "table_guessed", "lines[0].unit_price": "table_content"},
+    )
+
+    assert field(result, "lines[0].quantity").status == "uncertain"
+    assert field(result, "lines[0].unit_price").status == "ok"
+    assert codes(result) == [("column_guessed", "document.lines[0].quantity")]
 
 
 # ------------------------------------------------------------------ consistency checks

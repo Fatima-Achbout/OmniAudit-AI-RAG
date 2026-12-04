@@ -41,7 +41,7 @@ sits a few points above or below its label; rows are rebuilt from geometry for b
 | Numbers, dates, PO reference, currency | Label at the start of a segment (e.g. `Facture N°`, `Date d'échéance`, `Votre commande`, `Devise`); the value follows on the same segment (`Facture n° : FAC/1`), else is the next segment to its right, else the aligned segment just below | `label_inline`, `label_right`, `label_below` |
 | Buyer | Heading `Client`, `Facturé à`, `Acheteur`, `Bill to`, `Commandé par`, ... (or `Client : Name`); name below, then address lines and tax id while the block stays aligned | `party_block` |
 | Supplier | Heading `Fournisseur`, `Vendeur`, `Prestataire`, `Supplier`, ... if present; otherwise the letterhead: first text in the top 30 % of page 1, above the document header (the first header-field label), that is not the title, a label, or text ending like a label or followed by a value (`Facture No  FCT-1`). On a purchase order with a supplier heading and no buyer heading, the letterhead is the **buyer** (the company that issues the order). On an order or a receipt without a supplier heading, the letterhead is kept as the supplier only if no tax id line is left unclaimed on page 1 (otherwise another company block, under a heading the rules do not know, may be the supplier: the field is left missing, with a note) | `party_block`, `letterhead` |
-| Line items | Header row naming at least 3 columns (`Réf.`, `Désignation`, `Qté`, `Unité`, `P.U. HT`, `TVA`, `Total HT`, `Qté reçue`, `Qté commandée`, ...); each cell goes to the column it overlaps most (else the nearest one within 30 pt); a row is an item if it has a quantity or a line total; a description-only row right under an item continues its description; on the next page the table goes on after a repeated header, or without one if it was not closed by its totals | `table` |
+| Line items | Header row naming at least 3 columns (`Réf.`, `Désignation`, `Qté`, `Unité`, `P.U. HT`, `TVA`, `Total HT`, `Qté reçue`, `Qté commandée`, ...), or, failing that, a header row of unknown titles recognised by the lines below it (see *Columns with unknown titles*); each cell goes to the column it overlaps most (else the nearest one within 30 pt); a row is an item if it has a quantity or a line total; a description-only row right under an item continues its description; on the next page the table goes on after a repeated header, or without one if it was not closed by its totals | `table`, `table_content`, `table_guessed` |
 | Totals | Totals label (`Total HT`, `TVA`, `Total TTC`, `Net à payer`, `Subtotal`, ...) below the table; the value is the rightmost amount on its row | `totals` |
 
 Labels are matched on normalised text (case, accents and punctuation ignored), longest label
@@ -90,10 +90,51 @@ Rules that keep wrong values out:
 - several VAT amounts without a single explicit VAT total (`Total TVA`) leave `total_tax`
   empty, with a note; repeated subtotals keep the last one, with a note.
 
+## Columns with unknown titles
+
+A column whose title the dictionaries do not know (`Nature`, `Cpt`, `Somme`) is
+named from what its cells contain, over the item rows below the header
+(`app/fields/columns.py`):
+
+| Rule | Name | Method |
+|---|---|---|
+| Three numeric columns where quantity × unit price = line total, to the cent, on at least two thirds of the rows where all three are read; when every quantity is 1, the rightmost is the total; the unit price is the column printed with two decimals on more rows | quantity, unit price, line total | `table_content` |
+| Same, when quantity and unit price print the same decimals: the quantity is taken as the left one | quantity, unit price | `table_guessed` |
+| First column of whole numbers that follow each other (1, 2, 3 ...) | line number (left out) | |
+| Numeric column printed with `%` on every row | VAT rate | `table_content` |
+| Numeric column of values from 0 to 100, right of the unit price, without `%` | VAT rate | `table_guessed` |
+| Goods received note: the only numeric column left, or the one beside a titled ordered quantity, if no other unnamed column has cells starting with a number (`1,5 bidon`, OCR) | received quantity | `table_content` |
+| Goods received note: two numeric columns without titles | ordered (left), received (right) | `table_guessed` |
+| Text column with the longest cells (6 characters or more on average) | description | `table_content` |
+| Column of single tokens with a digit (`ECR-M8-100`) | reference | `table_content` |
+| Column of single short words (`pièce`, `lot`) | unit | `table_content` |
+| Description cells of two item rows or more that all start with 1, 2, 3 ... (OCR read the line-number column and the description as one line, `1 Toner noir`), without a line-number column | the number is left out of the description of item rows (a continuation line keeps it) | |
+
+A column that no rule names keeps no name and its cells are left out, as before. A
+`table_guessed` value is always `uncertain`, with the issue `column_guessed`
+([validation.md](validation.md)): the content could not confirm the assumed position.
+
+The rows used for naming are the rows below the header with two cells or more, at least two
+of them with digits (one on a goods received note), until a totals label, a page number or a
+gap: a totals row with an unknown label (`Base imposable  8 153,00`) is not one of them.
+
+A header row where fewer than 3 titles are known is still a table header if it has at least 3
+cells without digits and its columns, named this way, give a complete line: description,
+quantity, unit price and line total that multiply (invoice, purchase order), or description
+and received quantity with at least one known title (goods received note, where no product
+confirms the columns). Its titles may be totals labels (`Total HT`, `Montant HT`) but have no
+digits. Header-field rows (`N° facture  Date  Échéance`) and party headings are not tables:
+their values do not multiply.
+
+A title split into known labels (OCR: `Qté reçue Unité`) is kept whole when its parts never
+have a cell on the same row below: `Article code` over a column of codes is one column, not a
+description and a reference (a code falls under one part or the other depending on its width),
+while two titles read as one segment have a cell each on the item rows.
+
 ## Confidence
 
 `confidence` = reading confidence (lowest word score; 1.0 for native text) × method factor:
-1.0 for labels on the same row, table cells and totals; 0.95 for a party block; 0.9 for a value
+1.0 for labels on the same row, table cells (whatever names the column) and totals; 0.95 for a party block; 0.9 for a value
 below its label; 0.85 for the letterhead; × 0.9 again for a value glued to its label. These are
 provisional constants that rank the methods, not measured probabilities; at step 7 a field below
 0.80 is `uncertain` ([validation.md](validation.md)).
@@ -156,8 +197,12 @@ never added up, absent totals. Disabling any of these rules makes at least one t
 
 ## Limits
 
-- Tables need a header row naming 3 known columns on the page where they start; a table
-  without a header is not read (note `document.lines: No table header row found.`).
+- Tables need a header row on the page where they start, naming 3 known columns or
+  recognised by lines that multiply (by a description and a quantity plus one known title on a
+  goods received note); a table without a header row is not read (note
+  `document.lines: No table header row found.`). Columns named by content rely on the
+  arithmetic of the lines: a table whose printed amounts do not multiply (discounts on the
+  line, totals including tax) keeps those columns unnamed.
 - Cells are assigned by horizontal overlap with the header; strongly misaligned columns or
   merged cells can go to the wrong column. A digit that OCR does not read leaves its cell
   empty: the field is reported missing, not guessed.

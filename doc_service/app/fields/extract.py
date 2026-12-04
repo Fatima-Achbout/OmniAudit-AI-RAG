@@ -7,12 +7,12 @@ a field without a printed value is left out (``missing`` at step 7). See docs/fi
 
 import re
 import statistics
-from dataclasses import dataclass
 from typing import Literal
 
 from doc_service.app.classification.classifier import Classification
 from doc_service.app.extraction.models import DocumentContent
 from doc_service.app.fields import labels as L
+from doc_service.app.fields.columns import Body, Column, How, name_columns
 from doc_service.app.fields.layout import (
     Row,
     Segment,
@@ -30,6 +30,8 @@ FACTORS: dict[Method, float] = {
     "label_inline": 1.0,
     "label_right": 1.0,
     "table": 1.0,
+    "table_content": 1.0,
+    "table_guessed": 1.0,
     "totals": 1.0,
     "party_block": 0.95,
     "label_below": 0.9,
@@ -60,6 +62,12 @@ _NUMBER = re.compile(r"[\d.,' ]*\d[\d.,' ]*")
 _PAGE_NUMBER = re.compile(r"page \d+( (sur|of) \d+| \d+)?")
 
 _CURRENCY = re.compile(r"[A-Za-z]{2,4}|[€$£]")
+_TABLE_METHODS: dict[How, Method] = {
+    "title": "table",
+    "content": "table_content",
+    "guess": "table_guessed",
+}
+"""Method of a table cell, by how its column was named (``columns.py``)."""
 _KEY_COLUMNS = frozenset({"quantity", "quantity_received", "line_total_excl_tax"})
 """A table row is a line item when it has a cell in one of these columns."""
 _TAX_ID_END = re.compile(r"\s+[-–/|•;,]|[-–/|•;,]\s*(?=[^\W\d_])")
@@ -77,13 +85,6 @@ _EXPLICIT_TAX_TOTAL = (
 )
 
 
-@dataclass(frozen=True)
-class Column:
-    name: str | None  # None: a header the rules do not know; its cells are left out
-    x0: float
-    x1: float
-
-
 class _Builder:
     def __init__(self, content: DocumentContent, classification: Classification):
         self.kind = classification.document_type
@@ -95,6 +96,7 @@ class _Builder:
         self.used: set[int] = set()  # id() of segments already used as labels or values
         self.header_top: float | None = None  # top of the first header-field label, page 1
         self.line_count = 0
+        self.column_how: dict[str, How] = {}  # how each table column got its name
         header_phrases: dict[str, tuple[str, L.ValueKind]] = {}
         for path, kind, phrases in L.HEADER_FIELDS[self.kind]:
             for phrase in phrases:
@@ -374,22 +376,23 @@ class _Builder:
         was not closed by a totals row (header not repeated after a page break): its rows are
         read with the previous page's columns.
         """
-        columns_by_name = L.COLUMNS[self.kind]
         index, end = 0, None
         header: list[Column] = []
         pitch = 0.0
         table_open = False
         for rows in self.rows:
             start, top = None, None
-            for position, row in enumerate(rows):
-                columns = _header_columns(row, columns_by_name)
-                if sum(c.name is not None for c in columns) >= L.MIN_HEADER_COLUMNS:
-                    start, top, header = position + 1, row.bottom, columns
-                    for segment in row.segments:
-                        self.used.add(id(segment))
-                    pitch = statistics.median(s.height for s in row.segments)
-                    end = (row.page, row.bottom)
-                    break
+            found = self._titled_header(rows) or (
+                None if table_open else self._untitled_header(rows)
+            )
+            if found is not None:
+                position, header, pitch = found
+                row = rows[position]
+                start, top = position + 1, row.bottom
+                self.column_how = {c.name: c.how for c in header if c.name is not None}
+                for segment in row.segments:
+                    self.used.add(id(segment))
+                end = (row.page, row.bottom)
             if start is None and table_open:
                 start = _continuation(rows, header)
             if start is None:
@@ -401,6 +404,70 @@ class _Builder:
         if end is None:
             self.note("lines", "No table header row found.")
         return end
+
+    def _titled_header(self, rows: list[Row]) -> tuple[int, list[Column], float] | None:
+        """The first row naming at least ``MIN_HEADER_COLUMNS`` columns by titles the rules
+        know: (position, columns, text height). Its other columns are named by their content
+        when it allows (``columns.py``)."""
+        for position, row in enumerate(rows):
+            columns = _header_columns(row, L.COLUMNS[self.kind])
+            if sum(c.name is not None for c in columns) >= L.MIN_HEADER_COLUMNS:
+                return position, *self._columns(row, rows[position + 1 :])
+        return None
+
+    def _columns(self, row: Row, below: list[Row]) -> tuple[list[Column], float]:
+        """Columns of a header row, named by title, then by content (``columns.py``), and the
+        text height.
+
+        A title split into known labels (``_split_labels``) is kept whole when its parts never
+        have a cell on the same row below: ``Product code`` over a column of codes is one
+        column, not a description and a reference (a code falls under one part or the other
+        depending on its width). Two titles that OCR read as one segment (``Qté reçue Unité``)
+        have a cell each on the item rows.
+        """
+        pitch = statistics.median(s.height for s in row.segments)
+        known = L.COLUMNS[self.kind]
+        columns, sources = _header_parts(row, known)
+        numbers = 2 if self.kind in L.TOTALS_TYPES else 1
+        body = _body(below, columns, pitch, row.bottom, numbers)
+        split = {source for source in sources if sources.count(source) > 1}
+        shared = {
+            source
+            for row_cells in body
+            for source in split
+            if sum(sources[i] == source for i in row_cells) > 1
+        }
+        filled = {sources[i] for row_cells in body for i in row_cells}
+        whole_titles = (split & filled) - shared
+        if whole_titles:
+            columns, _ = _header_parts(row, known, keep=frozenset(whole_titles))
+            body = _body(below, columns, pitch, row.bottom, numbers)
+        return name_columns(self.kind, columns, body), pitch
+
+    def _untitled_header(self, rows: list[Row]) -> tuple[int, list[Column], float] | None:
+        """A header row whose titles the rules mostly do not know, recognised by the item rows
+        below it: the first row of ``MIN_HEADER_COLUMNS`` text cells or more, without digits,
+        whose columns, named by their content, give a complete line (description, quantity,
+        unit price and line total that multiply; on a goods received note, description and
+        received quantity, with at least one title the rules know)."""
+        needed = (
+            {"description", "quantity", "unit_price", "line_total_excl_tax"}
+            if self.kind in L.TOTALS_TYPES
+            else {"description", "quantity_received"}
+        )
+        for position, row in enumerate(rows):
+            if any(has_digit(s.text) for s in row.segments):
+                continue  # titles have no digits; a title may be a totals label (Total HT)
+            columns = _header_columns(row, L.COLUMNS[self.kind])
+            if len(columns) < L.MIN_HEADER_COLUMNS:
+                continue
+            named, pitch = self._columns(row, rows[position + 1 :])
+            titled = any(c.name is not None and c.how == "title" for c in named)
+            if self.kind not in L.TOTALS_TYPES and not titled:
+                continue
+            if needed <= {c.name for c in named}:
+                return position, named, pitch
+        return None
 
     def _read_rows(
         self, rows: list[Row], header: list[Column], pitch: float, top: float | None, index: int
@@ -423,6 +490,7 @@ class _Builder:
                 return index, (row.page, row.top), True
             cells = _cells(row, header)
             if _is_item(cells, header):
+                cells = _without_line_number(cells, header)
                 last_item = cells
                 self._put_item(index, cells)
                 index += 1
@@ -451,7 +519,7 @@ class _Builder:
                 segments[0].source,
                 min(s.confidence for s in segments),
             )
-            self.put(path, value, "table")
+            self.put(path, value, _TABLE_METHODS[self.column_how.get(name, "title")])
 
     # ------------------------------------------------------------------ totals
 
@@ -559,19 +627,31 @@ def _starts_inside_word(segment: Segment, value: Value) -> bool:
 
 def _header_columns(row: Row, columns: dict[str, tuple[str, ...]]) -> list[Column]:
     """Every segment of a header row is a column. A label the rules do not know gives a column
-    without name: its cells are left out instead of being merged into a neighbouring column.
-    Two labels read as one segment (OCR: ``Quantity Unit``) are split, see ``_split_labels``."""
+    without name, named later by its content if it allows (``columns.py``); otherwise its cells
+    are left out instead of being merged into a neighbouring column. Two labels read as one
+    segment (OCR: ``Quantity Unit``) are split, see ``_split_labels``."""
+    return _header_parts(row, columns)[0]
+
+
+def _header_parts(
+    row: Row, columns: dict[str, tuple[str, ...]], keep: frozenset[int] = frozenset()
+) -> tuple[list[Column], list[int]]:
+    """The columns of ``_header_columns`` and, for each, the position of its segment in the
+    row; the segments at the positions in ``keep`` are not split."""
     keys = {name: {label_key(p) for p in phrases} for name, phrases in columns.items()}
     known = set().union(*keys.values())
-    found: list[Column] = []
+    found: list[tuple[Column, int]] = []
     named: set[str] = set()
-    for segment in (part for s in row.segments for part in _split_labels(s, known)):
-        key = label_key(segment.text)
-        name = next((n for n in columns if n not in named and key in keys[n]), None)
-        if name is not None:
-            named.add(name)
-        found.append(Column(name, segment.bbox[0], segment.bbox[2]))
-    return sorted(found, key=lambda c: c.x0)
+    for source, whole_segment in enumerate(row.segments):
+        parts = [whole_segment] if source in keep else _split_labels(whole_segment, known)
+        for segment in parts:
+            key = label_key(segment.text)
+            name = next((n for n in columns if n not in named and key in keys[n]), None)
+            if name is not None:
+                named.add(name)
+            found.append((Column(name, segment.bbox[0], segment.bbox[2]), source))
+    found.sort(key=lambda item: item[0].x0)
+    return [column for column, _ in found], [source for _, source in found]
 
 
 def _cells(row: Row, columns: list[Column]) -> dict[str, list[Segment]]:
@@ -581,12 +661,41 @@ def _cells(row: Row, columns: list[Column]) -> dict[str, list[Segment]]:
     the unit are close) is first split between columns, see ``_split_at_columns``.
     """
     cells: dict[str, list[Segment]] = {}
+    for position, segments in _cells_at(row, columns).items():
+        name = columns[position].name
+        if name is not None:
+            cells.setdefault(name, []).extend(segments)
+    return cells
+
+
+def _cells_at(row: Row, columns: list[Column]) -> dict[int, list[Segment]]:
+    """Segments of a row by column position, named or not (see ``_cells``)."""
+    cells: dict[int, list[Segment]] = {}
     for segment in row.segments:
         for part in _split_at_columns(segment, columns):
             column = _column_of(part.bbox, columns)
-            if column is not None and column.name is not None:
-                cells.setdefault(column.name, []).append(part)
+            if column is not None:
+                cells.setdefault(columns.index(column), []).append(part)
     return cells
+
+
+def _body(rows: list[Row], columns: list[Column], pitch: float, top: float, numbers: int) -> Body:
+    """Cell texts of the rows below a header that have two cells or more, at least ``numbers``
+    of them with a digit, until a totals row, a page number or a gap of more than
+    ``TABLE_GAP`` line heights: what ``columns.py`` names unknown columns from. Other rows are
+    skipped: a description on two lines, or a totals row whose label is not known
+    (``Base imposable  8 153,00``: one amount on a priced table)."""
+    body: Body = []
+    previous = top
+    for row in rows:
+        if _table_end(row) is not None or row.top - previous > TABLE_GAP * pitch:
+            break
+        cells = _cells_at(row, columns)
+        with_digits = sum(any(has_digit(s.text) for s in parts) for parts in cells.values())
+        if len(cells) >= 2 and with_digits >= numbers:
+            body.append({i: " ".join(s.text for s in parts) for i, parts in cells.items()})
+        previous = row.bottom
+    return body
 
 
 def _column_of(box, columns: list[Column]) -> Column | None:
@@ -670,6 +779,22 @@ def _is_item(cells: dict[str, list[Segment]], header: list[Column]) -> bool:
         return True
     amounts = [name for name in L.PRICE_COLUMNS & cells.keys() if has_digit(cells[name][0].text)]
     return len(amounts) >= 2
+
+
+def _without_line_number(
+    cells: dict[str, list[Segment]], header: list[Column]
+) -> dict[str, list[Segment]]:
+    """The cells of an item row without the line number at the start of its description, when
+    the description column is ``numbered`` (``columns.py``): glued to the text (``1 Toner``)
+    or read as a segment of its own in the same cell."""
+    numbered = any(c.name == "description" and c.numbered for c in header)
+    segments = cells.get("description", [])
+    words = [word for segment in segments for word in segment.words]
+    if not numbered or len(words) < 2 or not words[0].text.isdigit():
+        return cells
+    first = segments[0]
+    rest = [Segment(first.page, first.words[1:], first.source)] if len(first.words) > 1 else []
+    return cells | {"description": rest + segments[1:]}
 
 
 def _tax_id_only(value: Value) -> tuple[Value, bool]:
