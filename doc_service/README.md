@@ -149,7 +149,7 @@ Or with the script, which also sets MinIO storage (`-Storage minio`) and the loc
 (`-Model`), and its smoke test ([docs/integration.md](docs/integration.md)):
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File doc_service\scriptsun-doc-service.ps1
+powershell -ExecutionPolicy Bypass -File doc_service\scripts\run-doc-service.ps1
 ```
 
 ```powershell
