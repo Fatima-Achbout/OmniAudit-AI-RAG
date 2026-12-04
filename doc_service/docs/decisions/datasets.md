@@ -90,10 +90,10 @@ labels, date and amount formats, header layouts, table layouts and traps (detail
 
 ## How to revisit
 
-- **An external check**, if the team agrees: run the service once on a public set, map its
-  labels to the contract fields beforehand, and report the result as it is.
-  - FATURA is the first candidate (CC BY 4.0, invoices, layouts not drawn by this project):
-    header fields and classification.
+- **An external check**: run the service once on a public set, map its labels to the
+  contract fields beforehand, and report the result as it is.
+  - FATURA (CC BY 4.0, invoices, layouts not drawn by this project): header fields and
+    classification. Its protocol, sample and truth are frozen in [fatura.md](../fatura.md).
   - DocILE is the most useful for line items, the main gap measured on set 4, but only if the
     team accepts its research-use terms.
   - The data would stay outside the repository (size and licence), with a script to download

@@ -22,6 +22,7 @@ structured JSON: document type, validated fields, confidence and page-level evid
 | 7 | Typed values, statuses, consistency checks and issues; full pipeline `process_pdf`, see [docs/validation.md](docs/validation.md) | done |
 | 8 | Extraction API: `POST /documents/extract`, `GET /documents/{id}`, `GET /documents/{id}/pages`, see [docs/api.md](docs/api.md) | done (results in memory) |
 | 9a | Evaluation on frozen, separate test sets of 38 documents, see [docs/evaluation.md](docs/evaluation.md) | set 1: 72.2 % of mandatory fields at its frozen run; rules then improved on it (now development data, 99.9 %); set 2, frozen before, run once: **66.8 %, 20 silent errors, 12 invented: target of 95 % not met**, causes listed; rules then improved on set 2 (now development data, 100 %); set 3, frozen before, run once: **46.2 %, 21 silent errors, 9 invented: target not met**, causes listed; set 4, frozen before the local-model fallback, run once per configuration: **35.0 % rules only, 37.4 % with the model, 9 silent errors: target not met**, causes listed |
+| 9a (external) | External check on 100 public FATURA invoices (CC BY 4.0, 50 templates not drawn by this project, images only, data kept outside the repository), see [docs/fatura.md](docs/fatura.md) | protocol, sample and truth (583 header and total values) frozen; not run yet |
 | 9b | MinIO storage of the original PDF, the result and the masked page text (optional, memory by default), deletion command, see [docs/storage.md](docs/storage.md) | done; integration tests pass against the repository's MinIO; about 10 ms added per extraction |
 | 9c | Personal data masking of the page text (Presidio + spaCy + dedicated rules, placeholders, separate correspondence table), see [docs/privacy.md](docs/privacy.md) | done; first frozen test set run once: 85.8 % of personal values masked; rules corrected, then a second test set frozen before the corrections and run once: **92.2 % masked, person names 88.1 %, bank accounts 88.9 %**, precision 92.8 %, causes listed |
 | 10 | Integration: run and smoke scripts next to `rag_service` (port 8001), end-to-end demo set aligned with `rag_service`'s contract `CTR-FR-001` and its mock discrepancies, guide for Engineers 2 and 3, see [docs/integration.md](docs/integration.md) | demo set extracted without error; smoke test passes with memory and MinIO storage; Engineer 2's sample contract read as 4 numbered pages; audit service not in the repository yet |
@@ -57,6 +58,8 @@ doc_service/
     evaluate_eval_set.py # mandatory-field accuracy on one set (run once each, see docs/evaluation.md)
     make_pii_eval.py # generates data/pii_dev/, pii_test/ and pii_test2/ (annotated page text)
     evaluate_pii.py  # masking recall and precision on one annotated set
+    fatura.py        # FATURA: download (outside the repository), sample, truth, data/fatura/manifest.json
+    evaluate_fatura.py # single run on the frozen FATURA sample (see docs/fatura.md)
     delete_document.py # deletion procedure of documents stored in MinIO
   scripts/
     run-doc-service.ps1   # starts the service on the host (port 8001), memory or MinIO, model on/off
@@ -71,6 +74,7 @@ doc_service/
   data/pii_dev/      # annotated page text for the masking rules (development)
   data/pii_test/     # annotated page text, frozen before its single run (development since)
   data/pii_test2/    # annotated page text, frozen before its single run
+  data/fatura/       # manifest of the FATURA sample: files, SHA-256, expected values (no image)
   docs/
     api.md                 # endpoints, errors, settings, measured times
     document_contract.md   # the document JSON, explained
@@ -94,6 +98,7 @@ doc_service/
     evaluation_run1.txt    # raw output of the run on set 1 (also _set2, _set3)
     evaluation_run_set4_rules.txt # raw output of set 4, rules only
     evaluation_run_set4_model.txt # raw output of set 4, rules + local model
+    fatura.md              # external check on public FATURA invoices: data, sample, truth, protocol
 ```
 
 After changing a model in `app/schemas/`, regenerate the published schema (a test fails otherwise):
