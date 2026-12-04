@@ -58,7 +58,7 @@ doc_service/
     evaluate_values.py # final values and statuses against the ground truth
     make_examples.py # writes the clean contract examples from the pipeline
     make_demo.py     # generates data/demo/: order, receipt and invoice with seeded discrepancies
-    make_eval_set.py # generates data/eval/ to eval5/ (separate generator, fixed seeds)
+    make_eval_set.py # generates data/eval/ to eval6/ (separate generator, fixed seeds)
     evaluate_eval_set.py # mandatory-field accuracy on one set (run once each, see docs/evaluation.md)
     make_pii_eval.py # generates data/pii_dev/, pii_test/ and pii_test2/ (annotated page text)
     evaluate_pii.py  # masking recall and precision on one annotated set

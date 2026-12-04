@@ -70,7 +70,7 @@ arithmetically exact).
 | Set | Documents | Role | Details |
 |---|---|---|---|
 | `data/samples/` | 6 PDFs (4 native, 2 scans) | development | [samples.md](../samples.md) |
-| `data/eval/` to `data/eval4/` | 4 × 38 PDFs (each: 30 native, 8 scans; invoices, orders and receipts; mostly French, the rest English) | each frozen before use, run once | [evaluation.md](../evaluation.md) |
+| `data/eval/` to `data/eval6/` | 6 × 38 PDFs (each: 30 native, 8 scans; invoices, orders and receipts; mostly French, the rest English) | each frozen before use, run once | [evaluation.md](../evaluation.md) |
 | `data/demo/` | 3 PDFs (order, receipt, invoice) with seeded discrepancies | end-to-end demo | [integration.md](../integration.md) |
 | `data/pii_dev/`, `pii_test/`, `pii_test2/` | page text with every personal value annotated | masking rules and their frozen tests | [privacy.md](../privacy.md) |
 
