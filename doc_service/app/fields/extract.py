@@ -427,7 +427,7 @@ class _Builder:
                 self._put_item(index, cells)
                 index += 1
             elif last_item is not None and set(cells) == {"description"} and gap <= pitch:
-                last_item["description"].extend(cells["description"])
+                last_item.setdefault("description", []).extend(cells["description"])
                 self._put_item(index - 1, last_item, replace=("description",))
             else:
                 return index, (row.page, row.top), False

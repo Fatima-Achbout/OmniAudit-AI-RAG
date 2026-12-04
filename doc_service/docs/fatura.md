@@ -6,8 +6,9 @@ someone else**: the public FATURA dataset. It was chosen in
 [decisions/datasets.md](decisions/datasets.md) as the only reviewed dataset with invoices, an
 open licence and a direct download.
 
-**Status: protocol and sample frozen, not run yet.** The result will be added below as it
-comes out of the single run.
+**Status: the first run stopped on a crash of the service (a real defect, now fixed, see
+[Deviation](#deviation-the-first-run-crashed)); the complete run comes next.** Its result will
+be added below as it comes out.
 
 ## The dataset
 
@@ -128,6 +129,28 @@ The configuration is the service's default: rules only, local model off.
 4. **No rule of the service is changed because of FATURA.** Rules improved later can be
    measured on FATURA's other instances or templates only as a new, separately frozen sample.
 
+## Deviation: the first run crashed
+
+The run of 4 December 2026 (frozen commit `c5b8b46`) stopped at the 21st invoice,
+`FATURA-T11-I019`, on `KeyError: 'description'` in the table reading
+(`app/fields/extract.py`): an item row had no cell under the description column and the row
+below it had one. Through the API this is an HTTP 500 for the caller. Its raw output, 20
+invoices then the traceback, is kept as it is in
+[fatura_run_aborted.txt](fatura_run_aborted.txt).
+
+What was done, in this order, committed before the second run:
+
+1. The defect was reproduced by a built test case that does not come from FATURA
+   (`test_description_below_an_item_without_one_does_not_fail` in `tests/test_fields.py`),
+   which failed with the same `KeyError`.
+2. The fix is one line: the text below such a row becomes the description of that row
+   instead of raising. It only acts where the service used to fail; the full test suite
+   (1,640 tests, including the expected results of the development samples) passes.
+3. The evaluation tool, the sample, the truth and the metric are unchanged.
+
+Then one complete run. **Check of no tuning**: the first 20 invoices must give exactly the same
+lines in both runs (only the times may differ); the comparison is reported with the result.
+
 ## Limits
 
 - Synthetic invoices again, though drawn by another team: real supplier documents are still
@@ -141,4 +164,4 @@ The configuration is the service's default: rules only, local model off.
 
 ## Result
 
-Not run yet.
+Not run yet (first run aborted, see above).

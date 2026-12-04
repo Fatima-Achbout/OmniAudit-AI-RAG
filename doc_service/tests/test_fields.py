@@ -431,6 +431,17 @@ def test_wrapped_description_is_joined():
     assert fields["document.lines[0].description"] == "Classeur à levier 75 mm dos large"
 
 
+def test_description_below_an_item_without_one_does_not_fail():
+    # An item row with no cell under the description column, then a text in that column just
+    # below it: this raised KeyError (found by the FATURA run, docs/fatura.md).
+    row = [c for c in item(320) if c[0] != "Stylo bleu"]
+    fields, result = run("invoice", [*HEADER, *row, ("Stylo bleu", 110, 333)])
+
+    assert result.line_count == 1
+    assert fields["document.lines[0].description"] == "Stylo bleu"
+    assert fields["document.lines[0].quantity"] == "10"
+
+
 def test_table_continues_on_the_next_page_after_a_repeated_header():
     _, result = run("invoice", [*HEADER, *item(320, ref="A-1")], [*HEADER, *item(320, ref="A-2")])
 
