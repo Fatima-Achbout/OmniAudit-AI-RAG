@@ -25,7 +25,16 @@ from doc_service.app.privacy.recognizers import (
     ContextNameRecognizer,
     plausible_model_name,
 )
-from doc_service.tools.make_pii_eval import DEV_POOLS, SETS, TEST_POOLS, build
+from doc_service.tools.make_pii_eval import (
+    DEV_DECOYS,
+    DEV_POOLS,
+    SETS,
+    TEST2_DECOYS,
+    TEST2_POOLS,
+    TEST_DECOYS,
+    TEST_POOLS,
+    build,
+)
 
 # ------------------------------------------------------------------ rules
 
@@ -404,9 +413,19 @@ def test_invalid_masking_setting_is_refused(monkeypatch):
 # ------------------------------------------------------------------ annotated sets
 
 
-def test_test_set_shares_no_value_pool_with_the_dev_set():
+@pytest.mark.parametrize(
+    ("one", "other"),
+    [(DEV_POOLS, TEST_POOLS), (DEV_POOLS, TEST2_POOLS), (TEST_POOLS, TEST2_POOLS)],
+)
+def test_sets_share_no_value_pool(one, other):
     for pool in ("first_names", "last_names", "email_domains", "bank_names"):
-        assert not set(getattr(DEV_POOLS, pool)) & set(getattr(TEST_POOLS, pool)), pool
+        assert not set(getattr(one, pool)) & set(getattr(other, pool)), pool
+
+
+def test_test_set_2_sentences_are_new():
+    """No inserted sentence or decoy of pii_test2 is one of the earlier sets."""
+    earlier = set(DEV_DECOYS) | set(TEST_DECOYS)
+    assert not set(TEST2_DECOYS) & earlier
 
 
 @pytest.mark.parametrize("name", sorted(SETS))

@@ -1,4 +1,4 @@
-"""Generate the annotated evaluation sets of personal-data masking (``data/pii_dev``, ``pii_test``).
+"""Generate the annotated evaluation sets of personal-data masking (``data/pii_*``).
 
 Each set is the page text of synthetic documents already in the repository (native PDFs only,
 read by the service's own reader) with personal data lines inserted at random line breaks. Every
@@ -7,9 +7,12 @@ evaluation-set generator itself writes (``KNOWN_VALUES``). The text also gets li
 personal data but are not (a department after ``Contact :``, a document number), to measure
 over-masking.
 
-The two sets share no name, no phone or account format and no sentence: ``pii_dev`` is used to
-write and correct the rules; ``pii_test`` was generated before the detector was run on any of
-these texts, its file hash is recorded in docs/privacy.md, and it is run once.
+The sets share no name, no phone or account format and no sentence. ``pii_dev`` is used to
+write and correct the rules. ``pii_test`` was generated before the detector was run on any of
+these texts and run once; the rules were then corrected on it (it is development data since).
+``pii_test2`` was generated and frozen before that correction, and is run once. The file hashes
+are recorded in docs/privacy.md. ``pii_test2`` reuses the eval documents as page text (already
+seen); only its inserted lines are new.
 
 Usage, from the repository root::
 
@@ -168,6 +171,65 @@ TEST_POOLS = Pools(
     bank_names=("CIH Bank Marrakech", "Société Générale Maroc", "Bank of Africa Agadir"),
 )
 
+TEST2_POOLS = Pools(
+    first_names=(
+        "Fatima-Zahra",
+        "Mohamed",
+        "Ilyas",
+        "Houda",
+        "Yassine",
+        "Ghita",
+        "Soufiane",
+        "Asmae",
+        "Pierre",
+        "Julie",
+        "Emma",
+        "David",
+    ),
+    last_names=(
+        "Alami",
+        "Bensouda",
+        "El Mansouri",
+        "Naciri",
+        "Tahiri",
+        "Filali",
+        "Zniber",
+        "Lefebvre",
+        "Garcia",
+        "Brown",
+        "Rousseau",
+    ),
+    titles=("Monsieur", "Madame", "Mr.", "Mme.", "Pr"),
+    name_formats=(
+        lambda first, last: f"{first} {last}",
+        lambda first, last: f"{last.upper()} {first}",
+        lambda first, last: f"{first[0]}. {last}",
+        lambda first, last: f"{first} {last.upper()}",
+    ),
+    phones=(
+        lambda r: "+212 6-" + _pairs(_digits(r, 8), "-"),
+        lambda r: "(+212) 522 " + _pairs(_digits(r, 6)),
+        lambda r: "00212 6 " + _pairs(_digits(r, 8)),
+        lambda r: "05 22-" + _pairs(_digits(r, 6), "-"),
+        lambda r: "+33 6 " + _pairs(_digits(r, 8)),
+        lambda r: "07 " + _pairs(_digits(r, 8)),
+    ),
+    banks=(
+        lambda r: _iban("MA", _moroccan_rib(r)).replace(" ", ""),
+        lambda r: (lambda d: f"{d[:3]}-{d[3:6]}-{d[6:22]}-{d[22:]}")(_moroccan_rib(r)),
+        lambda r: _iban("ES", _digits(r, 20)),
+        lambda r: _iban("FR", "".join(_french_rib(r))).replace(" ", ""),
+    ),
+    email_domains=("yahoo.fr", "zniber-freres.co.ma", "iam.net.ma", "hotmail.com"),
+    email_formats=(
+        lambda first, last: f"{_ascii(first)}.{_ascii(last)}",
+        lambda first, last: f"{_ascii(first)[0].upper()}.{_ascii(last).upper()}",
+        lambda first, last: f"{_ascii(first)}{_ascii(last)}1990",
+        lambda first, last: f"{_ascii(first)}-{_ascii(last)}",
+    ),
+    bank_names=("Al Barid Bank Oujda", "Crédit Agricole du Maroc Meknès", "CFG Bank Rabat"),
+)
+
 
 # --- Lines ------------------------------------------------------------------------------------
 
@@ -260,6 +322,36 @@ TEST_DECOYS = (
     "Magasinier : Dépôt Sud",
     "Dossier 2026/04587 - Tél. standard voir en-tête",
 )
+TEST2_TEMPLATES: tuple[Template, ...] = (
+    lambda v: [_t("Nom : "), v.name(), _t(" / Tél : "), v.phone()],
+    lambda v: [_t("Livreur : "), v.name(), _t("    Réceptionnaire : "), v.name()],
+    lambda v: [
+        _t("Merci de joindre "),
+        v.name(),
+        _t(" ("),
+        v.phone(),
+        _t(") pour toute réclamation."),
+    ],
+    lambda v: [_t(f"Interlocuteur commercial : {v.title()} "), v.name(), _t(" - "), v.email()],
+    lambda v: [_t("Paiement par virement : "), v.bank(), _t(f" ({v.bank_name()})")],
+    lambda v: [_t("Responsable du dépôt: "), v.name()],
+    lambda v: [_t("Please contact "), v.name(), _t(" at "), v.email(), _t(" or "), v.phone()],
+    lambda v: [_t("Checked by "), v.name(), _t(" on 12/11/2026")],
+    lambda v: [_t(f"{v.title()} "), v.name()],
+    lambda v: [_t("Bénéficiaire : "), v.name(), _t(" — RIB "), v.bank()],
+    lambda v: [_t("Fax : "), v.phone()],
+    lambda v: [_t("IBAN "), v.bank()],
+)
+TEST2_DECOYS = (
+    "M. le Responsable des achats",
+    "Madame la Directrice Financière",
+    "Contact : Plateforme Ouest",
+    "Code article : 0522001144",
+    "Livreur : Messagerie Express",
+    "Checked by Quality Control",
+    "Réf. dossier : 2026/77/0612",
+    "Imprimé le 05.12.2026 à 10:42",
+)
 
 
 @dataclass(frozen=True)
@@ -281,6 +373,14 @@ SETS = {
         "pii_dev", 20261204, ("samples", "eval", "eval2"), DEV_POOLS, DEV_TEMPLATES, DEV_DECOYS
     ),
     "pii_test": PiiSet("pii_test", 20261205, ("eval3",), TEST_POOLS, TEST_TEMPLATES, TEST_DECOYS),
+    "pii_test2": PiiSet(
+        "pii_test2",
+        20261206,
+        ("eval", "eval2", "eval3"),
+        TEST2_POOLS,
+        TEST2_TEMPLATES,
+        TEST2_DECOYS,
+    ),
 }
 
 

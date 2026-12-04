@@ -1,4 +1,4 @@
-"""Evaluate personal-data masking on an annotated set (``data/pii_dev`` or ``data/pii_test``).
+"""Evaluate personal-data masking on an annotated set (``data/pii_dev``, ``pii_test``, ...).
 
 The metric was fixed before the first run (see docs/privacy.md):
 
@@ -7,13 +7,15 @@ The metric was fixed before the first run (see docs/privacy.md):
   the value leaks); **missed** when none are. The masking recall is masked / all values;
 - **type correct**: masked by a span of the right type (the placeholder name is right);
 - **over-masking**: detected spans that touch no true value (text hidden from the analysis for
-  nothing); precision = detected spans touching a true value / all detected spans.
+  nothing); precision = detected spans touching a true value / all detected spans;
+- **inserted values only** (added before ``pii_test2`` was frozen): the masking recall without the
+  three values the documents themselves carry (``KNOWN_VALUES``), which repeat on many pages.
 
 Usage, from the repository root (the spaCy models load in about 2 s)::
 
     python -m doc_service.tools.evaluate_pii pii_dev
 
-``pii_test`` is run once for its reported result.
+Each test set (``pii_test``, ``pii_test2``) is run once for its reported result.
 """
 
 import argparse
@@ -22,7 +24,7 @@ import time
 from collections import Counter
 
 from doc_service.app.privacy.detector import PII_TYPES, PiiDetector
-from doc_service.tools.make_pii_eval import SETS
+from doc_service.tools.make_pii_eval import KNOWN_VALUES, SETS
 
 OUTCOMES = ("masked", "partly", "missed")
 
@@ -39,7 +41,9 @@ def main() -> None:
     detector.load()
     load_s = time.perf_counter() - started
 
+    known = {value for _, value in KNOWN_VALUES}
     outcomes: Counter[tuple[str, str]] = Counter()
+    inserted: Counter[str] = Counter()
     typed: Counter[str] = Counter()
     over: Counter[str] = Counter()
     detected_total = 0
@@ -56,6 +60,8 @@ def main() -> None:
             inside = covered[gold["start"] : gold["end"]]
             outcome = "masked" if all(inside) else "partly" if any(inside) else "missed"
             outcomes[(gold["type"], outcome)] += 1
+            if text[gold["start"] : gold["end"]] not in known:
+                inserted[outcome] += 1
             if outcome == "masked" and any(
                 d.type == gold["type"] and d.start <= gold["start"] and d.end >= gold["end"]
                 for d in detected
@@ -92,6 +98,12 @@ def main() -> None:
     masked = sum(n for (_, o), n in outcomes.items() if o == "masked")
     touching = detected_total - sum(over.values())
     print(f"masking recall: {masked}/{values} = {100 * masked / values:.1f} %")
+    total_inserted = sum(inserted.values())
+    if total_inserted:
+        print(
+            f"inserted values only: {inserted['masked']}/{total_inserted} = "
+            f"{100 * inserted['masked'] / total_inserted:.1f} %"
+        )
     precision = 100 * touching / detected_total if detected_total else 0.0
     print(
         f"precision: {touching}/{detected_total} = {precision:.1f} % "
