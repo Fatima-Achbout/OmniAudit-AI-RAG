@@ -1,0 +1,252 @@
+FATURA-T01-I125    type=invoice              scored 5/6  3.82 s
+   missed: document.currency: expected 'USD', found None
+FATURA-T01-I187    type=invoice              scored 5/5  2.51 s
+FATURA-T02-I002    type=invoice              scored 5/6  2.25 s
+   missed: document.supplier.name: expected 'Barnes, Garcia and Martin', found None
+FATURA-T02-I090    type=invoice              scored 5/6  2.22 s
+   missed: document.supplier.name: expected 'Barnes, Garcia and Martin', found None
+FATURA-T03-I021    type=invoice              scored 7/8  2.21 s
+   invalid: document.totals.total_tax: expected '17.93', found None
+FATURA-T03-I052    type=invoice              scored 7/9  2.20 s
+   missed: document.currency: expected 'USD', found None
+   invalid: document.totals.total_tax: expected '39.87', found None
+FATURA-T04-I044    type=invoice              scored 5/5  2.26 s
+FATURA-T04-I197    type=invoice              scored 5/5  2.18 s
+FATURA-T05-I025    type=invoice              scored 4/8  2.25 s
+   missed: document.currency: expected 'EUR', found None
+   missed: document.invoice_number: expected 'INV/06-00/537', found None
+   missed: document.supplier.name: expected 'Bailey Group', found None
+   invalid: document.totals.total_tax: expected '16.83', found None
+FATURA-T05-I135    type=invoice              scored 4/8  2.47 s
+   missed: document.currency: expected 'EUR', found None
+   missed: document.invoice_number: expected '8184-718', found None
+   missed: document.supplier.name: expected 'Bailey Group', found None
+   invalid: document.totals.total_tax: expected '30.42', found None
+FATURA-T06-I052    type=invoice              scored 7/8  2.36 s
+   invalid: document.totals.total_tax: expected '33.24', found None
+FATURA-T06-I143    type=invoice              scored 7/8  2.20 s
+   invalid: document.totals.total_tax: expected '31.36', found None
+FATURA-T07-I045    type=invoice              scored 6/7  2.15 s
+   missed: document.invoice_number: expected 'INV98483657', found None
+FATURA-T07-I095    type=invoice              scored 7/7  2.14 s
+FATURA-T08-I141    type=invoice              scored 7/7  2.62 s
+FATURA-T08-I164    type=invoice              scored 6/7  2.53 s
+   missed: document.invoice_number: expected '5254-446', found None
+FATURA-T09-I005    type=invoice              scored 4/6  2.24 s
+   missed: document.currency: expected 'EUR', found None
+   missed: document.supplier.name: expected 'Navarro, Ford and Bryan', found None
+FATURA-T09-I085    type=invoice              scored 3/5  2.46 s
+   missed: document.invoice_number: expected '9970-725', found None
+   missed: document.supplier.name: expected 'Navarro, Ford and Bryan', found None
+FATURA-T10-I095    type=invoice              scored 5/6  2.53 s
+   wrong_silent: document.supplier.name: expected 'Mclean-Cochran', found 'Address:4894 Melanie Pass Apt. 742'
+FATURA-T10-I160    type=invoice              scored 5/6  2.37 s
+   wrong_silent: document.supplier.name: expected 'Mclean-Cochran', found 'Address:4894 Melanie Pass Apt. 742'
+FATURA-T11-I019    type=invoice              scored 3/5  2.33 s
+   missed: document.totals.total_incl_tax: expected '637.00', found None
+   missed: document.totals.total_tax: expected '41.15', found None
+FATURA-T11-I151    type=invoice              scored 2/5  2.33 s
+   missed: document.invoice_number: expected 'INV/89-20/573', found None
+   missed: document.totals.total_incl_tax: expected '235.27', found None
+   missed: document.totals.total_tax: expected '7.69', found None
+FATURA-T12-I046    type=invoice              scored 5/7  2.55 s
+   wrong_flagged: document.supplier.name: expected 'Richardson-Davis', found 'D'
+   invalid: document.totals.total_tax: expected '53.81', found None
+FATURA-T12-I095    type=invoice              scored 5/8  2.57 s
+   missed: document.currency: expected 'EUR', found None
+   wrong_flagged: document.supplier.name: expected 'Richardson-Davis', found 'D'
+   invalid: document.totals.total_tax: expected '10.10', found None
+FATURA-T13-I096    type=invoice              scored 3/4  2.47 s
+   wrong_silent: document.supplier.name: expected 'Fernandez PLC', found 'New Yolandaland, IL 18166 US'
+FATURA-T13-I176    type=invoice              scored 3/4  2.34 s
+   wrong_silent: document.supplier.name: expected 'Fernandez PLC', found 'New Yolandaland, IL 18166 US'
+FATURA-T14-I002    type=invoice              scored 5/6  2.38 s
+   missed: document.invoice_number: expected '6Y6M7d-178', found None
+FATURA-T14-I150    type=invoice              scored 5/6  2.36 s
+   missed: document.invoice_number: expected 'INV/21-89/446', found None
+FATURA-T15-I119    type=invoice              scored 4/5  2.30 s
+   missed: document.currency: expected 'USD', found None
+FATURA-T15-I128    type=invoice              scored 4/5  2.13 s
+   missed: document.currency: expected 'EUR', found None
+FATURA-T16-I102    type=invoice              scored 5/6  2.40 s
+   missed: document.invoice_number: expected '7002-996', found None
+FATURA-T16-I141    type=invoice              scored 5/6  2.39 s
+   missed: document.invoice_number: expected '3Y4M6d-469', found None
+FATURA-T17-I000    type=invoice              scored 7/7  2.41 s
+FATURA-T17-I050    type=invoice              scored 7/7  2.22 s
+FATURA-T18-I075    type=invoice              scored 4/6  2.33 s
+   wrong_silent: document.supplier.name: expected 'Montgomery, Harrison and Vaughan', found 'COMMERCIAL INV'
+   invalid: document.totals.total_tax: expected '68.60', found None
+FATURA-T18-I144    type=invoice              scored 3/7  2.47 s
+   missed: document.currency: expected 'EUR', found None
+   missed: document.invoice_number: expected 'INV29751801', found None
+   wrong_silent: document.supplier.name: expected 'Montgomery, Harrison and Vaughan', found 'COMMERCIAL INV'
+   invalid: document.totals.total_tax: expected '8.64', found None
+FATURA-T19-I041    type=invoice              scored 5/5  2.38 s
+FATURA-T19-I068    type=invoice              scored 4/5  2.29 s
+   missed: document.invoice_number: expected '7772-706', found None
+FATURA-T20-I011    type=invoice              scored 2/4  2.06 s
+   missed: document.invoice_number: expected 'INV/38-00/124', found None
+   wrong_silent: document.supplier.name: expected 'Foster, Wells and Martin', found '5'
+FATURA-T20-I127    type=invoice              scored 3/5  2.18 s
+   missed: document.currency: expected 'USD', found None
+   wrong_silent: document.supplier.name: expected 'Foster, Wells and Martin', found '5'
+FATURA-T21-I146    type=invoice              scored 4/6  2.28 s
+   wrong_silent: document.supplier.name: expected 'Murphy-Gallegos', found 'RR'
+   invalid: document.totals.total_tax: expected '52.96', found None
+FATURA-T21-I181    type=invoice              scored 4/6  2.30 s
+   wrong_silent: document.supplier.name: expected 'Murphy-Gallegos', found 'RR'
+   invalid: document.totals.total_tax: expected '73.39', found None
+FATURA-T22-I020    type=invoice              scored 4/5  2.08 s
+   invalid: document.totals.total_tax: expected '32.96', found None
+FATURA-T22-I051    type=invoice              scored 4/5  2.18 s
+   invalid: document.totals.total_tax: expected '6.52', found None
+FATURA-T23-I004    type=invoice              scored 4/5  2.31 s
+   missed: document.supplier.name: expected 'King, Richards and Roy', found None
+FATURA-T23-I067    type=invoice              scored 4/6  2.26 s
+   missed: document.currency: expected 'USD', found None
+   missed: document.supplier.name: expected 'King, Richards and Roy', found None
+FATURA-T24-I147    type=invoice              scored 4/5  2.32 s
+   missed: document.supplier.name: expected 'Patel-Reid', found None
+FATURA-T24-I150    type=invoice              scored 4/5  2.37 s
+   missed: document.supplier.name: expected 'Patel-Reid', found None
+FATURA-T25-I048    type=invoice              scored 6/7  2.22 s
+   wrong_silent: document.supplier.name: expected 'Kelly-Moss', found 'Guerraton, TX 60058 US'
+FATURA-T25-I099    type=invoice              scored 6/7  2.33 s
+   wrong_silent: document.supplier.name: expected 'Kelly-Moss', found 'Guerraton, TX 60058 US'
+FATURA-T26-I051    type=invoice              scored 3/4  2.14 s
+   missed: document.invoice_number: expected '0417-328', found None
+FATURA-T26-I155    type=invoice              scored 4/4  2.26 s
+FATURA-T27-I138    type=invoice              scored 2/3  2.27 s
+   missed: document.invoice_number: expected '6750-391', found None
+FATURA-T27-I197    type=invoice              scored 3/3  2.40 s
+FATURA-T28-I033    type=invoice              scored 4/5  2.19 s
+   invalid: document.totals.total_tax: expected '26.67', found None
+FATURA-T28-I056    type=invoice              scored 4/5  2.42 s
+   invalid: document.totals.total_tax: expected '55.23', found None
+FATURA-T29-I003    type=invoice              scored 5/6  2.40 s
+   missed: document.currency: expected 'USD', found None
+FATURA-T29-I176    type=invoice              scored 5/6  2.73 s
+   missed: document.currency: expected 'USD', found None
+FATURA-T30-I017    type=invoice              scored 3/4  2.53 s
+   missed: document.currency: expected 'USD', found None
+FATURA-T30-I198    type=invoice              scored 2/3  2.47 s
+   missed: document.invoice_number: expected '6Y1M1d-208', found None
+FATURA-T31-I013    type=invoice              scored 4/6  2.44 s
+   missed: document.invoice_number: expected '2587-784', found None
+   invalid: document.totals.total_tax: expected '23.85', found None
+FATURA-T31-I115    type=invoice              scored 5/7  2.57 s
+   missed: document.currency: expected 'USD', found None
+   invalid: document.totals.total_tax: expected '36.36', found None
+FATURA-T32-I058    type=invoice              scored 4/6  2.23 s
+   missed: document.invoice_number: expected '7199-209', found None
+   missed: document.supplier.name: expected 'Miller Inc', found None
+FATURA-T32-I061    type=invoice              scored 5/6  2.29 s
+   missed: document.supplier.name: expected 'Miller Inc', found None
+FATURA-T33-I123    type=invoice              scored 5/6  2.30 s
+   missed: document.invoice_number: expected '3660-722', found None
+FATURA-T33-I165    type=invoice              scored 6/6  2.24 s
+FATURA-T34-I071    type=invoice              scored 3/3  2.37 s
+FATURA-T34-I157    type=invoice              scored 3/3  2.43 s
+FATURA-T35-I040    type=invoice              scored 3/4  2.36 s
+   missed: document.totals.total_incl_tax: expected '353.28', found None
+FATURA-T35-I124    type=invoice              scored 3/4  2.49 s
+   missed: document.totals.total_incl_tax: expected '535.92', found None
+FATURA-T36-I000    type=invoice              scored 4/5  2.33 s
+   missed: document.currency: expected 'USD', found None
+FATURA-T36-I196    type=invoice              scored 4/5  2.36 s
+   missed: document.currency: expected 'USD', found None
+FATURA-T37-I059    type=invoice              scored 5/7  2.22 s
+   missed: document.currency: expected 'EUR', found None
+   invalid: document.totals.total_tax: expected '13.02', found None
+FATURA-T37-I191    type=invoice              scored 5/7  2.16 s
+   missed: document.currency: expected 'USD', found None
+   invalid: document.totals.total_tax: expected '16.57', found None
+FATURA-T38-I046    type=invoice              scored 3/5  2.52 s
+   missed: document.currency: expected 'EUR', found None
+   missed: document.invoice_number: expected 'INV/50-88/587', found None
+FATURA-T38-I090    type=invoice              scored 4/5  2.45 s
+   missed: document.currency: expected 'EUR', found None
+FATURA-T39-I084    type=invoice              scored 3/5  2.43 s
+   missed: document.invoice_number: expected '4984-393', found None
+   invalid: document.totals.total_tax: expected '6.84', found None
+FATURA-T39-I130    type=invoice              scored 4/5  2.45 s
+   invalid: document.totals.total_tax: expected '20.08', found None
+FATURA-T40-I047    type=invoice              scored 6/7  2.28 s
+   missed: document.invoice_number: expected 'INV90577652', found None
+FATURA-T40-I061    type=invoice              scored 7/7  2.32 s
+FATURA-T41-I031    type=invoice              scored 5/7  2.31 s
+   missed: document.currency: expected 'USD', found None
+   missed: document.supplier.name: expected 'Buchanan and Sons', found None
+FATURA-T41-I173    type=invoice              scored 5/7  2.29 s
+   missed: document.currency: expected 'USD', found None
+   missed: document.supplier.name: expected 'Buchanan and Sons', found None
+FATURA-T42-I009    type=invoice              scored 5/6  2.27 s
+   missed: document.invoice_number: expected 'INV68037887', found None
+FATURA-T42-I174    type=invoice              scored 6/6  2.34 s
+FATURA-T43-I025    type=invoice              scored 4/7  2.53 s
+   missed: document.currency: expected 'EUR', found None
+   missed: document.invoice_number: expected 'INV/21-09/538', found None
+   invalid: document.totals.total_tax: expected '44.98', found None
+FATURA-T43-I151    type=invoice              scored 4/6  2.44 s
+   missed: document.invoice_number: expected 'INV/02-47/093', found None
+   invalid: document.totals.total_tax: expected '37.70', found None
+FATURA-T44-I091    type=invoice              scored 5/7  2.39 s
+   missed: document.currency: expected 'USD', found None
+   invalid: document.totals.total_tax: expected '57.61', found None
+FATURA-T44-I170    type=invoice              scored 5/7  2.31 s
+   missed: document.currency: expected 'EUR', found None
+   invalid: document.totals.total_tax: expected '36.72', found None
+FATURA-T45-I159    type=invoice              scored 3/5  2.46 s
+   missed: document.invoice_number: expected 'INV95162586', found None
+   wrong_flagged: document.supplier.name: expected 'Patton, Ortiz and Moore', found 'IVST'
+FATURA-T45-I161    type=invoice              scored 4/5  2.33 s
+   wrong_flagged: document.supplier.name: expected 'Patton, Ortiz and Moore', found 'PvST'
+FATURA-T46-I035    type=invoice              scored 5/8  2.37 s
+   missed: document.invoice_number: expected 'INV88926207', found None
+   wrong_silent: document.supplier.name: expected 'Morton-Leach', found 'INVOICE ID INV88926207'
+   invalid: document.totals.total_tax: expected '28.51', found None
+FATURA-T46-I174    type=invoice              scored 6/8  2.27 s
+   missed: document.supplier.name: expected 'Morton-Leach', found None
+   invalid: document.totals.total_tax: expected '26.73', found None
+FATURA-T47-I013    type=invoice              scored 5/6  2.25 s
+   missed: document.invoice_number: expected 'INV41625356', found None
+FATURA-T47-I160    type=invoice              scored 6/7  2.03 s
+   missed: document.currency: expected 'USD', found None
+FATURA-T48-I079    type=invoice              scored 5/7  2.31 s
+   missed: document.currency: expected 'USD', found None
+   missed: document.supplier.name: expected 'Brooks LLC', found None
+FATURA-T48-I121    type=invoice              scored 4/7  2.50 s
+   missed: document.currency: expected 'USD', found None
+   missed: document.invoice_number: expected '3Y4M3d-595', found None
+   wrong_silent: document.supplier.name: expected 'Brooks LLC', found 'CAILLENTY'
+FATURA-T49-I148    type=invoice              scored 3/4  2.30 s
+   missed: document.invoice_number: expected 'INV/39-09/688', found None
+FATURA-T49-I188    type=invoice              scored 3/4  2.39 s
+   missed: document.invoice_number: expected '7Y2M9d-297', found None
+FATURA-T50-I142    type=invoice              scored 4/7  2.53 s
+   missed: document.currency: expected 'EUR', found None
+   missed: document.totals.total_incl_tax: expected '600.17', found None
+   missed: document.totals.total_tax: expected '20.77', found None
+FATURA-T50-I165    type=invoice              scored 4/7  2.65 s
+   missed: document.currency: expected 'USD', found None
+   missed: document.totals.total_incl_tax: expected '408.01', found None
+   missed: document.totals.total_tax: expected '20.14', found None
+
+field                            scored  accuracy         correct correct_flagged    wrong_silent   wrong_flagged         invalid          missed
+document.buyer.name                  74    100.0%              74               0               0               0               0               0
+document.currency                    31      0.0%               0               0               0               0               0              31
+document.due_date                    58    100.0%              24              34               0               0               0               0
+document.invoice_date                98    100.0%              68              30               0               0               0               0
+document.invoice_number              88     64.8%              57               0               0               0               0              31
+document.po_reference                14    100.0%              13               1               0               0               0               0
+document.supplier.name               68     50.0%              34               0              14               4               0              16
+document.totals.total_excl_tax       50    100.0%              50               0               0               0               0               0
+document.totals.total_incl_tax       70     91.4%              64               0               0               0               0               6
+document.totals.total_tax            32      0.0%               0               0               0               0              28               4
+all scored fields                   583     77.0%             384              65              14               4              28              88
+
+documents 100, read as: {'invoice': 100}
+annotated fields not scored: {'discount after the subtotal': 18, 'GST lines next to the VAT line': 6, 'no single ISO code printed ($)': 34, 'another currency printed elsewhere ($)': 27, 'labelled BALANCE DUE, not a total': 10, 'two buyer blocks (Bill to and BILL_TO)': 2}
+values given to fields FATURA does not annotate (not scored): {'buyer.address': 76, 'totals.total_excl_tax': 14, 'totals.total_tax': 7, 'lines[].description': 218, 'lines[].quantity': 264, 'lines[].unit_price': 140, 'lines[].line_total_excl_tax': 243, 'totals.total_incl_tax': 14, 'supplier.address': 15, 'lines[].tax_rate_percent': 22, 'supplier.name': 18, 'buyer.name': 2}
+time per document: median 2.33 s, max 3.82 s

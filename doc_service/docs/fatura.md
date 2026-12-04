@@ -6,9 +6,10 @@ someone else**: the public FATURA dataset. It was chosen in
 [decisions/datasets.md](decisions/datasets.md) as the only reviewed dataset with invoices, an
 open licence and a direct download.
 
-**Status: the first run stopped on a crash of the service (a real defect, now fixed, see
-[Deviation](#deviation-the-first-run-crashed)); the complete run comes next.** Its result will
-be added below as it comes out.
+**Status: run.** The first run stopped on a crash of the service (a real defect, fixed, see
+[Deviation](#deviation-the-first-run-crashed)); the complete run gives **77.0 % of 583 header
+and total values right, with 14 silent errors**, all on the supplier's name
+([Result](#result)).
 
 ## The dataset
 
@@ -164,4 +165,62 @@ lines in both runs (only the times may differ); the comparison is reported with 
 
 ## Result
 
-Not run yet (first run aborted, see above).
+Complete run on 4 December 2026, on commit `f6b82fe` (frozen sample and tool of `c5b8b46`,
+plus the crash fix). Raw output: [fatura_run.txt](fatura_run.txt).
+
+**No-tuning check: passed.** The first 20 invoices give exactly the same lines as in the
+stopped run (times aside).
+
+**449 of 583 scored values right: 77.0 %.** All 100 documents are read as invoices. 14 silent
+errors (2.4 %), all on the supplier's name. Median 2.33 s per invoice (max 3.82 s).
+
+| Field | Scored | Right | Of which flagged | Silent errors | Wrong, flagged | Invalid | Missed |
+|---|---|---|---|---|---|---|---|
+| `buyer.name` | 74 | **100 %** | 0 | 0 | 0 | 0 | 0 |
+| `invoice_date` | 98 | **100 %** | 30 | 0 | 0 | 0 | 0 |
+| `due_date` | 58 | **100 %** | 34 | 0 | 0 | 0 | 0 |
+| `po_reference` | 14 | **100 %** | 1 | 0 | 0 | 0 | 0 |
+| `totals.total_excl_tax` | 50 | **100 %** | 0 | 0 | 0 | 0 | 0 |
+| `totals.total_incl_tax` | 70 | 91.4 % | 0 | 0 | 0 | 0 | 6 |
+| `invoice_number` | 88 | 64.8 % | 0 | 0 | 0 | 0 | 31 |
+| `supplier.name` | 68 | 50.0 % | 0 | **14** | 4 | 0 | 16 |
+| `totals.total_tax` | 32 | 0 % | 0 | 0 | 0 | 28 | 4 |
+| `currency` | 31 | 0 % | 0 | 0 | 0 | 0 | 31 |
+| **All** | **583** | **77.0 %** | 65 | **14** | 4 | 28 | 88 |
+
+"Flagged" right values are mostly dates: FATURA prints due dates before invoice dates, which
+the service's checks rightly flag (`uncertain`).
+
+This figure is **not comparable** with the 35 to 46 % of sets 3 and 4: those count every
+mandatory field, line items included (most of their errors); FATURA scores header fields and
+totals only.
+
+### Causes (analysis after the run; no rule was changed on this account)
+
+1. **Supplier name, 14 silent errors**: the rules take the supplier from the letterhead, the
+   first lines at the top of the page. In the templates where they failed, the seller's name
+   is printed lower down (under a logo, beside its address or at the bottom). The rules took the
+   document title (`COMMERCIAL INV`), an address line, the invoice id, or OCR noise read in the
+   logo (`RR`, `D`), and reported it `ok`. This is the most serious finding: a wrong value
+   without a flag. 16 more names were missed (no candidate kept).
+2. **Invoice number, 31 missed**: all of them are printed after `INVOICE ID`, a label the rules
+   do not know. Every number after `INVOICE #` or `Invoice number` was right (57 of 57).
+3. **VAT total, 28 invalid**: FATURA prints `TAX:VAT (4.09%): 16.83 EUR`. The rules take the
+   whole `VAT (4.09%): 16.83 EUR` as the value, which cannot be read as an amount: it is
+   reported `invalid` (an error the reviewer sees, not a silent one).
+4. **Currency, 31 missed**: the code is printed only after the amounts (`409.86 EUR`); the
+   rules read it next to a currency label or a `currency` heading only.
+5. **Total, 6 missed**: three templates (11, 35 and 50), both instances each: a layout issue
+   of those templates, not of the label.
+6. **Classification, buyer, dates, subtotal and PO reference**: no error.
+
+### What it means
+
+- On invoices drawn by someone else, the service reads the dates, the buyer, the subtotal and
+  the total well, with OCR of 72 dpi images.
+- The supplier's name is the weak point and must be treated as a priority for safety: a wrong
+  supplier passed as `ok` would mislead the audit service's matching. A safer rule would flag
+  a letterhead name instead of trusting it.
+- Points 2 to 4 are label and format gaps of the same kind as sets 3 and 4.
+- Any correction must be measured on a **new frozen FATURA sample** (other instances), never
+  on these 100 invoices.
