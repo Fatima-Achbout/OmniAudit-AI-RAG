@@ -122,10 +122,12 @@ sentence. The test set has formats the dev set has not: names with an initial (`
    documents that hold personal data (all sets, eval3 included) were listed, and the small
    spaCy model was tried on samples and two documents of set 1.
 2. Rules corrected on `pii_dev` only.
-3. `pii_test` frozen by commit `d167a0f` (with the code, the generator and the metric), file
-   SHA-256 `630abbc339a80756066b94c7b53b51e30ee98a7a3033ba568e71f1323778ad0a`, then run once.
-   Its result is reported as is. A test checks that the committed sets are what the generator
-   produces.
+3. `pii_test` frozen by commit `d167a0f` (with the code, the generator and the metric), then run
+   once. Its result is reported as is. SHA-256 of the file as committed (LF line endings; a
+   Windows checkout with `core.autocrlf` shows CRLF and another hash):
+   `630abbc339a80756066b94c7b53b51e30ee98a7a3033ba568e71f1323778ad0a`, checked with
+   `git show d167a0f:doc_service/data/pii_test/pages.json | sha256sum`. A test checks that the
+   committed sets are what the generator produces.
 
 ### Results
 
