@@ -14,7 +14,7 @@ structured JSON: document type, validated fields, confidence and page-level evid
 |---|---|---|
 | 0 | Project skeleton, `/health`, team error convention, tests | done |
 | 1 | Shared document JSON (Pydantic schemas + examples), see [docs/document_contract.md](docs/document_contract.md) | done (v0.1 proposal) |
-| 2 | Sample PDFs with their ground truth, see [docs/samples.md](docs/samples.md) | done |
+| 2 | Sample PDFs with their ground truth, see [docs/samples.md](docs/samples.md); public datasets reviewed (DocILE, FATURA, CORD, SROIE, FUNSD, XFUND, RVL-CDIP ...) and the choice of synthetic data explained, see [docs/decisions/datasets.md](docs/decisions/datasets.md) | done; no public dataset covers the three document types in French |
 | 3 | Native PDF extraction (PyMuPDF: pages, words, boxes, page kind), see [docs/extraction.md](docs/extraction.md) | done |
 | 4 | OCR of scanned pages (RapidOCR, PaddleOCR PP-OCRv6 models), see [docs/decisions/ocr_engine.md](docs/decisions/ocr_engine.md) | done |
 | 5 | Document classification (title, then typical labels), see [docs/classification.md](docs/classification.md) | done |
@@ -79,6 +79,7 @@ doc_service/
     extraction.md          # PDF reading, straightening and OCR: coordinates, page kind, results
     decisions/ocr_engine.md  # why RapidOCR with the PaddleOCR models
     decisions/pii_masking.md # why Presidio with small spaCy models and dedicated rules
+    decisions/datasets.md  # public datasets reviewed, why synthetic data, what was built
     privacy.md             # personal data masking: scope, API, evaluation, results, limits
     storage.md             # result storage: memory or MinIO, layout, retention, deletion
     assist.md              # local-model fallback: checks, privacy, settings, results, limits
