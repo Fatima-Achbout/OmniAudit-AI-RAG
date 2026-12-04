@@ -169,7 +169,7 @@ never added up, absent totals. Disabling any of these rules makes at least one t
 - French and English labels only. A label spelled differently is not found and the field is
   missed (never invented). The labels added at step 9 come from test sets 1 and 2 (after their
   single run) and the development samples, never from test set 3 (a test checks it). The
-  specification's next stage, a local LLM (Ollama) for the fields the rules miss, is not
-  implemented yet.
+  header fields the rules miss can be proposed by a local model (Ollama), off by default and
+  always reported `uncertain` ([assist.md](assist.md)).
 - `raw_text` is the printed text; the values (`7 428,00` → `7428.00`, `5 décembre 2026` →
   `2026-12-05`) are parsed at step 7 ([validation.md](validation.md)).

@@ -9,6 +9,7 @@ from typing import Annotated
 from fastapi import APIRouter, File, Form, Path, Request, UploadFile
 
 from doc_service.app.api.errors import ErrorResponse, ServiceError
+from doc_service.app.assist.fallback import FallbackReport
 from doc_service.app.extraction.errors import ExtractionError
 from doc_service.app.extraction.models import PageContent
 from doc_service.app.pipeline import run_pipeline
@@ -103,7 +104,12 @@ def extract_document(
 
     started = time.perf_counter()
     try:
-        processed = run_pipeline(data, document_id, engine=request.app.state.ocr_engine)
+        processed = run_pipeline(
+            data,
+            document_id,
+            engine=request.app.state.ocr_engine,
+            assistant=request.app.state.assistant,
+        )
     except ExtractionError as exc:
         raise ServiceError(
             _UNREADABLE_STATUS[exc.code], exc.code, exc.message, {"document_id": document_id}
@@ -117,12 +123,13 @@ def extract_document(
     if stored is new and mapping is not None:
         request.app.state.pii_vault.put(document_id, mapping)
     logger.info(
-        "extracted %s: %s, %d page(s), %d issue(s), %s, %d ms",
+        "extracted %s: %s, %d page(s), %d issue(s), %s, %s, %d ms",
         document_id,
         result.document_type,
         len(result.pages),
         len(result.issues),
         _masking_note(pages),
+        _model_note(processed.assist),
         elapsed_ms,
     )
     return _same_file(stored, document_id, sha256).result
@@ -204,6 +211,20 @@ def _page_text(
         ],
     )
     return pages, mapping
+
+
+def _model_note(report: FallbackReport | None) -> str:
+    """Model use for the log: counts, cause and time, never a value."""
+    if report is None:
+        return "model off"
+    if not report.asked:
+        return "model not needed"
+    if report.error is not None:
+        return f"model failed ({report.error})"
+    return (
+        f"model asked {len(report.asked)} field(s), kept {len(report.kept)}, "
+        f"{report.seconds * 1000:.0f} ms"
+    )
 
 
 def _masking_note(pages: DocumentPages | None) -> str:

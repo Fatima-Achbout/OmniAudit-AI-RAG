@@ -23,6 +23,7 @@ Method = Literal[
     "letterhead",  # supplier block at the top of page 1, without heading
     "table",  # cell of the line-item table
     "totals",  # amount on the row of a totals label
+    "model",  # proposed by the local model, printed and labelled (app/assist/fallback.py)
 ]
 
 

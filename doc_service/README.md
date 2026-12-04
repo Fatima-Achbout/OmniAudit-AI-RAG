@@ -18,10 +18,10 @@ structured JSON: document type, validated fields, confidence and page-level evid
 | 3 | Native PDF extraction (PyMuPDF: pages, words, boxes, page kind), see [docs/extraction.md](docs/extraction.md) | done |
 | 4 | OCR of scanned pages (RapidOCR, PaddleOCR PP-OCRv6 models), see [docs/decisions/ocr_engine.md](docs/decisions/ocr_engine.md) | done |
 | 5 | Document classification (title, then typical labels), see [docs/classification.md](docs/classification.md) | done |
-| 6 | Field extraction with rules (printed text, page, box per field), see [docs/fields.md](docs/fields.md); local LLM for missed fields not done | done (rules) |
+| 6 | Field extraction with rules (printed text, page, box per field), see [docs/fields.md](docs/fields.md); optional local-model fallback (Ollama, `phi3.5:3.8b`) for the header fields the rules miss, values kept only if printed and labelled, always `uncertain`, see [docs/assist.md](docs/assist.md) | done; fallback off by default; frozen set 4 run once per configuration: rules only **35.0 %**, rules + model **37.4 %** (+36 mandatory fields; model values 40 correct, 1 wrong, 2 invented, all flagged `uncertain`; silent errors 9 in both): target not met, causes listed |
 | 7 | Typed values, statuses, consistency checks and issues; full pipeline `process_pdf`, see [docs/validation.md](docs/validation.md) | done |
 | 8 | Extraction API: `POST /documents/extract`, `GET /documents/{id}`, `GET /documents/{id}/pages`, see [docs/api.md](docs/api.md) | done (results in memory) |
-| 9a | Evaluation on frozen, separate test sets of 38 documents, see [docs/evaluation.md](docs/evaluation.md) | set 1: 72.2 % of mandatory fields at its frozen run; rules then improved on it (now development data, 99.9 %); set 2, frozen before, run once: **66.8 %, 20 silent errors, 12 invented: target of 95 % not met**, causes listed; rules then improved on set 2 (now development data, 100 %); set 3, frozen before, run once: **46.2 %, 21 silent errors, 9 invented: target not met**, causes listed |
+| 9a | Evaluation on frozen, separate test sets of 38 documents, see [docs/evaluation.md](docs/evaluation.md) | set 1: 72.2 % of mandatory fields at its frozen run; rules then improved on it (now development data, 99.9 %); set 2, frozen before, run once: **66.8 %, 20 silent errors, 12 invented: target of 95 % not met**, causes listed; rules then improved on set 2 (now development data, 100 %); set 3, frozen before, run once: **46.2 %, 21 silent errors, 9 invented: target not met**, causes listed; set 4, frozen before the local-model fallback, run once per configuration: **35.0 % rules only, 37.4 % with the model, 9 silent errors: target not met**, causes listed |
 | 9b | MinIO storage of the original PDF, the result and the masked page text (optional, memory by default), deletion command, see [docs/storage.md](docs/storage.md) | done; integration tests pass against the repository's MinIO; about 10 ms added per extraction |
 | 9c | Personal data masking of the page text (Presidio + spaCy + dedicated rules, placeholders, separate correspondence table), see [docs/privacy.md](docs/privacy.md) | done; first frozen test set run once: 85.8 % of personal values masked; rules corrected, then a second test set frozen before the corrections and run once: **92.2 % masked, person names 88.1 %, bank accounts 88.9 %**, precision 92.8 %, causes listed |
 
@@ -38,6 +38,7 @@ doc_service/
     validation/      # value parsing, statuses, consistency checks, issues
     evaluation/      # ground truth, text recall, field and value accuracy, text loader
     privacy/         # personal data masking: detector (Presidio, spaCy, rules), placeholders, vault
+    assist/          # local-model fallback: Ollama client, proposals checked against the page
     pipeline.py      # process_pdf: read, classify, extract, validate
     config.py        # settings from environment variables
     store.py         # storage interface; results kept in memory (default)
@@ -74,6 +75,7 @@ doc_service/
     decisions/pii_masking.md # why Presidio with small spaCy models and dedicated rules
     privacy.md             # personal data masking: scope, API, evaluation, results, limits
     storage.md             # result storage: memory or MinIO, layout, retention, deletion
+    assist.md              # local-model fallback: checks, privacy, settings, results, limits
     privacy_run_test.txt   # raw output of the run on the first PII test set
     privacy_run_test2.txt  # raw output of the run on the second PII test set
     classification.md      # type rules, confidence, results, limits
@@ -81,7 +83,9 @@ doc_service/
     validation.md          # value parsing, statuses, checks, issues, results, limits
     samples.md             # the sample documents, explained
     evaluation.md          # test sets, protocol, results, causes
-    evaluation_run1.txt    # raw output of the run on set 1
+    evaluation_run1.txt    # raw output of the run on set 1 (also _set2, _set3)
+    evaluation_run_set4_rules.txt # raw output of set 4, rules only
+    evaluation_run_set4_model.txt # raw output of set 4, rules + local model
 ```
 
 After changing a model in `app/schemas/`, regenerate the published schema (a test fails otherwise):

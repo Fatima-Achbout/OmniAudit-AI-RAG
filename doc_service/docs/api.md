@@ -72,8 +72,8 @@ A document that is readable but not what was expected is **not** an error: the r
 | `DOC_SERVICE_MAX_UPLOAD_MB` | 20 | Largest accepted file |
 | `DOC_SERVICE_STORE_SIZE` | 200 | Results kept in memory; beyond it, the oldest is dropped (with MinIO, bounds the correspondence tables of masked values only) |
 | `DOC_SERVICE_PII_MASKING` | true | Mask personal data in the page text (`true`/`false`, also `1`/`0`, `yes`/`no`, `on`/`off`); turn off only for local debugging |
-
 | `DOC_SERVICE_STORAGE` | `memory` | `memory`, or `minio` to keep the original PDF, the result and the masked page text in MinIO; its `DOC_SERVICE_MINIO_*` settings are in [storage.md](storage.md) |
+| `DOC_SERVICE_LLM_FALLBACK` | false | Ask the local Ollama model for the header fields the rules miss (values always `uncertain`, issue `model_proposed_value`); its `DOC_SERVICE_OLLAMA_*` settings are in [assist.md](assist.md) |
 
 An invalid value stops the service at start with a message naming the variable.
 

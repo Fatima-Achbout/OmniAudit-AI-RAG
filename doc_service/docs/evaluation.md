@@ -469,3 +469,22 @@ never been run on set 4. Generating it left sets 1 to 3 byte for byte unchanged 
    plus, for B: the number of values the model supplied, how many are correct, wrong, or
    invented (a value where the truth has none), and the time per document.
 
+### Set 4: result
+
+Run once in each configuration, 4 December 2026, after the fallback's code, tests and
+documentation were final; the field rules are those of the freeze commit (`f57bd81`), apart
+from `"model"` added to the list of methods. Raw outputs:
+[evaluation_run_set4_rules.txt](evaluation_run_set4_rules.txt) (A) and
+[evaluation_run_set4_model.txt](evaluation_run_set4_model.txt) (B).
+
+| Configuration | Mandatory fields correct | Native | Scans | Silent errors | Invented | Type correct |
+|---|---|---|---|---|---|---|
+| A. rules only | 511/1,462 **35.0 %** | 421/1,248 (33.7 %) | 90/214 (42.1 %) | 9 | 2 | 33/38 |
+| B. rules + `phi3.5:3.8b` | 547/1,462 **37.4 %** | 451/1,248 (36.1 %) | 96/214 (44.9 %) | 9 | 4 | 33/38 |
+
+**The specification's target of 95 % is not met.** Set 4's new wording defeats the rules about
+as much as set 3's did (46.2 % at its frozen run). Of A's 951 mandatory fields not correct, 839
+are line items (unknown column titles), which the fallback does not touch by design. The local
+model adds 36 correct mandatory fields. Of its 43 values, 40 are correct, 1 is wrong and 2 are
+invented, all reported `uncertain`. It adds no silent error. Details, causes of each error
+and timings: [assist.md](assist.md).

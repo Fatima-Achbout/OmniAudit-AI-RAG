@@ -9,6 +9,8 @@ of each field) into the ``ExtractionResult`` returned to the other services:
 - a value that needed an interpretation (OCR letters read as digits, ambiguous separator or
   date, ``$``), or whose confidence is below ``CONFIDENCE_OK_THRESHOLD``, is ``uncertain``,
   with a ``warning`` issue;
+- a value proposed by the local model (``app/assist/``) is always ``uncertain``, with a
+  ``model_proposed_value`` warning;
 - the consistency checks (``checks.py``) may lower ``ok`` fields to ``uncertain``;
 - everything else is ``ok``.
 """
@@ -170,7 +172,17 @@ def _draft(
                 field_path=path,
             )
         )
-    if confidence < CONFIDENCE_OK_THRESHOLD:
+    if candidate.method == "model":
+        issues.append(
+            Issue(
+                code="model_proposed_value",
+                severity="warning",
+                message=f"{label} '{raw}' was proposed by the local model, under a label the "
+                "rules do not know; please check.",
+                field_path=path,
+            )
+        )
+    elif confidence < CONFIDENCE_OK_THRESHOLD:
         issues.append(
             Issue(
                 code="low_confidence",

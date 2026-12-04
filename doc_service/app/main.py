@@ -10,6 +10,8 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from doc_service.app.api.errors import ErrorResponse, ServiceError
 from doc_service.app.api.routes import router
+from doc_service.app.assist.fallback import ModelFallback
+from doc_service.app.assist.ollama import OllamaClient
 from doc_service.app.config import Settings
 from doc_service.app.extraction.ocr import OcrEngine
 from doc_service.app.privacy.detector import PiiDetector, default_detector
@@ -92,18 +94,29 @@ def _default_store(settings: Settings) -> DocumentStore:
     return MinioStore.from_settings(settings)
 
 
+def _default_assistant(settings: Settings, detector: PiiDetector | None) -> ModelFallback | None:
+    if not settings.llm_fallback or detector is None:
+        return None
+    client = OllamaClient(settings.ollama_url, settings.ollama_model, settings.llm_timeout_s)
+    logger.info("local model fallback on: %s at %s", client.model, client.base_url)
+    return ModelFallback(client, detector)
+
+
 def create_app(
     settings: Settings | None = None,
     ocr_engine: OcrEngine | None = None,
     pii_detector: PiiDetector | None = None,
     store: DocumentStore | None = None,
+    assistant: ModelFallback | None = None,
 ) -> FastAPI:
     """Build the FastAPI application.
 
     ``settings`` default to the environment (``Settings.from_env``); ``ocr_engine`` defaults to
     the shared RapidOCR engine, loaded on the first scanned page; ``pii_detector`` defaults to
     the shared personal-data detector, loaded on the first extraction (unused when
-    ``settings.pii_masking`` is off); ``store`` defaults to the one ``settings.storage`` names.
+    ``settings.pii_masking`` is off); ``store`` defaults to the one ``settings.storage`` names;
+    ``assistant`` (the local-model fallback) defaults to Ollama when ``settings.llm_fallback`` is
+    on, and to none otherwise. The service does not contact Ollama at start.
     """
     settings = settings or Settings.from_env()
     _configure_logging()
@@ -127,6 +140,11 @@ def create_app(
         (pii_detector or default_detector()) if settings.pii_masking else None
     )
     application.state.pii_vault = PiiVault(settings.store_size)
+    application.state.assistant = (
+        assistant
+        if assistant is not None
+        else _default_assistant(settings, application.state.pii_detector)
+    )
     application.include_router(router)
 
     @application.get("/health", tags=["system"])

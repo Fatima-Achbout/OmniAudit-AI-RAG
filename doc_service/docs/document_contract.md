@@ -71,6 +71,7 @@ knowing (an optional field absent).
 | `ocr_correction` | `warning` | OCR letters read as digits (`1O` → `10`) |
 | `ambiguous_value` | `warning` | Two readings possible (`1,250`, `12/25/2026`, `$`); the documented one is kept |
 | `low_confidence` | `warning` | Confidence below 0.80 |
+| `model_proposed_value` | `warning` | Value proposed by the local model (optional fallback, [assist.md](assist.md)), printed and labelled on the page but under a label the rules do not know; always `uncertain` |
 | `line_total_mismatch`, `subtotal_mismatch`, `tax_mismatch`, `total_mismatch` | `warning` | Printed amounts do not add up; values are kept as printed, the fields involved are `uncertain` |
 | `date_order` | `warning` | Due date before invoice date, or delivery before order |
 | `unknown_document_type`, `low_type_confidence` | `warning` | Type not recognised, or recognised with confidence below 0.80 |

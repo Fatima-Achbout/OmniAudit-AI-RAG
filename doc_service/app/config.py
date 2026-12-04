@@ -5,6 +5,8 @@ import re
 from dataclasses import dataclass, field
 from typing import Literal
 
+from doc_service.app.assist.ollama import check_local_url
+
 Storage = Literal["memory", "minio"]
 
 _BUCKET_NAME = re.compile(r"^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$")
@@ -34,12 +36,43 @@ class Settings:
     """``DOC_SERVICE_MINIO_ACCESS_KEY``: from the environment only, never logged."""
     minio_secret_key: str = field(default="", repr=False)
     """``DOC_SERVICE_MINIO_SECRET_KEY``: from the environment only, never logged."""
+    llm_fallback: bool = False
+    """Ask the local model for the header fields the rules miss (``DOC_SERVICE_LLM_FALLBACK``,
+    default false); see docs/assist.md."""
+    ollama_url: str = "http://localhost:11434"
+    """Local Ollama server (``DOC_SERVICE_OLLAMA_URL``): this machine or the compose's
+    ``ollama`` service only."""
+    ollama_model: str = "phi3.5:3.8b"
+    """Model asked (``DOC_SERVICE_OLLAMA_MODEL``), already pulled on the server."""
+    llm_timeout_s: int = 120
+    """Longest wait for one answer, in seconds (``DOC_SERVICE_LLM_TIMEOUT_S``)."""
 
     def __post_init__(self) -> None:
         if self.storage not in ("memory", "minio"):
             raise ValueError(f"DOC_SERVICE_STORAGE must be memory or minio, got {self.storage!r}")
-        if self.storage != "minio":
-            return
+        if self.llm_fallback:
+            self._check_llm()
+        if self.storage == "minio":
+            self._check_minio()
+
+    def _check_llm(self) -> None:
+        if not self.pii_masking:
+            raise ValueError(
+                "DOC_SERVICE_LLM_FALLBACK=true needs DOC_SERVICE_PII_MASKING=true: the model "
+                "reads masked text only"
+            )
+        try:
+            check_local_url(self.ollama_url)
+        except ValueError as exc:
+            raise ValueError(f"DOC_SERVICE_OLLAMA_URL: {exc}") from None
+        if not self.ollama_model.strip():
+            raise ValueError("DOC_SERVICE_OLLAMA_MODEL must name a model")
+        if self.llm_timeout_s < 1:
+            raise ValueError(
+                f"DOC_SERVICE_LLM_TIMEOUT_S must be at least 1, got {self.llm_timeout_s}"
+            )
+
+    def _check_minio(self) -> None:
         if not self.pii_masking:
             raise ValueError(
                 "DOC_SERVICE_PII_MASKING=false is for local debugging only and cannot be used "
@@ -72,6 +105,10 @@ class Settings:
             minio_secure=_boolean("DOC_SERVICE_MINIO_SECURE", False),
             minio_access_key=os.environ.get("DOC_SERVICE_MINIO_ACCESS_KEY", ""),
             minio_secret_key=os.environ.get("DOC_SERVICE_MINIO_SECRET_KEY", ""),
+            llm_fallback=_boolean("DOC_SERVICE_LLM_FALLBACK", False),
+            ollama_url=_text("DOC_SERVICE_OLLAMA_URL", "http://localhost:11434"),
+            ollama_model=_text("DOC_SERVICE_OLLAMA_MODEL", "phi3.5:3.8b"),
+            llm_timeout_s=_positive_int("DOC_SERVICE_LLM_TIMEOUT_S", 120),
         )
 
 
