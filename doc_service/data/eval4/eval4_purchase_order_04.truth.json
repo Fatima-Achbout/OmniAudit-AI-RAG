@@ -1,0 +1,418 @@
+{
+  "document_id": "EVAL4-PO-04",
+  "file": "eval4_purchase_order_04.pdf",
+  "document_type": "purchase_order",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.po_number",
+      "value": "ACH-05934",
+      "raw_text": "ACH-05934",
+      "page": 1,
+      "bbox": [
+        385.43,
+        79.79,
+        435.06,
+        92.84
+      ]
+    },
+    {
+      "path": "document.po_date",
+      "value": "2026-11-28",
+      "raw_text": "November 28, 2026",
+      "page": 1,
+      "bbox": [
+        388.07,
+        94.29,
+        471.5,
+        107.34
+      ]
+    },
+    {
+      "path": "document.expected_delivery_date",
+      "value": "2026-12-19",
+      "raw_text": "December 19, 2026",
+      "page": 1,
+      "bbox": [
+        386.5,
+        108.79,
+        469.93,
+        121.84
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Argan Services SARL",
+      "raw_text": "Argan Services SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        191.19,
+        158.23,
+        207.03
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "005372180264681",
+      "raw_text": "005372180264681",
+      "page": 1,
+      "bbox": [
+        61.12,
+        248.29,
+        140.35,
+        261.34
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "3 avenue Moulay Youssef 10000 Rabat",
+      "raw_text": "3 avenue Moulay Youssef 10000 Rabat",
+      "page": 1,
+      "bbox": [
+        40.0,
+        207.79,
+        149.31,
+        234.34
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Rif Textile SARL",
+      "raw_text": "Rif Textile SARL",
+      "page": 1,
+      "bbox": [
+        320.0,
+        191.19,
+        409.46,
+        207.03
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": "006382925226547",
+      "raw_text": "006382925226547",
+      "page": 1,
+      "bbox": [
+        341.12,
+        234.79,
+        420.35,
+        247.84
+      ]
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "25 rue de Fès 93000 Tétouan",
+      "raw_text": "25 rue de Fès 93000 Tétouan",
+      "page": 1,
+      "bbox": [
+        320.0,
+        207.79,
+        383.91,
+        234.34
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "MAD",
+      "page": 1,
+      "bbox": [
+        411.83,
+        123.29,
+        432.94,
+        136.34
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "SAV-LQ-5L",
+      "raw_text": "SAV-LQ-5L",
+      "page": 1,
+      "bbox": [
+        64.31,
+        297.29,
+        112.89,
+        310.34
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Quarterly preventive maintenance service for the production equipment",
+      "raw_text": "Quarterly preventive maintenance service for the production equipment",
+      "page": 1,
+      "bbox": [
+        141.0,
+        297.29,
+        257.69,
+        335.34
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "250",
+      "raw_text": "250",
+      "page": 1,
+      "bbox": [
+        308.86,
+        297.29,
+        324.71,
+        310.34
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "can",
+      "raw_text": "can",
+      "page": 1,
+      "bbox": [
+        332.71,
+        297.29,
+        348.02,
+        310.34
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "64.00",
+      "raw_text": "64.00",
+      "page": 1,
+      "bbox": [
+        409.42,
+        297.29,
+        433.19,
+        310.34
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "10.00",
+      "raw_text": "10.00 %",
+      "page": 1,
+      "bbox": [
+        441.35,
+        297.29,
+        476.21,
+        310.34
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "16000.00",
+      "raw_text": "16,000.00",
+      "page": 1,
+      "bbox": [
+        505.02,
+        297.29,
+        547.28,
+        310.34
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "CAF-GR-1K",
+      "raw_text": "CAF-GR-1K",
+      "page": 1,
+      "bbox": [
+        64.31,
+        337.79,
+        115.51,
+        350.84
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Coffee beans, 1 kg bag",
+      "raw_text": "Coffee beans, 1 kg bag",
+      "page": 1,
+      "bbox": [
+        141.0,
+        337.79,
+        239.23,
+        350.84
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "20",
+      "raw_text": "20",
+      "page": 1,
+      "bbox": [
+        314.14,
+        337.79,
+        324.71,
+        350.84
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "bag",
+      "raw_text": "bag",
+      "page": 1,
+      "bbox": [
+        332.71,
+        337.79,
+        348.55,
+        350.84
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "149.00",
+      "raw_text": "149.00",
+      "page": 1,
+      "bbox": [
+        404.14,
+        337.79,
+        433.19,
+        350.84
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "14.00",
+      "raw_text": "14.00 %",
+      "page": 1,
+      "bbox": [
+        441.35,
+        337.79,
+        476.21,
+        350.84
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "2980.00",
+      "raw_text": "2,980.00",
+      "page": 1,
+      "bbox": [
+        510.31,
+        337.79,
+        547.28,
+        350.84
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "ROU-6205",
+      "raw_text": "ROU-6205",
+      "page": 1,
+      "bbox": [
+        64.31,
+        353.29,
+        109.71,
+        366.34
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Ball bearing 6205-2RS",
+      "raw_text": "Ball bearing 6205-2RS",
+      "page": 1,
+      "bbox": [
+        141.0,
+        353.29,
+        236.57,
+        366.34
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "3",
+      "raw_text": "3",
+      "page": 1,
+      "bbox": [
+        319.43,
+        353.29,
+        324.71,
+        366.34
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "piece",
+      "raw_text": "piece",
+      "page": 1,
+      "bbox": [
+        332.71,
+        353.29,
+        355.41,
+        366.34
+      ]
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "31.80",
+      "raw_text": "31.80",
+      "page": 1,
+      "bbox": [
+        409.42,
+        353.29,
+        433.19,
+        366.34
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": "14.00",
+      "raw_text": "14.00 %",
+      "page": 1,
+      "bbox": [
+        441.35,
+        353.29,
+        476.21,
+        366.34
+      ]
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "95.40",
+      "raw_text": "95.40",
+      "page": 1,
+      "bbox": [
+        523.51,
+        353.29,
+        547.28,
+        366.34
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "19075.40",
+      "raw_text": "19,075.40",
+      "page": 1,
+      "bbox": [
+        513.02,
+        382.79,
+        555.28,
+        395.84
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "2030.56",
+      "raw_text": "2,030.56",
+      "page": 1,
+      "bbox": [
+        518.31,
+        429.29,
+        555.28,
+        442.34
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "21105.96",
+      "raw_text": "21,105.96",
+      "page": 1,
+      "bbox": [
+        513.02,
+        444.83,
+        555.28,
+        457.92
+      ]
+    }
+  ]
+}

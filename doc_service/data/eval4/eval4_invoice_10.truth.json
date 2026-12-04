@@ -1,0 +1,573 @@
+{
+  "document_id": "EVAL4-INV-10",
+  "file": "eval4_invoice_10.pdf",
+  "document_type": "invoice",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.invoice_number",
+      "value": "F2026/00796",
+      "raw_text": "F2026/00796",
+      "page": 1,
+      "bbox": [
+        40.0,
+        164.36,
+        90.09,
+        176.04
+      ]
+    },
+    {
+      "path": "document.invoice_date",
+      "value": "2026-11-03",
+      "raw_text": "3 nov. 2026",
+      "page": 1,
+      "bbox": [
+        143.06,
+        164.36,
+        187.48,
+        176.04
+      ]
+    },
+    {
+      "path": "document.due_date",
+      "value": "2026-12-03",
+      "raw_text": "3 déc. 2026",
+      "page": 1,
+      "bbox": [
+        246.11,
+        164.36,
+        290.53,
+        176.04
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "BC-2026-356",
+      "raw_text": "BC-2026-356",
+      "page": 1,
+      "bbox": [
+        349.17,
+        164.36,
+        399.72,
+        176.04
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Sahara Bureautique SARL",
+      "raw_text": "Sahara Bureautique SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        40.76,
+        170.69,
+        55.22
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "000054913743487",
+      "raw_text": "000054913743487",
+      "page": 1,
+      "bbox": [
+        68.43,
+        93.86,
+        139.32,
+        105.54
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "N° 14, rue Ibn Battouta 90000 Tanger",
+      "raw_text": "N° 14, rue Ibn Battouta 90000 Tanger",
+      "page": 1,
+      "bbox": [
+        40.0,
+        56.36,
+        126.56,
+        80.54
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Coopérative Laitière Azrou",
+      "raw_text": "Coopérative Laitière Azrou",
+      "page": 1,
+      "bbox": [
+        320.0,
+        204.26,
+        453.61,
+        218.72
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": "005994740260849",
+      "raw_text": "005994740260849",
+      "page": 1,
+      "bbox": [
+        348.43,
+        244.86,
+        419.32,
+        256.54
+      ]
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "Route d'Ifrane km 2 53100 Azrou",
+      "raw_text": "Route d'Ifrane km 2 53100 Azrou",
+      "page": 1,
+      "bbox": [
+        320.0,
+        219.86,
+        393.91,
+        244.04
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "Dhs",
+      "page": 1,
+      "bbox": [
+        452.22,
+        164.36,
+        467.34,
+        176.04
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Prestation de maintenance préventive trimestrielle des équipements de production",
+      "raw_text": "Prestation de maintenance préventive trimestrielle des équipements de production",
+      "page": 1,
+      "bbox": [
+        40.0,
+        291.86,
+        204.4,
+        315.04
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "10",
+      "raw_text": "10",
+      "page": 1,
+      "bbox": [
+        319.15,
+        291.86,
+        328.61,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        226.11,
+        291.86,
+        245.01,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "79.50",
+      "raw_text": "79,50",
+      "page": 1,
+      "bbox": [
+        384.11,
+        291.86,
+        405.37,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00",
+      "page": 1,
+      "bbox": [
+        437.61,
+        291.86,
+        458.88,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "795.00",
+      "raw_text": "795,00",
+      "page": 1,
+      "bbox": [
+        521.29,
+        291.86,
+        547.28,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Stylos bille bleus, boîte de 50",
+      "raw_text": "Stylos bille bleus, boîte de 50",
+      "page": 1,
+      "bbox": [
+        40.0,
+        317.86,
+        150.56,
+        329.54
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "5",
+      "raw_text": "5",
+      "page": 1,
+      "bbox": [
+        323.88,
+        317.86,
+        328.61,
+        329.54
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        226.11,
+        317.86,
+        245.01,
+        329.54
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "38.90",
+      "raw_text": "38,90",
+      "page": 1,
+      "bbox": [
+        384.11,
+        317.86,
+        405.37,
+        329.54
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00",
+      "page": 1,
+      "bbox": [
+        437.61,
+        317.86,
+        458.88,
+        329.54
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "194.50",
+      "raw_text": "194,50",
+      "page": 1,
+      "bbox": [
+        521.29,
+        317.86,
+        547.28,
+        329.54
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Papier A3 90 g, ramette de 500",
+      "raw_text": "Papier A3 90 g, ramette de 500",
+      "page": 1,
+      "bbox": [
+        40.0,
+        332.36,
+        158.12,
+        344.04
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "5",
+      "raw_text": "5",
+      "page": 1,
+      "bbox": [
+        323.88,
+        332.36,
+        328.61,
+        344.04
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "ramette",
+      "raw_text": "ramette",
+      "page": 1,
+      "bbox": [
+        226.11,
+        332.36,
+        254.92,
+        344.04
+      ]
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "62.40",
+      "raw_text": "62,40",
+      "page": 1,
+      "bbox": [
+        384.11,
+        332.36,
+        405.37,
+        344.04
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00",
+      "page": 1,
+      "bbox": [
+        437.61,
+        332.36,
+        458.88,
+        344.04
+      ]
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "312.00",
+      "raw_text": "312,00",
+      "page": 1,
+      "bbox": [
+        521.29,
+        332.36,
+        547.28,
+        344.04
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Gants nitrile taille M, boîte de 100",
+      "raw_text": "Gants nitrile taille M, boîte de 100",
+      "page": 1,
+      "bbox": [
+        40.0,
+        346.86,
+        166.62,
+        358.54
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity",
+      "value": "24",
+      "raw_text": "24",
+      "page": 1,
+      "bbox": [
+        319.15,
+        346.86,
+        328.61,
+        358.54
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        226.11,
+        346.86,
+        245.01,
+        358.54
+      ]
+    },
+    {
+      "path": "document.lines[3].unit_price",
+      "value": "56.00",
+      "raw_text": "56,00",
+      "page": 1,
+      "bbox": [
+        384.11,
+        346.86,
+        405.37,
+        358.54
+      ]
+    },
+    {
+      "path": "document.lines[3].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00",
+      "page": 1,
+      "bbox": [
+        437.61,
+        346.86,
+        458.88,
+        358.54
+      ]
+    },
+    {
+      "path": "document.lines[3].line_total_excl_tax",
+      "value": "1344.00",
+      "raw_text": "1 344,00",
+      "page": 1,
+      "bbox": [
+        514.2,
+        346.86,
+        547.28,
+        358.54
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Toner noir HP 26X",
+      "raw_text": "Toner noir HP 26X",
+      "page": 1,
+      "bbox": [
+        40.0,
+        361.36,
+        110.39,
+        373.04
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity",
+      "value": "20",
+      "raw_text": "20",
+      "page": 1,
+      "bbox": [
+        319.15,
+        361.36,
+        328.61,
+        373.04
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        226.11,
+        361.36,
+        244.53,
+        373.04
+      ]
+    },
+    {
+      "path": "document.lines[4].unit_price",
+      "value": "1249.00",
+      "raw_text": "1 249,00",
+      "page": 1,
+      "bbox": [
+        372.29,
+        361.36,
+        405.37,
+        373.04
+      ]
+    },
+    {
+      "path": "document.lines[4].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00",
+      "page": 1,
+      "bbox": [
+        437.61,
+        361.36,
+        458.88,
+        373.04
+      ]
+    },
+    {
+      "path": "document.lines[4].line_total_excl_tax",
+      "value": "24980.00",
+      "raw_text": "24 980,00",
+      "page": 1,
+      "bbox": [
+        509.47,
+        361.36,
+        547.28,
+        373.04
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "27625.50",
+      "raw_text": "27 625,50 Dhs",
+      "page": 1,
+      "bbox": [
+        500.0,
+        389.86,
+        555.28,
+        401.54
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "5525.10",
+      "raw_text": "5 525,10 Dhs",
+      "page": 1,
+      "bbox": [
+        504.72,
+        404.36,
+        555.28,
+        416.04
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "33150.60",
+      "raw_text": "33 150,60 Dhs",
+      "page": 1,
+      "bbox": [
+        499.05,
+        418.9,
+        555.28,
+        430.61
+      ]
+    }
+  ]
+}

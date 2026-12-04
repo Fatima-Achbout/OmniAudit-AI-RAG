@@ -1,0 +1,403 @@
+{
+  "document_id": "EVAL4-PO-02",
+  "file": "eval4_purchase_order_02.pdf",
+  "document_type": "purchase_order",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.po_number",
+      "value": "BC-2026-2610",
+      "raw_text": "BC-2026-2610",
+      "page": 1,
+      "bbox": [
+        40.0,
+        164.32,
+        98.53,
+        176.69
+      ]
+    },
+    {
+      "path": "document.po_date",
+      "value": "2026-09-09",
+      "raw_text": "09.09.2026",
+      "page": 1,
+      "bbox": [
+        168.82,
+        164.32,
+        213.86,
+        176.69
+      ]
+    },
+    {
+      "path": "document.expected_delivery_date",
+      "value": "2026-09-19",
+      "raw_text": "19.09.2026",
+      "page": 1,
+      "bbox": [
+        297.64,
+        164.32,
+        342.68,
+        176.69
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Kasbah Informatique SA",
+      "raw_text": "Kasbah Informatique SA",
+      "page": 1,
+      "bbox": [
+        40.0,
+        205.23,
+        167.74,
+        220.38
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "112 boulevard Zerktouni 20000 Casablanca",
+      "raw_text": "112 boulevard Zerktouni 20000 Casablanca",
+      "page": 1,
+      "bbox": [
+        40.0,
+        221.32,
+        137.05,
+        246.69
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Hôtel Les Remparts SA",
+      "raw_text": "Hôtel Les Remparts SA",
+      "page": 1,
+      "bbox": [
+        40.0,
+        38.09,
+        183.75,
+        55.99
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "Place Bab Mansour, 50000 Meknès",
+      "raw_text": "Place Bab Mansour, 50000 Meknès",
+      "page": 1,
+      "bbox": [
+        40.0,
+        57.32,
+        182.57,
+        69.69
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "EUR",
+      "raw_text": "EUR",
+      "page": 1,
+      "bbox": [
+        426.46,
+        164.32,
+        445.46,
+        176.69
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "PAP-A3-90",
+      "raw_text": "PAP-A3-90",
+      "page": 1,
+      "bbox": [
+        64.31,
+        295.32,
+        109.33,
+        307.69
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Papier A3 90 g, ramette de 500",
+      "raw_text": "Papier A3 90 g, ramette de 500",
+      "page": 1,
+      "bbox": [
+        141.0,
+        295.32,
+        266.07,
+        307.69
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "5",
+      "raw_text": "5",
+      "page": 1,
+      "bbox": [
+        319.7,
+        295.32,
+        324.71,
+        307.69
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "ramette",
+      "raw_text": "ramette",
+      "page": 1,
+      "bbox": [
+        332.71,
+        295.32,
+        363.22,
+        307.69
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "62.40",
+      "raw_text": "62,40",
+      "page": 1,
+      "bbox": [
+        410.67,
+        295.32,
+        433.19,
+        307.69
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "7.00",
+      "raw_text": "7 %",
+      "page": 1,
+      "bbox": [
+        460.7,
+        295.32,
+        476.21,
+        307.69
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "312.00",
+      "raw_text": "312,00",
+      "page": 1,
+      "bbox": [
+        519.76,
+        295.32,
+        547.28,
+        307.69
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "GAN-NIT-M",
+      "raw_text": "GAN-NIT-M",
+      "page": 1,
+      "bbox": [
+        64.31,
+        310.32,
+        111.81,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Gants nitrile taille M, boîte de 100",
+      "raw_text": "Gants nitrile taille M, boîte de 100",
+      "page": 1,
+      "bbox": [
+        141.0,
+        310.32,
+        275.06,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "2",
+      "raw_text": "2",
+      "page": 1,
+      "bbox": [
+        319.7,
+        310.32,
+        324.71,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        332.71,
+        310.32,
+        352.72,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "56.00",
+      "raw_text": "56,00",
+      "page": 1,
+      "bbox": [
+        410.67,
+        310.32,
+        433.19,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "10.00",
+      "raw_text": "10 %",
+      "page": 1,
+      "bbox": [
+        455.7,
+        310.32,
+        476.21,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "112.00",
+      "raw_text": "112,00",
+      "page": 1,
+      "bbox": [
+        519.76,
+        310.32,
+        547.28,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "HUI-15W40",
+      "raw_text": "HUI-15W40",
+      "page": 1,
+      "bbox": [
+        64.31,
+        325.32,
+        111.32,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Huile moteur 15W40, bidon 5 L",
+      "raw_text": "Huile moteur 15W40, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        141.0,
+        325.32,
+        265.05,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "12.5",
+      "raw_text": "12,5",
+      "page": 1,
+      "bbox": [
+        307.19,
+        325.32,
+        324.71,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        332.71,
+        325.32,
+        354.72,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "215.00",
+      "raw_text": "215,00",
+      "page": 1,
+      "bbox": [
+        405.67,
+        325.32,
+        433.19,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": "10.00",
+      "raw_text": "10 %",
+      "page": 1,
+      "bbox": [
+        455.7,
+        325.32,
+        476.21,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "2687.50",
+      "raw_text": "2.687,50",
+      "page": 1,
+      "bbox": [
+        512.25,
+        325.32,
+        547.28,
+        337.69
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "3111.50",
+      "raw_text": "3.111,50",
+      "page": 1,
+      "bbox": [
+        520.25,
+        354.32,
+        555.28,
+        366.69
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "3413.29",
+      "raw_text": "3.413,29",
+      "page": 1,
+      "bbox": [
+        520.25,
+        399.37,
+        555.28,
+        411.76
+      ]
+    }
+  ]
+}

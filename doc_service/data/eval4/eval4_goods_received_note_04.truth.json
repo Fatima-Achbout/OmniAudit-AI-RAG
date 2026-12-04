@@ -1,0 +1,370 @@
+{
+  "document_id": "EVAL4-GRN-04",
+  "file": "eval4_goods_received_note_04.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "AR/26/5040",
+      "raw_text": "AR/26/5040",
+      "page": 1,
+      "bbox": [
+        106.11,
+        149.79,
+        156.28,
+        162.84
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-11-14",
+      "raw_text": "14/11/26",
+      "page": 1,
+      "bbox": [
+        80.13,
+        164.29,
+        117.1,
+        177.34
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "PO/26/0498",
+      "raw_text": "PO/26/0498",
+      "page": 1,
+      "bbox": [
+        114.97,
+        178.79,
+        165.68,
+        191.84
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Nord Équipement SA",
+      "raw_text": "Nord Équipement SA",
+      "page": 1,
+      "bbox": [
+        40.0,
+        220.69,
+        155.01,
+        236.53
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "005704723502721",
+      "raw_text": "005704723502721",
+      "page": 1,
+      "bbox": [
+        96.49,
+        264.29,
+        175.72,
+        277.34
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Zone industrielle Gzenaya, lot 52 90100 Tanger",
+      "raw_text": "Zone industrielle Gzenaya, lot 52 90100 Tanger",
+      "page": 1,
+      "bbox": [
+        40.0,
+        237.29,
+        178.87,
+        263.84
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "TON-HP-26X",
+      "raw_text": "TON-HP-26X",
+      "page": 1,
+      "bbox": [
+        40.0,
+        313.29,
+        96.48,
+        326.34
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Toner noir HP 26X",
+      "raw_text": "Toner noir HP 26X",
+      "page": 1,
+      "bbox": [
+        136.91,
+        313.29,
+        215.58,
+        326.34
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "10",
+      "raw_text": "10",
+      "page": 1,
+      "bbox": [
+        477.62,
+        313.29,
+        488.19,
+        326.34
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        496.19,
+        313.29,
+        516.78,
+        326.34
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "CAF-GR-1K",
+      "raw_text": "CAF-GR-1K",
+      "page": 1,
+      "bbox": [
+        40.0,
+        328.79,
+        91.2,
+        341.84
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Café en grains, sachet 1 kg",
+      "raw_text": "Café en grains, sachet 1 kg",
+      "page": 1,
+      "bbox": [
+        136.91,
+        328.79,
+        252.55,
+        341.84
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "30",
+      "raw_text": "30",
+      "page": 1,
+      "bbox": [
+        477.62,
+        328.79,
+        488.19,
+        341.84
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "sachet",
+      "raw_text": "sachet",
+      "page": 1,
+      "bbox": [
+        496.19,
+        328.79,
+        524.18,
+        341.84
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "CAB-RJ45-5",
+      "raw_text": "CAB-RJ45-5",
+      "page": 1,
+      "bbox": [
+        40.0,
+        344.29,
+        93.31,
+        357.34
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Câble réseau RJ45 cat. 6, 5 m",
+      "raw_text": "Câble réseau RJ45 cat. 6, 5 m",
+      "page": 1,
+      "bbox": [
+        136.91,
+        344.29,
+        265.22,
+        357.34
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "2",
+      "raw_text": "2",
+      "page": 1,
+      "bbox": [
+        482.91,
+        344.29,
+        488.19,
+        357.34
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        496.19,
+        344.29,
+        516.78,
+        357.34
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "GAN-NIT-M",
+      "raw_text": "GAN-NIT-M",
+      "page": 1,
+      "bbox": [
+        40.0,
+        359.79,
+        90.13,
+        372.84
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Gants nitrile taille M, boîte de 100",
+      "raw_text": "Gants nitrile taille M, boîte de 100",
+      "page": 1,
+      "bbox": [
+        136.91,
+        359.79,
+        278.42,
+        372.84
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity_received",
+      "value": "117",
+      "raw_text": "117",
+      "page": 1,
+      "bbox": [
+        472.34,
+        359.79,
+        488.19,
+        372.84
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        496.19,
+        359.79,
+        517.32,
+        372.84
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "ECR-24-FHD",
+      "raw_text": "ECR-24-FHD",
+      "page": 1,
+      "bbox": [
+        40.0,
+        375.29,
+        96.47,
+        388.34
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Écran 24 pouces Full HD",
+      "raw_text": "Écran 24 pouces Full HD",
+      "page": 1,
+      "bbox": [
+        136.91,
+        375.29,
+        242.5,
+        388.34
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity_received",
+      "value": "5",
+      "raw_text": "5",
+      "page": 1,
+      "bbox": [
+        482.91,
+        375.29,
+        488.19,
+        388.34
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        496.19,
+        375.29,
+        516.78,
+        388.34
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": "ENV-C4-250",
+      "raw_text": "ENV-C4-250",
+      "page": 1,
+      "bbox": [
+        40.0,
+        390.79,
+        93.85,
+        403.84
+      ]
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "Enveloppes C4 kraft, paquet de 250",
+      "raw_text": "Enveloppes C4 kraft, paquet de 250",
+      "page": 1,
+      "bbox": [
+        136.91,
+        390.79,
+        288.47,
+        403.84
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity_received",
+      "value": "50",
+      "raw_text": "50",
+      "page": 1,
+      "bbox": [
+        477.62,
+        390.79,
+        488.19,
+        403.84
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": "paquet",
+      "raw_text": "paquet",
+      "page": 1,
+      "bbox": [
+        496.19,
+        390.79,
+        525.24,
+        403.84
+      ]
+    }
+  ]
+}

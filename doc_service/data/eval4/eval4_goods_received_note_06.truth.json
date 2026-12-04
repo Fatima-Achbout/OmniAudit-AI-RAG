@@ -1,0 +1,322 @@
+{
+  "document_id": "EVAL4-GRN-06",
+  "file": "eval4_goods_received_note_06.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "AR/26/4089",
+      "raw_text": "AR/26/4089",
+      "page": 1,
+      "bbox": [
+        40.0,
+        164.29,
+        90.17,
+        177.34
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-11-19",
+      "raw_text": "19/11/2026",
+      "page": 1,
+      "bbox": [
+        211.76,
+        164.29,
+        259.3,
+        177.34
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "PO/26/0919",
+      "raw_text": "PO/26/0919",
+      "page": 1,
+      "bbox": [
+        383.52,
+        164.29,
+        434.22,
+        177.34
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Médina Papeterie SARL",
+      "raw_text": "Médina Papeterie SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        206.19,
+        169.09,
+        222.03
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "005753054897550",
+      "raw_text": "005753054897550",
+      "page": 1,
+      "bbox": [
+        83.82,
+        263.29,
+        163.05,
+        276.34
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "7 place du 9 Avril 93000 Tétouan",
+      "raw_text": "7 place du 9 Avril 93000 Tétouan",
+      "page": 1,
+      "bbox": [
+        40.0,
+        222.79,
+        112.86,
+        249.34
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "SAV-LQ-5L",
+      "raw_text": "SAV-LQ-5L",
+      "page": 1,
+      "bbox": [
+        40.0,
+        312.29,
+        88.57,
+        325.34
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Savon liquide, bidon 5 L",
+      "raw_text": "Savon liquide, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        136.91,
+        312.29,
+        238.3,
+        325.34
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "1.5",
+      "raw_text": "1,5",
+      "page": 1,
+      "bbox": [
+        474.98,
+        312.29,
+        488.19,
+        325.34
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        496.19,
+        312.29,
+        519.43,
+        325.34
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "STY-BL-50",
+      "raw_text": "STY-BL-50",
+      "page": 1,
+      "bbox": [
+        40.0,
+        327.79,
+        86.99,
+        340.84
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Stylos bille bleus, boîte de 50",
+      "raw_text": "Stylos bille bleus, boîte de 50",
+      "page": 1,
+      "bbox": [
+        136.91,
+        327.79,
+        260.48,
+        340.84
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "3",
+      "raw_text": "3",
+      "page": 1,
+      "bbox": [
+        482.91,
+        327.79,
+        488.19,
+        340.84
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        496.19,
+        327.79,
+        517.32,
+        340.84
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "CAR-DBL-A4",
+      "raw_text": "CAR-DBL-A4",
+      "page": 1,
+      "bbox": [
+        40.0,
+        343.29,
+        96.48,
+        356.34
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Cartons double cannelure 40x30x30",
+      "raw_text": "Cartons double cannelure 40x30x30",
+      "page": 1,
+      "bbox": [
+        136.91,
+        343.29,
+        289.52,
+        356.34
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "8",
+      "raw_text": "8",
+      "page": 1,
+      "bbox": [
+        482.91,
+        343.29,
+        488.19,
+        356.34
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "lot",
+      "raw_text": "lot",
+      "page": 1,
+      "bbox": [
+        496.19,
+        343.29,
+        506.22,
+        356.34
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "CAB-RJ45-5",
+      "raw_text": "CAB-RJ45-5",
+      "page": 1,
+      "bbox": [
+        40.0,
+        358.79,
+        93.31,
+        371.84
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Câble réseau RJ45 cat. 6, 5 m",
+      "raw_text": "Câble réseau RJ45 cat. 6, 5 m",
+      "page": 1,
+      "bbox": [
+        136.91,
+        358.79,
+        265.22,
+        371.84
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity_received",
+      "value": "119",
+      "raw_text": "119",
+      "page": 1,
+      "bbox": [
+        472.34,
+        358.79,
+        488.19,
+        371.84
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        496.19,
+        358.79,
+        516.78,
+        371.84
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "PAP-A3-90",
+      "raw_text": "PAP-A3-90",
+      "page": 1,
+      "bbox": [
+        40.0,
+        374.29,
+        87.52,
+        387.34
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Papier A3 90 g, ramette de 500",
+      "raw_text": "Papier A3 90 g, ramette de 500",
+      "page": 1,
+      "bbox": [
+        136.91,
+        374.29,
+        268.93,
+        387.34
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity_received",
+      "value": "28",
+      "raw_text": "28",
+      "page": 1,
+      "bbox": [
+        477.62,
+        374.29,
+        488.19,
+        387.34
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "ramette",
+      "raw_text": "ramette",
+      "page": 1,
+      "bbox": [
+        496.19,
+        374.29,
+        528.39,
+        387.34
+      ]
+    }
+  ]
+}

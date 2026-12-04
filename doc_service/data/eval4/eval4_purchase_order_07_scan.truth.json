@@ -1,0 +1,497 @@
+{
+  "document_id": "EVAL4-PO-07-SCAN",
+  "file": "eval4_purchase_order_07_scan.pdf",
+  "document_type": "purchase_order",
+  "text_source": "ocr",
+  "page_count": 1,
+  "bbox_tolerance": 3.0,
+  "values": [
+    {
+      "path": "document.po_number",
+      "value": "CMD-07238",
+      "raw_text": "CMD-07238",
+      "page": 1,
+      "bbox": [
+        395.43,
+        79.81,
+        443.98,
+        92.35
+      ]
+    },
+    {
+      "path": "document.po_date",
+      "value": "2026-09-10",
+      "raw_text": "10 sept. 2026",
+      "page": 1,
+      "bbox": [
+        402.39,
+        93.76,
+        456.97,
+        106.32
+      ]
+    },
+    {
+      "path": "document.expected_delivery_date",
+      "value": "2026-10-01",
+      "raw_text": "1 oct. 2026",
+      "page": 1,
+      "bbox": [
+        404.93,
+        107.79,
+        449.5,
+        120.31
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Kasbah Informatique SA",
+      "raw_text": "Kasbah Informatique SA",
+      "page": 1,
+      "bbox": [
+        39.2,
+        191.68,
+        166.99,
+        207.28
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "000947813315723",
+      "raw_text": "000947813315723",
+      "page": 1,
+      "bbox": [
+        80.91,
+        246.81,
+        156.01,
+        259.45
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "112 boulevard Zerktouni 20000 Casablanca",
+      "raw_text": "112 boulevard Zerktouni 20000 Casablanca",
+      "page": 1,
+      "bbox": [
+        39.26,
+        207.88,
+        136.39,
+        233.59
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Atlantique Santé SA",
+      "raw_text": "Atlantique Santé SA",
+      "page": 1,
+      "bbox": [
+        319.2,
+        190.79,
+        424.38,
+        206.3
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "9 boulevard Mohammed VI 10000 Rabat",
+      "raw_text": "9 boulevard Mohammed VI 10000 Rabat",
+      "page": 1,
+      "bbox": [
+        319.25,
+        206.87,
+        427.38,
+        232.61
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "DH",
+      "page": 1,
+      "bbox": [
+        423.01,
+        121.84,
+        436.05,
+        134.25
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "GAN-NIT-100",
+      "raw_text": "GAN-NIT-100",
+      "page": 1,
+      "bbox": [
+        63.87,
+        294.94,
+        118.92,
+        307.51
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Gants nitrile, boîte de 100",
+      "raw_text": "Gants nitrile, boîte de 100",
+      "page": 1,
+      "bbox": [
+        140.56,
+        294.51,
+        243.66,
+        307.24
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "40",
+      "raw_text": "40",
+      "page": 1,
+      "bbox": [
+        361.02,
+        294.06,
+        371.07,
+        306.47
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        290.19,
+        294.28,
+        310.24,
+        306.72
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "79.50",
+      "raw_text": "79,50",
+      "page": 1,
+      "bbox": [
+        410.23,
+        293.85,
+        432.79,
+        306.3
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "7.00",
+      "raw_text": "7%",
+      "page": 1,
+      "bbox": [
+        462.76,
+        293.7,
+        475.81,
+        306.11
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "3180.00",
+      "raw_text": "3180,00",
+      "page": 1,
+      "bbox": [
+        514.31,
+        293.45,
+        546.88,
+        305.93
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "CAB-RJ45-5",
+      "raw_text": "CAB-RJ45-5",
+      "page": 1,
+      "bbox": [
+        63.92,
+        309.96,
+        114.47,
+        322.51
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Câble réseau RJ45 cat. 6, 5 m",
+      "raw_text": "Câble réseau RJ45 cat. 6, 5 m",
+      "page": 1,
+      "bbox": [
+        140.61,
+        309.44,
+        262.2,
+        322.24
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "12",
+      "raw_text": "12",
+      "page": 1,
+      "bbox": [
+        361.07,
+        309.06,
+        371.12,
+        321.47
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        290.24,
+        309.28,
+        309.79,
+        321.72
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "24.75",
+      "raw_text": "24,75",
+      "page": 1,
+      "bbox": [
+        410.28,
+        308.85,
+        432.84,
+        321.3
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "7.00",
+      "raw_text": "7%",
+      "page": 1,
+      "bbox": [
+        462.81,
+        308.7,
+        475.86,
+        321.11
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "297.00",
+      "raw_text": "297,00",
+      "page": 1,
+      "bbox": [
+        519.37,
+        308.45,
+        546.93,
+        320.92
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "ECR-24-FHD",
+      "raw_text": "ECR-24-FHD",
+      "page": 1,
+      "bbox": [
+        63.97,
+        324.95,
+        117.52,
+        337.5
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Écran 24 pouces Full HD",
+      "raw_text": "Écran 24 pouces Full HD",
+      "page": 1,
+      "bbox": [
+        140.66,
+        324.52,
+        240.74,
+        337.24
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "60",
+      "raw_text": "60",
+      "page": 1,
+      "bbox": [
+        361.12,
+        324.06,
+        371.18,
+        336.47
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        290.29,
+        324.28,
+        309.85,
+        336.71
+      ]
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "1375.00",
+      "raw_text": "1375,00",
+      "page": 1,
+      "bbox": [
+        400.32,
+        323.85,
+        432.9,
+        336.33
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": "14.00",
+      "raw_text": "14%",
+      "page": 1,
+      "bbox": [
+        457.86,
+        323.7,
+        475.91,
+        336.13
+      ]
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "82500.00",
+      "raw_text": "82500,00",
+      "page": 1,
+      "bbox": [
+        509.41,
+        323.45,
+        546.98,
+        335.95
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "DET-SOL-5L",
+      "raw_text": "DET-SOL-5L",
+      "page": 1,
+      "bbox": [
+        64.03,
+        339.95,
+        116.09,
+        352.5
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Détergent sols, bidon 5 L",
+      "raw_text": "Détergent sols, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        140.72,
+        339.52,
+        240.81,
+        352.24
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity",
+      "value": "6",
+      "raw_text": "6",
+      "page": 1,
+      "bbox": [
+        366.17,
+        339.06,
+        371.23,
+        351.45
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        290.35,
+        339.27,
+        312.4,
+        351.71
+      ]
+    },
+    {
+      "path": "document.lines[3].unit_price",
+      "value": "64.90",
+      "raw_text": "64,90",
+      "page": 1,
+      "bbox": [
+        410.38,
+        338.85,
+        432.95,
+        351.3
+      ]
+    },
+    {
+      "path": "document.lines[3].tax_rate_percent",
+      "value": "7.00",
+      "raw_text": "7%",
+      "page": 1,
+      "bbox": [
+        462.91,
+        338.7,
+        475.97,
+        351.11
+      ]
+    },
+    {
+      "path": "document.lines[3].line_total_excl_tax",
+      "value": "389.40",
+      "raw_text": "389,40",
+      "page": 1,
+      "bbox": [
+        519.47,
+        338.45,
+        547.04,
+        350.92
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "86366.40",
+      "raw_text": "86366,40",
+      "page": 1,
+      "bbox": [
+        517.56,
+        367.42,
+        555.14,
+        379.92
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "11820.65",
+      "raw_text": "11820,65",
+      "page": 1,
+      "bbox": [
+        517.72,
+        412.42,
+        555.29,
+        424.92
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "98187.05",
+      "raw_text": "98187,05",
+      "page": 1,
+      "bbox": [
+        517.77,
+        427.47,
+        555.35,
+        439.99
+      ]
+    }
+  ]
+}

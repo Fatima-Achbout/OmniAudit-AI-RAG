@@ -1,0 +1,322 @@
+{
+  "document_id": "EVAL4-GRN-02",
+  "file": "eval4_goods_received_note_02.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "AR/26/8081",
+      "raw_text": "AR/26/8081",
+      "page": 1,
+      "bbox": [
+        133.04,
+        149.79,
+        183.21,
+        162.84
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-11-01",
+      "raw_text": "01-11-2026",
+      "page": 1,
+      "bbox": [
+        142.68,
+        164.29,
+        191.26,
+        177.34
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "CMD-00190",
+      "raw_text": "CMD-00190",
+      "page": 1,
+      "bbox": [
+        108.21,
+        178.79,
+        159.41,
+        191.84
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Argan Services SARL",
+      "raw_text": "Argan Services SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        220.69,
+        158.23,
+        236.53
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "005698827141888",
+      "raw_text": "005698827141888",
+      "page": 1,
+      "bbox": [
+        71.78,
+        277.79,
+        151.01,
+        290.84
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "3 avenue Moulay Youssef 10000 Rabat",
+      "raw_text": "3 avenue Moulay Youssef 10000 Rabat",
+      "page": 1,
+      "bbox": [
+        40.0,
+        237.29,
+        149.31,
+        263.84
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "CBL-RJ45-3",
+      "raw_text": "CBL-RJ45-3",
+      "page": 1,
+      "bbox": [
+        40.0,
+        326.79,
+        92.26,
+        339.84
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Câble réseau RJ45, 3 m",
+      "raw_text": "Câble réseau RJ45, 3 m",
+      "page": 1,
+      "bbox": [
+        136.91,
+        326.79,
+        239.34,
+        339.84
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "3",
+      "raw_text": "3",
+      "page": 1,
+      "bbox": [
+        482.91,
+        326.79,
+        488.19,
+        339.84
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "pièce",
+      "raw_text": "pièce",
+      "page": 1,
+      "bbox": [
+        496.19,
+        326.79,
+        518.89,
+        339.84
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "CLE-USB-64",
+      "raw_text": "CLE-USB-64",
+      "page": 1,
+      "bbox": [
+        40.0,
+        342.29,
+        94.9,
+        355.34
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Clé USB 64 Go",
+      "raw_text": "Clé USB 64 Go",
+      "page": 1,
+      "bbox": [
+        136.91,
+        342.29,
+        201.85,
+        355.34
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "8",
+      "raw_text": "8",
+      "page": 1,
+      "bbox": [
+        482.91,
+        342.29,
+        488.19,
+        355.34
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        496.19,
+        342.29,
+        516.78,
+        355.34
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "GAN-NIT-100",
+      "raw_text": "GAN-NIT-100",
+      "page": 1,
+      "bbox": [
+        40.0,
+        357.79,
+        98.06,
+        370.84
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Gants nitrile, boîte de 100",
+      "raw_text": "Gants nitrile, boîte de 100",
+      "page": 1,
+      "bbox": [
+        136.91,
+        357.79,
+        245.69,
+        370.84
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "10",
+      "raw_text": "10",
+      "page": 1,
+      "bbox": [
+        477.62,
+        357.79,
+        488.19,
+        370.84
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        496.19,
+        357.79,
+        517.32,
+        370.84
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "CAF-GR-1K",
+      "raw_text": "CAF-GR-1K",
+      "page": 1,
+      "bbox": [
+        40.0,
+        373.29,
+        91.2,
+        386.34
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Café en grains, sachet 1 kg",
+      "raw_text": "Café en grains, sachet 1 kg",
+      "page": 1,
+      "bbox": [
+        136.91,
+        373.29,
+        252.55,
+        386.34
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity_received",
+      "value": "120",
+      "raw_text": "120",
+      "page": 1,
+      "bbox": [
+        472.34,
+        373.29,
+        488.19,
+        386.34
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "sachet",
+      "raw_text": "sachet",
+      "page": 1,
+      "bbox": [
+        496.19,
+        373.29,
+        524.18,
+        386.34
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "FIL-PET-1K",
+      "raw_text": "FIL-PET-1K",
+      "page": 1,
+      "bbox": [
+        40.0,
+        388.79,
+        90.15,
+        401.84
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Film étirable 500 mm, rouleau",
+      "raw_text": "Film étirable 500 mm, rouleau",
+      "page": 1,
+      "bbox": [
+        136.91,
+        388.79,
+        262.56,
+        401.84
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity_received",
+      "value": "58",
+      "raw_text": "58",
+      "page": 1,
+      "bbox": [
+        477.62,
+        388.79,
+        488.19,
+        401.84
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "rouleau",
+      "raw_text": "rouleau",
+      "page": 1,
+      "bbox": [
+        496.19,
+        388.79,
+        527.87,
+        401.84
+      ]
+    }
+  ]
+}

@@ -25,6 +25,7 @@ from doc_service.tools.make_eval_set import (
     SET_1,
     SET_2,
     SET_3,
+    SET_4,
     SETS,
     SUPPLIER_HEADINGS,
     SUPPLIERS,
@@ -190,8 +191,8 @@ def test_set_1_never_draws_the_new_variants():
     assert {doc.buyer[0] for doc in docs} <= {name for name, _ in BUYERS}
 
 
-@pytest.mark.parametrize("spec", [SET_2, SET_3], ids=["eval2", "eval3"])
-def test_sets_2_and_3_draw_each_kind_of_new_variant(spec):
+@pytest.mark.parametrize("spec", [SET_2, SET_3, SET_4], ids=["eval2", "eval3", "eval4"])
+def test_later_sets_draw_each_kind_of_new_variant(spec):
     docs = build_docs(spec)
     styles = [doc.style for doc in docs]
     assert any(s.line_numbers for s in styles)
@@ -204,28 +205,36 @@ def test_sets_2_and_3_draw_each_kind_of_new_variant(spec):
     assert sum(bool(_new_labels(doc)) for doc in docs) >= 20
 
 
-def test_set_3_variants_are_new_to_sets_1_and_2():
-    """Set 3 measures wording that no earlier set had: every one of its variants is absent
-    from the base pools and from set 2's variants."""
-    earlier = {normalise(s) for s in _strings([_BASE_POOLS, _BASE_BY_LANG, SET_2.variants.labels])}
-    new = SET_3.variants
+@pytest.mark.parametrize(
+    ("spec", "before"), [(SET_3, [SET_2]), (SET_4, [SET_2, SET_3])], ids=["eval3", "eval4"]
+)
+def test_set_variants_are_new_to_the_earlier_sets(spec, before):
+    """Sets 3 and 4 measure wording that no earlier set had: every one of their variants is
+    absent from the base pools and from the variants of the sets before them."""
+    earlier_variants = [b.variants for b in before]
+    earlier = {
+        normalise(s)
+        for s in _strings([_BASE_POOLS, _BASE_BY_LANG] + [v.labels for v in earlier_variants])
+    }
+    new = spec.variants
     assert [s for s in _strings(new.labels) if normalise(s) in earlier] == []
-    old_items = {item[0] for item in CATALOGUE + SET_2.variants.catalogue}
+    old_items = {item[0] for item in CATALOGUE + [i for v in earlier_variants for i in v.catalogue]}
     assert not {item[0] for item in new.catalogue} & old_items
-    old_parties = {name for name, _ in SUPPLIERS + BUYERS + SET_2.variants.suppliers}
-    old_parties |= {name for name, _ in SET_2.variants.buyers}
+    old_parties = {name for name, _ in SUPPLIERS + BUYERS}
+    for v in earlier_variants:
+        old_parties |= {name for name, _ in v.suppliers + v.buyers}
     assert not {name for name, _ in new.suppliers + new.buyers} & old_parties
-    assert not set(new.numbers.values()) & set(SET_2.variants.numbers.values())
-    assert not set(_strings(new.line_number_headers)) & set(
-        _strings(SET_2.variants.line_number_headers)
-    )
-    assert not set(new.registry_text.values()) & set(SET_2.variants.registry_text.values())
+    for v in earlier_variants:
+        assert not set(new.numbers.values()) & set(v.numbers.values())
+        assert not set(_strings(new.line_number_headers)) & set(_strings(v.line_number_headers))
+        assert not set(new.registry_text.values()) & set(v.registry_text.values())
 
 
-def test_set_3_wording_is_unknown_to_the_rules():
-    """Leak guard: set 3 is frozen and must stay unseen. None of its labels, headings or
-    titles may be a phrase of the field dictionaries or of the classifier (a rule may still
-    find a field by other means, which is what set 3 measures)."""
+@pytest.mark.parametrize("spec", [SET_3, SET_4], ids=["eval3", "eval4"])
+def test_frozen_set_wording_is_unknown_to_the_rules(spec):
+    """Leak guard: sets 3 and 4 are frozen and must stay unseen. None of their labels,
+    headings or titles may be a phrase of the field dictionaries or of the classifier (a rule
+    may still find a field by other means, which is what these sets measure)."""
     known = {
         normalise(s)
         for module in (field_labels, classification_rules)
@@ -233,7 +242,7 @@ def test_set_3_wording_is_unknown_to_the_rules():
         if name.isupper()
         for s in _strings(getattr(module, name))
     }
-    assert [s for s in _strings(SET_3.variants.labels) if normalise(s) in known] == []
+    assert [s for s in _strings(spec.variants.labels) if normalise(s) in known] == []
 
 
 def _strings(value) -> list[str]:

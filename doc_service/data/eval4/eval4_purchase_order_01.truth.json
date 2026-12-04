@@ -1,0 +1,319 @@
+{
+  "document_id": "EVAL4-PO-01",
+  "file": "eval4_purchase_order_01.pdf",
+  "document_type": "purchase_order",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.po_number",
+      "value": "CMD-02531",
+      "raw_text": "CMD-02531",
+      "page": 1,
+      "bbox": [
+        158.0,
+        150.86,
+        203.81,
+        162.54
+      ]
+    },
+    {
+      "path": "document.po_date",
+      "value": "2026-10-21",
+      "raw_text": "2026-10-21",
+      "page": 1,
+      "bbox": [
+        158.0,
+        164.36,
+        201.47,
+        176.04
+      ]
+    },
+    {
+      "path": "document.expected_delivery_date",
+      "value": "2026-11-11",
+      "raw_text": "2026-11-11",
+      "page": 1,
+      "bbox": [
+        158.0,
+        177.86,
+        201.47,
+        189.54
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Oasis Industrie SARL",
+      "raw_text": "Oasis Industrie SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        231.26,
+        147.36,
+        245.72
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "002532545402983",
+      "raw_text": "002532545402983",
+      "page": 1,
+      "bbox": [
+        56.53,
+        259.36,
+        127.42,
+        271.04
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Route de Rabat km 8, 90000 Tanger",
+      "raw_text": "Route de Rabat km 8, 90000 Tanger",
+      "page": 1,
+      "bbox": [
+        40.0,
+        246.86,
+        177.96,
+        258.54
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Tanja Agro SA",
+      "raw_text": "Tanja Agro SA",
+      "page": 1,
+      "bbox": [
+        40.0,
+        38.62,
+        126.12,
+        55.84
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "Zone industrielle Mghogha, lot 120, 90000 Tanger",
+      "raw_text": "Zone industrielle Mghogha, lot 120, 90000 Tanger",
+      "page": 1,
+      "bbox": [
+        40.0,
+        57.36,
+        228.05,
+        69.04
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "EUR",
+      "raw_text": "Euro",
+      "page": 1,
+      "bbox": [
+        158.0,
+        191.36,
+        175.95,
+        203.04
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Câble réseau RJ45, 3 m",
+      "raw_text": "Câble réseau RJ45, 3 m",
+      "page": 1,
+      "bbox": [
+        40.0,
+        306.36,
+        131.65,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "20",
+      "raw_text": "20",
+      "page": 1,
+      "bbox": [
+        261.0,
+        306.36,
+        270.45,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "pièce",
+      "raw_text": "pièce",
+      "page": 1,
+      "bbox": [
+        278.45,
+        306.36,
+        298.76,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "24.90",
+      "raw_text": "24,90",
+      "page": 1,
+      "bbox": [
+        384.11,
+        306.36,
+        405.37,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        439.51,
+        306.36,
+        458.88,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "498.00",
+      "raw_text": "498,00",
+      "page": 1,
+      "bbox": [
+        521.29,
+        306.36,
+        547.28,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Masques FFP2, boîte de 20",
+      "raw_text": "Masques FFP2, boîte de 20",
+      "page": 1,
+      "bbox": [
+        40.0,
+        320.86,
+        144.89,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "24",
+      "raw_text": "24",
+      "page": 1,
+      "bbox": [
+        261.0,
+        320.86,
+        270.45,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        278.45,
+        320.86,
+        297.35,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "45.60",
+      "raw_text": "45,60",
+      "page": 1,
+      "bbox": [
+        384.11,
+        320.86,
+        405.37,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        439.51,
+        320.86,
+        458.88,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "1094.40",
+      "raw_text": "1 094,40",
+      "page": 1,
+      "bbox": [
+        514.2,
+        320.86,
+        547.28,
+        332.54
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "1592.40",
+      "raw_text": "1 592,40",
+      "page": 1,
+      "bbox": [
+        522.2,
+        349.36,
+        555.28,
+        361.04
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "318.48",
+      "raw_text": "318,48",
+      "page": 1,
+      "bbox": [
+        529.29,
+        363.86,
+        555.28,
+        375.54
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "1910.88",
+      "raw_text": "1 910,88",
+      "page": 1,
+      "bbox": [
+        522.2,
+        378.4,
+        555.28,
+        390.11
+      ]
+    }
+  ]
+}

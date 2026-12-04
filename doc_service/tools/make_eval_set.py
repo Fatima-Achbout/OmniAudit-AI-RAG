@@ -17,6 +17,9 @@ tables over several pages, a blank page, labels the rules may not know).
 - ``data/eval3`` (set 3): another seed, and its own new variants of the same kinds, disjoint
   from those of sets 1 and 2 and unknown to the rules when it was frozen (tests check both).
   Frozen before the rules were changed on set 2; the rules must not be tuned on it.
+- ``data/eval4`` (set 4): another seed, and its own new variants of the same kinds, disjoint
+  from those of sets 1 to 3 and unknown to the rules. Frozen before the local-model fallback
+  was written; neither the rules nor the model's prompt may be tuned on it.
 
 Sets 1 and 2 are drawn exactly as before: the variants of a set never consume a random draw
 in another set. See ``docs/evaluation.md``. Only the page drawing and the scan
@@ -569,6 +572,131 @@ SET_3_VARIANTS = Variants(
 )
 
 
+SET_4_VARIANTS = Variants(
+    suppliers=[
+        ("Oasis Emballages SARL", ["Lotissement Al Massira, lot 214", "45000 Ouarzazate"]),
+        ("Rif Matériaux SA", ["Boulevard Mohammed V, n° 88", "93000 Tétouan"]),
+        ("Tadla Agro Services SARL", ["Route de Fquih Ben Salah km 5", "23000 Béni Mellal"]),
+    ],
+    buyers=[
+        ("Hôtel Les Remparts SA", ["Place Bab Mansour", "50000 Meknès"]),
+        ("Coopérative Laitière Azrou", ["Route d'Ifrane km 2", "53100 Azrou"]),
+    ],
+    catalogue=[
+        ("SAV-LQ-5L", "Savon liquide, bidon 5 L", "Liquid soap, 5 L can", "bidon", "can", "64.00"),
+        (
+            "GAN-NIT-100",
+            "Gants nitrile, boîte de 100",
+            "Nitrile gloves, box of 100",
+            "boîte",
+            "box",
+            "79.50",
+        ),
+        (
+            "CBL-RJ45-3",
+            "Câble réseau RJ45, 3 m",
+            "3 m RJ45 network cable",
+            "pièce",
+            "piece",
+            "24.90",
+        ),
+        (
+            "PAL-EU-120",
+            "Palette bois 120 x 80 cm",
+            "120 x 80 cm wooden pallet",
+            "unité",
+            "unit",
+            "95.00",
+        ),
+    ],
+    labels={
+        "titles": {
+            ("invoice", "fr"): ["NOTE DE FACTURATION"],
+            ("invoice", "en"): ["Billing Statement"],
+            ("purchase_order", "fr"): ["BON D'ACHAT"],
+            ("purchase_order", "en"): ["Order Form"],
+            ("goods_received_note", "fr"): ["ATTESTATION DE RÉCEPTION"],
+            ("goods_received_note", "en"): ["Receiving Record"],
+        },
+        "header_labels": {
+            ("invoice_number", "fr"): ["N° facture client", "Référence pièce"],
+            ("invoice_number", "en"): ["Statement No.", "Billing ref."],
+            ("invoice_date", "fr"): ["Facturé le", "Date d'édition"],
+            ("invoice_date", "en"): ["Statement date", "Statement issued"],
+            ("due_date", "fr"): ["Paiement attendu le", "Date butoir"],
+            ("due_date", "en"): ["Pay before", "Settlement date"],
+            ("po_reference", "fr"): ["Selon commande", "Commande client N°"],
+            ("po_reference", "en"): ["Purchase order ref.", "Ref. of your PO"],
+            ("po_number", "fr"): ["Numéro d'achat", "Ordre N°"],
+            ("po_number", "en"): ["Procurement ref.", "Buying order No."],
+            ("po_date", "fr"): ["Commandé le", "Date d'émission de l'ordre"],
+            ("po_date", "en"): ["Raised on", "Order raised"],
+            ("expected_delivery_date", "fr"): ["Date de mise en livraison", "Livraison attendue"],
+            ("expected_delivery_date", "en"): ["Delivery deadline", "Due on site"],
+            ("grn_number", "fr"): ["Attestation N°", "Numéro d'arrivage"],
+            ("grn_number", "en"): ["Receiving record No.", "Intake No."],
+            ("receipt_date", "fr"): ["Arrivé en magasin le", "Date d'entrée en stock"],
+            ("receipt_date", "en"): ["Received date", "Intake date"],
+            ("currency", "fr"): ["Monnaie de la facture"],
+            ("currency", "en"): ["Payment currency"],
+        },
+        "supplier_headings": {
+            ("fr", ""): ["Société prestataire", "Société venderesse"],
+            ("en", ""): ["Supplied by"],
+        },
+        "buyer_headings": {
+            ("fr", ""): ["À facturer au nom de", "Payeur"],
+            ("en", ""): ["Billed party"],
+        },
+        "po_buyer_headings": {
+            ("fr", ""): ["Entité commanditaire", "Acquéreur"],
+            ("en", ""): ["Purchasing entity", "Ordering company"],
+        },
+        "tax_labels": {
+            ("fr", ""): ["ID commun :", "Réf. ICE :"],
+            ("en", ""): ["Business ID:"],
+        },
+        "column_headers": {
+            ("reference", "fr"): ["Code art.", "Référence article"],
+            ("reference", "en"): ["Article No.", "Catalogue ref."],
+            ("description", "fr"): ["Nature du produit", "Désignation des biens"],
+            ("description", "en"): ["Goods description", "Material"],
+            ("quantity", "fr"): ["Nb unités", "Qté vend."],
+            ("quantity", "en"): ["Pcs", "Billed"],
+            ("unit", "fr"): ["U. vente", "Colisage"],
+            ("unit", "en"): ["Sales unit", "Packing"],
+            ("unit_price", "fr"): ["Prix de vente", "P.V. unitaire"],
+            ("unit_price", "en"): ["Price per item", "Cost per unit"],
+            ("tax_rate_percent", "fr"): ["Tx taxe", "TVA appl."],
+            ("tax_rate_percent", "en"): ["Tax pct", "VAT band"],
+            ("line_total_excl_tax", "fr"): ["Valeur de la ligne", "Prix total HT"],
+            ("line_total_excl_tax", "en"): ["Line value", "Total net"],
+            ("quantity_ordered", "fr"): ["Qté demandée", "Qté souhaitée"],
+            ("quantity_ordered", "en"): ["Qty requested", "On order"],
+            ("quantity_received", "fr"): ["Qté mise en stock", "Quantité arrivée"],
+            ("quantity_received", "en"): ["Qty delivered", "Units accepted"],
+        },
+        "total_labels": {
+            ("total_excl_tax", "fr"): ["Montant hors taxe", "Base imposable"],
+            ("total_excl_tax", "en"): ["Net value", "Sum before tax"],
+            ("total_tax", "fr"): ["TVA due", "Taxe sur la valeur ajoutée"],
+            ("total_tax", "en"): ["VAT charged", "Tax total"],
+            ("total_incl_tax", "fr"): ["Montant à régler", "Total facture"],
+            ("total_incl_tax", "en"): ["Amount payable", "Total to pay"],
+        },
+    },
+    numbers={
+        "invoice": "FA{:04d}-26",
+        "purchase_order": "ACH-{:05d}",
+        "goods_received_note": "AR/26/{:04d}",
+    },
+    line_number_headers={"fr": ["Ord.", "Lg"], "en": ["Ln", "Idx"]},
+    registry_text={"fr": "- TP : 51837264", "en": "- Lic. 51837264"},
+)
+"""Written before any local-model code existed, to measure the rules with and without the
+model on wording that neither saw (docs/evaluation.md, set 4)."""
+
+
 class Pools:
     """Variant pools of one set: the base pools, plus the set's own new variants if any."""
 
@@ -606,7 +734,11 @@ SET_2 = EvalSpec("eval2", 20261204, "EVAL2", variants=SET_2_VARIANTS)
 SET_3 = EvalSpec("eval3", 20261206, "EVAL3", variants=SET_3_VARIANTS)
 """Seed 20261205 drew no invoice without a due date (a case the set must cover); the next one
 was taken, before any extraction was run on set 3."""
-SETS = {spec.name: spec for spec in (SET_1, SET_2, SET_3)}
+SET_4 = EvalSpec("eval4", 20261209, "EVAL4", variants=SET_4_VARIANTS)
+"""Seed 20261207 drew no French date with the month in words, 20261208 no document without
+a VAT total (cases the set must cover); the next one was taken, before any extraction was run
+on set 4."""
+SETS = {spec.name: spec for spec in (SET_1, SET_2, SET_3, SET_4)}
 EVAL_DIR = SET_1.directory
 
 

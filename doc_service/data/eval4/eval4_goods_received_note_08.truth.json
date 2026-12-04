@@ -1,0 +1,226 @@
+{
+  "document_id": "EVAL4-GRN-08",
+  "file": "eval4_goods_received_note_08.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "AR/26/2403",
+      "raw_text": "AR/26/2403",
+      "page": 1,
+      "bbox": [
+        448.0,
+        80.86,
+        492.89,
+        92.54
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-11-13",
+      "raw_text": "13/11/2026",
+      "page": 1,
+      "bbox": [
+        448.0,
+        94.36,
+        490.53,
+        106.04
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "ACH-00660",
+      "raw_text": "ACH-00660",
+      "page": 1,
+      "bbox": [
+        448.0,
+        107.86,
+        492.4,
+        119.54
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Delta Pièces Techniques SA",
+      "raw_text": "Delta Pièces Techniques SA",
+      "page": 1,
+      "bbox": [
+        40.0,
+        191.26,
+        180.64,
+        205.72
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "000885823413868",
+      "raw_text": "000885823413868",
+      "page": 1,
+      "bbox": [
+        79.21,
+        231.86,
+        150.1,
+        243.54
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Zone franche, îlot 4 90000 Tanger",
+      "raw_text": "Zone franche, îlot 4 90000 Tanger",
+      "page": 1,
+      "bbox": [
+        40.0,
+        206.86,
+        113.24,
+        231.04
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "ROU-6205",
+      "raw_text": "ROU-6205",
+      "page": 1,
+      "bbox": [
+        69.0,
+        278.86,
+        109.62,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Roulement à billes 6205-2RS",
+      "raw_text": "Roulement à billes 6205-2RS",
+      "page": 1,
+      "bbox": [
+        160.46,
+        278.86,
+        271.0,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "246",
+      "raw_text": "246",
+      "page": 1,
+      "bbox": [
+        477.34,
+        278.86,
+        491.51,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "pièce",
+      "raw_text": "pièce",
+      "page": 1,
+      "bbox": [
+        499.51,
+        278.86,
+        519.83,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "STY-BL-50",
+      "raw_text": "STY-BL-50",
+      "page": 1,
+      "bbox": [
+        69.0,
+        293.36,
+        111.04,
+        305.04
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Stylos bille bleus, boîte de 50",
+      "raw_text": "Stylos bille bleus, boîte de 50",
+      "page": 1,
+      "bbox": [
+        160.46,
+        293.36,
+        271.01,
+        305.04
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "2",
+      "raw_text": "2",
+      "page": 1,
+      "bbox": [
+        486.79,
+        293.36,
+        491.51,
+        305.04
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        499.51,
+        293.36,
+        518.42,
+        305.04
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "PAP-A3-90",
+      "raw_text": "PAP-A3-90",
+      "page": 1,
+      "bbox": [
+        69.0,
+        307.86,
+        111.52,
+        319.54
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Papier A3 90 g, ramette de 500",
+      "raw_text": "Papier A3 90 g, ramette de 500",
+      "page": 1,
+      "bbox": [
+        160.46,
+        307.86,
+        278.58,
+        319.54
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "20",
+      "raw_text": "20",
+      "page": 1,
+      "bbox": [
+        482.06,
+        307.86,
+        491.51,
+        319.54
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "ramette",
+      "raw_text": "ramette",
+      "page": 1,
+      "bbox": [
+        499.51,
+        307.86,
+        528.33,
+        319.54
+      ]
+    }
+  ]
+}

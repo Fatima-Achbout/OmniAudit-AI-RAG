@@ -1,0 +1,430 @@
+{
+  "document_id": "EVAL4-INV-05",
+  "file": "eval4_invoice_05.pdf",
+  "document_type": "invoice",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.invoice_number",
+      "value": "2026-FAC-7680",
+      "raw_text": "2026-FAC-7680",
+      "page": 1,
+      "bbox": [
+        40.0,
+        164.36,
+        100.47,
+        176.04
+      ]
+    },
+    {
+      "path": "document.invoice_date",
+      "value": "2026-10-05",
+      "raw_text": "October 5, 2026",
+      "page": 1,
+      "bbox": [
+        143.06,
+        164.36,
+        204.01,
+        176.04
+      ]
+    },
+    {
+      "path": "document.due_date",
+      "value": "2026-12-04",
+      "raw_text": "December 4, 2026",
+      "page": 1,
+      "bbox": [
+        246.11,
+        164.36,
+        316.03,
+        176.04
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "PO/26/0091",
+      "raw_text": "PO/26/0091",
+      "page": 1,
+      "bbox": [
+        349.17,
+        164.36,
+        394.53,
+        176.04
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Nord Équipement SA",
+      "raw_text": "Nord Équipement SA",
+      "page": 1,
+      "bbox": [
+        40.0,
+        204.26,
+        145.01,
+        218.72
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "001488642207951",
+      "raw_text": "001488642207951",
+      "page": 1,
+      "bbox": [
+        90.07,
+        244.86,
+        160.96,
+        256.54
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Zone industrielle Gzenaya, lot 52, 90100 Tanger",
+      "raw_text": "Zone industrielle Gzenaya, lot 52, 90100 Tanger",
+      "page": 1,
+      "bbox": [
+        40.0,
+        219.86,
+        221.9,
+        231.54
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Coopérative Laitière Azrou",
+      "raw_text": "Coopérative Laitière Azrou",
+      "page": 1,
+      "bbox": [
+        320.0,
+        204.26,
+        453.61,
+        218.72
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": "006866817828510",
+      "raw_text": "006866817828510",
+      "page": 1,
+      "bbox": [
+        370.07,
+        232.36,
+        440.96,
+        244.04
+      ]
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "Route d'Ifrane km 2, 53100 Azrou",
+      "raw_text": "Route d'Ifrane km 2, 53100 Azrou",
+      "page": 1,
+      "bbox": [
+        320.0,
+        219.86,
+        446.83,
+        231.54
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "MAD",
+      "page": 1,
+      "bbox": [
+        452.22,
+        164.36,
+        471.11,
+        176.04
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "CAR-DBL-A4",
+      "raw_text": "CAR-DBL-A4",
+      "page": 1,
+      "bbox": [
+        40.0,
+        291.86,
+        90.53,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Double wall boxes 40x30x30",
+      "raw_text": "Double wall boxes 40x30x30",
+      "page": 1,
+      "bbox": [
+        120.48,
+        291.86,
+        228.67,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "1",
+      "raw_text": "1",
+      "page": 1,
+      "bbox": [
+        308.96,
+        291.86,
+        313.69,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "lot",
+      "raw_text": "lot",
+      "page": 1,
+      "bbox": [
+        321.69,
+        291.86,
+        330.66,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "412.00",
+      "raw_text": "412.00",
+      "page": 1,
+      "bbox": [
+        401.55,
+        291.86,
+        427.54,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20.00",
+      "page": 1,
+      "bbox": [
+        451.42,
+        291.86,
+        472.69,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "412.00",
+      "raw_text": "412.00",
+      "page": 1,
+      "bbox": [
+        521.29,
+        291.86,
+        547.28,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "CAF-GR-1K",
+      "raw_text": "CAF-GR-1K",
+      "page": 1,
+      "bbox": [
+        40.0,
+        306.36,
+        85.81,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Coffee beans, 1 kg bag",
+      "raw_text": "Coffee beans, 1 kg bag",
+      "page": 1,
+      "bbox": [
+        120.48,
+        306.36,
+        208.37,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "12",
+      "raw_text": "12",
+      "page": 1,
+      "bbox": [
+        304.23,
+        306.36,
+        313.69,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "bag",
+      "raw_text": "bag",
+      "page": 1,
+      "bbox": [
+        321.69,
+        306.36,
+        335.86,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "149.00",
+      "raw_text": "149.00",
+      "page": 1,
+      "bbox": [
+        401.55,
+        306.36,
+        427.54,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "7.00",
+      "raw_text": "7.00",
+      "page": 1,
+      "bbox": [
+        456.15,
+        306.36,
+        472.69,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "1788.00",
+      "raw_text": "1788.00",
+      "page": 1,
+      "bbox": [
+        516.56,
+        306.36,
+        547.28,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "MAS-FFP2",
+      "raw_text": "MAS-FFP2",
+      "page": 1,
+      "bbox": [
+        40.0,
+        320.86,
+        82.03,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "FFP2 masks, box of 20",
+      "raw_text": "FFP2 masks, box of 20",
+      "page": 1,
+      "bbox": [
+        120.48,
+        320.86,
+        207.88,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "6",
+      "raw_text": "6",
+      "page": 1,
+      "bbox": [
+        308.96,
+        320.86,
+        313.69,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "box",
+      "raw_text": "box",
+      "page": 1,
+      "bbox": [
+        321.69,
+        320.86,
+        335.39,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "45.60",
+      "raw_text": "45.60",
+      "page": 1,
+      "bbox": [
+        406.27,
+        320.86,
+        427.54,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20.00",
+      "page": 1,
+      "bbox": [
+        451.42,
+        320.86,
+        472.69,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "273.60",
+      "raw_text": "273.60",
+      "page": 1,
+      "bbox": [
+        521.29,
+        320.86,
+        547.28,
+        332.54
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "2473.60",
+      "raw_text": "2473.60",
+      "page": 1,
+      "bbox": [
+        524.56,
+        349.36,
+        555.28,
+        361.04
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "262.28",
+      "raw_text": "262.28",
+      "page": 1,
+      "bbox": [
+        529.29,
+        363.86,
+        555.28,
+        375.54
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "2735.88",
+      "raw_text": "2735.88",
+      "page": 1,
+      "bbox": [
+        524.56,
+        378.4,
+        555.28,
+        390.11
+      ]
+    }
+  ]
+}

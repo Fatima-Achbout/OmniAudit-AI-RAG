@@ -1,0 +1,398 @@
+{
+  "document_id": "EVAL4-PO-08",
+  "file": "eval4_purchase_order_08.pdf",
+  "document_type": "purchase_order",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.po_number",
+      "value": "BC-2026-2172",
+      "raw_text": "BC-2026-2172",
+      "page": 1,
+      "bbox": [
+        158.0,
+        150.86,
+        213.28,
+        162.54
+      ]
+    },
+    {
+      "path": "document.po_date",
+      "value": "2026-10-09",
+      "raw_text": "9 oct. 2026",
+      "page": 1,
+      "bbox": [
+        158.0,
+        164.36,
+        200.06,
+        176.04
+      ]
+    },
+    {
+      "path": "document.expected_delivery_date",
+      "value": "2026-10-16",
+      "raw_text": "16 oct. 2026",
+      "page": 1,
+      "bbox": [
+        158.0,
+        177.86,
+        204.78,
+        189.54
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Sahara Bureautique SARL",
+      "raw_text": "Sahara Bureautique SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        231.26,
+        170.69,
+        245.72
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "007981741527734",
+      "raw_text": "007981741527734",
+      "page": 1,
+      "bbox": [
+        56.53,
+        259.36,
+        127.42,
+        271.04
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "N° 14, rue Ibn Battouta, 90000 Tanger",
+      "raw_text": "N° 14, rue Ibn Battouta, 90000 Tanger",
+      "page": 1,
+      "bbox": [
+        40.0,
+        246.86,
+        184.21,
+        258.54
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Rif Textile SARL",
+      "raw_text": "Rif Textile SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        38.62,
+        137.24,
+        55.84
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "25 rue de Fès, 93000 Tétouan",
+      "raw_text": "25 rue de Fès, 93000 Tétouan",
+      "page": 1,
+      "bbox": [
+        40.0,
+        57.36,
+        154.35,
+        69.04
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "Dhs",
+      "page": 1,
+      "bbox": [
+        158.0,
+        191.36,
+        173.11,
+        203.04
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Prestation de maintenance préventive trimestrielle des équipements de production",
+      "raw_text": "Prestation de maintenance préventive trimestrielle des équipements de production",
+      "page": 1,
+      "bbox": [
+        68.57,
+        306.36,
+        232.96,
+        329.54
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "10",
+      "raw_text": "10",
+      "page": 1,
+      "bbox": [
+        276.34,
+        306.36,
+        285.79,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "rouleau",
+      "raw_text": "rouleau",
+      "page": 1,
+      "bbox": [
+        293.79,
+        306.36,
+        322.14,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "88.60",
+      "raw_text": "88,60",
+      "page": 1,
+      "bbox": [
+        391.97,
+        306.36,
+        413.24,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00",
+      "page": 1,
+      "bbox": [
+        442.51,
+        306.36,
+        463.78,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "886.00",
+      "raw_text": "886,00",
+      "page": 1,
+      "bbox": [
+        521.29,
+        306.36,
+        547.28,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Stylos bille bleus, boîte de 50",
+      "raw_text": "Stylos bille bleus, boîte de 50",
+      "page": 1,
+      "bbox": [
+        68.57,
+        332.36,
+        179.13,
+        344.04
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "8",
+      "raw_text": "8",
+      "page": 1,
+      "bbox": [
+        281.07,
+        332.36,
+        285.79,
+        344.04
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        293.79,
+        332.36,
+        312.7,
+        344.04
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "38.90",
+      "raw_text": "38,90",
+      "page": 1,
+      "bbox": [
+        391.97,
+        332.36,
+        413.24,
+        344.04
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00",
+      "page": 1,
+      "bbox": [
+        442.51,
+        332.36,
+        463.78,
+        344.04
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "311.20",
+      "raw_text": "311,20",
+      "page": 1,
+      "bbox": [
+        521.29,
+        332.36,
+        547.28,
+        344.04
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Toner noir HP 26X",
+      "raw_text": "Toner noir HP 26X",
+      "page": 1,
+      "bbox": [
+        68.57,
+        346.86,
+        138.95,
+        358.54
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "250",
+      "raw_text": "250",
+      "page": 1,
+      "bbox": [
+        271.62,
+        346.86,
+        285.79,
+        358.54
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        293.79,
+        346.86,
+        312.22,
+        358.54
+      ]
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "1249.00",
+      "raw_text": "1 249,00",
+      "page": 1,
+      "bbox": [
+        380.16,
+        346.86,
+        413.24,
+        358.54
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00",
+      "page": 1,
+      "bbox": [
+        442.51,
+        346.86,
+        463.78,
+        358.54
+      ]
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "312250.00",
+      "raw_text": "312 250,00",
+      "page": 1,
+      "bbox": [
+        504.75,
+        346.86,
+        547.28,
+        358.54
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "313447.20",
+      "raw_text": "313 447,20",
+      "page": 1,
+      "bbox": [
+        512.75,
+        375.36,
+        555.28,
+        387.04
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "62689.44",
+      "raw_text": "62 689,44",
+      "page": 1,
+      "bbox": [
+        517.47,
+        389.86,
+        555.28,
+        401.54
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "376136.64",
+      "raw_text": "376 136,64",
+      "page": 1,
+      "bbox": [
+        512.75,
+        404.4,
+        555.28,
+        416.11
+      ]
+    }
+  ]
+}

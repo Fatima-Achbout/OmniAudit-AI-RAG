@@ -50,7 +50,7 @@ doc_service/
     evaluate_fields.py # field extraction against the ground truth
     evaluate_values.py # final values and statuses against the ground truth
     make_examples.py # writes the clean contract examples from the pipeline
-    make_eval_set.py # generates data/eval/, eval2/ and eval3/ (separate generator, fixed seeds)
+    make_eval_set.py # generates data/eval/, eval2/, eval3/ and eval4/ (separate generator, fixed seeds)
     evaluate_eval_set.py # mandatory-field accuracy on one set (run once each, see docs/evaluation.md)
     make_pii_eval.py # generates data/pii_dev/, pii_test/ and pii_test2/ (annotated page text)
     evaluate_pii.py  # masking recall and precision on one annotated set
@@ -60,6 +60,7 @@ doc_service/
   data/eval/         # test set 1: 38 PDFs + ground truth (synthetic only)
   data/eval2/        # test set 2: new variants, frozen before the rules were improved
   data/eval3/        # test set 3: its own new variants, frozen before the rules were improved on set 2
+  data/eval4/        # test set 4: its own new variants, frozen before the local-model fallback was written
   data/pii_dev/      # annotated page text for the masking rules (development)
   data/pii_test/     # annotated page text, frozen before its single run (development since)
   data/pii_test2/    # annotated page text, frozen before its single run
