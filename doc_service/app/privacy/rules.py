@@ -1,4 +1,7 @@
-"""Dedicated rules of the personal data detector (French and English), written before measuring.
+"""Dedicated rules of the personal data detector (French and English).
+
+Written before measuring, then corrected on the annotated sets ``pii_dev`` and ``pii_test``
+(never on ``pii_test2``); docs/privacy.md lists the corrections.
 
 Presidio's spaCy recogniser finds person names, but the small French and English models also
 tag column labels, product words and company names as persons on business documents. These
@@ -19,13 +22,28 @@ from doc_service.app.fields import labels as field_labels
 _UPPER = "A-ZÀ-ÖØ-Þ"
 _LOWER = "a-zß-öø-ÿ"
 _TITLE_TOKEN = rf"[{_UPPER}][{_LOWER}]+(?:[-'’][{_UPPER}{_LOWER}][{_LOWER}]*)*"
-_CAPS_TOKEN = rf"[{_UPPER}]{{2,}}(?:[-'’][{_UPPER}]+)*"
+_CAPS_TOKEN = rf"[{_UPPER}]{{3,}}(?:[-'’][{_UPPER}]+)*"
 PARTICLES = frozenset({"de", "du", "des", "d", "el", "al", "ben", "bin", "ibn", "ait", "la", "le"})
-_PARTICLE = "|".join(sorted(PARTICLES, key=len, reverse=True))
+_PARTICLE = "|".join(
+    p for w in sorted(PARTICLES, key=len, reverse=True) for p in (w, w.capitalize(), w.upper())
+)
+_LEADING_PARTICLE = "|".join(
+    p for w in sorted(PARTICLES - {"d"}, key=len, reverse=True) for p in (w.capitalize(), w.upper())
+)
 _TOKEN = rf"(?:{_TITLE_TOKEN}|{_CAPS_TOKEN})"
-NAME = re.compile(rf"{_TOKEN}(?:[ ](?:(?:{_PARTICLE})[ ])?{_TOKEN}){{0,3}}(?![{_UPPER}{_LOWER}])")
-"""One to four capitalised words (``Karim Alaoui``, ``ALAOUI Karim``, ``Salma Ben Ali``),
-lower-case particles allowed between them (``Hamid el Fassi``)."""
+_INITIAL = rf"[{_UPPER}]\.(?:-[{_UPPER}]\.)?"
+_NAME = (
+    rf"(?:{_INITIAL}[ ])?(?:(?:{_LEADING_PARTICLE})[ ])?{_TOKEN}"
+    rf"(?:[ ](?:(?:{_PARTICLE})[ ])?{_TOKEN}){{0,3}}"
+    rf"(?![{_UPPER}{_LOWER}])"
+)
+NAME = re.compile(_NAME)
+"""One to four capitalised words (``Karim Alaoui``, ``ALAOUI Karim``, ``Salma Ben Ali``), words
+in capitals having three letters or more (``Full HD`` is not a name), particles allowed between
+them in any case (``Hamid el Fassi``, ``EL IDRISSI Mehdi`` before the first word), possibly after
+an initial (``K. Benjelloun``, ``J.-P. Martin``)."""
+NAME_IN_TEXT = re.compile(rf"(?<![{_UPPER}{_LOWER}0-9.'’-]){_NAME}")
+"""``NAME`` starting at a word boundary, to search inside a sentence."""
 
 _TITLE_CASE = re.compile(rf"^{_TITLE_TOKEN}$")
 
@@ -40,9 +58,14 @@ technologies systems office central centrale centre center agence direction depa
 department atelier usine fournitures equipements materiel electro informatique cooperative warehouse
 entrepot
 """
+_ROLE_WORDS = """
+directeur directrice general generale responsable chef manager president presidente gerant
+gerante adjoint adjointe assistant assistante comptable
+"""
+"""Job titles: ``Le Directeur Général`` is a role, not a name."""
 _ADDRESS_WORDS = """
 rue avenue av boulevard bd place route quartier residence immeuble lotissement angle zone km bp
-cedex street road floor etage appartement
+cedex street road floor etage appartement parc industriel industrielle cite hay douar lot
 """
 _DOCUMENT_WORDS = """
 signature cachet visa page tel telephone phone fax gsm mobile email rib iban swift bic compte
@@ -67,7 +90,7 @@ def _words_of(phrases: object) -> set[str]:
 
 
 def _business_words() -> frozenset[str]:
-    words = _words_of((_ORGANISATION_WORDS, _ADDRESS_WORDS, _DOCUMENT_WORDS))
+    words = _words_of((_ORGANISATION_WORDS, _ROLE_WORDS, _ADDRESS_WORDS, _DOCUMENT_WORDS))
     words |= _words_of((TITLES, LABELS, EXCLUDED_TITLES))
     for name in dir(field_labels):
         value = getattr(field_labels, name)
@@ -81,7 +104,49 @@ BUSINESS_WORDS = _business_words()
 containing one of them is not taken as a person's name."""
 
 STREET_WORDS = frozenset(_words_of(_ADDRESS_WORDS))
-"""A name right after one of these is a street name (``boulevard Mohammed VI``)."""
+"""A name after one of these, in the same segment, is a place (``boulevard Mohammed VI``,
+``Zone industrielle Sidi Ghanem``)."""
+
+SEGMENT_BREAK = re.compile(r"[ ]+[—–|/-][ ]+|[,;()]|[ ]{2,}|\t")
+"""What separates the parts of a line: a dash, bar or slash between spaces, a comma, a
+semicolon, brackets, a run of spaces (``Hicham Martin — h.martin@...``)."""
+
+
+def segments(line: str) -> list[tuple[int, str]]:
+    """(offset in the line, text) of each part of the line, stripped, empty parts left out."""
+    parts, start = [], 0
+    for separator in [*SEGMENT_BREAK.finditer(line), None]:
+        end = len(line) if separator is None else separator.start()
+        text = line[start:end]
+        if text.strip():
+            parts.append((start + len(text) - len(text.lstrip()), text.strip()))
+        if separator is not None:
+            start = separator.end()
+    return parts
+
+
+CONNECTORS = frozenset({"of", "and", "de", "du", "des", "d", "la", "le", "et", "&"})
+"""Words that join the parts of an organisation name (``Bank of Africa``, ``Crédit du Maroc``)."""
+
+
+def inside_proper_noun(words_before: list[str]) -> bool:
+    """``Bank of Africa Agadir``: a capitalised word then a connector come right before, so the
+    capitalised words that follow continue a name already started (an organisation)."""
+    return (
+        len(words_before) >= 2
+        and words_before[-1].casefold() in CONNECTORS
+        and words_before[-2][:1].isupper()
+    )
+
+
+def after_address_word(line: str, offset: int) -> bool:
+    """An address word earlier in the segment of ``line`` that holds ``offset``: what follows
+    is a place, not a person."""
+    start = 0
+    for separator in SEGMENT_BREAK.finditer(line, 0, offset):
+        start = separator.end()
+    words = (w.strip(",.:").casefold() for w in fold(line[start:offset]).split())
+    return any(w in STREET_WORDS for w in words)
 
 
 def plausible_name(span: str, *, min_words: int) -> bool:
@@ -89,7 +154,7 @@ def plausible_name(span: str, *, min_words: int) -> bool:
     one in title case (``Karim``), ``min_words`` words or more (particles not counted)."""
     if NAME.fullmatch(span) is None:
         return False
-    words = [w for w in span.split() if w not in PARTICLES]
+    words = [w for w in span.split() if w.lower() not in PARTICLES]
     if len(words) < min_words:
         return False
     if any(normalise(w) in BUSINESS_WORDS for w in words):
@@ -214,10 +279,11 @@ _NATIONAL = re.compile(r"0\d{9}")
 def phone_shaped(candidate: str, before: str) -> bool:
     """A number found by the phone library is kept when it is written as a phone (``+212``,
     ``06 ...``, ``(0)``) or announced by a phone word earlier on its line. A date
-    (``05-01-2027``), a document number (``2026-000123``) or an identifier written without
-    separators (``004954159444272``) is not a phone; a number without separators must be a
-    10-digit national number (``0661234567``) or start with ``+``."""
-    if _DATE.fullmatch(candidate):
+    (``05-01-2027``), a number of fewer than 8 digits (``02-16`` in a reference), a document
+    number (``2026-000123``) or an identifier written without separators (``004954159444272``)
+    is not a phone; a number without separators must be a 10-digit national number
+    (``0661234567``) or start with ``+``."""
+    if _DATE.fullmatch(candidate) or sum(c.isdigit() for c in candidate) < 8:
         return False
     if candidate.isdigit() and _NATIONAL.fullmatch(candidate) is None:
         return False

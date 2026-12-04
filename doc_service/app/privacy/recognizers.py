@@ -42,9 +42,9 @@ class CheckedSpacyRecognizer(SpacyRecognizer):
 
 def plausible_model_name(text: str, start: int, end: int) -> bool:
     """A name proposed by the spaCy model is kept when it has two words or more, none from the
-    document vocabulary, is not part of a company name (``... SARL``) or a street name
-    (``boulevard Mohammed VI``), and is not on a line with amounts (a table row) or a postcode
-    (an address)."""
+    document vocabulary, is not part of a company name (``... SARL``) or a place (an address
+    word earlier in its segment: ``boulevard Mohammed VI``), and is not on a line with amounts
+    (a table row) or a postcode (an address)."""
     span = text[start:end]
     if "\n" in span or not rules.plausible_name(span, min_words=2):
         return False
@@ -53,22 +53,27 @@ def plausible_model_name(text: str, start: int, end: int) -> bool:
     line_end = len(text) if line_end < 0 else line_end
     if _LEGAL_FORM_AFTER.match(text[end:line_end]):
         return False
-    previous = rules.fold(text[line_start:start]).split()
-    if previous and previous[-1].casefold().strip(",.") in rules.STREET_WORDS:
-        return False
     line = text[line_start:line_end]
+    if rules.after_address_word(line, start - line_start):
+        return False
     return _AMOUNT.search(line) is None and _POSTCODE.search(line) is None
 
 
 class CheckedPhoneRecognizer(PhoneRecognizer):
     """Phone numbers of the ``phonenumbers`` library, kept when written as a phone or announced
-    by a phone word (``rules.phone_shaped``)."""
+    by a phone word (``rules.phone_shaped``).
+
+    Leniency ``POSSIBLE`` (0): a number of the right length is taken even when its range is not
+    allocated (Presidio's default, ``VALID``, missed such numbers); the shape check filters the
+    rest.
+    """
 
     def __init__(self, supported_language: str) -> None:
         super().__init__(
             supported_language=supported_language,
             supported_regions=PHONE_REGIONS,
             context=_PHONE_CONTEXT,
+            leniency=0,
         )
 
     def analyze(
@@ -98,9 +103,16 @@ class _RuleRecognizer(EntityRecognizer):
 
 
 class ContextNameRecognizer(_RuleRecognizer):
-    """A name after a civility title (``M. Karim Alaoui``) or a person label (``Réceptionné
-    par : Karim Alaoui``, ``Contact : Salma Bennani``), or a line holding only a name (under a
-    signature): two capitalised words or more, none from the document vocabulary."""
+    """Names from their context, two capitalised words or more (one after a title), none from
+    the document vocabulary:
+
+    - after a civility title (``Mme Salma Bennani``); ``M.`` is masked with the name, since it
+      may be an initial (``M. Sqalli`` for Meryem Sqalli) as well as "Monsieur";
+    - after a person label (``Réceptionné par : Karim Alaoui``, ``Contact : Salma Bennani``);
+    - a part of a line holding only a name (under a signature, or ``Hicham Martin — e-mail``);
+    - inside a sentence, after a lower-case word (``contactez SMITH Meryem au ...``), unless an
+      address word comes earlier in the segment (``Zone industrielle Sidi Ghanem``).
+    """
 
     def __init__(self, supported_language: str) -> None:
         super().__init__(
@@ -123,14 +135,30 @@ class ContextNameRecognizer(_RuleRecognizer):
         for pattern, searched, min_words, score in contexts:
             for context in pattern.finditer(searched):
                 name = rules.NAME.match(text, context.end())
-                if name is not None and rules.plausible_name(name.group(), min_words=min_words):
-                    results.append(self._result(PERSON, name.start(), name.end(), score))
+                if name is None or not rules.plausible_name(name.group(), min_words=min_words):
+                    continue
+                start = name.start()
+                if pattern is rules.TITLE_CONTEXT and context.group().strip() == "M.":
+                    start = context.start()
+                results.append(self._result(PERSON, start, name.end(), score))
         position = 0
         for line in text.split("\n"):
-            stripped = line.strip()
-            if stripped and rules.plausible_name(stripped, min_words=2):
-                start = position + line.index(stripped)
-                results.append(self._result(PERSON, start, start + len(stripped), 0.6))
+            for offset, segment in rules.segments(line):
+                if rules.plausible_name(segment, min_words=2):
+                    start = position + offset
+                    results.append(self._result(PERSON, start, start + len(segment), 0.6))
+            for name in rules.NAME_IN_TEXT.finditer(line):
+                before = line[: name.start()].split()
+                if (
+                    before
+                    and before[-1].isalpha()
+                    and before[-1].islower()
+                    and rules.plausible_name(name.group(), min_words=2)
+                    and not rules.inside_proper_noun(before)
+                    and not rules.after_address_word(line, name.start())
+                ):
+                    start = position + name.start()
+                    results.append(self._result(PERSON, start, position + name.end(), 0.55))
             position += len(line) + 1
         return results
 

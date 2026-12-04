@@ -132,7 +132,7 @@ def _names(text: str) -> list[str]:
 @pytest.mark.parametrize(
     ("text", "names"),
     [
-        ("Réceptionné par : M. Karim Alaoui", ["Karim Alaoui"]),
+        ("Réceptionné par : M. Karim Alaoui", ["M. Karim Alaoui"]),
         ("Received by: Karim Alaoui", ["Karim Alaoui"]),
         ("Visa : Mme BENNANI", ["BENNANI"]),
         ("Contact : Salma Bennani - Tél : 06 61 23 45 67", ["Salma Bennani"]),
@@ -144,6 +144,23 @@ def _names(text: str) -> list[str]:
         ("Contact Karim", []),
         ("Contact Salma Bennani", []),
         ("Groupe Horizon Distribution SA", []),
+        ("Prepared by K. Benjelloun, Accounts Payable", ["K. Benjelloun"]),
+        ("Signé par Mme J.-P. Martin", ["J.-P. Martin"]),
+        ("EL IDRISSI Mehdi", ["EL IDRISSI Mehdi"]),
+        ("Pour toute question, contactez SMITH Meryem au 06 61 23 45 67.", ["SMITH Meryem"]),
+        ("Hicham Martin — h.martin@exemple.ma", ["Hicham Martin"]),
+        (
+            "Livreur : Ilyas Naciri    Réceptionnaire : Houda Tahiri",
+            ["Houda Tahiri", "Ilyas Naciri"],
+        ),
+        ("Zone industrielle Sidi Ghanem, lot 77", []),
+        ("Coordonnées bancaires : Bank of Africa Agadir — compte n° 1", []),
+        ("Écran 24 pouces Full HD", []),
+        ("Signé par : Le Directeur Général", []),
+        ("situé au boulevard Mohammed Zerktouni", []),
+        ("Karim Alaoui, chauffeur", ["Karim Alaoui"]),
+        ("Ilyas Naciri      Houda Tahiri", ["Houda Tahiri", "Ilyas Naciri"]),
+        ("Écran TV Samsung Galaxy", []),
     ],
 )
 def test_names_from_their_context(text, names):
@@ -151,8 +168,10 @@ def test_names_from_their_context(text, names):
 
 
 def test_a_title_applies_to_its_own_name_only():
-    """After ``M. Alaoui``, a later label still needs two words."""
-    assert _names("M. Alaoui\nContact : Bennani") == ["Alaoui"]
+    """After ``M. Alaoui``, a later label still needs two words. ``M.`` is masked with the name
+    (it may be an initial); other titles are not."""
+    assert _names("M. Alaoui\nContact : Bennani") == ["M. Alaoui"]
+    assert _names("Visa : Mme Bennani") == ["Bennani"]
 
 
 @pytest.mark.parametrize(
@@ -164,6 +183,7 @@ def test_a_title_applies_to_its_own_name_only():
         ("12 boulevard Mohammed Zerktouni", "Mohammed Zerktouni", False),
         ("Parc industriel Hassan Lyoussi, lot 18, 80150 Agadir", "Hassan Lyoussi", False),
         ("CBL-01 Cable Karim Alaoui 12 45,00", "Karim Alaoui", False),
+        ("Hassan Lyoussi 80150 Agadir", "Hassan Lyoussi", False),
         ("Karim\nAlaoui", "Karim\nAlaoui", False),
     ],
 )
@@ -173,9 +193,17 @@ def test_names_proposed_by_the_model_are_checked(line, name, kept):
 
 
 def test_numbers_that_are_not_phones_are_dropped():
-    text = "N° 2026-000123 du 05-01-2027 - Tél : 06 61 23 45 67"
+    text = "N° 2026-000123 du 05-01-2027 - CHA-ERG-02-16 - 2,067.00 - Tél : 06 61 23 45 67"
     found = CheckedPhoneRecognizer("fr").analyze(text, ["PHONE_NUMBER"])
     assert [text[r.start : r.end] for r in found] == ["06 61 23 45 67"]
+
+
+def test_a_phone_in_an_unallocated_range_is_still_masked():
+    """``+212 6 86 ...`` is not a valid Moroccan number for ``phonenumbers`` today, but it is
+    written as a phone."""
+    text = "Tél. direct +212686069178"
+    found = CheckedPhoneRecognizer("fr").analyze(text, ["PHONE_NUMBER"])
+    assert [text[r.start : r.end] for r in found] == ["+212686069178"]
 
 
 def test_overlapping_spans_keep_the_longest():
@@ -285,7 +313,7 @@ def test_detector_masks_personal_data_and_keeps_business_data():
         "Banque Populaire Tanger",
     ):
         assert value in masked
-    assert "Réceptionné par : M. <PERSON_1>" in masked
+    assert "Réceptionné par : <PERSON_1>" in masked
 
 
 def test_detector_runs_without_network(monkeypatch):
@@ -346,7 +374,7 @@ def test_pages_are_masked_and_the_correspondence_kept_apart(client, grn):
     assert body["masked"] is True
     assert body["masked_values"] == {"PERSON": 1}
     assert "Karim Alaoui" not in json.dumps(body, ensure_ascii=False)
-    assert "Réceptionné par : M. <PERSON_1>" in text
+    assert "Réceptionné par : <PERSON_1>" in text
     vault = client.app.state.pii_vault
     assert vault.reidentify("DOC-GRN", text) == read_document(grn).pages[0].text
 
