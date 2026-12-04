@@ -1,0 +1,514 @@
+{
+  "document_id": "EVAL5-INV-11",
+  "file": "eval5_invoice_11.pdf",
+  "document_type": "invoice",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.invoice_number",
+      "value": "INV-05343",
+      "raw_text": "INV-05343",
+      "page": 1,
+      "bbox": [
+        448.0,
+        80.86,
+        488.63,
+        92.54
+      ]
+    },
+    {
+      "path": "document.invoice_date",
+      "value": "2026-10-22",
+      "raw_text": "2026-10-22",
+      "page": 1,
+      "bbox": [
+        448.0,
+        94.36,
+        491.47,
+        106.04
+      ]
+    },
+    {
+      "path": "document.due_date",
+      "value": "2026-12-06",
+      "raw_text": "2026-12-06",
+      "page": 1,
+      "bbox": [
+        448.0,
+        107.86,
+        491.47,
+        119.54
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "PO/26/0901",
+      "raw_text": "PO/26/0901",
+      "page": 1,
+      "bbox": [
+        448.0,
+        121.36,
+        493.36,
+        133.04
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Gharb Plastiques SARL",
+      "raw_text": "Gharb Plastiques SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        40.76,
+        157.86,
+        55.22
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "003485638367622",
+      "raw_text": "003485638367622",
+      "page": 1,
+      "bbox": [
+        61.26,
+        93.86,
+        132.15,
+        105.54
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Quartier industriel Bir Rami, lot 9 14000 Kénitra",
+      "raw_text": "Quartier industriel Bir Rami, lot 9 14000 Kénitra",
+      "page": 1,
+      "bbox": [
+        40.0,
+        56.36,
+        162.81,
+        80.54
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Clinique Les Orangers SA",
+      "raw_text": "Clinique Les Orangers SA",
+      "page": 1,
+      "bbox": [
+        320.0,
+        191.26,
+        449.54,
+        205.72
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": "005532853613772",
+      "raw_text": "005532853613772",
+      "page": 1,
+      "bbox": [
+        341.26,
+        231.86,
+        412.15,
+        243.54
+      ]
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "Rue Ibn Sina, n° 4 40000 Marrakech",
+      "raw_text": "Rue Ibn Sina, n° 4 40000 Marrakech",
+      "page": 1,
+      "bbox": [
+        320.0,
+        206.86,
+        389.08,
+        231.04
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "MAD",
+      "page": 1,
+      "bbox": [
+        448.0,
+        134.86,
+        466.89,
+        146.54
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "ROB-LAI-34",
+      "raw_text": "ROB-LAI-34",
+      "page": 1,
+      "bbox": [
+        64.31,
+        278.86,
+        110.61,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Prestation de maintenance préventive trimestrielle des équipements de production",
+      "raw_text": "Prestation de maintenance préventive trimestrielle des équipements de production",
+      "page": 1,
+      "bbox": [
+        141.0,
+        278.86,
+        243.53,
+        313.54
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "15",
+      "raw_text": "15",
+      "page": 1,
+      "bbox": [
+        315.26,
+        278.86,
+        324.71,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "pièce",
+      "raw_text": "pièce",
+      "page": 1,
+      "bbox": [
+        332.71,
+        278.86,
+        353.02,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "57.80",
+      "raw_text": "57,80",
+      "page": 1,
+      "bbox": [
+        411.92,
+        278.86,
+        433.19,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "14.00",
+      "raw_text": "14,00 %",
+      "page": 1,
+      "bbox": [
+        445.02,
+        278.86,
+        476.21,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "867.00",
+      "raw_text": "867,00",
+      "page": 1,
+      "bbox": [
+        521.29,
+        278.86,
+        547.28,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "CAR-DBL-A4",
+      "raw_text": "CAR-DBL-A4",
+      "page": 1,
+      "bbox": [
+        64.31,
+        316.36,
+        114.85,
+        328.04
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Cartons double cannelure 40x30x30",
+      "raw_text": "Cartons double cannelure 40x30x30",
+      "page": 1,
+      "bbox": [
+        141.0,
+        316.36,
+        277.54,
+        328.04
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "8",
+      "raw_text": "8",
+      "page": 1,
+      "bbox": [
+        319.98,
+        316.36,
+        324.71,
+        328.04
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "lot",
+      "raw_text": "lot",
+      "page": 1,
+      "bbox": [
+        332.71,
+        316.36,
+        341.68,
+        328.04
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "412.00",
+      "raw_text": "412,00",
+      "page": 1,
+      "bbox": [
+        407.2,
+        316.36,
+        433.19,
+        328.04
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "14.00",
+      "raw_text": "14,00 %",
+      "page": 1,
+      "bbox": [
+        445.02,
+        316.36,
+        476.21,
+        328.04
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "3296.00",
+      "raw_text": "3.296,00",
+      "page": 1,
+      "bbox": [
+        514.2,
+        316.36,
+        547.28,
+        328.04
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "STY-BL-50",
+      "raw_text": "STY-BL-50",
+      "page": 1,
+      "bbox": [
+        64.31,
+        330.86,
+        106.36,
+        342.54
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Stylos bille bleus, boîte de 50",
+      "raw_text": "Stylos bille bleus, boîte de 50",
+      "page": 1,
+      "bbox": [
+        141.0,
+        330.86,
+        251.56,
+        342.54
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "60",
+      "raw_text": "60",
+      "page": 1,
+      "bbox": [
+        315.26,
+        330.86,
+        324.71,
+        342.54
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        332.71,
+        330.86,
+        351.61,
+        342.54
+      ]
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "38.90",
+      "raw_text": "38,90",
+      "page": 1,
+      "bbox": [
+        411.92,
+        330.86,
+        433.19,
+        342.54
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": "14.00",
+      "raw_text": "14,00 %",
+      "page": 1,
+      "bbox": [
+        445.02,
+        330.86,
+        476.21,
+        342.54
+      ]
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "2334.00",
+      "raw_text": "2.334,00",
+      "page": 1,
+      "bbox": [
+        514.2,
+        330.86,
+        547.28,
+        342.54
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "CAF-GR-1K",
+      "raw_text": "CAF-GR-1K",
+      "page": 1,
+      "bbox": [
+        64.31,
+        345.36,
+        110.12,
+        357.04
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Café en grains, sachet 1 kg",
+      "raw_text": "Café en grains, sachet 1 kg",
+      "page": 1,
+      "bbox": [
+        141.0,
+        345.36,
+        244.47,
+        357.04
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity",
+      "value": "250",
+      "raw_text": "250",
+      "page": 1,
+      "bbox": [
+        310.53,
+        345.36,
+        324.71,
+        357.04
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "sachet",
+      "raw_text": "sachet",
+      "page": 1,
+      "bbox": [
+        332.71,
+        345.36,
+        357.75,
+        357.04
+      ]
+    },
+    {
+      "path": "document.lines[3].unit_price",
+      "value": "149.00",
+      "raw_text": "149,00",
+      "page": 1,
+      "bbox": [
+        407.2,
+        345.36,
+        433.19,
+        357.04
+      ]
+    },
+    {
+      "path": "document.lines[3].tax_rate_percent",
+      "value": "14.00",
+      "raw_text": "14,00 %",
+      "page": 1,
+      "bbox": [
+        445.02,
+        345.36,
+        476.21,
+        357.04
+      ]
+    },
+    {
+      "path": "document.lines[3].line_total_excl_tax",
+      "value": "37250.00",
+      "raw_text": "37.250,00",
+      "page": 1,
+      "bbox": [
+        509.47,
+        345.36,
+        547.28,
+        357.04
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "43747.00",
+      "raw_text": "43.747,00",
+      "page": 1,
+      "bbox": [
+        517.47,
+        373.86,
+        555.28,
+        385.54
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "6124.58",
+      "raw_text": "6.124,58",
+      "page": 1,
+      "bbox": [
+        522.2,
+        388.36,
+        555.28,
+        400.04
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "49871.58",
+      "raw_text": "49.871,58",
+      "page": 1,
+      "bbox": [
+        517.47,
+        402.9,
+        555.28,
+        414.61
+      ]
+    }
+  ]
+}

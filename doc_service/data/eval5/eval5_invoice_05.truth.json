@@ -1,0 +1,346 @@
+{
+  "document_id": "EVAL5-INV-05",
+  "file": "eval5_invoice_05.pdf",
+  "document_type": "invoice",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.invoice_number",
+      "value": "F2026/08982",
+      "raw_text": "F2026/08982",
+      "page": 1,
+      "bbox": [
+        376.39,
+        80.86,
+        426.48,
+        92.54
+      ]
+    },
+    {
+      "path": "document.invoice_date",
+      "value": "2026-09-22",
+      "raw_text": "22-09-2026",
+      "page": 1,
+      "bbox": [
+        383.39,
+        94.36,
+        426.86,
+        106.04
+      ]
+    },
+    {
+      "path": "document.due_date",
+      "value": "2026-11-21",
+      "raw_text": "21-11-2026",
+      "page": 1,
+      "bbox": [
+        426.37,
+        107.86,
+        469.84,
+        119.54
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "CMD-00986",
+      "raw_text": "CMD-00986",
+      "page": 1,
+      "bbox": [
+        372.05,
+        121.36,
+        417.86,
+        133.04
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Nord Équipement SA",
+      "raw_text": "Nord Équipement SA",
+      "page": 1,
+      "bbox": [
+        40.0,
+        40.76,
+        145.01,
+        55.22
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "001363775290295",
+      "raw_text": "001363775290295",
+      "page": 1,
+      "bbox": [
+        77.8,
+        81.36,
+        148.69,
+        93.04
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Zone industrielle Gzenaya, lot 52, 90100 Tanger",
+      "raw_text": "Zone industrielle Gzenaya, lot 52, 90100 Tanger",
+      "page": 1,
+      "bbox": [
+        40.0,
+        56.36,
+        221.9,
+        68.04
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Rif Textile SARL",
+      "raw_text": "Rif Textile SARL",
+      "page": 1,
+      "bbox": [
+        320.0,
+        191.26,
+        401.68,
+        205.72
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": "005293719667007",
+      "raw_text": "005293719667007",
+      "page": 1,
+      "bbox": [
+        357.8,
+        219.36,
+        428.69,
+        231.04
+      ]
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "25 rue de Fès, 93000 Tétouan",
+      "raw_text": "25 rue de Fès, 93000 Tétouan",
+      "page": 1,
+      "bbox": [
+        320.0,
+        206.86,
+        434.35,
+        218.54
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "MAD",
+      "page": 1,
+      "bbox": [
+        369.69,
+        134.86,
+        388.57,
+        146.54
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "ENV-C4-250",
+      "raw_text": "ENV-C4-250",
+      "page": 1,
+      "bbox": [
+        40.0,
+        266.36,
+        88.18,
+        278.04
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Prestation de maintenance préventive trimestrielle des équipements de production",
+      "raw_text": "Prestation de maintenance préventive trimestrielle des équipements de production",
+      "page": 1,
+      "bbox": [
+        120.48,
+        266.36,
+        263.16,
+        301.04
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "100",
+      "raw_text": "100",
+      "page": 1,
+      "bbox": [
+        299.51,
+        266.36,
+        313.69,
+        278.04
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "paquet",
+      "raw_text": "paquet",
+      "page": 1,
+      "bbox": [
+        321.69,
+        266.36,
+        347.68,
+        278.04
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "143.20",
+      "raw_text": "143,20",
+      "page": 1,
+      "bbox": [
+        401.55,
+        266.36,
+        427.54,
+        278.04
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00",
+      "page": 1,
+      "bbox": [
+        451.42,
+        266.36,
+        472.69,
+        278.04
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "14320.00",
+      "raw_text": "14320,00",
+      "page": 1,
+      "bbox": [
+        511.84,
+        266.36,
+        547.28,
+        278.04
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "TON-HP-26X",
+      "raw_text": "TON-HP-26X",
+      "page": 1,
+      "bbox": [
+        40.0,
+        303.86,
+        90.53,
+        315.54
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Toner noir HP 26X",
+      "raw_text": "Toner noir HP 26X",
+      "page": 1,
+      "bbox": [
+        120.48,
+        303.86,
+        190.87,
+        315.54
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "4",
+      "raw_text": "4",
+      "page": 1,
+      "bbox": [
+        308.96,
+        303.86,
+        313.69,
+        315.54
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        321.69,
+        303.86,
+        340.11,
+        315.54
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "1249.00",
+      "raw_text": "1249,00",
+      "page": 1,
+      "bbox": [
+        396.82,
+        303.86,
+        427.54,
+        315.54
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00",
+      "page": 1,
+      "bbox": [
+        451.42,
+        303.86,
+        472.69,
+        315.54
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "4996.00",
+      "raw_text": "4996,00",
+      "page": 1,
+      "bbox": [
+        516.56,
+        303.86,
+        547.28,
+        315.54
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "19316.00",
+      "raw_text": "19316,00",
+      "page": 1,
+      "bbox": [
+        519.84,
+        332.36,
+        555.28,
+        344.04
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "3863.20",
+      "raw_text": "3863,20",
+      "page": 1,
+      "bbox": [
+        524.56,
+        361.36,
+        555.28,
+        373.04
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "23179.20",
+      "raw_text": "23179,20",
+      "page": 1,
+      "bbox": [
+        519.84,
+        375.9,
+        555.28,
+        387.61
+      ]
+    }
+  ]
+}

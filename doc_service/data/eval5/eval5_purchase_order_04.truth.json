@@ -1,0 +1,635 @@
+{
+  "document_id": "EVAL5-PO-04",
+  "file": "eval5_purchase_order_04.pdf",
+  "document_type": "purchase_order",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.po_number",
+      "value": "BC-2026-4534",
+      "raw_text": "BC-2026-4534",
+      "page": 1,
+      "bbox": [
+        448.0,
+        80.86,
+        503.28,
+        92.54
+      ]
+    },
+    {
+      "path": "document.po_date",
+      "value": "2026-10-02",
+      "raw_text": "02-10-2026",
+      "page": 1,
+      "bbox": [
+        448.0,
+        94.36,
+        491.47,
+        106.04
+      ]
+    },
+    {
+      "path": "document.expected_delivery_date",
+      "value": "2026-10-12",
+      "raw_text": "12-10-2026",
+      "page": 1,
+      "bbox": [
+        448.0,
+        107.86,
+        491.47,
+        119.54
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Gharb Plastiques SARL",
+      "raw_text": "Gharb Plastiques SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        191.26,
+        157.86,
+        205.72
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "007735753542069",
+      "raw_text": "007735753542069",
+      "page": 1,
+      "bbox": [
+        58.9,
+        244.36,
+        129.79,
+        256.04
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Quartier industriel Bir Rami, lot 9 14000 Kénitra",
+      "raw_text": "Quartier industriel Bir Rami, lot 9 14000 Kénitra",
+      "page": 1,
+      "bbox": [
+        40.0,
+        206.86,
+        162.81,
+        231.04
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Atlantique Santé SA",
+      "raw_text": "Atlantique Santé SA",
+      "page": 1,
+      "bbox": [
+        40.0,
+        38.62,
+        159.46,
+        55.84
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "9 boulevard Mohammed VI, 10000 Rabat",
+      "raw_text": "9 boulevard Mohammed VI, 10000 Rabat",
+      "page": 1,
+      "bbox": [
+        40.0,
+        57.36,
+        195.44,
+        69.04
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "MAD",
+      "page": 1,
+      "bbox": [
+        448.0,
+        121.36,
+        466.89,
+        133.04
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "GAN-NIT-M",
+      "raw_text": "GAN-NIT-M",
+      "page": 1,
+      "bbox": [
+        40.0,
+        291.36,
+        84.85,
+        303.04
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Nitrile gloves size M, box of 100",
+      "raw_text": "Nitrile gloves size M, box of 100",
+      "page": 1,
+      "bbox": [
+        128.21,
+        291.36,
+        248.2,
+        303.04
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "1",
+      "raw_text": "1",
+      "page": 1,
+      "bbox": [
+        389.8,
+        291.36,
+        394.52,
+        303.04
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "box",
+      "raw_text": "box",
+      "page": 1,
+      "bbox": [
+        300.33,
+        291.36,
+        314.03,
+        303.04
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "56.00",
+      "raw_text": "56.00",
+      "page": 1,
+      "bbox": [
+        444.26,
+        291.36,
+        465.52,
+        303.04
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "56.00",
+      "raw_text": "56.00",
+      "page": 1,
+      "bbox": [
+        526.01,
+        291.36,
+        547.28,
+        303.04
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "TUY-PVC-50",
+      "raw_text": "TUY-PVC-50",
+      "page": 1,
+      "bbox": [
+        40.0,
+        305.86,
+        89.59,
+        317.54
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "PVC pipe 50 mm, 4 m",
+      "raw_text": "PVC pipe 50 mm, 4 m",
+      "page": 1,
+      "bbox": [
+        128.21,
+        305.86,
+        211.35,
+        317.54
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "6",
+      "raw_text": "6",
+      "page": 1,
+      "bbox": [
+        389.8,
+        305.86,
+        394.52,
+        317.54
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "bar",
+      "raw_text": "bar",
+      "page": 1,
+      "bbox": [
+        300.33,
+        305.86,
+        312.61,
+        317.54
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "38.40",
+      "raw_text": "38.40",
+      "page": 1,
+      "bbox": [
+        444.26,
+        305.86,
+        465.52,
+        317.54
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "230.40",
+      "raw_text": "230.40",
+      "page": 1,
+      "bbox": [
+        521.29,
+        305.86,
+        547.28,
+        317.54
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "PAP-A3-90",
+      "raw_text": "PAP-A3-90",
+      "page": 1,
+      "bbox": [
+        40.0,
+        320.36,
+        82.52,
+        332.04
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "A3 paper 90 g, ream of 500",
+      "raw_text": "A3 paper 90 g, ream of 500",
+      "page": 1,
+      "bbox": [
+        128.21,
+        320.36,
+        231.69,
+        332.04
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "24",
+      "raw_text": "24",
+      "page": 1,
+      "bbox": [
+        385.07,
+        320.36,
+        394.52,
+        332.04
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "ream",
+      "raw_text": "ream",
+      "page": 1,
+      "bbox": [
+        300.33,
+        320.36,
+        319.69,
+        332.04
+      ]
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "62.40",
+      "raw_text": "62.40",
+      "page": 1,
+      "bbox": [
+        444.26,
+        320.36,
+        465.52,
+        332.04
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "1497.60",
+      "raw_text": "1,497.60",
+      "page": 1,
+      "bbox": [
+        514.2,
+        320.36,
+        547.28,
+        332.04
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "ROB-LAI-34",
+      "raw_text": "ROB-LAI-34",
+      "page": 1,
+      "bbox": [
+        40.0,
+        334.86,
+        86.29,
+        346.54
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "3/4 inch brass tap",
+      "raw_text": "3/4 inch brass tap",
+      "page": 1,
+      "bbox": [
+        128.21,
+        334.86,
+        195.3,
+        346.54
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity",
+      "value": "10",
+      "raw_text": "10",
+      "page": 1,
+      "bbox": [
+        385.07,
+        334.86,
+        394.52,
+        346.54
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "piece",
+      "raw_text": "piece",
+      "page": 1,
+      "bbox": [
+        300.33,
+        334.86,
+        320.64,
+        346.54
+      ]
+    },
+    {
+      "path": "document.lines[3].unit_price",
+      "value": "57.80",
+      "raw_text": "57.80",
+      "page": 1,
+      "bbox": [
+        444.26,
+        334.86,
+        465.52,
+        346.54
+      ]
+    },
+    {
+      "path": "document.lines[3].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[3].line_total_excl_tax",
+      "value": "578.00",
+      "raw_text": "578.00",
+      "page": 1,
+      "bbox": [
+        521.29,
+        334.86,
+        547.28,
+        346.54
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "FIL-PET-1K",
+      "raw_text": "FIL-PET-1K",
+      "page": 1,
+      "bbox": [
+        40.0,
+        349.36,
+        84.87,
+        361.04
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Stretch film 500 mm, roll",
+      "raw_text": "Stretch film 500 mm, roll",
+      "page": 1,
+      "bbox": [
+        128.21,
+        349.36,
+        219.84,
+        361.04
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity",
+      "value": "60",
+      "raw_text": "60",
+      "page": 1,
+      "bbox": [
+        385.07,
+        349.36,
+        394.52,
+        361.04
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "roll",
+      "raw_text": "roll",
+      "page": 1,
+      "bbox": [
+        300.33,
+        349.36,
+        311.66,
+        361.04
+      ]
+    },
+    {
+      "path": "document.lines[4].unit_price",
+      "value": "88.60",
+      "raw_text": "88.60",
+      "page": 1,
+      "bbox": [
+        444.26,
+        349.36,
+        465.52,
+        361.04
+      ]
+    },
+    {
+      "path": "document.lines[4].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[4].line_total_excl_tax",
+      "value": "5316.00",
+      "raw_text": "5,316.00",
+      "page": 1,
+      "bbox": [
+        514.2,
+        349.36,
+        547.28,
+        361.04
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": "ROU-6205",
+      "raw_text": "ROU-6205",
+      "page": 1,
+      "bbox": [
+        40.0,
+        363.86,
+        80.62,
+        375.54
+      ]
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "Ball bearing 6205-2RS",
+      "raw_text": "Ball bearing 6205-2RS",
+      "page": 1,
+      "bbox": [
+        128.21,
+        363.86,
+        213.72,
+        375.54
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity",
+      "value": "6",
+      "raw_text": "6",
+      "page": 1,
+      "bbox": [
+        389.8,
+        363.86,
+        394.52,
+        375.54
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": "piece",
+      "raw_text": "piece",
+      "page": 1,
+      "bbox": [
+        300.33,
+        363.86,
+        320.64,
+        375.54
+      ]
+    },
+    {
+      "path": "document.lines[5].unit_price",
+      "value": "31.80",
+      "raw_text": "31.80",
+      "page": 1,
+      "bbox": [
+        444.26,
+        363.86,
+        465.52,
+        375.54
+      ]
+    },
+    {
+      "path": "document.lines[5].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[5].line_total_excl_tax",
+      "value": "190.80",
+      "raw_text": "190.80",
+      "page": 1,
+      "bbox": [
+        521.29,
+        363.86,
+        547.28,
+        375.54
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "7868.80",
+      "raw_text": "7,868.80 MAD",
+      "page": 1,
+      "bbox": [
+        500.95,
+        392.36,
+        555.28,
+        404.04
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "1573.76",
+      "raw_text": "1,573.76 MAD",
+      "page": 1,
+      "bbox": [
+        500.95,
+        406.86,
+        555.28,
+        418.54
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "9442.56",
+      "raw_text": "9,442.56 MAD",
+      "page": 1,
+      "bbox": [
+        500.48,
+        421.4,
+        555.28,
+        433.11
+      ]
+    }
+  ]
+}

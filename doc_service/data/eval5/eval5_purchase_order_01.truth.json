@@ -1,0 +1,309 @@
+{
+  "document_id": "EVAL5-PO-01",
+  "file": "eval5_purchase_order_01.pdf",
+  "document_type": "purchase_order",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.po_number",
+      "value": "CF26-1688",
+      "raw_text": "CF26-1688",
+      "page": 1,
+      "bbox": [
+        40.0,
+        164.36,
+        82.52,
+        176.04
+      ]
+    },
+    {
+      "path": "document.po_date",
+      "value": "2026-09-14",
+      "raw_text": "2026-09-14",
+      "page": 1,
+      "bbox": [
+        211.76,
+        164.36,
+        255.23,
+        176.04
+      ]
+    },
+    {
+      "path": "document.expected_delivery_date",
+      "value": "2026-09-29",
+      "raw_text": "2026-09-29",
+      "page": 1,
+      "bbox": [
+        383.52,
+        164.36,
+        426.99,
+        176.04
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Médina Papeterie SARL",
+      "raw_text": "Médina Papeterie SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        204.26,
+        157.86,
+        218.72
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "004721889650441",
+      "raw_text": "004721889650441",
+      "page": 1,
+      "bbox": [
+        77.8,
+        244.86,
+        148.69,
+        256.54
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "7 place du 9 Avril 93000 Tétouan",
+      "raw_text": "7 place du 9 Avril 93000 Tétouan",
+      "page": 1,
+      "bbox": [
+        40.0,
+        219.86,
+        105.19,
+        244.04
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Lycée Technique Al Khawarizmi",
+      "raw_text": "Lycée Technique Al Khawarizmi",
+      "page": 1,
+      "bbox": [
+        320.0,
+        204.26,
+        479.88,
+        218.72
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": "002135789929637",
+      "raw_text": "002135789929637",
+      "page": 1,
+      "bbox": [
+        357.8,
+        244.86,
+        428.69,
+        256.54
+      ]
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "Avenue des FAR 60000 Oujda",
+      "raw_text": "Avenue des FAR 60000 Oujda",
+      "page": 1,
+      "bbox": [
+        320.0,
+        219.86,
+        384.25,
+        244.04
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Prestation de maintenance préventive trimestrielle des équipements de production",
+      "raw_text": "Prestation de maintenance préventive trimestrielle des équipements de production",
+      "page": 1,
+      "bbox": [
+        40.0,
+        291.86,
+        228.49,
+        315.04
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "250",
+      "raw_text": "250",
+      "page": 1,
+      "bbox": [
+        286.61,
+        291.86,
+        300.78,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "56.00",
+      "raw_text": "56,00",
+      "page": 1,
+      "bbox": [
+        366.05,
+        291.86,
+        387.32,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        428.26,
+        291.86,
+        447.63,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "14000.00",
+      "raw_text": "14.000,00",
+      "page": 1,
+      "bbox": [
+        509.47,
+        291.86,
+        547.28,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Huile moteur 15W40, bidon 5 L",
+      "raw_text": "Huile moteur 15W40, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        40.0,
+        317.86,
+        157.16,
+        329.54
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "7.5",
+      "raw_text": "7,5",
+      "page": 1,
+      "bbox": [
+        288.97,
+        317.86,
+        300.78,
+        329.54
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "215.00",
+      "raw_text": "215,00",
+      "page": 1,
+      "bbox": [
+        361.33,
+        317.86,
+        387.32,
+        329.54
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        428.26,
+        317.86,
+        447.63,
+        329.54
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "1612.50",
+      "raw_text": "1.612,50",
+      "page": 1,
+      "bbox": [
+        514.2,
+        317.86,
+        547.28,
+        329.54
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "15612.50",
+      "raw_text": "15.612,50",
+      "page": 1,
+      "bbox": [
+        517.47,
+        346.36,
+        555.28,
+        358.04
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "3122.50",
+      "raw_text": "3.122,50",
+      "page": 1,
+      "bbox": [
+        522.2,
+        360.86,
+        555.28,
+        372.54
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "18735.00",
+      "raw_text": "18.735,00",
+      "page": 1,
+      "bbox": [
+        517.47,
+        375.4,
+        555.28,
+        387.11
+      ]
+    }
+  ]
+}

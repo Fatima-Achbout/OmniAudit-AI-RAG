@@ -1,0 +1,456 @@
+{
+  "document_id": "EVAL5-GRN-02",
+  "file": "eval5_goods_received_note_02.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "GRN-0610",
+      "raw_text": "GRN-0610",
+      "page": 1,
+      "bbox": [
+        158.0,
+        149.79,
+        203.4,
+        162.84
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-11-14",
+      "raw_text": "14-11-2026",
+      "page": 1,
+      "bbox": [
+        158.0,
+        164.29,
+        206.58,
+        177.34
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Océan Froid Services SARL",
+      "raw_text": "Océan Froid Services SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        206.19,
+        192.11,
+        222.03
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Zone industrielle Ain Sebaa, lot 57 20250 Casablanca",
+      "raw_text": "Zone industrielle Ain Sebaa, lot 57 20250 Casablanca",
+      "page": 1,
+      "bbox": [
+        40.0,
+        222.79,
+        184.68,
+        249.34
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "ECR-24-FHD",
+      "raw_text": "ECR-24-FHD",
+      "page": 1,
+      "bbox": [
+        40.0,
+        285.29,
+        96.47,
+        298.34
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "24 inch Full HD monitor",
+      "raw_text": "24 inch Full HD monitor",
+      "page": 1,
+      "bbox": [
+        136.91,
+        285.29,
+        236.16,
+        298.34
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "27",
+      "raw_text": "27",
+      "page": 1,
+      "bbox": [
+        477.62,
+        285.29,
+        488.19,
+        298.34
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "unit",
+      "raw_text": "unit",
+      "page": 1,
+      "bbox": [
+        496.19,
+        285.29,
+        511.5,
+        298.34
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "MAS-FFP2",
+      "raw_text": "MAS-FFP2",
+      "page": 1,
+      "bbox": [
+        40.0,
+        300.79,
+        86.98,
+        313.84
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "FFP2 masks, box of 20",
+      "raw_text": "FFP2 masks, box of 20",
+      "page": 1,
+      "bbox": [
+        136.91,
+        300.79,
+        234.59,
+        313.84
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "8",
+      "raw_text": "8",
+      "page": 1,
+      "bbox": [
+        482.91,
+        300.79,
+        488.19,
+        313.84
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "box",
+      "raw_text": "box",
+      "page": 1,
+      "bbox": [
+        496.19,
+        300.79,
+        511.5,
+        313.84
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "CAR-DBL-A4",
+      "raw_text": "CAR-DBL-A4",
+      "page": 1,
+      "bbox": [
+        40.0,
+        316.29,
+        96.48,
+        329.34
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Double wall boxes 40x30x30",
+      "raw_text": "Double wall boxes 40x30x30",
+      "page": 1,
+      "bbox": [
+        136.91,
+        316.29,
+        257.83,
+        329.34
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "5",
+      "raw_text": "5",
+      "page": 1,
+      "bbox": [
+        482.91,
+        316.29,
+        488.19,
+        329.34
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "lot",
+      "raw_text": "lot",
+      "page": 1,
+      "bbox": [
+        496.19,
+        316.29,
+        506.22,
+        329.34
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "HUI-15W40",
+      "raw_text": "HUI-15W40",
+      "page": 1,
+      "bbox": [
+        40.0,
+        331.79,
+        89.62,
+        344.84
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "15W40 engine oil, 5 L can",
+      "raw_text": "15W40 engine oil, 5 L can",
+      "page": 1,
+      "bbox": [
+        136.91,
+        331.79,
+        246.75,
+        344.84
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity_received",
+      "value": "9.5",
+      "raw_text": "9.5",
+      "page": 1,
+      "bbox": [
+        474.98,
+        331.79,
+        488.19,
+        344.84
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "can",
+      "raw_text": "can",
+      "page": 1,
+      "bbox": [
+        496.19,
+        331.79,
+        511.5,
+        344.84
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "MSQ-FFP2-50",
+      "raw_text": "MSQ-FFP2-50",
+      "page": 1,
+      "bbox": [
+        40.0,
+        347.29,
+        101.76,
+        360.34
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "FFP2 masks, carton of 50",
+      "raw_text": "FFP2 masks, carton of 50",
+      "page": 1,
+      "bbox": [
+        136.91,
+        347.29,
+        245.68,
+        360.34
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity_received",
+      "value": "24",
+      "raw_text": "24",
+      "page": 1,
+      "bbox": [
+        477.62,
+        347.29,
+        488.19,
+        360.34
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "carton",
+      "raw_text": "carton",
+      "page": 1,
+      "bbox": [
+        496.19,
+        347.29,
+        522.59,
+        360.34
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": "ROB-LAI-34",
+      "raw_text": "ROB-LAI-34",
+      "page": 1,
+      "bbox": [
+        40.0,
+        362.79,
+        91.74,
+        375.84
+      ]
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "3/4 inch brass tap",
+      "raw_text": "3/4 inch brass tap",
+      "page": 1,
+      "bbox": [
+        136.91,
+        362.79,
+        211.89,
+        375.84
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity_received",
+      "value": "2",
+      "raw_text": "2",
+      "page": 1,
+      "bbox": [
+        482.91,
+        362.79,
+        488.19,
+        375.84
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": "piece",
+      "raw_text": "piece",
+      "page": 1,
+      "bbox": [
+        496.19,
+        362.79,
+        518.89,
+        375.84
+      ]
+    },
+    {
+      "path": "document.lines[6].reference",
+      "value": "CAB-RJ45-5",
+      "raw_text": "CAB-RJ45-5",
+      "page": 1,
+      "bbox": [
+        40.0,
+        378.29,
+        93.31,
+        391.34
+      ]
+    },
+    {
+      "path": "document.lines[6].description",
+      "value": "RJ45 cat. 6 network cable, 5 m",
+      "raw_text": "RJ45 cat. 6 network cable, 5 m",
+      "page": 1,
+      "bbox": [
+        136.91,
+        378.29,
+        267.33,
+        391.34
+      ]
+    },
+    {
+      "path": "document.lines[6].quantity_received",
+      "value": "60",
+      "raw_text": "60",
+      "page": 1,
+      "bbox": [
+        477.62,
+        378.29,
+        488.19,
+        391.34
+      ]
+    },
+    {
+      "path": "document.lines[6].unit",
+      "value": "unit",
+      "raw_text": "unit",
+      "page": 1,
+      "bbox": [
+        496.19,
+        378.29,
+        511.5,
+        391.34
+      ]
+    },
+    {
+      "path": "document.lines[7].reference",
+      "value": "PAP-A3-90",
+      "raw_text": "PAP-A3-90",
+      "page": 1,
+      "bbox": [
+        40.0,
+        393.79,
+        87.52,
+        406.84
+      ]
+    },
+    {
+      "path": "document.lines[7].description",
+      "value": "A3 paper 90 g, ream of 500",
+      "raw_text": "A3 paper 90 g, ream of 500",
+      "page": 1,
+      "bbox": [
+        136.91,
+        393.79,
+        252.56,
+        406.84
+      ]
+    },
+    {
+      "path": "document.lines[7].quantity_received",
+      "value": "20",
+      "raw_text": "20",
+      "page": 1,
+      "bbox": [
+        477.62,
+        393.79,
+        488.19,
+        406.84
+      ]
+    },
+    {
+      "path": "document.lines[7].unit",
+      "value": "ream",
+      "raw_text": "ream",
+      "page": 1,
+      "bbox": [
+        496.19,
+        393.79,
+        517.83,
+        406.84
+      ]
+    }
+  ]
+}

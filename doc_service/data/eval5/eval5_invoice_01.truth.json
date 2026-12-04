@@ -1,0 +1,494 @@
+{
+  "document_id": "EVAL5-INV-01",
+  "file": "eval5_invoice_01.pdf",
+  "document_type": "invoice",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.invoice_number",
+      "value": "2026-FAC-7100",
+      "raw_text": "2026-FAC-7100",
+      "page": 1,
+      "bbox": [
+        386.79,
+        80.86,
+        447.26,
+        92.54
+      ]
+    },
+    {
+      "path": "document.invoice_date",
+      "value": "2026-09-04",
+      "raw_text": "04.09.2026",
+      "page": 1,
+      "bbox": [
+        398.51,
+        94.36,
+        441.04,
+        106.04
+      ]
+    },
+    {
+      "path": "document.due_date",
+      "value": "2026-10-19",
+      "raw_text": "19.10.2026",
+      "page": 1,
+      "bbox": [
+        400.61,
+        107.86,
+        443.14,
+        119.54
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "PO/26/0183",
+      "raw_text": "PO/26/0183",
+      "page": 1,
+      "bbox": [
+        420.33,
+        121.36,
+        465.69,
+        133.04
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Sahara Bureautique SARL",
+      "raw_text": "Sahara Bureautique SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        40.76,
+        170.69,
+        55.22
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "002741715070813",
+      "raw_text": "002741715070813",
+      "page": 1,
+      "bbox": [
+        68.43,
+        93.86,
+        139.32,
+        105.54
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "N° 14, rue Ibn Battouta 90000 Tanger",
+      "raw_text": "N° 14, rue Ibn Battouta 90000 Tanger",
+      "page": 1,
+      "bbox": [
+        40.0,
+        56.36,
+        126.56,
+        80.54
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Atlantique Santé SA",
+      "raw_text": "Atlantique Santé SA",
+      "page": 1,
+      "bbox": [
+        320.0,
+        191.26,
+        420.35,
+        205.72
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": "002703232712897",
+      "raw_text": "002703232712897",
+      "page": 1,
+      "bbox": [
+        348.43,
+        231.86,
+        419.32,
+        243.54
+      ]
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "9 boulevard Mohammed VI 10000 Rabat",
+      "raw_text": "9 boulevard Mohammed VI 10000 Rabat",
+      "page": 1,
+      "bbox": [
+        320.0,
+        206.86,
+        422.04,
+        231.04
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "EUR",
+      "raw_text": "Euro",
+      "page": 1,
+      "bbox": [
+        369.69,
+        134.86,
+        387.64,
+        146.54
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "GAN-NIT-M",
+      "raw_text": "GAN-NIT-M",
+      "page": 1,
+      "bbox": [
+        40.0,
+        278.86,
+        84.85,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Gants nitrile taille M, boîte de 100",
+      "raw_text": "Gants nitrile taille M, boîte de 100",
+      "page": 1,
+      "bbox": [
+        128.95,
+        278.86,
+        255.57,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "50",
+      "raw_text": "50",
+      "page": 1,
+      "bbox": [
+        333.89,
+        278.86,
+        343.34,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "56.00",
+      "raw_text": "56,00",
+      "page": 1,
+      "bbox": [
+        393.67,
+        278.86,
+        414.93,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00",
+      "page": 1,
+      "bbox": [
+        443.57,
+        278.86,
+        464.84,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "2800.00",
+      "raw_text": "2.800,00",
+      "page": 1,
+      "bbox": [
+        514.2,
+        278.86,
+        547.28,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "PAP-A3-90",
+      "raw_text": "PAP-A3-90",
+      "page": 1,
+      "bbox": [
+        40.0,
+        293.36,
+        82.52,
+        305.04
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Papier A3 90 g, ramette de 500",
+      "raw_text": "Papier A3 90 g, ramette de 500",
+      "page": 1,
+      "bbox": [
+        128.95,
+        293.36,
+        247.08,
+        305.04
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "24",
+      "raw_text": "24",
+      "page": 1,
+      "bbox": [
+        333.89,
+        293.36,
+        343.34,
+        305.04
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "62.40",
+      "raw_text": "62,40",
+      "page": 1,
+      "bbox": [
+        393.67,
+        293.36,
+        414.93,
+        305.04
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00",
+      "page": 1,
+      "bbox": [
+        443.57,
+        293.36,
+        464.84,
+        305.04
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "1497.60",
+      "raw_text": "1.497,60",
+      "page": 1,
+      "bbox": [
+        514.2,
+        293.36,
+        547.28,
+        305.04
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "ENV-C4-250",
+      "raw_text": "ENV-C4-250",
+      "page": 1,
+      "bbox": [
+        40.0,
+        307.86,
+        88.18,
+        319.54
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Enveloppes C4 kraft, paquet de 250",
+      "raw_text": "Enveloppes C4 kraft, paquet de 250",
+      "page": 1,
+      "bbox": [
+        128.95,
+        307.86,
+        264.56,
+        319.54
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "25",
+      "raw_text": "25",
+      "page": 1,
+      "bbox": [
+        333.89,
+        307.86,
+        343.34,
+        319.54
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "143.20",
+      "raw_text": "143,20",
+      "page": 1,
+      "bbox": [
+        388.94,
+        307.86,
+        414.93,
+        319.54
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00",
+      "page": 1,
+      "bbox": [
+        443.57,
+        307.86,
+        464.84,
+        319.54
+      ]
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "3580.00",
+      "raw_text": "3.580,00",
+      "page": 1,
+      "bbox": [
+        514.2,
+        307.86,
+        547.28,
+        319.54
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "FIL-PET-1K",
+      "raw_text": "FIL-PET-1K",
+      "page": 1,
+      "bbox": [
+        40.0,
+        322.36,
+        84.87,
+        334.04
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Film étirable 500 mm, rouleau",
+      "raw_text": "Film étirable 500 mm, rouleau",
+      "page": 1,
+      "bbox": [
+        128.95,
+        322.36,
+        241.37,
+        334.04
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity",
+      "value": "25",
+      "raw_text": "25",
+      "page": 1,
+      "bbox": [
+        333.89,
+        322.36,
+        343.34,
+        334.04
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[3].unit_price",
+      "value": "88.60",
+      "raw_text": "88,60",
+      "page": 1,
+      "bbox": [
+        393.67,
+        322.36,
+        414.93,
+        334.04
+      ]
+    },
+    {
+      "path": "document.lines[3].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00",
+      "page": 1,
+      "bbox": [
+        443.57,
+        322.36,
+        464.84,
+        334.04
+      ]
+    },
+    {
+      "path": "document.lines[3].line_total_excl_tax",
+      "value": "2215.00",
+      "raw_text": "2.215,00",
+      "page": 1,
+      "bbox": [
+        514.2,
+        322.36,
+        547.28,
+        334.04
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "10092.60",
+      "raw_text": "10.092,60",
+      "page": 1,
+      "bbox": [
+        517.47,
+        350.86,
+        555.28,
+        362.54
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "2018.52",
+      "raw_text": "2.018,52",
+      "page": 1,
+      "bbox": [
+        522.2,
+        365.36,
+        555.28,
+        377.04
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "12111.12",
+      "raw_text": "12.111,12",
+      "page": 1,
+      "bbox": [
+        517.47,
+        379.9,
+        555.28,
+        391.61
+      ]
+    }
+  ]
+}

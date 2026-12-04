@@ -1,0 +1,523 @@
+{
+  "document_id": "EVAL5-INV-12-SCAN",
+  "file": "eval5_invoice_12_scan.pdf",
+  "document_type": "invoice",
+  "text_source": "ocr",
+  "page_count": 1,
+  "bbox_tolerance": 3.0,
+  "values": [
+    {
+      "path": "document.invoice_number",
+      "value": "2026-FAC-7506",
+      "raw_text": "2026-FAC-7506",
+      "page": 1,
+      "bbox": [
+        93.62,
+        145.8,
+        154.35,
+        158.95
+      ]
+    },
+    {
+      "path": "document.invoice_date",
+      "value": "2026-10-15",
+      "raw_text": "2026-10-15",
+      "page": 1,
+      "bbox": [
+        100.37,
+        159.47,
+        144.12,
+        172.21
+      ]
+    },
+    {
+      "path": "document.due_date",
+      "value": "2026-11-29",
+      "raw_text": "2026-11-29",
+      "page": 1,
+      "bbox": [
+        83.52,
+        172.56,
+        127.26,
+        185.3
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "BC-2026-246",
+      "raw_text": "BC-2026-246",
+      "page": 1,
+      "bbox": [
+        94.99,
+        186.35,
+        145.81,
+        199.26
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Argan Services SARL",
+      "raw_text": "Argan Services SARL",
+      "page": 1,
+      "bbox": [
+        49.01,
+        34.58,
+        157.28,
+        51.67
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "002553653366240",
+      "raw_text": "002553653366240",
+      "page": 1,
+      "bbox": [
+        77.84,
+        75.89,
+        148.99,
+        89.3
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "3 avenue Moulay Youssef 10000 Rabat",
+      "raw_text": "3 avenue Moulay Youssef 10000 Rabat",
+      "page": 1,
+      "bbox": [
+        48.39,
+        50.17,
+        146.76,
+        76.74
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Atlantique Santé SA",
+      "raw_text": "Atlantique Santé SA",
+      "page": 1,
+      "bbox": [
+        323.94,
+        245.36,
+        424.62,
+        262.27
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": "000244122699783",
+      "raw_text": "000244122699783",
+      "page": 1,
+      "bbox": [
+        352.77,
+        286.67,
+        423.93,
+        300.08
+      ]
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "9 boulevard Mohammed VI 10000 Rabat",
+      "raw_text": "9 boulevard Mohammed VI 10000 Rabat",
+      "page": 1,
+      "bbox": [
+        323.33,
+        260.95,
+        425.93,
+        287.62
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "MAD",
+      "page": 1,
+      "bbox": [
+        84.26,
+        199.59,
+        103.43,
+        211.73
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Quarterly preventive maintenance service for the production equipment",
+      "raw_text": "Quarterly preventive maintenance service for the production equipment",
+      "page": 1,
+      "bbox": [
+        41.67,
+        326.09,
+        267.51,
+        354.77
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "120",
+      "raw_text": "120",
+      "page": 1,
+      "bbox": [
+        324.11,
+        332.99,
+        338.57,
+        345.01
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "1890.00",
+      "raw_text": "1,890.00",
+      "page": 1,
+      "bbox": [
+        403.19,
+        334.92,
+        436.54,
+        347.4
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "226800.00",
+      "raw_text": "226,800.00",
+      "page": 1,
+      "bbox": [
+        506.57,
+        337.45,
+        549.37,
+        350.16
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "15W40 engine oil, 5 L can",
+      "raw_text": "15W40 engine oil, 5 L can",
+      "page": 1,
+      "bbox": [
+        41.32,
+        352.08,
+        139.86,
+        366.16
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "4",
+      "raw_text": "4",
+      "page": 1,
+      "bbox": [
+        332.92,
+        359.21,
+        337.94,
+        371.0
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "215.00",
+      "raw_text": "215.00",
+      "page": 1,
+      "bbox": [
+        409.64,
+        361.09,
+        435.91,
+        373.4
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "860.00",
+      "raw_text": "860.00",
+      "page": 1,
+      "bbox": [
+        522.47,
+        363.84,
+        548.73,
+        376.15
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "3/4 inch brass tap",
+      "raw_text": "3/4 inch brass tap",
+      "page": 1,
+      "bbox": [
+        40.97,
+        366.58,
+        108.32,
+        379.9
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "3",
+      "raw_text": "3",
+      "page": 1,
+      "bbox": [
+        332.57,
+        373.71,
+        337.58,
+        385.5
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "57.80",
+      "raw_text": "57.80",
+      "page": 1,
+      "bbox": [
+        414.01,
+        375.7,
+        435.55,
+        387.89
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "173.40",
+      "raw_text": "173.40",
+      "page": 1,
+      "bbox": [
+        522.11,
+        378.34,
+        548.38,
+        390.65
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "RJ45 cat. 6 network cable, 5 m",
+      "raw_text": "RJ45 cat. 6 network cable, 5 m",
+      "page": 1,
+      "bbox": [
+        40.61,
+        381.08,
+        157.55,
+        395.6
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity",
+      "value": "25",
+      "raw_text": "25",
+      "page": 1,
+      "bbox": [
+        327.49,
+        388.09,
+        337.23,
+        399.99
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[3].unit_price",
+      "value": "24.75",
+      "raw_text": "24.75",
+      "page": 1,
+      "bbox": [
+        413.66,
+        390.19,
+        435.2,
+        402.39
+      ]
+    },
+    {
+      "path": "document.lines[3].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[3].line_total_excl_tax",
+      "value": "618.75",
+      "raw_text": "618.75",
+      "page": 1,
+      "bbox": [
+        521.76,
+        392.83,
+        548.03,
+        405.15
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Coffee beans, 1 kg bag",
+      "raw_text": "Coffee beans, 1 kg bag",
+      "page": 1,
+      "bbox": [
+        40.26,
+        395.57,
+        128.41,
+        409.39
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity",
+      "value": "20",
+      "raw_text": "20",
+      "page": 1,
+      "bbox": [
+        327.13,
+        402.58,
+        336.87,
+        414.49
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[4].unit_price",
+      "value": "149.00",
+      "raw_text": "149.00",
+      "page": 1,
+      "bbox": [
+        408.58,
+        404.57,
+        434.85,
+        416.88
+      ]
+    },
+    {
+      "path": "document.lines[4].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[4].line_total_excl_tax",
+      "value": "2980.00",
+      "raw_text": "2,980.00",
+      "page": 1,
+      "bbox": [
+        514.32,
+        407.16,
+        547.67,
+        419.64
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "231432.15",
+      "raw_text": "231,432.15 MAD",
+      "page": 1,
+      "bbox": [
+        490.93,
+        435.09,
+        554.97,
+        448.33
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "46286.43",
+      "raw_text": "46,286.43 MAD",
+      "page": 1,
+      "bbox": [
+        495.29,
+        449.7,
+        554.62,
+        462.82
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "277718.58",
+      "raw_text": "277,718.58 MAD",
+      "page": 1,
+      "bbox": [
+        489.75,
+        464.11,
+        554.26,
+        477.39
+      ]
+    }
+  ]
+}

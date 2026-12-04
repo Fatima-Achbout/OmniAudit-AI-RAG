@@ -26,6 +26,7 @@ from doc_service.tools.make_eval_set import (
     SET_2,
     SET_3,
     SET_4,
+    SET_5,
     SETS,
     SUPPLIER_HEADINGS,
     SUPPLIERS,
@@ -191,7 +192,9 @@ def test_set_1_never_draws_the_new_variants():
     assert {doc.buyer[0] for doc in docs} <= {name for name, _ in BUYERS}
 
 
-@pytest.mark.parametrize("spec", [SET_2, SET_3, SET_4], ids=["eval2", "eval3", "eval4"])
+@pytest.mark.parametrize(
+    "spec", [SET_2, SET_3, SET_4, SET_5], ids=["eval2", "eval3", "eval4", "eval5"]
+)
 def test_later_sets_draw_each_kind_of_new_variant(spec):
     docs = build_docs(spec)
     styles = [doc.style for doc in docs]
@@ -206,10 +209,12 @@ def test_later_sets_draw_each_kind_of_new_variant(spec):
 
 
 @pytest.mark.parametrize(
-    ("spec", "before"), [(SET_3, [SET_2]), (SET_4, [SET_2, SET_3])], ids=["eval3", "eval4"]
+    ("spec", "before"),
+    [(SET_3, [SET_2]), (SET_4, [SET_2, SET_3]), (SET_5, [SET_2, SET_3, SET_4])],
+    ids=["eval3", "eval4", "eval5"],
 )
 def test_set_variants_are_new_to_the_earlier_sets(spec, before):
-    """Sets 3 and 4 measure wording that no earlier set had: every one of their variants is
+    """Sets 3 to 5 measure wording that no earlier set had: every one of their variants is
     absent from the base pools and from the variants of the sets before them."""
     earlier_variants = [b.variants for b in before]
     earlier = {
@@ -230,9 +235,9 @@ def test_set_variants_are_new_to_the_earlier_sets(spec, before):
         assert not set(new.registry_text.values()) & set(v.registry_text.values())
 
 
-@pytest.mark.parametrize("spec", [SET_3, SET_4], ids=["eval3", "eval4"])
+@pytest.mark.parametrize("spec", [SET_3, SET_4, SET_5], ids=["eval3", "eval4", "eval5"])
 def test_frozen_set_wording_is_unknown_to_the_rules(spec):
-    """Leak guard: sets 3 and 4 are frozen and must stay unseen. None of their labels,
+    """Leak guard: sets 3 to 5 are frozen and must stay unseen. None of their labels,
     headings or titles may be a phrase of the field dictionaries or of the classifier (a rule
     may still find a field by other means, which is what these sets measure)."""
     known = {

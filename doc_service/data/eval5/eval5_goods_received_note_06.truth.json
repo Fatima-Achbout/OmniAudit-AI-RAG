@@ -1,0 +1,178 @@
+{
+  "document_id": "EVAL5-GRN-06",
+  "file": "eval5_goods_received_note_06.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "GRN-9601",
+      "raw_text": "GRN-9601",
+      "page": 1,
+      "bbox": [
+        70.8,
+        150.86,
+        111.42,
+        162.54
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-09-10",
+      "raw_text": "10/09/26",
+      "page": 1,
+      "bbox": [
+        65.04,
+        164.36,
+        98.12,
+        176.04
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "BC-2026-233",
+      "raw_text": "BC-2026-233",
+      "page": 1,
+      "bbox": [
+        82.05,
+        177.86,
+        132.6,
+        189.54
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Kasbah Informatique SA",
+      "raw_text": "Kasbah Informatique SA",
+      "page": 1,
+      "bbox": [
+        40.0,
+        217.76,
+        161.94,
+        232.22
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "005749057251020",
+      "raw_text": "005749057251020",
+      "page": 1,
+      "bbox": [
+        77.8,
+        258.36,
+        148.69,
+        270.04
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "112 boulevard Zerktouni, 20000 Casablanca",
+      "raw_text": "112 boulevard Zerktouni, 20000 Casablanca",
+      "page": 1,
+      "bbox": [
+        40.0,
+        233.36,
+        207.25,
+        245.04
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "ENC-NR-305",
+      "raw_text": "ENC-NR-305",
+      "page": 1,
+      "bbox": [
+        69.0,
+        305.36,
+        119.05,
+        317.04
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Cartouche d'encre noire 305",
+      "raw_text": "Cartouche d'encre noire 305",
+      "page": 1,
+      "bbox": [
+        160.46,
+        305.36,
+        267.44,
+        317.04
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "60",
+      "raw_text": "60",
+      "page": 1,
+      "bbox": [
+        482.06,
+        305.36,
+        491.51,
+        317.04
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        499.51,
+        305.36,
+        517.94,
+        317.04
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "GAN-NIT-M",
+      "raw_text": "GAN-NIT-M",
+      "page": 1,
+      "bbox": [
+        69.0,
+        319.86,
+        113.85,
+        331.54
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Gants nitrile taille M, boîte de 100",
+      "raw_text": "Gants nitrile taille M, boîte de 100",
+      "page": 1,
+      "bbox": [
+        160.46,
+        319.86,
+        287.07,
+        331.54
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "5",
+      "raw_text": "5",
+      "page": 1,
+      "bbox": [
+        486.79,
+        319.86,
+        491.51,
+        331.54
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        499.51,
+        319.86,
+        518.42,
+        331.54
+      ]
+    }
+  ]
+}

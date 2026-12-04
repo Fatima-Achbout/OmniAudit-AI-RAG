@@ -1,4 +1,4 @@
-"""Evaluate the full pipeline on a frozen evaluation set (``data/eval`` to ``eval4``).
+"""Evaluate the full pipeline on a frozen evaluation set (``data/eval`` to ``eval5``).
 
 The metric was fixed before the first run (see ``docs/evaluation.md``):
 
@@ -9,6 +9,8 @@ The metric was fixed before the first run (see ``docs/evaluation.md``):
   at least 95 %;
 - **silent errors**: fields of any kind with a wrong value reported ``ok``;
 - **invented** values, flagged and missed values, document type, and time per document;
+- the mandatory-field accuracy split into line items and header fields with totals (added
+  before set 5 was run);
 - with ``--model``, the values the local model added (``docs/assist.md``): how many, how many
   correct, wrong or invented, the reasons of the refused proposals, and the model's time.
 
@@ -62,7 +64,15 @@ def main() -> None:
     model = {"kept": Counter(), "refused": Counter(), "seconds": [], "failed": 0, "asked": 0}
     groups: dict[tuple[str, str], dict] = defaultdict(
         lambda: (
-            {"docs": 0, "type_ok": 0, "mandatory": 0, "mandatory_ok": 0, "seconds": 0.0}
+            {
+                "docs": 0,
+                "type_ok": 0,
+                "mandatory": 0,
+                "mandatory_ok": 0,
+                "line_items": 0,
+                "line_items_ok": 0,
+                "seconds": 0.0,
+            }
             | dict.fromkeys(OUTCOMES, 0)
         )
     )
@@ -93,6 +103,9 @@ def main() -> None:
         ]
         group["mandatory"] += len(mandatory)
         group["mandatory_ok"] += sum(r.outcome in CORRECT for r in mandatory)
+        items = [r for r in mandatory if ".lines[" in r.path]
+        group["line_items"] += len(items)
+        group["line_items_ok"] += sum(r.outcome in CORRECT for r in items)
         for outcome in OUTCOMES:
             group[outcome] += accuracy.count(outcome)
 
@@ -133,6 +146,15 @@ def main() -> None:
             f"{int(g['wrong_silent']):>6} {int(g['invented']):>8} {int(g['correct_flagged']):>10} "
             f"{g['seconds'] / g['docs']:>6.2f}"
         )
+    print()
+    every: Counter = Counter()
+    for g in groups.values():
+        for key in ("mandatory", "mandatory_ok", "line_items", "line_items_ok"):
+            every[key] += g[key]
+    header = every["mandatory"] - every["line_items"]
+    header_ok = every["mandatory_ok"] - every["line_items_ok"]
+    print(f"mandatory line-item fields: {_rate(every['line_items_ok'], every['line_items'])}")
+    print(f"mandatory header and total fields: {_rate(header_ok, header)}")
     if assistant is not None:
         _model_summary(args.model, model)
 

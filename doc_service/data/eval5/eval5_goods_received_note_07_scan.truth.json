@@ -1,0 +1,221 @@
+{
+  "document_id": "EVAL5-GRN-07-SCAN",
+  "file": "eval5_goods_received_note_07_scan.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "ocr",
+  "page_count": 1,
+  "bbox_tolerance": 3.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "CA-7546/26",
+      "raw_text": "CA-7546/26",
+      "page": 1,
+      "bbox": [
+        46.06,
+        158.14,
+        91.69,
+        170.93
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-11-09",
+      "raw_text": "09/11/2026",
+      "page": 1,
+      "bbox": [
+        303.62,
+        164.44,
+        346.43,
+        177.15
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Sahara Bureautique SARL",
+      "raw_text": "Sahara Bureautique SARL",
+      "page": 1,
+      "bbox": [
+        45.02,
+        198.03,
+        176.02,
+        215.68
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "004524130675608",
+      "raw_text": "004524130675608",
+      "page": 1,
+      "bbox": [
+        65.04,
+        251.63,
+        136.2,
+        265.04
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "N° 14, rue Ibn Battouta 90000 Tanger",
+      "raw_text": "N° 14, rue Ibn Battouta 90000 Tanger",
+      "page": 1,
+      "bbox": [
+        44.4,
+        213.63,
+        131.52,
+        239.91
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "CAB-RJ45-5",
+      "raw_text": "CAB-RJ45-5",
+      "page": 1,
+      "bbox": [
+        42.64,
+        298.1,
+        90.61,
+        310.94
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Câble réseau RJ45 cat. 6, 5 m",
+      "raw_text": "Câble réseau RJ45 cat. 6, 5 m",
+      "page": 1,
+      "bbox": [
+        139.52,
+        300.47,
+        254.57,
+        314.95
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "10",
+      "raw_text": "10",
+      "page": 1,
+      "bbox": [
+        481.25,
+        308.82,
+        490.98,
+        320.73
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        498.69,
+        309.25,
+        517.4,
+        321.37
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "DET-SOL-5L",
+      "raw_text": "DET-SOL-5L",
+      "page": 1,
+      "bbox": [
+        42.29,
+        312.6,
+        91.68,
+        325.47
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Détergent sols, bidon 5 L",
+      "raw_text": "Détergent sols, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        139.17,
+        314.96,
+        233.91,
+        328.95
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "6",
+      "raw_text": "6",
+      "page": 1,
+      "bbox": [
+        485.61,
+        323.43,
+        490.63,
+        335.22
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        498.34,
+        323.74,
+        519.41,
+        335.93
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "CAR-DBL-A4",
+      "raw_text": "CAR-DBL-A4",
+      "page": 1,
+      "bbox": [
+        41.93,
+        327.09,
+        92.73,
+        340.0
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Cartons double cannelure 40x30x30",
+      "raw_text": "Cartons double cannelure 40x30x30",
+      "page": 1,
+      "bbox": [
+        138.81,
+        329.46,
+        275.6,
+        344.47
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "15",
+      "raw_text": "15",
+      "page": 1,
+      "bbox": [
+        480.54,
+        337.81,
+        490.27,
+        349.72
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "lot",
+      "raw_text": "lot",
+      "page": 1,
+      "bbox": [
+        497.99,
+        338.24,
+        507.24,
+        350.13
+      ]
+    }
+  ]
+}
