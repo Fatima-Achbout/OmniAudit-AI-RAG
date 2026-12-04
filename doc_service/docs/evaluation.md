@@ -596,3 +596,61 @@ at all), and header fields under labels the dictionaries do not know. Examples q
 documentation first used three set 5 column titles (from the list above); they were replaced
 by titles of the tests before the run, and the test titles were renamed away from words close
 to set 5 titles. Neither touched a rule.
+
+### Set 5: result
+
+Run once per configuration on 4 December 2026, rules only (local model off), as the protocol
+fixed: **A** from a checkout of the freeze commit `58f935f`, **B** from commit `49da182` (the
+table reading above, committed and pushed before the run). Raw outputs:
+[evaluation_run_set5_freeze.txt](evaluation_run_set5_freeze.txt) (A) and
+[evaluation_run_set5_columns.txt](evaluation_run_set5_columns.txt) (B). Nothing was changed
+after the runs.
+
+| | A: rules of the freeze | B: with the table reading |
+|---|---|---|
+| Mandatory fields | 843/1,444 **58.4 %** | 1,220/1,444 **84.5 %** |
+| Line items | 613/1,118 54.8 % | 990/1,118 **88.6 %** |
+| Header fields and totals | 230/326 70.6 % | 230/326 70.6 % |
+| Native / OCR | 60.1 % / 48.1 % | 86.0 % / 75.2 % |
+| Silent errors | 18 | 17 |
+| Invented values | 2 | 2 |
+| Correct values reported `uncertain` | 7 | 70 |
+| Document type correct | 35/38 | 35/38 |
+| Time per document | 0.04 s native, 3.0 s OCR | same |
+
+**The target of 95 % of mandatory fields is not met** (84.5 %). The table reading brings line
+items from 54.8 % to 88.6 % on a set whose column titles were new to the rules (70 of 175),
+without a silent error in the lines, in either configuration.
+
+Where the remaining errors are (configuration B):
+
+- **Document type: 3 documents, 148 mandatory fields, 147 of them lost.** `EVAL5-GRN-03`
+  (title `CONSTAT D'ARRIVAGE`) is read as a purchase order, and `EVAL5-PO-05` with its scan
+  (title `BON D'APPROVISIONNEMENT`) as `unknown`: no line of these three documents can be
+  read under the right type. They hold **126 of the 128 missed line items**. On the 35
+  documents whose type is right, line items are 990/992 (99.8 %; A: 613/992, 61.8 %) and
+  mandatory fields 1,219/1,296 (94.1 %); this split is given to locate the errors, not as a
+  result, since a wrong type is part of the pipeline's error.
+- The 2 other missed line items: two quantities that OCR did not read on one scan
+  (`EVAL5-INV-05-SCAN`).
+- **Header fields and totals (96 errors, unchanged from A: this step did not touch them).**
+  Set 5 drew 170 labels new to the dictionaries: supplier and buyer names (21 missed),
+  supplier tax id (10 missed, 7 silent), totals incl. tax (9), currency (9), PO reference and
+  date (12), document numbers and dates (19), the other totals (7) ...; 21 of the 96 are on
+  the three documents of the wrong type.
+- **Silent errors (17, all in header fields).** 12 tax ids read with the end of a new tax
+  label (`ICE ent. :` gives `ent. : 001363775290295`: `ICE` is known, the rest is taken as
+  the value); 4 on a goods received note and its scan (`EVAL5-GRN-05`), where another
+  company's block is taken as the supplier (name and address); 1 address with a stray dot read
+  by OCR. Configuration A has the same ones plus one supplier address that took the `SKU`
+  table title (B reads that row as the table header). The 2 invented values (a buyer's name
+  and address) are on `EVAL5-GRN-03`, read as a purchase order, in both configurations.
+- **70 correct values reported `uncertain`** (7 in A): the issue codes are not in the raw
+  output, so they are not broken down here; cells of columns named by an assumed position
+  (`column_guessed`, always `uncertain`) can be among them, as can values doubted by a check. They cost the audit a review, not accuracy.
+
+What this means: the line items of documents whose type is recognised are now read on new
+column titles; the next causes are the **classification of new document titles** and
+**header labels the dictionaries do not know** (including tax labels with a suffix), which
+are where the next frozen set should measure a correction. Set 5 is development data from
+now on.
