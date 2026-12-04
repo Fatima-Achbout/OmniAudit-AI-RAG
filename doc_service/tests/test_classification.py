@@ -7,9 +7,18 @@ from doc_service.app.classification.classifier import (
     CONFIDENCE_CONFLICT,
     CONFIDENCE_LABELS_ONLY,
     CONFIDENCE_TITLE_ONLY,
+    CONFIDENCE_WORD_CONFIRMED,
+    CONFIDENCE_WORD_ONLY,
     classify,
 )
-from doc_service.app.classification.rules import EXCLUDED_TITLES, LABELS, TITLES, normalise
+from doc_service.app.classification.rules import (
+    EXCLUDED_TITLES,
+    LABELS,
+    TITLE_WORDS,
+    TITLES,
+    contains,
+    normalise,
+)
 from doc_service.app.evaluation.ground_truth import GroundTruth
 from doc_service.app.evaluation.text_pages import content_from_tagged_text, make_page
 from doc_service.app.extraction.document import read_document
@@ -172,6 +181,90 @@ def test_long_sentence_or_low_line_is_not_a_title():
     )
 
     assert (result.document_type, result.title) == ("unknown", None)
+
+
+# --------------------------------------------------------------------------- title words
+
+
+@pytest.mark.parametrize(
+    ("title", "expected", "word"),
+    [
+        ("PV DE RÉCEPTION", "goods_received_note", "reception"),
+        ("CONSTAT D'ARRIVAGE", "goods_received_note", "arrivage"),
+        ("Delivery Receipt", "goods_received_note", "receipt"),
+        ("BON D'APPROVISIONNEMENT", "purchase_order", "approvisionnement"),
+        ("Supply Order", "purchase_order", "order"),
+        ("NOTE DE FACTURATION", "invoice", "facturation"),
+        ("Customer Bill", "invoice", "bill"),
+    ],
+)
+def test_a_prominent_title_worded_otherwise_is_read_by_its_words(title, expected, word):
+    result = classify(document((title, 40, 24), *BODY))
+
+    assert (result.document_type, result.confidence) == (expected, CONFIDENCE_WORD_ONLY)
+    assert (result.title.kind, result.title.phrase, result.title.text) == (
+        "title_word",
+        word,
+        title,
+    )
+
+
+def test_a_title_read_by_its_words_is_confirmed_by_a_label():
+    result = classify(document(("PV DE RÉCEPTION", 40, 24), ("Reçu par : magasin", 600, 12)))
+
+    assert (result.document_type, result.confidence) == (
+        "goods_received_note",
+        CONFIDENCE_WORD_CONFIRMED,
+    )
+    assert result.reason == "Title 'PV DE RÉCEPTION' (word 'reception'), confirmed by 1 label(s)."
+
+
+def test_a_word_of_a_type_in_a_line_of_text_size_is_not_a_title():
+    """A header label such as "Commande client" is printed at text size."""
+    result = classify(document(("Commande client", 40, 12), *BODY))
+
+    assert (result.document_type, result.title) == ("unknown", None)
+
+
+def test_a_known_title_phrase_wins_over_title_words():
+    result = classify(document(("Commande d'achat interne", 30, 30), ("FACTURE", 60, 24), *BODY))
+
+    assert (result.document_type, result.title.kind) == ("invoice", "title")
+
+
+@pytest.mark.parametrize(
+    "label",
+    ["Réf. bon de commande", "Monnaie de la facture : DH", "Votre bon de commande BC-12"],
+)
+def test_a_label_citing_a_document_is_not_a_title(label):
+    """The real title, unknown to the rules, is above it; the label used to win."""
+    result = classify(
+        document(("CONSTAT D'ARRIVAGE", 40, 24), (label, 90, 12), ("Reçu par : magasin", 600, 12))
+    )
+
+    assert result.document_type == "goods_received_note"
+    assert result.title.text == "CONSTAT D'ARRIVAGE"
+
+
+def test_a_prominent_title_with_a_colon_is_still_a_title():
+    result = classify(document(("FACTURE N° : F-2026-001", 40, 24), *BODY))
+
+    assert (result.document_type, result.title.text) == ("invoice", "FACTURE N° : F-2026-001")
+
+
+def test_title_words_come_from_the_development_data():
+    """Leak guard: each word is in a title of sets 1 to 5 (development data) or in a title
+    phrase the classifier already had; none was taken from a frozen set."""
+    from doc_service.tools.make_eval_set import SET_2, SET_3, SET_4, SET_5
+    from doc_service.tools.make_eval_set import TITLES as BASE_TITLES
+
+    titles = [t for pool in BASE_TITLES.values() for t in pool]
+    for spec in (SET_2, SET_3, SET_4, SET_5):
+        titles += [t for pool in spec.variants.labels["titles"].values() for t in pool]
+    seen = [normalise(t) for t in titles] + [p for phrases in TITLES.values() for p in phrases]
+    for kind, words in TITLE_WORDS.items():
+        for word in words:
+            assert any(contains(title, word) for title in seen), (kind, word)
 
 
 # --------------------------------------------------------------------------- no title

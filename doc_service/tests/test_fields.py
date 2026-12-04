@@ -249,6 +249,19 @@ def test_a_contact_line_does_not_hide_the_tax_id():
     assert fields["document.supplier.tax_id"] == "001234567000089"  # without "N°"
 
 
+@pytest.mark.parametrize(
+    "lines",
+    [
+        [("ICE ent. : 001234567000089", 40, 64)],  # the label goes on before its colon
+        [("ICE soc. :", 40, 64), ("001234567000089", 120, 64)],  # value on the right
+    ],
+)
+def test_a_tax_label_with_more_words_gives_the_value_after_its_colon(lines):
+    fields, _ = run("invoice", [("Atlas SARL", 40, 50), *lines])
+
+    assert fields["document.supplier.tax_id"] == "001234567000089"  # never "ent. : 00…"
+
+
 def test_order_letterhead_is_the_buyer_when_the_supplier_has_a_heading():
     lines = [
         ("Nordia SA", 40, 50),
@@ -991,3 +1004,194 @@ def test_field_accuracy_outcomes():
     assert outcomes["document.buyer.tax_id"] == "invented"
     assert outcomes["document.lines[0].reference"] == "invented"
     assert outcomes["document.supplier.name"] == "correct"  # absent and not found
+
+
+# --------------------------------------------------------------------------- guessed labels
+
+
+def guessed(result):
+    return {
+        path: found.raw_text
+        for path, found in result.fields.items()
+        if found.method == "label_guessed"
+    }
+
+
+def test_unknown_labels_name_header_fields_by_their_words_and_values():
+    fields, result = run(
+        "invoice",
+        [
+            ("Atlas SARL", 40, 50),
+            ("Pièce comptable : PC-0042", 330, 100),  # no topic word: the invoice number
+            ("Émise en date du : 12/11/2026", 330, 114),  # no topic word: the invoice date
+            ("À solder avant le : 12/12/2026", 330, 128),  # due
+            ("Selon commande : BC-118", 330, 142),  # order: the order reference
+            ("Monnaie de la facture : MAD", 330, 156),  # currency word and a currency code
+        ],
+    )
+
+    assert guessed(result) == {
+        "document.invoice_number": "PC-0042",
+        "document.invoice_date": "12/11/2026",
+        "document.due_date": "12/12/2026",
+        "document.po_reference": "BC-118",
+        "document.currency": "MAD",
+    }
+    assert result.fields["document.invoice_date"].confidence == pytest.approx(0.8)
+
+
+def test_unknown_label_with_its_value_on_the_right_or_below():
+    _, result = run(
+        "purchase_order",
+        [
+            ("Nordia SA", 40, 50),
+            ("Placed on", 40, 100),
+            ("12/11/2026", 160, 100),
+            ("Buying ref", 40, 130),  # a row of labels, values below (grid)
+            ("Delivery wanted", 200, 130),
+            ("PR-77", 40, 144),
+            ("20/11/2026", 200, 144),
+        ],
+    )
+
+    assert guessed(result) == {
+        "document.po_date": "12/11/2026",  # no topic word
+        "document.po_number": "PR-77",  # no topic word
+        "document.expected_delivery_date": "20/11/2026",
+    }
+
+
+def test_a_column_of_values_under_unknown_titles_is_a_table_not_a_header():
+    _, result = run(
+        "goods_received_note",
+        [
+            ("Nordia SA", 40, 50),
+            ("Numéro d'arrivage", 40, 100),  # unknown, beside a known label: still a grid
+            ("Date de réception", 200, 100),
+            ("AR/26/4089", 40, 114),
+            ("19/11/2026", 200, 114),
+            ("Code article", 40, 200),  # titles of a table the rules did not recognise
+            ("Désignation libre", 150, 200),
+            ("SAV-1", 40, 214),
+            ("Savon liquide", 150, 214),
+            ("STY-2", 40, 228),
+            ("Stylos bleus", 150, 228),
+        ],
+    )
+
+    assert guessed(result) == {"document.grn_number": "AR/26/4089"}  # never "SAV-1"
+
+
+def test_a_pair_above_the_letterhead_is_still_read():
+    fields, result = run(
+        "purchase_order",
+        [
+            ("Émis à Tanger le", 330, 40),  # set aside by the letterhead, not a company name
+            ("12/11/2026", 450, 40),
+            ("Nordia SA", 40, 60),
+        ],
+    )
+
+    assert guessed(result) == {"document.po_date": "12/11/2026"}
+    assert fields["document.supplier.name"] == "Nordia SA"
+
+
+def test_two_values_for_one_field_none_is_taken():
+    fields, result = run(
+        "invoice",
+        [("Pièce : PC-0042", 330, 100), ("Dossier : DS-7", 330, 114)],
+    )
+
+    assert "document.invoice_number" not in fields
+    assert "document.supplier.name" not in fields  # a label and its value, not a company
+    assert any("none is taken" in n.message for n in result.notes)
+
+
+def test_a_topic_the_type_does_not_have_names_nothing():
+    fields, _ = run(
+        "invoice",
+        [
+            ("Date de livraison : 14/11/2026", 330, 100),  # an invoice has no delivery date
+            ("Date de la commande : 02/11/2026", 330, 114),  # nor an order date
+            ("Bon de livraison : BL-9", 330, 128),
+        ],
+    )
+
+    assert "document.invoice_date" not in fields
+    assert "document.invoice_number" not in fields
+    assert "document.po_reference" not in fields
+
+
+def test_ignored_words_amounts_and_currency_codes_without_currency_word_are_not_taken():
+    fields, _ = run(
+        "invoice",
+        [
+            ("RC : 48213", 330, 100),  # registry, not the invoice number
+            ("Escompte : 1 234,50", 330, 114),  # an amount, not a number
+            ("Origine : EUR", 330, 128),  # a code, but the label says nothing of a currency
+            ("Page : 1", 330, 142),
+        ],
+    )
+
+    assert "document.invoice_number" not in fields
+    assert "document.currency" not in fields
+
+
+def test_a_known_label_wins_and_the_table_zone_is_left_out():
+    fields, result = run(
+        "invoice",
+        [
+            ("Facture N° : F-1", 330, 100),
+            ("Pièce : PC-0042", 330, 114),  # unknown label, field already found
+            *HEADER,
+            *item(320),
+            ("À solder avant le : 12/12/2026", 40, 360),  # below the table header
+        ],
+    )
+
+    assert fields["document.invoice_number"] == "F-1"
+    assert result.fields["document.invoice_number"].method == "label_inline"
+    assert "document.due_date" not in fields
+
+
+def test_guessed_label_words_come_from_the_development_data():
+    """Leak guard: each word is in a label, heading or title of sets 1 to 5 (development data)
+    or in a phrase the rules already had; none was taken from the frozen set 6."""
+    from doc_service.app.classification.rules import normalise
+    from doc_service.app.fields import labels
+    from doc_service.tools import make_eval_set as sets
+
+    def strings(value) -> list[str]:
+        if isinstance(value, str):
+            return [value]
+        if isinstance(value, dict):
+            value = list(value.values())
+        if isinstance(value, (list, tuple, set, frozenset)):
+            return [s for item in value for s in strings(item)]
+        return []
+
+    base = (
+        sets.TITLES,
+        sets.HEADER_LABELS,
+        sets.SUPPLIER_HEADINGS,
+        sets.BUYER_HEADINGS,
+        sets.PO_BUYER_HEADINGS,
+        sets.TAX_LABELS,
+        sets.TOTAL_LABELS,
+        sets.CURRENCY_PRINTS,
+        sets.REGISTRY_TEXT,
+    )
+    development = [s for pool in base for s in strings(pool)]
+    for spec in (sets.SET_2, sets.SET_3, sets.SET_4, sets.SET_5):
+        development += strings(spec.variants.labels) + strings(spec.variants.registry_text)
+    dictionaries = [
+        s
+        for name in dir(labels)
+        if name.isupper() and not name.startswith(("GUESS", "MAX_GUESS"))
+        for s in strings(getattr(labels, name))
+    ]
+    dictionaries.append("page")  # extract._PAGE_NUMBER: "Page 1/2" is never a line item
+    seen = {word for text in development + dictionaries for word in normalise(text).split()}
+    vocabulary = [w for _, words in labels.GUESS_TOPICS for w in words]
+    vocabulary += [*labels.GUESS_CURRENCY_WORDS, *labels.GUESS_IGNORED_WORDS]
+    assert [word for word in vocabulary if word not in seen] == []

@@ -1,7 +1,7 @@
 # Integration with the other services
 
 How `rag_service` (Engineer 2) and the audit service (Engineer 3) use `doc_service`, the demo
-set for the plan's minimum end-to-end demo, and the points to settle together.
+set for the plan's minimum end-to-end demo, and the integration decisions.
 
 ## Run it next to the other services
 
@@ -24,7 +24,12 @@ Options:
   `DOC_SERVICE_MINIO_ACCESS_KEY` and `DOC_SERVICE_MINIO_SECRET_KEY` first; the script refuses to
   start without them and never holds credentials.
 - `-Model`: turn on the local-model fallback ([assist.md](assist.md)).
+- `-Queue`: also accept `POST /documents/extract/async` (needs `docker compose up -d redis
+  minio` and MinIO storage); start the worker in another terminal with
+  `doc_service\scripts
+un-doc-worker.ps1` ([queue.md](queue.md)).
 - `-Port`: change the port.
+- With `DOC_SERVICE_API_KEY` set, callers send it in `X-API-Key` ([api.md](api.md)).
 
 Settings already in the environment win ([api.md](api.md)). Then, in another terminal:
 
@@ -34,7 +39,8 @@ powershell -ExecutionPolicy Bypass -File doc_service\scripts\smoke-doc-service.p
 
 The smoke test sends the three demo documents, reads them back, reads their page text, sends
 one again (`200`, stored result) and sends another file under its id (`409`). It ends with
-`OK`, or exits with code 1.
+`OK`, or exits with code 1. With `-Async`, it sends them through the queue and waits for each
+status. It sends the service key when `DOC_SERVICE_API_KEY` is set in its shell.
 
 Checked on 4 December 2026 with both stores (memory, and the repository's MinIO), local model
 on and off:
@@ -148,17 +154,21 @@ The sample contract `CTR-FR-001`, put into a PDF and sent through the API, comes
 `<PERSON_1>`, `<PHONE_1>` … ([privacy.md](privacy.md)). One name was masked in `CTR-FR-001`.
 A citation quoting such a passage shows the placeholder.
 
-## Points to settle together
+## Integration decisions
 
-1. **Ids**: `document_id` is chosen by the caller (`^[A-Za-z0-9_-]{1,64}$`), or derived from
-   the file's hash. Who creates the ids of invoices, orders and receipts?
-2. **Supplier id**: the extraction gives the supplier's printed name and tax id (ICE), not
-   `SUP-001`. The audit service maps one to the other.
-3. **Calls are synchronous**: about 0.1 s for a native page and 2 to 3 s for a scanned one,
-   plus 4 to 8 s when the local model is asked. Decide whether a Celery queue is needed in
-   front.
-4. **Authentication between services**: none, as in `rag_service`. A trusted local network
-   is assumed.
-5. **Masked contract text**: is it acceptable in citations (privacy) or not?
-6. **Shared GPU**: `doc_service`'s fallback and `rag_service`'s answers use the same Ollama.
-   One generation at a time, so calls queue.
+Decided on 4 December 2026 for `doc_service`, to be confirmed by the team; the reasons are in
+[decisions/integration_points.md](decisions/integration_points.md).
+
+| Point | Decision |
+|---|---|
+| Accuracy target | 95 % of mandatory fields kept, measured on frozen sets run once; not met yet (set 6: 84.2 % with the changed rules, 70.9 % with the rules of its freeze) |
+| Ids | Caller's `document_id` (`^[A-Za-z0-9_-]{1,64}$`, as `contract_id`), or `doc-` + 16 hex characters of the file's SHA-256 |
+| Supplier id | `doc_service` gives the printed name and the ICE; the audit service maps them to `SUP-…` |
+| Synchronous or queue | Both: `POST /documents/extract` stays; optional Celery + Redis queue with `POST /documents/extract/async` and `GET /documents/{id}/status` ([queue.md](queue.md)) |
+| Authentication | Optional service key (`DOC_SERVICE_API_KEY`, header `X-API-Key`); users and roles stay in the backend |
+| Masked text in citations | Accepted: the reviewer has the original PDF and the page |
+| Shared GPU | Local-model fallback off by default |
+
+What the other services need to do: Engineer 3 maps the ICE to supplier ids, sends
+`X-API-Key` when the key is set and chooses the synchronous or the queued endpoint; Engineer 2
+sends `X-API-Key` to `GET /documents/{id}/pages` when the key is set.

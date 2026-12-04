@@ -40,6 +40,57 @@ TITLES: dict[DocumentType, tuple[str, ...]] = {
 }
 """Phrases that name the document type when they appear in its title."""
 
+TITLE_WORDS: dict[DocumentType, tuple[str, ...]] = {
+    "invoice": ("facture", "facturation", "invoice", "bill", "billing"),
+    "purchase_order": (
+        "commande",
+        "achat",
+        "approvisionnement",
+        "order",
+        "purchase",
+        "procurement",
+    ),
+    "goods_received_note": (
+        "reception",
+        "arrivage",
+        "livraison",
+        "receipt",
+        "receiving",
+        "received",
+    ),
+}
+"""Words that name a type inside a title worded otherwise (``PV DE RÉCEPTION``, ``Supply
+Order``). Used only when no phrase of ``TITLES`` names a type, and only on a prominent line
+(``TITLE_WORD_PROMINENCE``): a label such as ``Commande client N°`` in the header never counts.
+Every word comes from the titles of the development samples and sets 1 to 5 (a test checks
+it): none was taken from a frozen set."""
+
+TITLE_WORD_PROMINENCE = 1.3
+"""A title found by its words is at least 1.3 times as tall as the median line of the page
+(titles are printed larger than the text)."""
+
+LABEL_STARTS = (
+    "ref",
+    "reference",
+    "votre",
+    "vos",
+    "notre",
+    "nos",
+    "n",
+    "no",
+    "numero",
+    "date",
+    "monnaie",
+    "devise",
+    "your",
+    "our",
+    "number",
+    "currency",
+)
+"""First words of a header label that cites a document (``Réf. bon de commande``, ``Monnaie de
+la facture``): a line of text size that starts so, or that reads ``label : value``, is a label,
+not a title."""
+
 EXCLUDED_TITLES: dict[str, tuple[str, ...]] = {
     "credit note": ("avoir", "facture d avoir", "note de credit", "credit note"),
     "quotation": ("devis", "quotation", "quote"),

@@ -12,7 +12,7 @@ import urllib3
 from fastapi.testclient import TestClient
 from minio.error import S3Error
 
-from doc_service.app.api import routes
+from doc_service.app import service as extraction
 from doc_service.app.config import Settings
 from doc_service.app.main import create_app
 from doc_service.app.minio_store import MinioStore, minio_client, original_key, record_key
@@ -328,7 +328,7 @@ def test_same_file_after_a_restart_is_not_processed_again(fake, invoice, order, 
     def crash(*args, **kwargs):
         raise AssertionError("processed again")
 
-    monkeypatch.setattr(routes, "run_pipeline", crash)
+    monkeypatch.setattr(extraction, "run_pipeline", crash)
     restarted = service(fake)
 
     assert extract(restarted, invoice, "DOC-1").json() == first
@@ -391,7 +391,7 @@ def test_no_size_bound_in_minio(fake, invoice, order):
 
 def test_concurrent_requests_for_one_id_keep_the_first_result(fake, invoice, order, monkeypatch):
     client = service(fake)
-    real = routes.run_pipeline
+    real = extraction.run_pipeline
 
     def slow_pipeline(data, document_id, **kwargs):
         processed = real(data, document_id, **kwargs)
@@ -402,7 +402,7 @@ def test_concurrent_requests_for_one_id_keep_the_first_result(fake, invoice, ord
         client.app.state.store.put(document_id, stored, order)
         return processed
 
-    monkeypatch.setattr(routes, "run_pipeline", slow_pipeline)
+    monkeypatch.setattr(extraction, "run_pipeline", slow_pipeline)
 
     assert extract(client, invoice, "DOC-1").json()["error_code"] == "document_id_conflict"
     assert client.get("/documents/DOC-1").json()["document_type"] == "purchase_order"
@@ -410,7 +410,7 @@ def test_concurrent_requests_for_one_id_keep_the_first_result(fake, invoice, ord
 
 
 def stored_document(data: bytes, document_id: str) -> StoredDocument:
-    processed = routes.run_pipeline(data, document_id)
+    processed = extraction.run_pipeline(data, document_id)
     return StoredDocument(
         sha256=hashlib.sha256(data).hexdigest(), result=processed.result, pages=None
     )

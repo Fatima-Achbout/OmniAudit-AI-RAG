@@ -294,6 +294,59 @@ TAX_ID_LABELS = (
 CONTACT_LABELS = ("tel", "telephone", "phone", "fax", "gsm", "mobile", "email", "e mail", "web")
 """Contact lines of a party block: skipped, they neither end the block nor join the address."""
 
+GuessedField = tuple[str, ValueKind, frozenset[str], bool]
+"""(field path under ``document.``, value kind, topics its label may show, taken when the label
+shows no topic)."""
+
+GUESS_TOPICS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("receipt", ("reception", "receptionne", "receipt", "receiving", "received", "recu", "entree",
+                 "arrivage", "arrival", "intake")),
+    ("delivery", ("livraison", "livrer", "livre", "livrable", "disposition", "delivery",
+                  "delivered", "expected", "required")),
+    ("due", ("echeance", "exigible", "butoir", "limite", "paiement", "payer", "payable",
+             "reglement", "solder", "due", "pay", "payment", "settle", "settlement")),
+    ("order", ("commande", "bc", "ordre", "achat", "passation", "order", "po", "purchase")),
+    ("theirs", ("votre", "vos", "your")),
+)  # fmt: skip
+"""Words of an unknown header label that say what its value is about, by topic. When a label
+shows several topics, the first one in this order decides (``Date de livraison de la commande``
+is a delivery date). Every word comes from the labels of the development sets or from the
+dictionaries above (checked by a test)."""
+
+GUESSED_FIELDS: dict[str, tuple[GuessedField, ...]] = {
+    "invoice": (
+        ("invoice_number", "id", frozenset(), True),
+        ("invoice_date", "date", frozenset(), True),
+        ("due_date", "date", frozenset({"due"}), False),
+        ("po_reference", "id", frozenset({"order", "theirs"}), False),
+        ("currency", "currency", frozenset(), False),
+    ),
+    "purchase_order": (
+        ("po_number", "id", frozenset({"order"}), True),
+        ("po_date", "date", frozenset({"order"}), True),
+        ("expected_delivery_date", "date", frozenset({"delivery"}), False),
+        ("currency", "currency", frozenset(), False),
+    ),
+    "goods_received_note": (
+        ("grn_number", "id", frozenset({"receipt"}), True),
+        ("receipt_date", "date", frozenset({"receipt", "delivery"}), True),
+        ("po_reference", "id", frozenset({"order", "theirs"}), False),
+    ),
+}
+"""Header fields that may be named from an unknown label (``extract.py``, method
+``label_guessed``). A label without any topic word names the field marked True for the kind of
+its value; a label whose first topic no field of the type takes (a delivery date on an invoice)
+names nothing."""
+GUESS_CURRENCY_WORDS = ("devise", "monnaie", "currency")
+"""A currency code is taken under an unknown label only if the label has one of these words."""
+GUESS_IGNORED_WORDS = (
+    "ice", "siret", "tax", "tva", "vat", "rc", "reg", "tel", "telephone", "phone", "fax", "gsm",
+    "mobile", "email", "mail", "web", "page", "total", "ht", "ttc",
+)  # fmt: skip
+"""A label with one of these words is about something else (tax id, registry, contact, page,
+totals): its value is never taken as a header field."""
+MAX_GUESS_LABEL_WORDS = 7
+
 PARTIES: dict[str, tuple[str, ...]] = {
     "invoice": ("supplier", "buyer"),
     "purchase_order": ("supplier", "buyer"),

@@ -197,6 +197,15 @@ def _remainder(segment: Segment, word_index: int, offset: int) -> Value | None:
     )
 
 
+def after_colon(segment: Segment) -> Value | None:
+    """Text after the first ``:`` of the segment (``ICE ent. : 001…`` gives ``001…``)."""
+    for index, word in enumerate(segment.words):
+        offset = word.text.find(":")
+        if offset >= 0:
+            return _remainder(segment, index, offset + 1)
+    return None
+
+
 def whole(segment: Segment) -> Value:
     """The full segment as a value (with its box on the page as displayed)."""
     return Value(segment.text, segment.page_bbox, segment.page, segment.source, segment.confidence)

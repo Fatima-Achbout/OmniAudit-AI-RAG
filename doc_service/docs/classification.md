@@ -43,6 +43,26 @@ The phrases are in `app/classification/rules.py`.
    If several lines qualify, the most prominent wins: the tallest line, then the highest. An
    invoice that prints `Bon de commande n° : BC-001` above its large `FACTURE` title is an
    invoice.
+
+   A line of normal text size (under 1.3 times the median line height of the page) that reads
+   as a label is never a title: it starts with `Réf.`, `Votre`, `Notre`, `N°`, `Date`,
+   `Monnaie`, `Your`, `Number`, `Currency` ... (`LABEL_STARTS`), or has a value after a colon
+   (`Monnaie de la facture : DH`, `Réf. bon de commande`). A large title with a colon
+   (`FACTURE N° : F-2026-001`) is still a title.
+
+   **Title words.** When no line holds a title phrase, a **prominent** line (at least 1.3 times
+   the median height) in the same zone may name its type by one word (`TITLE_WORDS`):
+
+   | Type | Words |
+   |---|---|
+   | `invoice` | facture, facturation, invoice, bill, billing |
+   | `purchase_order` | commande, achat, approvisionnement, order, purchase, procurement |
+   | `goods_received_note` | réception, arrivage, livraison, receipt, receiving, received |
+
+   (`PV DE RÉCEPTION`, `Supply Order`.) A phrase title always wins over a word title; the
+   word is shown in the reason (`Title 'Supply Order' (word 'order')`). Every word comes from
+   the titles of the development samples and sets 1 to 5, or from a title phrase (a test
+   checks it).
 2. **Excluded titles.** Credit notes (avoir, facture d'avoir, note de crédit, credit note),
    quotations (devis, quotation, quote) and pro forma invoices are outside the three-way
    matching: `unknown`, with the reason.
@@ -55,6 +75,8 @@ The phrases are in `app/classification/rules.py`.
 |---|---|---|
 | Title confirmed by at least one label of its type | title type | 0.95 |
 | Title, no label of its type, not contradicted | title type | 0.85 |
+| Title found by a word, confirmed by at least one label of its type | title type | 0.85 |
+| Title found by a word, no label of its type | title type | 0.75 (flagged for review) |
 | Title, but another type is named as prominently (e.g. `Facture / Bon de livraison`) | title type | 0.60 |
 | Title, but at least 3 more labels of another type than of the title type | title type | 0.60 |
 | No title; one type has 2 labels or more and 2 more than any other | that type | 0.65 |
@@ -78,8 +100,10 @@ doc_service\.venv\Scripts\python.exe -m doc_service.tools.evaluate_classificatio
 
 Every rule is also checked by the tests on built cases (`tests/test_classification.py`):
 referenced documents, excluded titles, combined titles, contradicting labels, no title, no
-text, title outside the top zone or on page 2. Disabling the title zone, the prominence order,
-the rival check or the contradiction check each makes at least one test fail.
+text, title outside the top zone or on page 2, title words, label lines that are not titles.
+Disabling the title zone, the prominence order, the rival check, the contradiction check, the
+title words, the label filter or the prominence needed by a word title each makes at least one
+test fail.
 
 ## Limits
 

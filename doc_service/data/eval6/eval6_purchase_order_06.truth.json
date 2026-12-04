@@ -1,0 +1,482 @@
+{
+  "document_id": "EVAL6-PO-06",
+  "file": "eval6_purchase_order_06.pdf",
+  "document_type": "purchase_order",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.po_number",
+      "value": "CMD-09839",
+      "raw_text": "CMD-09839",
+      "page": 1,
+      "bbox": [
+        40.0,
+        164.36,
+        85.81,
+        176.04
+      ]
+    },
+    {
+      "path": "document.po_date",
+      "value": "2026-10-11",
+      "raw_text": "11 oct. 2026",
+      "page": 1,
+      "bbox": [
+        168.82,
+        164.36,
+        215.6,
+        176.04
+      ]
+    },
+    {
+      "path": "document.expected_delivery_date",
+      "value": "2026-10-21",
+      "raw_text": "21 oct. 2026",
+      "page": 1,
+      "bbox": [
+        297.64,
+        164.36,
+        344.42,
+        176.04
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Médina Papeterie SARL",
+      "raw_text": "Médina Papeterie SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        204.26,
+        157.86,
+        218.72
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "003039351025220",
+      "raw_text": "003039351025220",
+      "page": 1,
+      "bbox": [
+        68.43,
+        244.86,
+        139.32,
+        256.54
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "7 place du 9 Avril 93000 Tétouan",
+      "raw_text": "7 place du 9 Avril 93000 Tétouan",
+      "page": 1,
+      "bbox": [
+        40.0,
+        219.86,
+        105.19,
+        244.04
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Atlantique Santé SA",
+      "raw_text": "Atlantique Santé SA",
+      "page": 1,
+      "bbox": [
+        320.0,
+        204.26,
+        420.35,
+        218.72
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": "008205030795380",
+      "raw_text": "008205030795380",
+      "page": 1,
+      "bbox": [
+        348.43,
+        244.86,
+        419.32,
+        256.54
+      ]
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "9 boulevard Mohammed VI 10000 Rabat",
+      "raw_text": "9 boulevard Mohammed VI 10000 Rabat",
+      "page": 1,
+      "bbox": [
+        320.0,
+        219.86,
+        422.04,
+        244.04
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "EUR",
+      "raw_text": "EUR",
+      "page": 1,
+      "bbox": [
+        426.46,
+        164.36,
+        444.4,
+        176.04
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "ECR-24-FHD",
+      "raw_text": "ECR-24-FHD",
+      "page": 1,
+      "bbox": [
+        40.0,
+        291.86,
+        90.52,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Prestation de maintenance préventive trimestrielle des équipements de production",
+      "raw_text": "Prestation de maintenance préventive trimestrielle des équipements de production",
+      "page": 1,
+      "bbox": [
+        128.21,
+        291.86,
+        270.89,
+        326.54
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "60",
+      "raw_text": "60",
+      "page": 1,
+      "bbox": [
+        331.29,
+        291.86,
+        340.74,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        348.74,
+        291.86,
+        367.17,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "1375.00",
+      "raw_text": "1.375,00",
+      "page": 1,
+      "bbox": [
+        432.44,
+        291.86,
+        465.52,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "82500.00",
+      "raw_text": "82.500,00",
+      "page": 1,
+      "bbox": [
+        509.47,
+        291.86,
+        547.28,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "STY-BL-50",
+      "raw_text": "STY-BL-50",
+      "page": 1,
+      "bbox": [
+        40.0,
+        329.36,
+        82.04,
+        341.04
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Stylos bille bleus, boîte de 50",
+      "raw_text": "Stylos bille bleus, boîte de 50",
+      "page": 1,
+      "bbox": [
+        128.21,
+        329.36,
+        238.77,
+        341.04
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "20",
+      "raw_text": "20",
+      "page": 1,
+      "bbox": [
+        331.29,
+        329.36,
+        340.74,
+        341.04
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        348.74,
+        329.36,
+        367.64,
+        341.04
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "38.90",
+      "raw_text": "38,90",
+      "page": 1,
+      "bbox": [
+        444.26,
+        329.36,
+        465.52,
+        341.04
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "778.00",
+      "raw_text": "778,00",
+      "page": 1,
+      "bbox": [
+        521.29,
+        329.36,
+        547.28,
+        341.04
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "PRS-DBL-16",
+      "raw_text": "PRS-DBL-16",
+      "page": 1,
+      "bbox": [
+        40.0,
+        343.86,
+        89.12,
+        355.54
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Prise murale double 16 A",
+      "raw_text": "Prise murale double 16 A",
+      "page": 1,
+      "bbox": [
+        128.21,
+        343.86,
+        223.64,
+        355.54
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "8",
+      "raw_text": "8",
+      "page": 1,
+      "bbox": [
+        336.01,
+        343.86,
+        340.74,
+        355.54
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "pièce",
+      "raw_text": "pièce",
+      "page": 1,
+      "bbox": [
+        348.74,
+        343.86,
+        369.05,
+        355.54
+      ]
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "27.40",
+      "raw_text": "27,40",
+      "page": 1,
+      "bbox": [
+        444.26,
+        343.86,
+        465.52,
+        355.54
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "219.20",
+      "raw_text": "219,20",
+      "page": 1,
+      "bbox": [
+        521.29,
+        343.86,
+        547.28,
+        355.54
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "DET-SOL-5L",
+      "raw_text": "DET-SOL-5L",
+      "page": 1,
+      "bbox": [
+        40.0,
+        358.36,
+        89.12,
+        370.04
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Détergent sols, bidon 5 L",
+      "raw_text": "Détergent sols, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        128.21,
+        358.36,
+        222.71,
+        370.04
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity",
+      "value": "12",
+      "raw_text": "12",
+      "page": 1,
+      "bbox": [
+        331.29,
+        358.36,
+        340.74,
+        370.04
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        348.74,
+        358.36,
+        369.53,
+        370.04
+      ]
+    },
+    {
+      "path": "document.lines[3].unit_price",
+      "value": "64.90",
+      "raw_text": "64,90",
+      "page": 1,
+      "bbox": [
+        444.26,
+        358.36,
+        465.52,
+        370.04
+      ]
+    },
+    {
+      "path": "document.lines[3].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[3].line_total_excl_tax",
+      "value": "778.80",
+      "raw_text": "778,80",
+      "page": 1,
+      "bbox": [
+        521.29,
+        358.36,
+        547.28,
+        370.04
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "84276.00",
+      "raw_text": "84.276,00 EUR",
+      "page": 1,
+      "bbox": [
+        497.17,
+        386.86,
+        555.28,
+        398.54
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "16855.20",
+      "raw_text": "16.855,20 EUR",
+      "page": 1,
+      "bbox": [
+        497.17,
+        401.36,
+        555.28,
+        413.04
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "101131.20",
+      "raw_text": "101.131,20 EUR",
+      "page": 1,
+      "bbox": [
+        492.44,
+        415.9,
+        555.28,
+        427.61
+      ]
+    }
+  ]
+}

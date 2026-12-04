@@ -46,6 +46,7 @@ stay doubtful, so `7 42B,00` is `invalid`.
 | Read with an interpretation (table above) | `uncertain` | `ocr_correction` or `ambiguous_value` (`warning`) |
 | Proposed by the local model ([assist.md](assist.md)) | `uncertain` (confidence 0.5 or less) | `model_proposed_value` (`warning`), instead of `low_confidence` |
 | Table cell of a column named by an assumed position ([fields.md](fields.md)) | `uncertain` | `column_guessed` (`warning`), instead of `low_confidence` |
+| Header value under a label the rules do not know, named from the words of that label ([fields.md](fields.md#header-labels-the-dictionaries-do-not-know)) | `uncertain` | `label_guessed` (`warning`), instead of `low_confidence` |
 | Confidence below 0.80 | `uncertain` | `low_confidence` (`warning`) |
 | Involved in a failed check (below) | `uncertain` | the check's issue (`warning`) |
 | Otherwise | `ok` | |

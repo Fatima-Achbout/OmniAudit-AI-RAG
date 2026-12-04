@@ -8,6 +8,11 @@ from typing import Literal
 from doc_service.app.assist.ollama import check_local_url
 
 Storage = Literal["memory", "minio"]
+Queue = Literal["off", "celery"]
+
+MIN_API_KEY_LENGTH = 16
+"""A shorter service key is refused at start (e.g. 32 random characters:
+``python -c "import secrets; print(secrets.token_urlsafe(24))"``)."""
 
 _BUCKET_NAME = re.compile(r"^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$")
 """S3 bucket naming rules (3 to 63 characters, lower case, digits, dots and hyphens)."""
@@ -46,6 +51,23 @@ class Settings:
     """Model asked (``DOC_SERVICE_OLLAMA_MODEL``), already pulled on the server."""
     llm_timeout_s: int = 120
     """Longest wait for one answer, in seconds (``DOC_SERVICE_LLM_TIMEOUT_S``)."""
+    api_key: str = field(default="", repr=False)
+    """Key that callers send in the ``X-API-Key`` header (``DOC_SERVICE_API_KEY``, from the
+    environment only, never logged). Empty (default): no key is asked, for a local demo on one
+    machine; set it whenever the service is reachable from another machine. See
+    docs/api.md."""
+    queue: Queue = "off"
+    """Asynchronous extraction (``DOC_SERVICE_QUEUE``): ``off`` (default, synchronous endpoint
+    only) or ``celery`` (also ``POST /documents/extract/async``, run by a Celery worker); see
+    docs/queue.md."""
+    celery_broker_url: str = field(default="redis://localhost:6379/2", repr=False)
+    """Celery broker (``DOC_SERVICE_CELERY_BROKER_URL``); databases 0 and 1 of the shared Redis
+    are rag_service's. Not shown in logs: the URL may hold a password."""
+    celery_result_backend: str = field(default="redis://localhost:6379/3", repr=False)
+    """Where task states are kept (``DOC_SERVICE_CELERY_RESULT_BACKEND``)."""
+    celery_eager: bool = False
+    """Run each queued extraction at once inside the API process, without Redis or worker
+    (``DOC_SERVICE_CELERY_EAGER``): for tests and a demo on one machine."""
 
     def __post_init__(self) -> None:
         if self.storage not in ("memory", "minio"):
@@ -54,6 +76,14 @@ class Settings:
             self._check_llm()
         if self.storage == "minio":
             self._check_minio()
+        if self.queue not in ("off", "celery"):
+            raise ValueError(f"DOC_SERVICE_QUEUE must be off or celery, got {self.queue!r}")
+        if self.queue == "celery" and not self.celery_eager:
+            self._check_queue()
+        if self.api_key and len(self.api_key) < MIN_API_KEY_LENGTH:
+            raise ValueError(
+                f"DOC_SERVICE_API_KEY must have at least {MIN_API_KEY_LENGTH} characters"
+            )
 
     def _check_llm(self) -> None:
         if not self.pii_masking:
@@ -93,6 +123,19 @@ class Settings:
                 f"DOC_SERVICE_MINIO_BUCKET is not a valid bucket name: {self.minio_bucket!r}"
             )
 
+    def _check_queue(self) -> None:
+        if self.storage != "minio":
+            raise ValueError(
+                "DOC_SERVICE_QUEUE=celery needs DOC_SERVICE_STORAGE=minio: the worker stores the "
+                "result where the API reads it (or set DOC_SERVICE_CELERY_EAGER=true)"
+            )
+        for name, url in (
+            ("DOC_SERVICE_CELERY_BROKER_URL", self.celery_broker_url),
+            ("DOC_SERVICE_CELERY_RESULT_BACKEND", self.celery_result_backend),
+        ):
+            if not url.startswith(("redis://", "rediss://")):
+                raise ValueError(f"{name} must be a redis:// or rediss:// URL")
+
     @classmethod
     def from_env(cls) -> "Settings":
         return cls(
@@ -109,6 +152,13 @@ class Settings:
             ollama_url=_text("DOC_SERVICE_OLLAMA_URL", "http://localhost:11434"),
             ollama_model=_text("DOC_SERVICE_OLLAMA_MODEL", "phi3.5:3.8b"),
             llm_timeout_s=_positive_int("DOC_SERVICE_LLM_TIMEOUT_S", 120),
+            api_key=os.environ.get("DOC_SERVICE_API_KEY", "").strip(),
+            queue=_text("DOC_SERVICE_QUEUE", "off").lower(),  # type: ignore[arg-type]
+            celery_broker_url=_text("DOC_SERVICE_CELERY_BROKER_URL", "redis://localhost:6379/2"),
+            celery_result_backend=_text(
+                "DOC_SERVICE_CELERY_RESULT_BACKEND", "redis://localhost:6379/3"
+            ),
+            celery_eager=_boolean("DOC_SERVICE_CELERY_EAGER", False),
         )
 
 

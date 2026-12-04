@@ -11,12 +11,12 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from doc_service.app.api.errors import ErrorResponse, ServiceError
 from doc_service.app.api.routes import router
 from doc_service.app.assist.fallback import ModelFallback
-from doc_service.app.assist.ollama import OllamaClient
+from doc_service.app.components import build_components, configure_logging
 from doc_service.app.config import Settings
 from doc_service.app.extraction.ocr import OcrEngine
-from doc_service.app.privacy.detector import PiiDetector, default_detector
-from doc_service.app.privacy.masking import PiiVault
-from doc_service.app.store import DocumentStore, MemoryStore, StorageError
+from doc_service.app.jobs import QueueUnavailable, make_celery
+from doc_service.app.privacy.detector import PiiDetector
+from doc_service.app.store import DocumentStore, StorageError
 
 logger = logging.getLogger("doc_service")
 
@@ -68,38 +68,8 @@ async def _unexpected_error(request: Request, exc: Exception) -> JSONResponse:
     return _json(500, "internal_error", "Unexpected error; see the service log.")
 
 
-def _configure_logging() -> None:
-    """Show the service's own log lines (uvicorn only configures its loggers). No file
-    content or field value is logged: ids, types, counts and durations only."""
-    if not logger.handlers:
-        handler = logging.StreamHandler()
-        handler.setFormatter(logging.Formatter("%(levelname)s:     [doc_service] %(message)s"))
-        logger.addHandler(handler)
-        logger.setLevel(logging.INFO)
-        logger.propagate = False
-
-
-def _default_store(settings: Settings) -> DocumentStore:
-    if settings.storage == "memory":
-        return MemoryStore(settings.store_size)
-    from doc_service.app.minio_store import MinioStore
-
-    host = settings.minio_endpoint.rsplit(":", 1)[0].strip("[]")
-    if not settings.minio_secure and host not in ("localhost", "127.0.0.1", "::1"):
-        logger.warning(
-            "MinIO at %s is reached without TLS: set DOC_SERVICE_MINIO_SECURE=true outside a "
-            "private network",
-            settings.minio_endpoint,
-        )
-    return MinioStore.from_settings(settings)
-
-
-def _default_assistant(settings: Settings, detector: PiiDetector | None) -> ModelFallback | None:
-    if not settings.llm_fallback or detector is None:
-        return None
-    client = OllamaClient(settings.ollama_url, settings.ollama_model, settings.llm_timeout_s)
-    logger.info("local model fallback on: %s at %s", client.model, client.base_url)
-    return ModelFallback(client, detector)
+async def _queue_error(request: Request, exc: QueueUnavailable) -> JSONResponse:
+    return _json(503, "queue_unavailable", "The extraction queue is unavailable; try again later.")
 
 
 def create_app(
@@ -116,10 +86,13 @@ def create_app(
     the shared personal-data detector, loaded on the first extraction (unused when
     ``settings.pii_masking`` is off); ``store`` defaults to the one ``settings.storage`` names;
     ``assistant`` (the local-model fallback) defaults to Ollama when ``settings.llm_fallback`` is
-    on, and to none otherwise. The service does not contact Ollama at start.
+    on, and to none otherwise. The service does not contact Ollama, MinIO or Redis at start.
+    With ``settings.queue == "celery"``, ``app.state.celery`` sends extractions to the worker
+    (or runs them at once in eager mode); it is ``None`` otherwise.
     """
     settings = settings or Settings.from_env()
-    _configure_logging()
+    configure_logging()
+    components = build_components(settings, ocr_engine, pii_detector, store, assistant)
     application = FastAPI(
         title="OmniAudit doc_service",
         version=SERVICE_VERSION,
@@ -131,19 +104,18 @@ def create_app(
     application.add_exception_handler(ServiceError, _service_error)
     application.add_exception_handler(RequestValidationError, _validation_error)
     application.add_exception_handler(StorageError, _storage_error)
+    application.add_exception_handler(QueueUnavailable, _queue_error)
     application.add_exception_handler(StarletteHTTPException, _http_error)
     application.add_exception_handler(Exception, _unexpected_error)
     application.state.settings = settings
-    application.state.store = store if store is not None else _default_store(settings)
-    application.state.ocr_engine = ocr_engine
-    application.state.pii_detector = (
-        (pii_detector or default_detector()) if settings.pii_masking else None
-    )
-    application.state.pii_vault = PiiVault(settings.store_size)
-    application.state.assistant = (
-        assistant
-        if assistant is not None
-        else _default_assistant(settings, application.state.pii_detector)
+    application.state.components = components
+    application.state.store = components.store
+    application.state.ocr_engine = components.ocr_engine
+    application.state.pii_detector = components.pii_detector
+    application.state.pii_vault = components.pii_vault
+    application.state.assistant = components.assistant
+    application.state.celery = (
+        make_celery(settings, lambda: components) if settings.queue == "celery" else None
     )
     application.include_router(router)
 

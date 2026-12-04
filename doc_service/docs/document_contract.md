@@ -73,6 +73,7 @@ knowing (an optional field absent).
 | `low_confidence` | `warning` | Confidence below 0.80 |
 | `model_proposed_value` | `warning` | Value proposed by the local model (optional fallback, [assist.md](assist.md)), printed and labelled on the page but under a label the rules do not know; always `uncertain` |
 | `column_guessed` | `warning` | Table cell under a column title the rules do not know, whose column was named by an assumed position (e.g. received quantity right of the ordered one, [fields.md](fields.md)); always `uncertain` |
+| `label_guessed` | `warning` | Header value printed under a label the rules do not know, its field named from the words of that label and the kind of the value (e.g. `Établie le : 12/11/2026` as the invoice date, [fields.md](fields.md)); always `uncertain` |
 | `line_total_mismatch`, `subtotal_mismatch`, `tax_mismatch`, `total_mismatch` | `warning` | Printed amounts do not add up; values are kept as printed, the fields involved are `uncertain` |
 | `date_order` | `warning` | Due date before invoice date, or delivery before order |
 | `unknown_document_type`, `low_type_confidence` | `warning` | Type not recognised, or recognised with confidence below 0.80 |
@@ -96,11 +97,25 @@ New codes may be added; a consumer should treat an unknown code by its `severity
 | Unknown keys | Rejected at every level |
 | Errors | Same body as `rag_service`: `{"error_code", "message", "detail"}` |
 
-## Open points for the schema meeting
+## Points for the schema meeting
 
-1. Fields Engineer 3 needs that are not here yet (discounts, shipping costs, payment terms, delivery address).
-2. Who creates `document_id` (today: the caller, or `doc-` + the file's SHA-256 prefix by
-   default), and how a document is linked to its case (dossier).
-3. Whether purchase orders and goods received notes also arrive as CSV/JSON imports (cahier §2.4); if so, add an
-   evidence source `structured_import`.
-4. Whether `bbox` should also be given in PDF.js coordinates (origin bottom-left) for the review screen.
+Decided on 4 December 2026 for `doc_service`, to be confirmed by the team:
+
+- **`document_id`**: the caller's id, or `doc-` + the file's SHA-256 prefix by default
+  ([decisions/integration_points.md](decisions/integration_points.md)). Linking a document to
+  its case (dossier) is the backend's: the case is not printed on the document.
+- **`bbox`**: one coordinate system only, PDF points with the origin at the top-left (as
+  PyMuPDF gives them). The review screen converts for PDF.js (origin bottom-left) with the
+  page height `H` from `pages`:
+  `viewport.convertToViewportRectangle([x0, H - y1, x1, H - y0])`, for a page without
+  rotation or offset crop box (to be checked on real documents). Two systems in one JSON would
+  invite mixing them.
+- **Purchase orders and receipts imported as CSV/JSON** (cahier §2.4): they need no reading, so
+  they do not go through `doc_service`; the audit service reads them directly. If Engineer 3
+  wants them in this same JSON, the change is an evidence `source` `structured_import` with
+  `page` and `bbox` null: made when asked, as a new contract version, not before.
+
+Still open, for Engineer 3:
+
+1. Fields the audit needs that are not here yet (discounts, shipping costs, payment terms,
+   delivery address).

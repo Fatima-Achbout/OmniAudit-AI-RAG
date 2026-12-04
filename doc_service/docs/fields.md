@@ -39,8 +39,9 @@ sits a few points above or below its label; rows are rebuilt from geometry for b
 | Part | Rule | Method |
 |---|---|---|
 | Numbers, dates, PO reference, currency | Label at the start of a segment (e.g. `Facture N°`, `Date d'échéance`, `Votre commande`, `Devise`); the value follows on the same segment (`Facture n° : FAC/1`), else is the next segment to its right, else the aligned segment just below | `label_inline`, `label_right`, `label_below` |
+| Same, under a label the dictionaries do not know | Only for a field still missing: named by the kind of the value and the words of its label (see *Header labels the dictionaries do not know*); always `uncertain` | `label_guessed` |
 | Buyer | Heading `Client`, `Facturé à`, `Acheteur`, `Bill to`, `Commandé par`, ... (or `Client : Name`); name below, then address lines and tax id while the block stays aligned | `party_block` |
-| Supplier | Heading `Fournisseur`, `Vendeur`, `Prestataire`, `Supplier`, ... if present; otherwise the letterhead: first text in the top 30 % of page 1, above the document header (the first header-field label), that is not the title, a label, or text ending like a label or followed by a value (`Facture No  FCT-1`). On a purchase order with a supplier heading and no buyer heading, the letterhead is the **buyer** (the company that issues the order). On an order or a receipt without a supplier heading, the letterhead is kept as the supplier only if no tax id line is left unclaimed on page 1 (otherwise another company block, under a heading the rules do not know, may be the supplier: the field is left missing, with a note) | `party_block`, `letterhead` |
+| Supplier | Heading `Fournisseur`, `Vendeur`, `Prestataire`, `Supplier`, ... if present; otherwise the letterhead: first text in the top 30 % of page 1, above the document header (the first header-field label), that is not the title, a label, text ending like a label or followed by a value (`Facture No  FCT-1`), or a label and its value in one segment (`Invoice ID: 0042`). On a purchase order with a supplier heading and no buyer heading, the letterhead is the **buyer** (the company that issues the order). On an order or a receipt without a supplier heading, the letterhead is kept as the supplier only if no tax id line is left unclaimed on page 1 (otherwise another company block, under a heading the rules do not know, may be the supplier: the field is left missing, with a note) | `party_block`, `letterhead` |
 | Line items | Header row naming at least 3 columns (`Réf.`, `Désignation`, `Qté`, `Unité`, `P.U. HT`, `TVA`, `Total HT`, `Qté reçue`, `Qté commandée`, ...), or, failing that, a header row of unknown titles recognised by the lines below it (see *Columns with unknown titles*); each cell goes to the column it overlaps most (else the nearest one within 30 pt); a row is an item if it has a quantity or a line total; a description-only row right under an item continues its description; on the next page the table goes on after a repeated header, or without one if it was not closed by its totals | `table`, `table_content`, `table_guessed` |
 | Totals | Totals label (`Total HT`, `TVA`, `Total TTC`, `Net à payer`, `Subtotal`, ...) below the table; the value is the rightmost amount on its row | `totals` |
 
@@ -78,6 +79,9 @@ Rules that keep wrong values out:
   a space before it or glued to a label (`001234567000089 - RC : 48213`,
   `...089-RC:48213`); the box is then cut by characters (confidence × 0.9); a dash inside the
   id (`MA-001234567`) is kept;
+- a tax label that goes on with other words before its colon (`ICE ent. : 001234567000089`)
+  gives the value after the colon, or the value on its right when the colon ends the segment
+  (`ICE soc. :`), never `ent. : 001…`;
 - in a priced table with a quantity column, a row without a quantity is a line only if it has
   at least two amounts (unit price, VAT rate, line total): a label with a single amount below
   the lines (`Base HT  26 608,40`) is a totals row, even when its label is not known, and
@@ -131,11 +135,57 @@ have a cell on the same row below: `Article code` over a column of codes is one 
 description and a reference (a code falls under one part or the other depending on its width),
 while two titles read as one segment have a cell each on the item rows.
 
+## Header labels the dictionaries do not know
+
+A header field that the dictionaries did not find may still be printed under a label they do
+not know (`Facturé le`, `N° de pièce`, `Selon commande`). After every other rule, the
+**header zone** (page 1, above the line table's header row; all of page 1 if no table header
+was found there) is searched for free label-value pairs (`extract.py`, `guessed_header`; the
+words in `labels.py`, `GUESSED_FIELDS`):
+
+- a label without digits and its value: after its `:` in the same segment, else the segment on
+  its right, else, in a row made only of labels, the one segment aligned below it, unless
+  another value is aligned below that one (a column of values is a table, not a header);
+- the value must be a **date**, a **number** (a digit, at most 3 words, not an amount with
+  decimals) or a **currency code** (`MAD`, `EUR`, `DH` ...);
+- the field is chosen by the kind of the value and the first **topic** that a word of the label
+  shows, in this order:
+
+  | Topic | Words (normalised) |
+  |---|---|
+  | receipt | `reception`, `receptionne`, `receipt`, `receiving`, `received`, `recu`, `entree`, `arrivage`, `arrival`, `intake` |
+  | delivery | `livraison`, `livrer`, `livre`, `livrable`, `disposition`, `delivery`, `delivered`, `expected`, `required` |
+  | due | `echeance`, `exigible`, `butoir`, `limite`, `paiement`, `payer`, `payable`, `reglement`, `solder`, `due`, `pay`, `payment`, `settle`, `settlement` |
+  | order | `commande`, `bc`, `ordre`, `achat`, `passation`, `order`, `po`, `purchase` |
+  | theirs | `votre`, `vos`, `your` |
+
+  | Type | Date | Number |
+  |---|---|---|
+  | invoice | no topic: invoice date; due: due date | no topic: invoice number; order or theirs: PO reference |
+  | purchase order | no topic or order: order date; delivery: expected delivery date | no topic or order: PO number |
+  | goods received note | no topic, receipt or delivery: receipt date | no topic or receipt: GRN number; order or theirs: PO reference |
+
+  A currency code is the currency only under a label with `devise`, `monnaie` or `currency`. A
+  topic the type does not have names nothing: `Date de livraison` on an invoice, `Bon de
+  livraison N°` on a goods received note (the supplier's delivery note is not the receipt's
+  number);
+- a label with a word of a tax id, a registry, a contact, a page or a total (`ICE`, `RC`,
+  `Tél`, `Page`, `Total`, `TVA` ...) names nothing;
+- a field is filled only if **exactly one** pair names it; two or more leave it missing, with
+  a note (`Code client : C-12` beside an unknown invoice-number label never becomes the
+  number).
+
+Such a value keeps its printed text and box but is always `uncertain`, with the issue
+`label_guessed` ([validation.md](validation.md)): the rules found the value, not proof of what
+its label means. Every word of these lists comes from labels of the development samples and
+sets 1 to 5, or from the dictionaries (a test checks it); none comes from the frozen set 6.
+
 ## Confidence
 
 `confidence` = reading confidence (lowest word score; 1.0 for native text) × method factor:
 1.0 for labels on the same row, table cells (whatever names the column) and totals; 0.95 for a party block; 0.9 for a value
-below its label; 0.85 for the letterhead; × 0.9 again for a value glued to its label. These are
+below its label; 0.85 for the letterhead; 0.8 for a value under an unknown label
+(`label_guessed`, always `uncertain` anyway); × 0.9 again for a value glued to its label. These are
 provisional constants that rank the methods, not measured probabilities; at step 7 a field below
 0.80 is `uncertain` ([validation.md](validation.md)).
 
@@ -184,6 +234,9 @@ once, they reached **66.8 %, with 20 silent errors and 12 invented values**: lab
 dictionaries did not know were the main cause. They were improved again on set 2 (now
 development data too); on the third set, frozen before that and run once, they reach
 **46.2 %, with 21 silent errors and 9 invented values** (see [evaluation.md](evaluation.md)).
+Sets 4 to 6 followed the same protocol; the latest, set 6, frozen before the header-label
+fallback above, reaches **84.2 %** with it (70.9 % without), 6 silent errors and no invented
+value; its 32 `label_guessed` values are all correct.
 
 The rules are also checked on built cases (`tests/test_fields.py`): label variants, glued and
 spaceless labels, longer labels mistaken for values, values of the wrong kind, parties with and
@@ -211,8 +264,14 @@ never added up, absent totals. Disabling any of these rules makes at least one t
   letterhead is the buyer or the supplier cannot be told from the layout: it is taken as the
   supplier (as in the development samples) unless another company block is on the page.
 - A multi-line address is joined with spaces; a block without alignment is not followed.
-- French and English labels only. A label spelled differently is not found and the field is
-  missed (never invented). The labels added at step 9 come from test sets 1 and 2 (after their
+- French and English labels only. A label spelled differently is not found by the
+  dictionaries; the field is then named from the words of its label if it is in the header
+  zone and alone for its field (`label_guessed`, always `uncertain`), and missed otherwise
+  (never invented). Labels whose words the lists do not know (`Établie le`) fall back on the kind
+  of the value: a single unknown date in the header of an invoice is taken as its date.
+  Header text the synthetic sets never print (customer codes, registry numbers other than
+  `RC`, references of other documents) can make a field ambiguous (then missed) or, alone,
+  be taken for a field it is not: always flagged, never silently. The labels added at step 9 come from test sets 1 and 2 (after their
   single run) and the development samples, never from test set 3 (a test checks it). The
   header fields the rules miss can be proposed by a local model (Ollama), off by default and
   always reported `uncertain` ([assist.md](assist.md)).

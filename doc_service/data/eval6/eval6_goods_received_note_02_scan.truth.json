@@ -1,0 +1,370 @@
+{
+  "document_id": "EVAL6-GRN-02-SCAN",
+  "file": "eval6_goods_received_note_02_scan.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "ocr",
+  "page_count": 1,
+  "bbox_tolerance": 3.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "EM-26-1233",
+      "raw_text": "EM-26-1233",
+      "page": 1,
+      "bbox": [
+        155.17,
+        150.72,
+        207.57,
+        164.32
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-11-04",
+      "raw_text": "04/11/26",
+      "page": 1,
+      "bbox": [
+        155.32,
+        165.38,
+        192.42,
+        178.82
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "CMD-00103",
+      "raw_text": "CMD-00103",
+      "page": 1,
+      "bbox": [
+        155.47,
+        179.73,
+        206.81,
+        193.31
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Médina Papeterie SARL",
+      "raw_text": "Médina Papeterie SARL",
+      "page": 1,
+      "bbox": [
+        37.92,
+        222.05,
+        167.17,
+        239.24
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "002092581416335",
+      "raw_text": "002092581416335",
+      "page": 1,
+      "bbox": [
+        70.05,
+        265.84,
+        149.41,
+        279.71
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "7 place du 9 Avril, 93000 Tétouan",
+      "raw_text": "7 place du 9 Avril, 93000 Tétouan",
+      "page": 1,
+      "bbox": [
+        38.09,
+        238.51,
+        180.27,
+        253.05
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "ENV-C4-250",
+      "raw_text": "ENV-C4-250",
+      "page": 1,
+      "bbox": [
+        67.89,
+        315.13,
+        121.86,
+        328.74
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Enveloppes C4 kraft, paquet de 250",
+      "raw_text": "Enveloppes C4 kraft, paquet de 250",
+      "page": 1,
+      "bbox": [
+        159.34,
+        313.15,
+        311.03,
+        327.78
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "8",
+      "raw_text": "8",
+      "page": 1,
+      "bbox": [
+        485.09,
+        311.27,
+        490.51,
+        324.37
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "paquet",
+      "raw_text": "paquet",
+      "page": 1,
+      "bbox": [
+        498.37,
+        310.88,
+        527.56,
+        324.23
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "HUI-15W40",
+      "raw_text": "HUI-15W40",
+      "page": 1,
+      "bbox": [
+        68.05,
+        330.67,
+        117.8,
+        344.24
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Huile moteur 15W40, bidon 5 L",
+      "raw_text": "Huile moteur 15W40, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        159.5,
+        328.86,
+        290.57,
+        343.28
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "7.5",
+      "raw_text": "7,5",
+      "page": 1,
+      "bbox": [
+        477.34,
+        326.76,
+        490.67,
+        339.95
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        498.53,
+        326.44,
+        521.91,
+        339.73
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "DISJ-16A",
+      "raw_text": "DISJ-16A",
+      "page": 1,
+      "bbox": [
+        68.21,
+        346.26,
+        108.99,
+        359.74
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Disjoncteur modulaire 16 A",
+      "raw_text": "Disjoncteur modulaire 16 A",
+      "page": 1,
+      "bbox": [
+        159.66,
+        344.54,
+        273.83,
+        358.78
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "40",
+      "raw_text": "40",
+      "page": 1,
+      "bbox": [
+        480.14,
+        342.26,
+        490.83,
+        355.42
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "pièce",
+      "raw_text": "pièce",
+      "page": 1,
+      "bbox": [
+        498.7,
+        341.94,
+        521.54,
+        355.23
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "PRS-DBL-16",
+      "raw_text": "PRS-DBL-16",
+      "page": 1,
+      "bbox": [
+        68.37,
+        361.61,
+        123.41,
+        375.24
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Prise murale double 16 A",
+      "raw_text": "Prise murale double 16 A",
+      "page": 1,
+      "bbox": [
+        159.83,
+        360.11,
+        266.61,
+        374.28
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity_received",
+      "value": "3",
+      "raw_text": "3",
+      "page": 1,
+      "bbox": [
+        485.58,
+        357.76,
+        491.0,
+        370.87
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "pièce",
+      "raw_text": "pièce",
+      "page": 1,
+      "bbox": [
+        498.86,
+        357.44,
+        521.7,
+        370.73
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "CAF-GR-1K",
+      "raw_text": "CAF-GR-1K",
+      "page": 1,
+      "bbox": [
+        68.53,
+        377.15,
+        119.86,
+        390.74
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Café en grains, sachet 1 kg",
+      "raw_text": "Café en grains, sachet 1 kg",
+      "page": 1,
+      "bbox": [
+        159.99,
+        375.52,
+        275.76,
+        389.78
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity_received",
+      "value": "1",
+      "raw_text": "1",
+      "page": 1,
+      "bbox": [
+        485.74,
+        373.26,
+        491.16,
+        386.37
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "sachet",
+      "raw_text": "sachet",
+      "page": 1,
+      "bbox": [
+        499.02,
+        372.89,
+        527.15,
+        386.23
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": "DET-SOL-5L",
+      "raw_text": "DET-SOL-5L",
+      "page": 1,
+      "bbox": [
+        68.7,
+        392.61,
+        123.73,
+        406.24
+      ]
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "Détergent sols, bidon 5 L",
+      "raw_text": "Détergent sols, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        160.15,
+        391.12,
+        265.89,
+        405.28
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity_received",
+      "value": "250",
+      "raw_text": "250",
+      "page": 1,
+      "bbox": [
+        475.34,
+        388.76,
+        491.32,
+        401.98
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        499.18,
+        388.43,
+        522.56,
+        401.73
+      ]
+    }
+  ]
+}

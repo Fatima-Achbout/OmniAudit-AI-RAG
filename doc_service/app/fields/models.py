@@ -19,6 +19,7 @@ Method = Literal[
     "label_inline",  # "Facture n° : FAC/2026/00731"
     "label_right",  # "Facture N°" ... "F-2026-0118" further right on the same row
     "label_below",  # label, value on the next line
+    "label_guessed",  # header value under a label the rules do not know: always uncertain
     "party_block",  # line of a block under a heading such as "Client" or "Facturé à"
     "letterhead",  # supplier block at the top of page 1, without heading
     "table",  # cell of the line-item table, under a title the rules know

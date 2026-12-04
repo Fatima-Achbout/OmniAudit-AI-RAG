@@ -1,8 +1,10 @@
 """Rule-based field extraction: labels, party blocks, line-item table and totals.
 
 Works on the rows rebuilt by ``layout.py`` from native text or OCR, and on the document type
-from step 5. Every value keeps its printed text, page and box. Nothing is computed or guessed:
-a field without a printed value is left out (``missing`` at step 7). See docs/fields.md.
+from step 5. Every value keeps its printed text, page and box. Nothing is computed: a field
+without a printed value is left out (``missing`` at step 7). A header value under a label the
+dictionaries do not know may be named from the words of its label (``label_guessed``, always
+``uncertain`` at step 7). See docs/fields.md.
 """
 
 import re
@@ -10,6 +12,7 @@ import statistics
 from typing import Literal
 
 from doc_service.app.classification.classifier import Classification
+from doc_service.app.classification.rules import normalise
 from doc_service.app.extraction.models import DocumentContent
 from doc_service.app.fields import labels as L
 from doc_service.app.fields.columns import Body, Column, How, name_columns
@@ -17,6 +20,7 @@ from doc_service.app.fields.layout import (
     Row,
     Segment,
     Value,
+    after_colon,
     has_digit,
     label_key,
     match_label,
@@ -25,6 +29,7 @@ from doc_service.app.fields.layout import (
     whole,
 )
 from doc_service.app.fields.models import FieldCandidate, FieldExtraction, Method, Note
+from doc_service.app.validation.parse import parse_currency, parse_date
 
 FACTORS: dict[Method, float] = {
     "label_inline": 1.0,
@@ -35,6 +40,7 @@ FACTORS: dict[Method, float] = {
     "totals": 1.0,
     "party_block": 0.95,
     "label_below": 0.9,
+    "label_guessed": 0.8,
     "letterhead": 0.85,
 }
 """Confidence of the method itself, multiplied by the reading confidence (provisional)."""
@@ -75,6 +81,9 @@ _TAX_ID_END = re.compile(r"\s+[-–/|•;,]|[-–/|•;,]\s*(?=[^\W\d_])")
 before it (``001234567000089 - RC : 48213``), or glued to a label (``...089-RC:48213``)."""
 _LABEL_END = re.compile(r"(:|°|º|#|\bno\.?|\bn)\s*$", re.IGNORECASE)
 """Text ending like a label (``Facture No``, ``N° BC``, ``Total :``): never a company name."""
+_AMOUNT = re.compile(r"\d{1,3}(?:[ .,'\u202f]\d{3})*[.,]\d{2}")
+"""An amount with decimals (``1 234,50``): never taken as a header number."""
+MAX_GUESS_ID_WORDS = 3
 _EXPLICIT_TAX_TOTAL = (
     "total tva",
     "montant tva",
@@ -95,6 +104,8 @@ class _Builder:
         self.notes: list[Note] = []
         self.used: set[int] = set()  # id() of segments already used as labels or values
         self.header_top: float | None = None  # top of the first header-field label, page 1
+        self.table_top: tuple[int, float] | None = None  # (page, top) of the table header row
+        self.label_values: set[int] = set()  # id() of values of unknown labels (letterhead)
         self.line_count = 0
         self.column_how: dict[str, How] = {}  # how each table column got its name
         header_phrases: dict[str, tuple[str, L.ValueKind]] = {}
@@ -214,6 +225,84 @@ class _Builder:
         if segment.page == 1 and (self.header_top is None or segment.bbox[1] < self.header_top):
             self.header_top = segment.bbox[1]
 
+    # ------------------------------------------------------------------ guessed header
+
+    def guessed_header(self) -> None:
+        """Header fields still missing, from pairs whose label the dictionaries do not know.
+
+        In the header zone of page 1 (above the line table), a label without digits and its
+        value (after its ``:``, on its right, or below it in a row of labels) name a field by
+        the kind of the value (date, number, currency code) and the words of the label
+        (``labels.GUESSED_FIELDS``): ``Facturé le : 12/11/2026`` is the invoice date,
+        ``Selon commande : BC-118`` the order reference. A field is filled only when exactly
+        one pair names it; its value is always ``uncertain`` at step 7 (``label_guessed``).
+        """
+        fields = L.GUESSED_FIELDS.get(self.kind, ())
+        if all(self.has(path) for path, *_ in fields):
+            return
+        claims: dict[str, list[tuple[Value, tuple[Segment, ...]]]] = {}
+        for label, value, segments in self._unknown_pairs():
+            path = _guessed_path(fields, label, value)
+            if path is not None and not self.has(path):
+                claims.setdefault(path, []).append((value, segments))
+        for path, found in claims.items():
+            if len(found) == 1:
+                value, segments = found[0]
+                self.used.update(id(s) for s in segments)
+                self.put(path, value, "label_guessed")
+            else:
+                self.note(
+                    path,
+                    f"{len(found)} values under labels the rules do not know could be this "
+                    "field; none is taken.",
+                )
+
+    def _unknown_pairs(self):
+        """(label text, value, segments) of the free label-value pairs of the header zone."""
+        rows = self.rows[0] if self.rows else []
+        end = self.table_top[1] if self.table_top and self.table_top[0] == 1 else None
+        for row in rows:
+            if end is not None and row.top >= end - 1:
+                break
+            free = [s for s in row.segments if self._free(s)]
+            labels_only = len(row.segments) >= 2 and not any(
+                has_digit(s.text) for s in row.segments
+            )
+            for segment in free:
+                head, colon, _ = segment.text.partition(":")
+                if colon and not has_digit(head):
+                    value = after_colon(segment)
+                    if value is not None:
+                        yield head, value, (segment,)
+                        continue
+                if has_digit(segment.text):
+                    continue
+                right = self.right_of(row, segment)
+                if right is not None and self._free(right) and ":" not in right.text:
+                    value = whole(right)
+                    if _guessed_kind(value) is not None:  # not the next label of a row
+                        yield segment.text, value, (segment, right)
+                        continue
+                if labels_only:  # a row of labels, values below (grid)
+                    below = [
+                        s
+                        for s in self.below(segment)
+                        if self._free(s) and abs(s.bbox[0] - segment.bbox[0]) <= ALIGN
+                    ]
+                    if len(below) == 1 and not self._heads_a_column(below[0]):
+                        yield segment.text, whole(below[0]), (segment, below[0])
+
+    def _heads_a_column(self, value: Segment) -> bool:
+        """Another value right below, aligned on the left: a table column, not a header grid."""
+        return any(
+            abs(s.bbox[0] - value.bbox[0]) <= ALIGN and _guessed_kind(whole(s)) is not None
+            for s in self.below(value)
+        )
+
+    def _free(self, segment: Segment) -> bool:
+        """Not used, or only set aside by the letterhead as the value of an unknown label."""
+        return id(segment) not in self.used or id(segment) in self.label_values
+
     # ------------------------------------------------------------------ parties
 
     def parties(self) -> None:
@@ -300,12 +389,15 @@ class _Builder:
             for segment in row.segments:
                 if id(segment) in self.used or segment.page_bbox == title or self.is_label(segment):
                     continue
+                if _reads_as_pair(segment):
+                    continue  # "Invoice ID: 0042": an unknown label and its value
                 if _LABEL_END.search(segment.text) or self._has_value_right(row, segment):
                     # An unknown label ("Facture No : ..."), not a company name; its value
                     # on the right is not one either.
                     neighbour = self.right_of(row, segment)
                     if neighbour is not None:
                         self.used.add(id(neighbour))
+                        self.label_values.add(id(neighbour))
                     continue
                 self.used.add(id(segment))
                 self.put(f"{party}.name", whole(segment), "letterhead")
@@ -335,6 +427,10 @@ class _Builder:
             tax = match_label(first, L.TAX_ID_LABELS)
             if tax is not None:
                 _, rest = tax
+                if rest is not None and not has_digit(rest.text.split(":")[0]):
+                    # The label goes on ("ICE ent. : 001…"): the value is after its colon, or
+                    # on the right when the label ends the segment ("ICE ent. :").
+                    rest = after_colon(first) if ":" in rest.text else None
                 row = self._row_of(first)
                 value, split = rest, rest is not None and _starts_inside_word(first, rest)
                 if value is None:
@@ -389,6 +485,8 @@ class _Builder:
                 position, header, pitch = found
                 row = rows[position]
                 start, top = position + 1, row.bottom
+                if self.table_top is None:
+                    self.table_top = (row.page, row.top)
                 self.column_how = {c.name: c.how for c in header if c.name is not None}
                 for segment in row.segments:
                     self.used.add(id(segment))
@@ -585,6 +683,7 @@ def extract_fields(content: DocumentContent, classification: Classification) -> 
     builder.header_fields()
     builder.parties()
     builder.totals(table_end)
+    builder.guessed_header()
     return FieldExtraction(
         document_type=kind,
         fields=builder.fields,
@@ -617,6 +716,52 @@ def _valid_inline(kind: L.ValueKind, segment: Segment, rest: Value) -> bool:
     if kind == "currency":
         return _valid(kind, rest.text)
     return False
+
+
+def _reads_as_pair(segment: Segment) -> bool:
+    """``label : value`` in one segment: a label without digits, a value with one."""
+    head, colon, tail = segment.text.partition(":")
+    return bool(colon) and bool(head.strip()) and not has_digit(head) and has_digit(tail)
+
+
+def _guessed_path(fields: tuple[L.GuessedField, ...], label: str, value: Value) -> str | None:
+    """Field named by an unknown label and its value (``Builder.guessed_header``), or None."""
+    words = normalise(label).split()
+    if not words or len(words) > L.MAX_GUESS_LABEL_WORDS:
+        return None
+    if any(word in L.GUESS_IGNORED_WORDS for word in words):
+        return None
+    kind = _guessed_kind(value)
+    if kind == "currency":
+        if not any(word in L.GUESS_CURRENCY_WORDS for word in words):
+            return None
+        return next((path for path, k, _, _ in fields if k == "currency"), None)
+    topic = next(
+        (t for t, vocabulary in L.GUESS_TOPICS if any(w in vocabulary for w in words)), None
+    )
+    named = [
+        path
+        for path, k, topics, default in fields
+        if k == kind and (topic in topics if topic is not None else default)
+    ]
+    return named[0] if len(named) == 1 else None
+
+
+def _guessed_kind(value: Value) -> L.ValueKind | None:
+    """What a value under an unknown label is: a currency code, a date, a number, or None."""
+    text = value.text.strip()
+    tokens = text.split()
+    if len(tokens) == 1 and parse_currency(text).value is not None:
+        return "currency"
+    if not has_digit(text):
+        return None
+    if parse_date(text, ocr=value.source == "ocr").value is not None:
+        return "date"
+    if len(tokens) > 1 and parse_currency(tokens[-1]).value is not None:
+        tokens = tokens[:-1]  # "1 234,50 MAD"
+    if len(tokens) > MAX_GUESS_ID_WORDS or _AMOUNT.fullmatch(" ".join(tokens)) is not None:
+        return None
+    return "id"
 
 
 def _starts_inside_word(segment: Segment, value: Value) -> bool:

@@ -62,8 +62,10 @@ trader's account from a company's, and the analysis does not need the number its
   result store (`DOC_SERVICE_STORE_SIZE`). It is never logged (its `repr` shows counts only) and
   never returned by the API.
 - Re-identification (`PiiVault.reidentify(document_id, text)`) is available **inside the
-  process only**. An HTTP endpoint needs authentication first, which the service does not have
-  yet (see [api.md](api.md), Limits).
+  process only**: with the queue ([queue.md](queue.md)), inside the worker that extracted the
+  document. There is no HTTP endpoint for it: the optional service key ([api.md](api.md))
+  identifies a calling service, not a user allowed to see personal data; such a decision
+  belongs to the backend's roles.
 - With MinIO storage (step 9b, [storage.md](storage.md)) the table is **not persisted**: the
   bucket holds the masked text only, and after a restart stored text cannot be re-identified.
   Persisting it would need a separate, access-restricted, encrypted place.
@@ -256,4 +258,5 @@ measure the result.
   make it missed.
 - The evaluation is synthetic, its sentences were written by the author of the rules, and the
   page text of the test sets comes from documents already seen; real documents will vary more.
-- The correspondence table lives in memory: lost on restart, readable in the process only.
+- The correspondence table lives in memory: lost on restart, readable in the process only (the
+  worker's, with the queue).

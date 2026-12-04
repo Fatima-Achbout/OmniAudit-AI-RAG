@@ -1,0 +1,388 @@
+{
+  "document_id": "EVAL6-PO-02",
+  "file": "eval6_purchase_order_02.pdf",
+  "document_type": "purchase_order",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.po_number",
+      "value": "CMD-07045",
+      "raw_text": "CMD-07045",
+      "page": 1,
+      "bbox": [
+        40.0,
+        164.32,
+        88.51,
+        176.69
+      ]
+    },
+    {
+      "path": "document.po_date",
+      "value": "2026-11-17",
+      "raw_text": "17/11/26",
+      "page": 1,
+      "bbox": [
+        168.82,
+        164.32,
+        203.85,
+        176.69
+      ]
+    },
+    {
+      "path": "document.expected_delivery_date",
+      "value": "2026-11-27",
+      "raw_text": "27/11/26",
+      "page": 1,
+      "bbox": [
+        297.64,
+        164.32,
+        332.67,
+        176.69
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Cèdre Logistique SARL",
+      "raw_text": "Cèdre Logistique SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        205.23,
+        162.85,
+        220.38
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "006276887346528",
+      "raw_text": "006276887346528",
+      "page": 1,
+      "bbox": [
+        57.5,
+        260.32,
+        132.56,
+        272.69
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Parc d'activités Ouled Saleh, lot 9 27182 Bouskoura",
+      "raw_text": "Parc d'activités Ouled Saleh, lot 9 27182 Bouskoura",
+      "page": 1,
+      "bbox": [
+        40.0,
+        221.32,
+        174.28,
+        246.69
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Rif Textile SARL",
+      "raw_text": "Rif Textile SARL",
+      "page": 1,
+      "bbox": [
+        320.0,
+        205.23,
+        405.57,
+        220.38
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": "007625135876646",
+      "raw_text": "007625135876646",
+      "page": 1,
+      "bbox": [
+        337.5,
+        247.32,
+        412.56,
+        259.69
+      ]
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "25 rue de Fès 93000 Tétouan",
+      "raw_text": "25 rue de Fès 93000 Tétouan",
+      "page": 1,
+      "bbox": [
+        320.0,
+        221.32,
+        380.54,
+        246.69
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "Dhs",
+      "page": 1,
+      "bbox": [
+        426.46,
+        164.32,
+        442.46,
+        176.69
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "SPB-100L",
+      "raw_text": "SPB-100L",
+      "page": 1,
+      "bbox": [
+        69.44,
+        308.32,
+        110.47,
+        320.69
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Sacs poubelle 100 L, rouleau de 25",
+      "raw_text": "Sacs poubelle 100 L, rouleau de 25",
+      "page": 1,
+      "bbox": [
+        162.31,
+        308.32,
+        303.9,
+        320.69
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "12.5",
+      "raw_text": "12,5",
+      "page": 1,
+      "bbox": [
+        368.95,
+        308.32,
+        386.47,
+        320.69
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "18.60",
+      "raw_text": "18,60",
+      "page": 1,
+      "bbox": [
+        438.69,
+        308.32,
+        461.21,
+        320.69
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "232.50",
+      "raw_text": "232,50",
+      "page": 1,
+      "bbox": [
+        519.76,
+        308.32,
+        547.28,
+        320.69
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "CAR-DBL-A4",
+      "raw_text": "CAR-DBL-A4",
+      "page": 1,
+      "bbox": [
+        69.44,
+        323.32,
+        122.95,
+        335.69
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Cartons double cannelure 40x30x30",
+      "raw_text": "Cartons double cannelure 40x30x30",
+      "page": 1,
+      "bbox": [
+        162.31,
+        323.32,
+        306.88,
+        335.69
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "6",
+      "raw_text": "6",
+      "page": 1,
+      "bbox": [
+        381.46,
+        323.32,
+        386.47,
+        335.69
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "412.00",
+      "raw_text": "412,00",
+      "page": 1,
+      "bbox": [
+        433.69,
+        323.32,
+        461.21,
+        335.69
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "2472.00",
+      "raw_text": "2 472,00",
+      "page": 1,
+      "bbox": [
+        512.25,
+        323.32,
+        547.28,
+        335.69
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "MAS-FFP2",
+      "raw_text": "MAS-FFP2",
+      "page": 1,
+      "bbox": [
+        69.44,
+        338.32,
+        113.95,
+        350.69
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Masques FFP2, boîte de 20",
+      "raw_text": "Masques FFP2, boîte de 20",
+      "page": 1,
+      "bbox": [
+        162.31,
+        338.32,
+        273.37,
+        350.69
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "40",
+      "raw_text": "40",
+      "page": 1,
+      "bbox": [
+        376.46,
+        338.32,
+        386.47,
+        350.69
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "45.60",
+      "raw_text": "45,60",
+      "page": 1,
+      "bbox": [
+        438.69,
+        338.32,
+        461.21,
+        350.69
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "1824.00",
+      "raw_text": "1 824,00",
+      "page": 1,
+      "bbox": [
+        512.25,
+        338.32,
+        547.28,
+        350.69
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "4528.50",
+      "raw_text": "4 528,50",
+      "page": 1,
+      "bbox": [
+        520.25,
+        367.32,
+        555.28,
+        379.69
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "905.70",
+      "raw_text": "905,70",
+      "page": 1,
+      "bbox": [
+        527.76,
+        382.32,
+        555.28,
+        394.69
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "5434.20",
+      "raw_text": "5 434,20",
+      "page": 1,
+      "bbox": [
+        520.25,
+        397.37,
+        555.28,
+        409.76
+      ]
+    }
+  ]
+}

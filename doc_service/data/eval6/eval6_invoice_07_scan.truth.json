@@ -1,0 +1,316 @@
+{
+  "document_id": "EVAL6-INV-07-SCAN",
+  "file": "eval6_invoice_07_scan.pdf",
+  "document_type": "invoice",
+  "text_source": "ocr",
+  "page_count": 1,
+  "bbox_tolerance": 3.0,
+  "values": [
+    {
+      "path": "document.invoice_number",
+      "value": "INV-05404",
+      "raw_text": "INV-05404",
+      "page": 1,
+      "bbox": [
+        390.8,
+        81.97,
+        431.57,
+        94.15
+      ]
+    },
+    {
+      "path": "document.invoice_date",
+      "value": "2026-10-26",
+      "raw_text": "26 oct. 2026",
+      "page": 1,
+      "bbox": [
+        401.13,
+        95.6,
+        448.05,
+        107.85
+      ]
+    },
+    {
+      "path": "document.due_date",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.po_reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Cèdre Logistique SARL",
+      "raw_text": "Cèdre Logistique SARL",
+      "page": 1,
+      "bbox": [
+        42.65,
+        188.13,
+        160.08,
+        204.02
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "003003531239564",
+      "raw_text": "003003531239564",
+      "page": 1,
+      "bbox": [
+        96.19,
+        216.89,
+        167.21,
+        229.43
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Parc d'activités Ouled Saleh, lot 9, 27182 Bouskoura",
+      "raw_text": "Parc d'activités Ouled Saleh, lot 9, 27182 Bouskoura",
+      "page": 1,
+      "bbox": [
+        42.49,
+        203.73,
+        240.79,
+        217.83
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Laiterie du Saïss SARL",
+      "raw_text": "Laiterie du Saïss SARL",
+      "page": 1,
+      "bbox": [
+        322.63,
+        191.55,
+        437.75,
+        207.41
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "Route d'Imouzzer km 6, 30000 Fès",
+      "raw_text": "Route d'Imouzzer km 6, 30000 Fès",
+      "page": 1,
+      "bbox": [
+        322.47,
+        207.15,
+        454.61,
+        220.44
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "Dhs",
+      "page": 1,
+      "bbox": [
+        366.74,
+        108.68,
+        382.0,
+        120.55
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Prestation de maintenance préventive trimestrielle des équipements de production",
+      "raw_text": "Prestation de maintenance préventive trimestrielle des équipements de production",
+      "page": 1,
+      "bbox": [
+        41.62,
+        263.22,
+        206.3,
+        288.41
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "20",
+      "raw_text": "20",
+      "page": 1,
+      "bbox": [
+        262.75,
+        265.92,
+        272.34,
+        277.72
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        280.2,
+        266.14,
+        298.77,
+        278.04
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "79.50",
+      "raw_text": "79,50",
+      "page": 1,
+      "bbox": [
+        385.85,
+        267.43,
+        407.25,
+        279.37
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "7.00",
+      "raw_text": "7 %",
+      "page": 1,
+      "bbox": [
+        445.96,
+        268.16,
+        460.76,
+        280.02
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "1590.00",
+      "raw_text": "1590,00",
+      "page": 1,
+      "bbox": [
+        518.29,
+        269.05,
+        549.15,
+        281.1
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Film étirable 500 mm, rouleau",
+      "raw_text": "Film étirable 500 mm, rouleau",
+      "page": 1,
+      "bbox": [
+        41.45,
+        289.22,
+        154.0,
+        302.27
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "12.5",
+      "raw_text": "12,5",
+      "page": 1,
+      "bbox": [
+        255.34,
+        291.84,
+        272.02,
+        303.72
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "rouleau",
+      "raw_text": "rouleau",
+      "page": 1,
+      "bbox": [
+        279.88,
+        292.14,
+        308.37,
+        304.16
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "88.60",
+      "raw_text": "88,60",
+      "page": 1,
+      "bbox": [
+        385.53,
+        293.43,
+        406.93,
+        305.36
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "10.00",
+      "raw_text": "10 %",
+      "page": 1,
+      "bbox": [
+        440.93,
+        294.1,
+        460.44,
+        306.02
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "1107.50",
+      "raw_text": "1107,50",
+      "page": 1,
+      "bbox": [
+        517.97,
+        295.04,
+        548.83,
+        307.1
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "2697.50",
+      "raw_text": "2697,50",
+      "page": 1,
+      "bbox": [
+        525.62,
+        323.64,
+        556.48,
+        335.69
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "2919.55",
+      "raw_text": "2919,55",
+      "page": 1,
+      "bbox": [
+        525.09,
+        367.18,
+        555.95,
+        379.26
+      ]
+    }
+  ]
+}

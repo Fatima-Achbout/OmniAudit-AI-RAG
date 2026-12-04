@@ -6,11 +6,11 @@ import pymupdf
 import pytest
 from fastapi.testclient import TestClient
 
-from doc_service.app.api import routes
+from doc_service.app import service as extraction
 from doc_service.app.config import Settings
 from doc_service.app.extraction.document import read_document
 from doc_service.app.main import create_app
-from doc_service.app.store import MemoryStore
+from doc_service.app.store import MemoryStore, StoredDocument
 from doc_service.tests.helpers import load_example
 
 
@@ -74,7 +74,7 @@ def test_same_file_again_returns_the_stored_result_without_reprocessing(
 ):
     first = extract(client, invoice, "DOC-1")
     calls = []
-    monkeypatch.setattr(routes, "run_pipeline", lambda *a, **k: calls.append(a))
+    monkeypatch.setattr(extraction, "run_pipeline", lambda *a, **k: calls.append(a))
 
     second = extract(client, invoice, "DOC-1")
 
@@ -210,7 +210,7 @@ def test_unexpected_error_is_reported_without_internals(invoice, monkeypatch):
     def crash(*args, **kwargs):
         raise RuntimeError("secret internal detail")
 
-    monkeypatch.setattr(routes, "run_pipeline", crash)
+    monkeypatch.setattr(extraction, "run_pipeline", crash)
     client = TestClient(create_app(Settings()), raise_server_exceptions=False)
 
     body = assert_error(extract(client, invoice), 500, "internal_error")
@@ -264,21 +264,21 @@ def test_scanned_pdf_through_the_api(samples_dir):
 
 def test_concurrent_requests_for_one_id_keep_the_first_result(client, invoice, order, monkeypatch):
     """Another request stores a different file under the same id while this one is processed."""
-    real = routes.run_pipeline
+    real = extraction.run_pipeline
 
     def slow_pipeline(data, document_id, **kwargs):
         processed = real(data, document_id, **kwargs)
         other = real(order, document_id)
         client.app.state.store.put(
             document_id,
-            routes.StoredDocument(
+            StoredDocument(
                 sha256=hashlib.sha256(order).hexdigest(), result=other.result, pages=None
             ),
             order,
         )
         return processed
 
-    monkeypatch.setattr(routes, "run_pipeline", slow_pipeline)
+    monkeypatch.setattr(extraction, "run_pipeline", slow_pipeline)
 
     assert_error(extract(client, invoice, "DOC-1"), 409, "document_id_conflict")
     assert client.get("/documents/DOC-1").json()["document_type"] == "purchase_order"

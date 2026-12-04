@@ -249,6 +249,14 @@ def test_a_cell_of_a_guessed_column_is_uncertain_one_named_by_content_is_not():
     assert codes(result) == [("column_guessed", "document.lines[0].quantity")]
 
 
+def test_a_value_under_a_guessed_label_is_uncertain():
+    result = build(CLEAN_INVOICE, methods={"invoice_date": "label_guessed"})
+
+    assert field(result, "invoice_date").status == "uncertain"
+    assert field(result, "invoice_date").value == date(2026, 11, 20)  # value kept as printed
+    assert codes(result) == [("label_guessed", "document.invoice_date")]
+
+
 # ------------------------------------------------------------------ consistency checks
 
 

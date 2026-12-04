@@ -99,9 +99,9 @@ of five minutes. The log line names the operation, the document and the error cl
 
   It reads the same environment variables as the service and removes the record, then the
   original PDF (`deleted`, `not found` or `failed` per id; exit code 1 if any failed). It also
-  removes an original PDF left without record by a failed write. Then **restart the service**:
-  the correspondence table of the deleted document lives in the running service's memory until
-  a restart or until newer documents push it out.
+  removes an original PDF left without record by a failed write. Then **restart the service** (and its worker, with the queue):
+  the correspondence table of the deleted document lives in the running service's memory (and
+  the worker's, with the queue) until a restart or until newer documents push it out.
 - Bucket versioning must stay off (MinIO's default): with versioning, deleted objects remain as
   older versions.
 
@@ -113,7 +113,8 @@ of five minutes. The log line names the operation, the document and the error cl
   the same machine.
 - Encryption at rest is not configured by the service (MinIO server-side encryption needs a key
   management service): disk encryption, as the specification plans (§6.2), covers the bucket.
-- No delete or listing endpoint: the service has no authentication yet ([api.md](api.md)).
+- No delete or listing endpoint: the optional service key ([api.md](api.md)) identifies a
+  calling service, not a user allowed to delete; deletion is an operator's command.
 
 ## Tests
 

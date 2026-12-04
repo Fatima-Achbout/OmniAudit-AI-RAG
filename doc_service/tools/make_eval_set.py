@@ -23,6 +23,10 @@ tables over several pages, a blank page, labels the rules may not know).
 - ``data/eval5`` (set 5): another seed, and its own new variants of the same kinds, disjoint
   from those of sets 1 to 4 and unknown to the rules. Frozen before the table reading by
   column geometry was written; the rules must not be tuned on it.
+- ``data/eval6`` (set 6): another seed, and its own new variants of the same kinds, disjoint
+  from those of sets 1 to 5 and unknown to the rules, with two new titles per type and
+  language. Frozen before the classification of new titles and the header-label changes; the
+  rules must not be tuned on it.
 
 Sets 1 and 2 are drawn exactly as before: the variants of a set never consume a random draw
 in another set. See ``docs/evaluation.md``. Only the page drawing and the scan
@@ -830,6 +834,138 @@ SET_5_VARIANTS = Variants(
 """Written before the table reading by column geometry, to measure line items under column
 titles the rules do not know (docs/evaluation.md, set 5)."""
 
+SET_6_VARIANTS = Variants(
+    suppliers=[
+        ("Rif Métallerie SARL", ["Zone industrielle Selouane, lot 31", "62000 Nador"]),
+        ("Tadla Agro Services SA", ["Boulevard Mohammed V, n° 140", "23000 Béni Mellal"]),
+        ("Atlantique Électricité SARL", ["Rue de Fès, n° 27", "24000 El Jadida"]),
+    ],
+    buyers=[
+        ("Hôtel Palmeraie Ouarzazate SA", ["Avenue Moulay Rachid", "45000 Ouarzazate"]),
+        ("Laiterie du Saïss SARL", ["Route d'Imouzzer km 6", "30000 Fès"]),
+    ],
+    catalogue=[
+        (
+            "DISJ-16A",
+            "Disjoncteur modulaire 16 A",
+            "16 A miniature circuit breaker",
+            "pièce",
+            "piece",
+            "64.50",
+        ),
+        (
+            "PRS-DBL-16",
+            "Prise murale double 16 A",
+            "Double wall socket 16 A",
+            "pièce",
+            "piece",
+            "27.40",
+        ),
+        (
+            "SPB-100L",
+            "Sacs poubelle 100 L, rouleau de 25",
+            "100 L bin bags, roll of 25",
+            "rouleau",
+            "roll",
+            "18.60",
+        ),
+        (
+            "GAN-CR-10",
+            "Gants de manutention cuir, taille 10",
+            "Leather handling gloves, size 10",
+            "paire",
+            "pair",
+            "33.00",
+        ),
+    ],
+    labels={
+        "titles": {
+            ("invoice", "fr"): ["NOTE D'HONORAIRES", "MÉMOIRE DE TRAVAUX"],
+            ("invoice", "en"): ["Bill for Services", "Sales Bill"],
+            ("purchase_order", "fr"): ["LETTRE DE COMMANDE", "BULLETIN DE COMMANDE"],
+            ("purchase_order", "en"): ["Purchasing Order", "Material Order"],
+            ("goods_received_note", "fr"): ["BON D'ENTRÉE EN MAGASIN", "FICHE DE RÉCEPTION"],
+            ("goods_received_note", "en"): ["Goods Inwards Note", "Material Receipt Note"],
+        },
+        "header_labels": {
+            ("invoice_number", "fr"): ["Note n°", "Numéro de la note"],
+            ("invoice_number", "en"): ["Charge note No.", "Bill serial No."],
+            ("invoice_date", "fr"): ["Note établie le", "Fait le"],
+            ("invoice_date", "en"): ["Issue day", "Bill raised on"],
+            ("due_date", "fr"): ["Payable au plus tard le", "Délai de paiement"],
+            ("due_date", "en"): ["Remit by", "Payment expected"],
+            ("po_reference", "fr"): ["Lettre de commande", "Commande liée"],
+            ("po_reference", "en"): ["Linked order", "Order cited"],
+            ("po_number", "fr"): ["Lettre n°", "Commande n° interne"],
+            ("po_number", "en"): ["Material order No.", "Purchasing ref."],
+            ("po_date", "fr"): ["Lettre datée du", "Date d'envoi"],
+            ("po_date", "en"): ["Sent on", "Date ordered"],
+            ("expected_delivery_date", "fr"): ["Réception souhaitée le", "À recevoir le"],
+            ("expected_delivery_date", "en"): ["Needed on site", "Arrival expected"],
+            ("grn_number", "fr"): ["Entrée n°", "Fiche n°"],
+            ("grn_number", "en"): ["Inwards note No.", "Receipt note ref."],
+            ("receipt_date", "fr"): ["Entré en magasin le", "Jour d'entrée"],
+            ("receipt_date", "en"): ["Booked in on", "Date booked in"],
+            ("currency", "fr"): ["Monnaie de compte"],
+            ("currency", "en"): ["Currency of bill"],
+        },
+        "supplier_headings": {
+            ("fr", ""): ["Prestataire de services", "Émetteur de la note"],
+            ("en", ""): ["Service provider"],
+        },
+        "buyer_headings": {
+            ("fr", ""): ["Note adressée à", "Débiteur de la note"],
+            ("en", ""): ["Charged to"],
+        },
+        "po_buyer_headings": {
+            ("fr", ""): ["Pôle achats", "Entité donneuse d'ordre"],
+            ("en", ""): ["Ordering entity", "Purchasing unit"],
+        },
+        "tax_labels": {
+            ("fr", ""): ["Numéro ICE :", "Identifiant commun :"],
+            ("en", ""): ["ICE number:"],
+        },
+        "column_headers": {
+            ("reference", "fr"): ["Réf. art."],
+            ("reference", "en"): ["Item ref."],
+            ("description", "fr"): ["Libellé de l'article"],
+            ("description", "en"): ["Item details"],
+            ("quantity", "fr"): ["Qté fournie"],
+            ("quantity", "en"): ["Qty supplied"],
+            ("unit", "fr"): ["Unité vente"],
+            ("unit", "en"): ["Sold per"],
+            ("unit_price", "fr"): ["Prix net unit."],
+            ("unit_price", "en"): ["Net price"],
+            ("tax_rate_percent", "fr"): ["Taux TVA appl."],
+            ("tax_rate_percent", "en"): ["Rate of tax"],
+            ("line_total_excl_tax", "fr"): ["Total net HT"],
+            ("line_total_excl_tax", "en"): ["Net line value"],
+            ("quantity_ordered", "fr"): ["Qté sollicitée"],
+            ("quantity_ordered", "en"): ["Qty asked"],
+            ("quantity_received", "fr"): ["Qté entrée"],
+            ("quantity_received", "en"): ["Qty booked in"],
+        },
+        "total_labels": {
+            ("total_excl_tax", "fr"): ["Total des honoraires HT", "Assiette HT"],
+            ("total_excl_tax", "en"): ["Amount net of tax", "Amount before tax"],
+            ("total_tax", "fr"): ["TVA à payer", "Taxes totales"],
+            ("total_tax", "en"): ["Tax sum", "VAT added"],
+            ("total_incl_tax", "fr"): ["Reste à régler", "Total de la note"],
+            ("total_incl_tax", "en"): ["Sum to pay", "Bill amount"],
+        },
+    },
+    numbers={
+        "invoice": "NH-{:04d}-26",
+        "purchase_order": "LC/{:04d}/2026",
+        "goods_received_note": "EM-26-{:04d}",
+    },
+    line_number_headers={"fr": ["Num.", "Lig."], "en": ["L#", "Item"]},
+    registry_text={"fr": "- CNSS : 7351204", "en": "- Social sec. 7351204"},
+)
+"""Written before the classification of new titles and the header-label changes, to measure
+document types and header fields under wording the rules do not know (docs/evaluation.md,
+set 6)."""
+
 
 class Pools:
     """Variant pools of one set: the base pools, plus the set's own new variants if any."""
@@ -873,7 +1009,8 @@ SET_4 = EvalSpec("eval4", 20261209, "EVAL4", variants=SET_4_VARIANTS)
 a VAT total (cases the set must cover); the next one was taken, before any extraction was run
 on set 4."""
 SET_5 = EvalSpec("eval5", 20261210, "EVAL5", variants=SET_5_VARIANTS)
-SETS = {spec.name: spec for spec in (SET_1, SET_2, SET_3, SET_4, SET_5)}
+SET_6 = EvalSpec("eval6", 20261211, "EVAL6", variants=SET_6_VARIANTS)
+SETS = {spec.name: spec for spec in (SET_1, SET_2, SET_3, SET_4, SET_5, SET_6)}
 EVAL_DIR = SET_1.directory
 
 

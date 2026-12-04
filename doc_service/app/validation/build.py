@@ -14,6 +14,9 @@ of each field) into the ``ExtractionResult`` returned to the other services:
 - a table cell under a title the rules do not know, whose column was named by an assumed
   position (``app/fields/columns.py``), is always ``uncertain``, with a ``column_guessed``
   warning;
+- a header value under a label the rules do not know, named from the words of that label
+  (``app/fields/extract.py``, ``guessed_header``), is always ``uncertain``, with a
+  ``label_guessed`` warning;
 - the consistency checks (``checks.py``) may lower ``ok`` fields to ``uncertain``;
 - everything else is ``ok``.
 """
@@ -192,6 +195,16 @@ def _draft(
                 severity="warning",
                 message=f"{label} '{raw}' is in a table column whose title is not known; the "
                 "column was named by its position; please check.",
+                field_path=path,
+            )
+        )
+    elif candidate.method == "label_guessed":
+        issues.append(
+            Issue(
+                code="label_guessed",
+                severity="warning",
+                message=f"{label} '{raw}' is printed under a label the rules do not know; the "
+                "field was named from the words of that label; please check.",
                 field_path=path,
             )
         )

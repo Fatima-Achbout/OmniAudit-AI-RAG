@@ -27,6 +27,7 @@ from doc_service.tools.make_eval_set import (
     SET_3,
     SET_4,
     SET_5,
+    SET_6,
     SETS,
     SUPPLIER_HEADINGS,
     SUPPLIERS,
@@ -193,7 +194,7 @@ def test_set_1_never_draws_the_new_variants():
 
 
 @pytest.mark.parametrize(
-    "spec", [SET_2, SET_3, SET_4, SET_5], ids=["eval2", "eval3", "eval4", "eval5"]
+    "spec", [SET_2, SET_3, SET_4, SET_5, SET_6], ids=["eval2", "eval3", "eval4", "eval5", "eval6"]
 )
 def test_later_sets_draw_each_kind_of_new_variant(spec):
     docs = build_docs(spec)
@@ -210,11 +211,16 @@ def test_later_sets_draw_each_kind_of_new_variant(spec):
 
 @pytest.mark.parametrize(
     ("spec", "before"),
-    [(SET_3, [SET_2]), (SET_4, [SET_2, SET_3]), (SET_5, [SET_2, SET_3, SET_4])],
-    ids=["eval3", "eval4", "eval5"],
+    [
+        (SET_3, [SET_2]),
+        (SET_4, [SET_2, SET_3]),
+        (SET_5, [SET_2, SET_3, SET_4]),
+        (SET_6, [SET_2, SET_3, SET_4, SET_5]),
+    ],
+    ids=["eval3", "eval4", "eval5", "eval6"],
 )
 def test_set_variants_are_new_to_the_earlier_sets(spec, before):
-    """Sets 3 to 5 measure wording that no earlier set had: every one of their variants is
+    """Sets 3 to 6 measure wording that no earlier set had: every one of their variants is
     absent from the base pools and from the variants of the sets before them."""
     earlier_variants = [b.variants for b in before]
     earlier = {
@@ -235,9 +241,11 @@ def test_set_variants_are_new_to_the_earlier_sets(spec, before):
         assert not set(new.registry_text.values()) & set(v.registry_text.values())
 
 
-@pytest.mark.parametrize("spec", [SET_3, SET_4, SET_5], ids=["eval3", "eval4", "eval5"])
+@pytest.mark.parametrize(
+    "spec", [SET_3, SET_4, SET_5, SET_6], ids=["eval3", "eval4", "eval5", "eval6"]
+)
 def test_frozen_set_wording_is_unknown_to_the_rules(spec):
-    """Leak guard: sets 3 to 5 are frozen and must stay unseen. None of their labels,
+    """Leak guard: sets 3 to 6 are frozen and must stay unseen. None of their labels,
     headings or titles may be a phrase of the field dictionaries or of the classifier (a rule
     may still find a field by other means, which is what these sets measure)."""
     known = {
@@ -248,6 +256,29 @@ def test_frozen_set_wording_is_unknown_to_the_rules(spec):
         for s in _strings(getattr(module, name))
     }
     assert [s for s in _strings(spec.variants.labels) if normalise(s) in known] == []
+
+
+SET_6_KNOWN_BEFORE = {
+    "identifiant commun": "start of the tax label 'identifiant commun de l entreprise', in the "
+    "dictionaries before set 6 was written; the shorter label is still not matched",
+}
+
+
+def test_set_6_wording_appears_nowhere_in_the_rules():
+    """Leak guard on the code itself, comments and docstrings included: no label, heading or
+    title of set 6 of two words or more is written anywhere under ``app/``."""
+    from pathlib import Path
+
+    app = Path(__file__).resolve().parents[1] / "app"
+    code = " ".join(normalise(p.read_text(encoding="utf-8")) for p in app.rglob("*.py"))
+    code = f" {' '.join(code.split())} "
+    wording = {normalise(s) for s in _strings(SET_6.variants.labels)}
+    found = sorted(
+        w
+        for w in wording
+        if len(w.split()) >= 2 and f" {w} " in code and w not in SET_6_KNOWN_BEFORE
+    )
+    assert found == []
 
 
 def _strings(value) -> list[str]:

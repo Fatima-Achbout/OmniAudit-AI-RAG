@@ -1,0 +1,682 @@
+{
+  "document_id": "EVAL6-INV-14",
+  "file": "eval6_invoice_14.pdf",
+  "document_type": "invoice",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.invoice_number",
+      "value": "FA-2026-2364",
+      "raw_text": "FA-2026-2364",
+      "page": 1,
+      "bbox": [
+        448.0,
+        79.79,
+        508.72,
+        92.84
+      ]
+    },
+    {
+      "path": "document.invoice_date",
+      "value": "2026-11-28",
+      "raw_text": "28/11/26",
+      "page": 1,
+      "bbox": [
+        448.0,
+        94.29,
+        484.97,
+        107.34
+      ]
+    },
+    {
+      "path": "document.due_date",
+      "value": "2027-01-12",
+      "raw_text": "12/01/27",
+      "page": 1,
+      "bbox": [
+        448.0,
+        108.79,
+        484.97,
+        121.84
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "PO/26/0804",
+      "raw_text": "PO/26/0804",
+      "page": 1,
+      "bbox": [
+        448.0,
+        123.29,
+        498.7,
+        136.34
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Tadla Agro Services SA",
+      "raw_text": "Tadla Agro Services SA",
+      "page": 1,
+      "bbox": [
+        40.0,
+        39.69,
+        169.74,
+        55.53
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "004722676132261",
+      "raw_text": "004722676132261",
+      "page": 1,
+      "bbox": [
+        63.76,
+        83.29,
+        142.99,
+        96.34
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Boulevard Mohammed V, n° 140 23000 Béni Mellal",
+      "raw_text": "Boulevard Mohammed V, n° 140 23000 Béni Mellal",
+      "page": 1,
+      "bbox": [
+        40.0,
+        56.29,
+        177.39,
+        82.84
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Rif Textile SARL",
+      "raw_text": "Rif Textile SARL",
+      "page": 1,
+      "bbox": [
+        320.0,
+        191.19,
+        409.46,
+        207.03
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": "004217254930851",
+      "raw_text": "004217254930851",
+      "page": 1,
+      "bbox": [
+        343.76,
+        234.79,
+        422.99,
+        247.84
+      ]
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "25 rue de Fès 93000 Tétouan",
+      "raw_text": "25 rue de Fès 93000 Tétouan",
+      "page": 1,
+      "bbox": [
+        320.0,
+        207.79,
+        383.91,
+        234.34
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "MAD",
+      "page": 1,
+      "bbox": [
+        448.0,
+        137.79,
+        469.11,
+        150.84
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "MAS-FFP2",
+      "raw_text": "MAS-FFP2",
+      "page": 1,
+      "bbox": [
+        40.0,
+        283.79,
+        86.98,
+        296.84
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Prestation de maintenance préventive trimestrielle des équipements de production",
+      "raw_text": "Prestation de maintenance préventive trimestrielle des équipements de production",
+      "page": 1,
+      "bbox": [
+        120.48,
+        283.79,
+        235.07,
+        321.84
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "2",
+      "raw_text": "2",
+      "page": 1,
+      "bbox": [
+        357.48,
+        283.79,
+        362.76,
+        296.84
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        277.52,
+        283.79,
+        298.65,
+        296.84
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "45.60",
+      "raw_text": "45,60",
+      "page": 1,
+      "bbox": [
+        403.77,
+        283.79,
+        427.54,
+        296.84
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20%",
+      "page": 1,
+      "bbox": [
+        453.68,
+        283.79,
+        472.69,
+        296.84
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "91.20",
+      "raw_text": "91,20",
+      "page": 1,
+      "bbox": [
+        523.51,
+        283.79,
+        547.28,
+        296.84
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "ENV-C4-250",
+      "raw_text": "ENV-C4-250",
+      "page": 1,
+      "bbox": [
+        40.0,
+        324.29,
+        93.85,
+        337.34
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Enveloppes C4 kraft, paquet de 250",
+      "raw_text": "Enveloppes C4 kraft, paquet de 250",
+      "page": 1,
+      "bbox": [
+        120.48,
+        324.29,
+        253.56,
+        349.84
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "6",
+      "raw_text": "6",
+      "page": 1,
+      "bbox": [
+        357.48,
+        324.29,
+        362.76,
+        337.34
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "paquet",
+      "raw_text": "paquet",
+      "page": 1,
+      "bbox": [
+        277.52,
+        324.29,
+        306.57,
+        337.34
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "143.20",
+      "raw_text": "143,20",
+      "page": 1,
+      "bbox": [
+        398.49,
+        324.29,
+        427.54,
+        337.34
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "7.00",
+      "raw_text": "7%",
+      "page": 1,
+      "bbox": [
+        458.96,
+        324.29,
+        472.69,
+        337.34
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "859.20",
+      "raw_text": "859,20",
+      "page": 1,
+      "bbox": [
+        518.23,
+        324.29,
+        547.28,
+        337.34
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "CAB-RJ45-5",
+      "raw_text": "CAB-RJ45-5",
+      "page": 1,
+      "bbox": [
+        40.0,
+        352.29,
+        93.31,
+        365.34
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Câble réseau RJ45 cat. 6, 5 m",
+      "raw_text": "Câble réseau RJ45 cat. 6, 5 m",
+      "page": 1,
+      "bbox": [
+        120.48,
+        352.29,
+        248.79,
+        365.34
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "24",
+      "raw_text": "24",
+      "page": 1,
+      "bbox": [
+        352.2,
+        352.29,
+        362.76,
+        365.34
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        277.52,
+        352.29,
+        298.12,
+        365.34
+      ]
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "24.75",
+      "raw_text": "24,75",
+      "page": 1,
+      "bbox": [
+        403.77,
+        352.29,
+        427.54,
+        365.34
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20%",
+      "page": 1,
+      "bbox": [
+        453.68,
+        352.29,
+        472.69,
+        365.34
+      ]
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "594.00",
+      "raw_text": "594,00",
+      "page": 1,
+      "bbox": [
+        518.23,
+        352.29,
+        547.28,
+        365.34
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "CLE-USB-64",
+      "raw_text": "CLE-USB-64",
+      "page": 1,
+      "bbox": [
+        40.0,
+        367.79,
+        94.9,
+        380.84
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Clé USB 64 Go",
+      "raw_text": "Clé USB 64 Go",
+      "page": 1,
+      "bbox": [
+        120.48,
+        367.79,
+        185.42,
+        380.84
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity",
+      "value": "50",
+      "raw_text": "50",
+      "page": 1,
+      "bbox": [
+        352.2,
+        367.79,
+        362.76,
+        380.84
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        277.52,
+        367.79,
+        298.12,
+        380.84
+      ]
+    },
+    {
+      "path": "document.lines[3].unit_price",
+      "value": "79.50",
+      "raw_text": "79,50",
+      "page": 1,
+      "bbox": [
+        403.77,
+        367.79,
+        427.54,
+        380.84
+      ]
+    },
+    {
+      "path": "document.lines[3].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20%",
+      "page": 1,
+      "bbox": [
+        453.68,
+        367.79,
+        472.69,
+        380.84
+      ]
+    },
+    {
+      "path": "document.lines[3].line_total_excl_tax",
+      "value": "3975.00",
+      "raw_text": "3975,00",
+      "page": 1,
+      "bbox": [
+        512.95,
+        367.79,
+        547.28,
+        380.84
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "GAN-NIT-M",
+      "raw_text": "GAN-NIT-M",
+      "page": 1,
+      "bbox": [
+        40.0,
+        383.29,
+        90.13,
+        396.34
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Gants nitrile taille M, boîte de 100",
+      "raw_text": "Gants nitrile taille M, boîte de 100",
+      "page": 1,
+      "bbox": [
+        120.48,
+        383.29,
+        261.99,
+        396.34
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity",
+      "value": "250",
+      "raw_text": "250",
+      "page": 1,
+      "bbox": [
+        346.91,
+        383.29,
+        362.76,
+        396.34
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        277.52,
+        383.29,
+        298.65,
+        396.34
+      ]
+    },
+    {
+      "path": "document.lines[4].unit_price",
+      "value": "56.00",
+      "raw_text": "56,00",
+      "page": 1,
+      "bbox": [
+        403.77,
+        383.29,
+        427.54,
+        396.34
+      ]
+    },
+    {
+      "path": "document.lines[4].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20%",
+      "page": 1,
+      "bbox": [
+        453.68,
+        383.29,
+        472.69,
+        396.34
+      ]
+    },
+    {
+      "path": "document.lines[4].line_total_excl_tax",
+      "value": "14000.00",
+      "raw_text": "14000,00",
+      "page": 1,
+      "bbox": [
+        507.67,
+        383.29,
+        547.28,
+        396.34
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": "GAN-CR-10",
+      "raw_text": "GAN-CR-10",
+      "page": 1,
+      "bbox": [
+        40.0,
+        398.79,
+        91.2,
+        411.84
+      ]
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "Gants de manutention cuir, taille 10",
+      "raw_text": "Gants de manutention cuir, taille 10",
+      "page": 1,
+      "bbox": [
+        120.48,
+        398.79,
+        256.71,
+        424.34
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity",
+      "value": "30",
+      "raw_text": "30",
+      "page": 1,
+      "bbox": [
+        352.2,
+        398.79,
+        362.76,
+        411.84
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": "paire",
+      "raw_text": "paire",
+      "page": 1,
+      "bbox": [
+        277.52,
+        398.79,
+        298.64,
+        411.84
+      ]
+    },
+    {
+      "path": "document.lines[5].unit_price",
+      "value": "33.00",
+      "raw_text": "33,00",
+      "page": 1,
+      "bbox": [
+        403.77,
+        398.79,
+        427.54,
+        411.84
+      ]
+    },
+    {
+      "path": "document.lines[5].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20%",
+      "page": 1,
+      "bbox": [
+        453.68,
+        398.79,
+        472.69,
+        411.84
+      ]
+    },
+    {
+      "path": "document.lines[5].line_total_excl_tax",
+      "value": "990.00",
+      "raw_text": "990,00",
+      "page": 1,
+      "bbox": [
+        518.23,
+        398.79,
+        547.28,
+        411.84
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "20509.40",
+      "raw_text": "20509,40",
+      "page": 1,
+      "bbox": [
+        515.67,
+        440.79,
+        555.28,
+        453.84
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "3990.18",
+      "raw_text": "3990,18",
+      "page": 1,
+      "bbox": [
+        520.95,
+        456.29,
+        555.28,
+        469.34
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "24499.58",
+      "raw_text": "24499,58",
+      "page": 1,
+      "bbox": [
+        515.67,
+        471.83,
+        555.28,
+        484.92
+      ]
+    }
+  ]
+}

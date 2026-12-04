@@ -25,3 +25,7 @@ en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_
 # Result storage in MinIO for DOC_SERVICE_STORAGE=minio (Apache-2.0, as in rag_service); it
 # installs urllib3 (MIT) and certifi (MPL-2.0), used directly for timeouts and TLS.
 minio>=7.2.20,<8
+# Asynchronous extraction for DOC_SERVICE_QUEUE=celery (docs/queue.md): Celery (BSD-3-Clause, with
+# kombu, BSD-3-Clause) and the Redis client (MIT), as in rag_service. Tested with 5.7 and 6.4.
+celery>=5.7,<6
+redis>=5,<7
