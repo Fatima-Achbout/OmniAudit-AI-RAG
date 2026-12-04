@@ -1,0 +1,613 @@
+{
+  "schema_version": "0.1",
+  "document_id": "DEMO-PO-0081",
+  "document_type": "purchase_order",
+  "type_confidence": 0.95,
+  "pages": [
+    {
+      "number": 1,
+      "width": 595.28,
+      "height": 841.89,
+      "text_source": "native_text"
+    }
+  ],
+  "document": {
+    "document_type": "purchase_order",
+    "po_number": {
+      "value": "PO-2026-0081",
+      "raw_text": "PO-2026-0081",
+      "confidence": 1.0,
+      "status": "ok",
+      "evidence": {
+        "document_id": "DEMO-PO-0081",
+        "page": 1,
+        "bbox": [
+          440.0,
+          80.32,
+          499.03,
+          92.69
+        ],
+        "source": "native_text"
+      }
+    },
+    "po_date": {
+      "value": "2026-11-02",
+      "raw_text": "02/11/2026",
+      "confidence": 1.0,
+      "status": "ok",
+      "evidence": {
+        "document_id": "DEMO-PO-0081",
+        "page": 1,
+        "bbox": [
+          440.0,
+          94.32,
+          485.04,
+          106.69
+        ],
+        "source": "native_text"
+      }
+    },
+    "expected_delivery_date": {
+      "value": "2026-11-23",
+      "raw_text": "23/11/2026",
+      "confidence": 1.0,
+      "status": "ok",
+      "evidence": {
+        "document_id": "DEMO-PO-0081",
+        "page": 1,
+        "bbox": [
+          440.0,
+          108.32,
+          485.04,
+          120.69
+        ],
+        "source": "native_text"
+      }
+    },
+    "supplier": {
+      "name": {
+        "value": "Atlas Composants SA",
+        "raw_text": "Atlas Composants SA",
+        "confidence": 0.85,
+        "status": "ok",
+        "evidence": {
+          "document_id": "DEMO-PO-0081",
+          "page": 1,
+          "bbox": [
+            40.0,
+            49.3,
+            144.46,
+            63.07
+          ],
+          "source": "native_text"
+        }
+      },
+      "tax_id": {
+        "value": "001122334000056",
+        "raw_text": "001122334000056",
+        "confidence": 0.85,
+        "status": "ok",
+        "evidence": {
+          "document_id": "DEMO-PO-0081",
+          "page": 1,
+          "bbox": [
+            62.51,
+            76.32,
+            137.57,
+            88.69
+          ],
+          "source": "native_text"
+        }
+      },
+      "address": {
+        "value": "14 rue Ibn Batouta, 20250 Casablanca",
+        "raw_text": "14 rue Ibn Batouta, 20250 Casablanca",
+        "confidence": 0.85,
+        "status": "ok",
+        "evidence": {
+          "document_id": "DEMO-PO-0081",
+          "page": 1,
+          "bbox": [
+            40.0,
+            63.33,
+            194.1,
+            75.69
+          ],
+          "source": "native_text"
+        }
+      }
+    },
+    "buyer": {
+      "name": {
+        "value": "Nordia Industrie SARL",
+        "raw_text": "Nordia Industrie SARL",
+        "confidence": 0.95,
+        "status": "ok",
+        "evidence": {
+          "document_id": "DEMO-PO-0081",
+          "page": 1,
+          "bbox": [
+            40.0,
+            173.3,
+            146.68,
+            187.07
+          ],
+          "source": "native_text"
+        }
+      },
+      "tax_id": {
+        "value": "009988776000043",
+        "raw_text": "009988776000043",
+        "confidence": 0.95,
+        "status": "ok",
+        "evidence": {
+          "document_id": "DEMO-PO-0081",
+          "page": 1,
+          "bbox": [
+            62.51,
+            200.32,
+            137.57,
+            212.69
+          ],
+          "source": "native_text"
+        }
+      },
+      "address": {
+        "value": "3 avenue Hassan II, 90000 Tanger",
+        "raw_text": "3 avenue Hassan II, 90000 Tanger",
+        "confidence": 0.95,
+        "status": "ok",
+        "evidence": {
+          "document_id": "DEMO-PO-0081",
+          "page": 1,
+          "bbox": [
+            40.0,
+            187.32,
+            178.58,
+            199.69
+          ],
+          "source": "native_text"
+        }
+      }
+    },
+    "currency": {
+      "value": "EUR",
+      "raw_text": "EUR",
+      "confidence": 1.0,
+      "status": "ok",
+      "evidence": {
+        "document_id": "DEMO-PO-0081",
+        "page": 1,
+        "bbox": [
+          75.01,
+          235.32,
+          94.01,
+          247.69
+        ],
+        "source": "native_text"
+      }
+    },
+    "lines": [
+      {
+        "line_number": 1,
+        "reference": {
+          "value": "ROUL-6204",
+          "raw_text": "ROUL-6204",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DEMO-PO-0081",
+            "page": 1,
+            "bbox": [
+              40.0,
+              286.33,
+              88.01,
+              298.69
+            ],
+            "source": "native_text"
+          }
+        },
+        "description": {
+          "value": "Roulement à billes 6204",
+          "raw_text": "Roulement à billes 6204",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DEMO-PO-0081",
+            "page": 1,
+            "bbox": [
+              110.0,
+              286.33,
+              206.54,
+              298.69
+            ],
+            "source": "native_text"
+          }
+        },
+        "quantity": {
+          "value": "200",
+          "raw_text": "200",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DEMO-PO-0081",
+            "page": 1,
+            "bbox": [
+              314.99,
+              286.33,
+              330.0,
+              298.69
+            ],
+            "source": "native_text"
+          }
+        },
+        "unit": {
+          "value": "unité",
+          "raw_text": "unité",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DEMO-PO-0081",
+            "page": 1,
+            "bbox": [
+              340.0,
+              286.33,
+              359.51,
+              298.69
+            ],
+            "source": "native_text"
+          }
+        },
+        "unit_price": {
+          "value": "11.90",
+          "raw_text": "11,90",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DEMO-PO-0081",
+            "page": 1,
+            "bbox": [
+              427.48,
+              286.33,
+              450.0,
+              298.69
+            ],
+            "source": "native_text"
+          }
+        },
+        "tax_rate_percent": {
+          "value": "20.00",
+          "raw_text": "20 %",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DEMO-PO-0081",
+            "page": 1,
+            "bbox": [
+              474.49,
+              286.33,
+              495.0,
+              298.69
+            ],
+            "source": "native_text"
+          }
+        },
+        "line_total_excl_tax": {
+          "value": "2380.00",
+          "raw_text": "2 380,00",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DEMO-PO-0081",
+            "page": 1,
+            "bbox": [
+              519.97,
+              286.33,
+              555.0,
+              298.69
+            ],
+            "source": "native_text"
+          }
+        }
+      },
+      {
+        "line_number": 2,
+        "reference": {
+          "value": "JOINT-T40",
+          "raw_text": "JOINT-T40",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DEMO-PO-0081",
+            "page": 1,
+            "bbox": [
+              40.0,
+              304.33,
+              84.5,
+              316.69
+            ],
+            "source": "native_text"
+          }
+        },
+        "description": {
+          "value": "Joint torique 40 mm",
+          "raw_text": "Joint torique 40 mm",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DEMO-PO-0081",
+            "page": 1,
+            "bbox": [
+              110.0,
+              304.33,
+              189.03,
+              316.69
+            ],
+            "source": "native_text"
+          }
+        },
+        "quantity": {
+          "value": "100",
+          "raw_text": "100",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DEMO-PO-0081",
+            "page": 1,
+            "bbox": [
+              314.99,
+              304.33,
+              330.0,
+              316.69
+            ],
+            "source": "native_text"
+          }
+        },
+        "unit": {
+          "value": "unité",
+          "raw_text": "unité",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DEMO-PO-0081",
+            "page": 1,
+            "bbox": [
+              340.0,
+              304.33,
+              359.51,
+              316.69
+            ],
+            "source": "native_text"
+          }
+        },
+        "unit_price": {
+          "value": "2.35",
+          "raw_text": "2,35",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DEMO-PO-0081",
+            "page": 1,
+            "bbox": [
+              432.49,
+              304.33,
+              450.0,
+              316.69
+            ],
+            "source": "native_text"
+          }
+        },
+        "tax_rate_percent": {
+          "value": "20.00",
+          "raw_text": "20 %",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DEMO-PO-0081",
+            "page": 1,
+            "bbox": [
+              474.49,
+              304.33,
+              495.0,
+              316.69
+            ],
+            "source": "native_text"
+          }
+        },
+        "line_total_excl_tax": {
+          "value": "235.00",
+          "raw_text": "235,00",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DEMO-PO-0081",
+            "page": 1,
+            "bbox": [
+              527.48,
+              304.33,
+              555.0,
+              316.69
+            ],
+            "source": "native_text"
+          }
+        }
+      },
+      {
+        "line_number": 3,
+        "reference": {
+          "value": "VIS-M8-30",
+          "raw_text": "VIS-M8-30",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DEMO-PO-0081",
+            "page": 1,
+            "bbox": [
+              40.0,
+              322.33,
+              83.01,
+              334.69
+            ],
+            "source": "native_text"
+          }
+        },
+        "description": {
+          "value": "Vis tête hexagonale M8x30",
+          "raw_text": "Vis tête hexagonale M8x30",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DEMO-PO-0081",
+            "page": 1,
+            "bbox": [
+              110.0,
+              322.33,
+              218.56,
+              334.69
+            ],
+            "source": "native_text"
+          }
+        },
+        "quantity": {
+          "value": "500",
+          "raw_text": "500",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DEMO-PO-0081",
+            "page": 1,
+            "bbox": [
+              314.99,
+              322.33,
+              330.0,
+              334.69
+            ],
+            "source": "native_text"
+          }
+        },
+        "unit": {
+          "value": "unité",
+          "raw_text": "unité",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DEMO-PO-0081",
+            "page": 1,
+            "bbox": [
+              340.0,
+              322.33,
+              359.51,
+              334.69
+            ],
+            "source": "native_text"
+          }
+        },
+        "unit_price": {
+          "value": "0.42",
+          "raw_text": "0,42",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DEMO-PO-0081",
+            "page": 1,
+            "bbox": [
+              432.49,
+              322.33,
+              450.0,
+              334.69
+            ],
+            "source": "native_text"
+          }
+        },
+        "tax_rate_percent": {
+          "value": "20.00",
+          "raw_text": "20 %",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DEMO-PO-0081",
+            "page": 1,
+            "bbox": [
+              474.49,
+              322.33,
+              495.0,
+              334.69
+            ],
+            "source": "native_text"
+          }
+        },
+        "line_total_excl_tax": {
+          "value": "210.00",
+          "raw_text": "210,00",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "DEMO-PO-0081",
+            "page": 1,
+            "bbox": [
+              527.48,
+              322.33,
+              555.0,
+              334.69
+            ],
+            "source": "native_text"
+          }
+        }
+      }
+    ],
+    "totals": {
+      "total_excl_tax": {
+        "value": "2825.00",
+        "raw_text": "2 825,00",
+        "confidence": 1.0,
+        "status": "ok",
+        "evidence": {
+          "document_id": "DEMO-PO-0081",
+          "page": 1,
+          "bbox": [
+            519.97,
+            352.33,
+            555.0,
+            364.69
+          ],
+          "source": "native_text"
+        }
+      },
+      "total_tax": {
+        "value": "565.00",
+        "raw_text": "565,00",
+        "confidence": 1.0,
+        "status": "ok",
+        "evidence": {
+          "document_id": "DEMO-PO-0081",
+          "page": 1,
+          "bbox": [
+            527.48,
+            367.33,
+            555.0,
+            379.69
+          ],
+          "source": "native_text"
+        }
+      },
+      "total_incl_tax": {
+        "value": "3390.00",
+        "raw_text": "3 390,00",
+        "confidence": 1.0,
+        "status": "ok",
+        "evidence": {
+          "document_id": "DEMO-PO-0081",
+          "page": 1,
+          "bbox": [
+            519.97,
+            382.37,
+            555.0,
+            394.76
+          ],
+          "source": "native_text"
+        }
+      }
+    }
+  },
+  "issues": []
+}

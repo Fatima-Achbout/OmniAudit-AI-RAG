@@ -24,6 +24,7 @@ structured JSON: document type, validated fields, confidence and page-level evid
 | 9a | Evaluation on frozen, separate test sets of 38 documents, see [docs/evaluation.md](docs/evaluation.md) | set 1: 72.2 % of mandatory fields at its frozen run; rules then improved on it (now development data, 99.9 %); set 2, frozen before, run once: **66.8 %, 20 silent errors, 12 invented: target of 95 % not met**, causes listed; rules then improved on set 2 (now development data, 100 %); set 3, frozen before, run once: **46.2 %, 21 silent errors, 9 invented: target not met**, causes listed; set 4, frozen before the local-model fallback, run once per configuration: **35.0 % rules only, 37.4 % with the model, 9 silent errors: target not met**, causes listed |
 | 9b | MinIO storage of the original PDF, the result and the masked page text (optional, memory by default), deletion command, see [docs/storage.md](docs/storage.md) | done; integration tests pass against the repository's MinIO; about 10 ms added per extraction |
 | 9c | Personal data masking of the page text (Presidio + spaCy + dedicated rules, placeholders, separate correspondence table), see [docs/privacy.md](docs/privacy.md) | done; first frozen test set run once: 85.8 % of personal values masked; rules corrected, then a second test set frozen before the corrections and run once: **92.2 % masked, person names 88.1 %, bank accounts 88.9 %**, precision 92.8 %, causes listed |
+| 10 | Integration: run and smoke scripts next to `rag_service` (port 8001), end-to-end demo set aligned with `rag_service`'s contract `CTR-FR-001` and its mock discrepancies, guide for Engineers 2 and 3, see [docs/integration.md](docs/integration.md) | demo set extracted without error; smoke test passes with memory and MinIO storage; Engineer 2's sample contract read as 4 numbered pages; audit service not in the repository yet |
 
 ## Layout
 
@@ -51,16 +52,21 @@ doc_service/
     evaluate_fields.py # field extraction against the ground truth
     evaluate_values.py # final values and statuses against the ground truth
     make_examples.py # writes the clean contract examples from the pipeline
+    make_demo.py     # generates data/demo/: order, receipt and invoice with seeded discrepancies
     make_eval_set.py # generates data/eval/, eval2/, eval3/ and eval4/ (separate generator, fixed seeds)
     evaluate_eval_set.py # mandatory-field accuracy on one set (run once each, see docs/evaluation.md)
     make_pii_eval.py # generates data/pii_dev/, pii_test/ and pii_test2/ (annotated page text)
     evaluate_pii.py  # masking recall and precision on one annotated set
     delete_document.py # deletion procedure of documents stored in MinIO
+  scripts/
+    run-doc-service.ps1   # starts the service on the host (port 8001), memory or MinIO, model on/off
+    smoke-doc-service.ps1 # smoke test of a running service on the demo set
   tests/
   data/samples/      # sample PDFs + ground truth (synthetic only)
   data/eval/         # test set 1: 38 PDFs + ground truth (synthetic only)
   data/eval2/        # test set 2: new variants, frozen before the rules were improved
   data/eval3/        # test set 3: its own new variants, frozen before the rules were improved on set 2
+  data/demo/         # end-to-end demo: 3 PDFs, ground truth, extraction results, seeded discrepancies
   data/eval4/        # test set 4: its own new variants, frozen before the local-model fallback was written
   data/pii_dev/      # annotated page text for the masking rules (development)
   data/pii_test/     # annotated page text, frozen before its single run (development since)
@@ -76,6 +82,7 @@ doc_service/
     privacy.md             # personal data masking: scope, API, evaluation, results, limits
     storage.md             # result storage: memory or MinIO, layout, retention, deletion
     assist.md              # local-model fallback: checks, privacy, settings, results, limits
+    integration.md         # running next to the other services, demo set, interfaces, open points
     privacy_run_test.txt   # raw output of the run on the first PII test set
     privacy_run_test2.txt  # raw output of the run on the second PII test set
     classification.md      # type rules, confidence, results, limits
@@ -136,6 +143,17 @@ From the repository root (port 8001, `rag_service` uses 8000):
 
 ```powershell
 doc_service\.venv\Scripts\python.exe -m uvicorn doc_service.app.main:app --port 8001
+```
+
+Or with the script, which also sets MinIO storage (`-Storage minio`) and the local model
+(`-Model`), and its smoke test ([docs/integration.md](docs/integration.md)):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File doc_service\scriptsun-doc-service.ps1
+```
+
+```powershell
+powershell -ExecutionPolicy Bypass -File doc_service\scripts\smoke-doc-service.ps1
 ```
 
 Then open http://127.0.0.1:8001/health or http://127.0.0.1:8001/docs. Extract a PDF:
