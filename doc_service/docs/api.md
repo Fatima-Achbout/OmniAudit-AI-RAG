@@ -11,7 +11,7 @@ doc_service\.venv\Scripts\python.exe -m uvicorn doc_service.app.main:app --port 
 |---|---|---|
 | `POST /documents/extract` | Read a PDF (multipart form: `file`, optional `document_id`) | 200, [`ExtractionResult`](document_contract.md) |
 | `GET /documents/{document_id}` | The stored result of an extracted document | 200, `ExtractionResult` |
-| `GET /documents/{document_id}/pages` | Text of every page as read (native or OCR), 1-based | 200, `{document_id, pages: [{number, width, height, kind, text_source, text}]}` |
+| `GET /documents/{document_id}/pages` | Text of every page as read (native or OCR), 1-based, personal data masked ([privacy.md](privacy.md)) | 200, `{document_id, masked, masked_values, pages: [{number, width, height, kind, text_source, text}]}` |
 | `GET /health` | Liveness | 200 |
 
 ## Extract a document
@@ -58,6 +58,7 @@ Every error has the team body `{"error_code", "message", "detail"}` (same as `ra
 | 422 | `validation_error` | Missing file, malformed id (`detail.errors` lists the problems) |
 | 500 | `ocr_failed` | The OCR engine failed on a scanned page |
 | 500 | `internal_error` | Unexpected error; details only in the service log |
+| 503 | `pii_masking_unavailable` | `GET .../pages` only: masking could not run when the document was extracted (a spaCy model missing); the text is withheld rather than sent unmasked. The extraction result itself is available |
 
 A document that is readable but not what was expected is **not** an error: the response is
 200 with `document_type` `unknown` or `contract` (`document` is `null`) and the reason in
@@ -69,6 +70,7 @@ A document that is readable but not what was expected is **not** an error: the r
 |---|---|---|
 | `DOC_SERVICE_MAX_UPLOAD_MB` | 20 | Largest accepted file |
 | `DOC_SERVICE_STORE_SIZE` | 200 | Results kept; beyond it, the oldest is dropped |
+| `DOC_SERVICE_PII_MASKING` | true | Mask personal data in the page text (`true`/`false`, also `1`/`0`, `yes`/`no`, `on`/`off`); turn off only for local debugging |
 
 An invalid value stops the service at start with a message naming the variable.
 
@@ -87,18 +89,24 @@ Local run (Windows laptop, CPU only), real HTTP calls to uvicorn, sample PDFs:
 | Native, 2 pages, 26 lines (`invoice_002`) | 30 to 36 ms | 4 ms |
 | Scanned, 1 page (OCR at 200 dpi) | 2.1 to 2.2 s; 3.6 s for the first scan, which also loads the OCR models | 4 ms |
 
+Since step 9c, the page text is also masked: the first extraction after start loads the spaCy
+models (3.4 to 4.0 s), then masking adds 30 to 80 ms per page (in-process measure,
+[privacy.md](privacy.md)). The figures above were measured before.
+
 Requests are processed in parallel threads; the OCR engine is shared and reads one page at a
 time (RapidOCR does not document its pipeline as thread-safe), so concurrent scans queue for
 OCR.
 
 ## Logging
 
-One line per extracted document: id, type, pages, number of issues, duration. No file content
-and no field value is logged.
+One line per extracted document: id, type, pages, number of issues, number of personal values
+masked, duration (reading, extraction and masking). No file content, no field value and no
+masked value is logged.
 
 ## Limits
 
 - Synchronous: the response comes when the extraction is done (a few seconds per scanned
   page). A queue (Celery, as for `rag_service` ingestion) is not needed for the demo's volumes.
 - No authentication: the service is meant to run on the local network behind the backend.
-- Results in memory only (see Settings).
+- Results in memory only (see Settings), and so is the correspondence table of the masked
+  values; it is not readable over HTTP (no authentication yet).

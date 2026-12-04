@@ -6,7 +6,7 @@ structured JSON: document type, validated fields, confidence and page-level evid
 | Consumer | Receives |
 |---|---|
 | Engineer 3 (audit) | Invoice / PO / GRN JSON with normalised values, confidence and evidence |
-| Engineer 2 (`rag_service`) | Optional: text per page (1-based) for scanned contracts |
+| Engineer 2 (`rag_service`) | Optional: text per page (1-based) for scanned contracts, personal data masked |
 
 ## Status
 
@@ -22,7 +22,8 @@ structured JSON: document type, validated fields, confidence and page-level evid
 | 7 | Typed values, statuses, consistency checks and issues; full pipeline `process_pdf`, see [docs/validation.md](docs/validation.md) | done |
 | 8 | Extraction API: `POST /documents/extract`, `GET /documents/{id}`, `GET /documents/{id}/pages`, see [docs/api.md](docs/api.md) | done (results in memory) |
 | 9a | Evaluation on frozen, separate test sets of 38 documents, see [docs/evaluation.md](docs/evaluation.md) | set 1: 72.2 % of mandatory fields at its frozen run; rules then improved on it (now development data, 99.9 %); set 2, frozen before, run once: **66.8 %, 20 silent errors, 12 invented: target of 95 % not met**, causes listed; rules then improved on set 2 (now development data, 100 %); set 3, frozen before, run once: **46.2 %, 21 silent errors, 9 invented: target not met**, causes listed |
-| 9b, 9c | MinIO storage, PII masking | to do |
+| 9b | MinIO storage | to do |
+| 9c | Personal data masking of the page text (Presidio + spaCy + dedicated rules, placeholders, separate correspondence table), see [docs/privacy.md](docs/privacy.md) | done; frozen test set run once: **85.8 % of personal values masked, person names 66.7 %**, precision 99.3 %, causes listed |
 
 ## Layout
 
@@ -36,6 +37,7 @@ doc_service/
     fields/          # field extraction: layout rows, label dictionaries, rules
     validation/      # value parsing, statuses, consistency checks, issues
     evaluation/      # ground truth, text recall, field and value accuracy, text loader
+    privacy/         # personal data masking: detector (Presidio, spaCy, rules), placeholders, vault
     pipeline.py      # process_pdf: read, classify, extract, validate
     config.py        # settings from environment variables
     store.py         # results kept in memory (MinIO at step 9b)
@@ -49,11 +51,15 @@ doc_service/
     make_examples.py # writes the clean contract examples from the pipeline
     make_eval_set.py # generates data/eval/, eval2/ and eval3/ (separate generator, fixed seeds)
     evaluate_eval_set.py # mandatory-field accuracy on one set (run once each, see docs/evaluation.md)
+    make_pii_eval.py # generates data/pii_dev/ and pii_test/ (annotated page text)
+    evaluate_pii.py  # masking recall and precision on one annotated set
   tests/
   data/samples/      # sample PDFs + ground truth (synthetic only)
   data/eval/         # test set 1: 38 PDFs + ground truth (synthetic only)
   data/eval2/        # test set 2: new variants, frozen before the rules were improved
   data/eval3/        # test set 3: its own new variants, frozen before the rules were improved on set 2
+  data/pii_dev/      # annotated page text for the masking rules (development)
+  data/pii_test/     # annotated page text, frozen before its single run
   docs/
     api.md                 # endpoints, errors, settings, measured times
     document_contract.md   # the document JSON, explained
@@ -61,6 +67,9 @@ doc_service/
     examples/              # example payloads for the other services
     extraction.md          # PDF reading, straightening and OCR: coordinates, page kind, results
     decisions/ocr_engine.md  # why RapidOCR with the PaddleOCR models
+    decisions/pii_masking.md # why Presidio with small spaCy models and dedicated rules
+    privacy.md             # personal data masking: scope, API, evaluation, results, limits
+    privacy_run_test.txt   # raw output of the run on the PII test set
     classification.md      # type rules, confidence, results, limits
     fields.md              # field extraction rules, measure, results, limits
     validation.md          # value parsing, statuses, checks, issues, results, limits
@@ -91,7 +100,9 @@ doc_service\.venv\Scripts\python.exe -m doc_service.tools.make_examples
 ## Setup (Windows, PowerShell)
 
 Python 3.11 is used (the OCR stack was tested on it). Installing the requirements takes a
-few minutes: PyMuPDF and RapidOCR bring numpy, OpenCV and ONNX Runtime.
+few minutes: PyMuPDF and RapidOCR bring numpy, OpenCV and ONNX Runtime; Presidio brings spaCy,
+and its two small models are downloaded from the spaCy releases on GitHub at install time
+(pinned wheels, checked by SHA-256). The service itself never downloads anything at run time.
 
 ```powershell
 cd doc_service

@@ -101,10 +101,10 @@ def extract_document(
         raise ServiceError(
             _UNREADABLE_STATUS[exc.code], exc.code, exc.message, {"document_id": document_id}
         ) from exc
-    elapsed_ms = round((time.perf_counter() - started) * 1000)
-
     result = processed.result
     pages, mapping = _page_text(request, document_id, processed.content.pages)
+    elapsed_ms = round((time.perf_counter() - started) * 1000)
+
     new = StoredDocument(sha256=sha256, result=result, pages=pages)
     stored = store.put(document_id, new)
     if stored is new and mapping is not None:
