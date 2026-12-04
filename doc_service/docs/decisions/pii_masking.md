@@ -50,5 +50,9 @@ separate, protected correspondence if re-identification is needed.
 
 ## Measured
 
-Annotated synthetic sets, frozen test set run once: see [../privacy.md](../privacy.md).
-Masking recall 85.8 % on the test set, names being the weak point (66.7 %); precision 99.3 %.
+Annotated synthetic sets, each frozen test set run once: see [../privacy.md](../privacy.md).
+First test set: masking recall 85.8 %, names 66.7 %, precision 99.3 %. Rules then corrected on
+the development sets, and a second test set, frozen before the corrections, run once: masking
+recall 92.2 % (89.4 % of the inserted values), names 88.1 %, bank accounts 88.9 %, precision
+92.8 %. Names are still the weak point: they are found from their context, and a label the
+rules do not know leaves them to the small model.

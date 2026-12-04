@@ -4,9 +4,11 @@ Specification §6.2: detect personal data (names, phones, personal bank details)
 is sent to the local model, and keep a separate, protected correspondence if re-identification
 is needed. Choice of tools: [decisions/pii_masking.md](decisions/pii_masking.md).
 
-**Read the results before relying on it**: on the frozen test set, 85.8 % of the personal
-values were masked, and only 66.7 % of the person names. Masked text can still hold personal
-data (see [Results](#results) and [Consumer guidance](#consumer-guidance)).
+**Read the results before relying on it.** On the latest frozen test set (`pii_test2`, run
+once), 92.2 % of the personal values were masked (89.4 % of the values inserted for the test),
+88.1 % of the person names, and 7.2 % of the masked spans hid something that was not personal.
+Masked text can still hold personal data (see [Results](#results) and
+[Consumer guidance](#consumer-guidance)).
 
 ## What is masked, and where
 
@@ -15,17 +17,32 @@ service would send to a model. Four types:
 
 | Type | Placeholder | Found by |
 |---|---|---|
-| Person name | `<PERSON_n>` | civility title (`M.`, `Mme`, `Mr`, `Ms`, `Dr`...) then a name; person label (`Réceptionné par`, `Received by`, `Livré par`, `Contact :`, `Chauffeur :`...) then two capitalised words or more; a line holding only such a name; names proposed by the spaCy model, kept after checks (below) |
-| Phone | `<PHONE_n>` | Presidio's recogniser on `phonenumbers` (numbers valid in their region), kept when written as a phone (`+212...`, `06...`, `(0)5...`) or announced by a phone word on the line (`Tél`, `GSM`, `Fax`, `Mobile`...); dates and document numbers dropped |
+| Person name | `<PERSON_n>` | see the name rules below |
+| Phone | `<PHONE_n>` | Presidio's recogniser on `phonenumbers` (numbers of a possible length for their region, allocated range or not), kept when written as a phone (`+212...`, `06...`, `(0)5...`) or announced by a phone word on the line (`Tél`, `GSM`, `Fax`, `Mobile`...); dates, numbers of fewer than 8 digits and document numbers dropped |
 | E-mail | `<EMAIL_n>` | plain pattern (no network lookup) |
 | Bank account | `<BANK_ACCOUNT_n>` | IBAN of any country (ISO 13616 check), Moroccan RIB (24 digits, grouped 3-3-16-2, 3-3-4-4-4-4-2 or together; key not checked), French RIB (key checked) |
 
-Checks of a name proposed by the model: two words or more, all capitalised (`Karim Alaoui`,
-`ALAOUI Karim`), at least one in title case, none from the document vocabulary (the label
-dictionaries of the classifier and the field extractor, plus organisation and address words such
-as `SARL`, `Groupe`, `Banque`, `Magasin`, `Avenue`); not followed by a legal form (`... SARL`);
-not after a street word (`boulevard Mohammed VI`); not on a line with an amount (a table row) or
-a 5-digit postcode (an address).
+**Names.** A name is one to four capitalised words (`Karim Alaoui`, `ALAOUI Karim`; words in
+capitals have three letters or more), particles allowed (`El Idrissi`, `EL IDRISSI`, `el Fassi`),
+possibly after an initial (`K. Benjelloun`, `J.-P. Martin`); at least one word in title case;
+no word from the document vocabulary (the label dictionaries of the classifier and the field
+extractor, organisation words such as `SARL`, `Groupe`, `Banque`, `Magasin`, job titles such as
+`Directeur`, address words such as `Avenue`, `Zone`, `Lot`). It is masked when found:
+
+- after a civility title (`Mme`, `Mr`, `Ms`, `Dr`, `Monsieur`...); then one word is enough.
+  **`M.` is masked with the name**, since it may be an initial (`M. Sqalli` for Meryem Sqalli) as
+  well as "Monsieur": `Réceptionné par : M. Karim Alaoui` becomes `Réceptionné par : <PERSON_1>`;
+- after a person label (`Réceptionné par`, `Received by`, `Livré par`, `Signé par`, `Attn`,
+  `Contact :`, `Chauffeur :`, `Magasinier :`, `Responsable :`...);
+- alone in a part of a line (under a signature, or `Hicham Martin — h.martin@...`; parts are
+  split at dashes, bars and slashes between spaces, commas, semicolons, brackets and runs of
+  spaces);
+- inside a sentence, after a lower-case word (`contactez SMITH Meryem au ...`), unless it
+  continues an organisation name (`Bank of Africa Agadir`) or an address word comes earlier in
+  its part of the line (`Zone industrielle Sidi Ghanem`);
+- proposed by the spaCy model, and then kept only with two words or more, not followed by a
+  legal form (`... SARL`), not after an address word in its part of the line, not on a line with
+  an amount (a table row) or a 5-digit postcode (an address).
 
 **Not masked, on purpose**: company names, tax ids (ICE, IF, RC), company addresses, amounts,
 dates and document numbers. They identify businesses, not people, and the audit needs them. The
@@ -56,7 +73,7 @@ trader's account from a company's, and the analysis does not need the number its
   "document_id": "DOC-GRN",
   "masked": true,
   "masked_values": {"PERSON": 1},
-  "pages": [{"number": 1, "...": "...", "text": "...\nRéceptionné par : M. <PERSON_1>\n..."}]
+  "pages": [{"number": 1, "...": "...", "text": "...\nRéceptionné par : <PERSON_1>\n..."}]
 }
 ```
 
@@ -92,19 +109,25 @@ to 74 ms per page).
 Annotated by construction (`tools/make_pii_eval.py`): the page text of the synthetic documents
 already in the repository (native PDFs only, read by the service's own reader), with lines of
 personal data inserted at random line breaks, and lines that look like personal data but are not
-(`Contact : Service comptabilité`, `Réf. client : CL-2026-0412`) to measure over-masking. The
+(`Contact : Service comptabilité`, `Code article : 0522001144`) to measure over-masking. The
 three values the evaluation-set generator writes itself (`Karim Alaoui`, its phone, its RIB) are
-annotated too.
+annotated too; they repeat on many pages, so the recall on **inserted values only** is reported
+as well (added to the metric before `pii_test2` was frozen).
 
-| Set | Source documents | Pages | Values | Person | Phone | E-mail | Bank |
-|---|---|---|---|---|---|---|---|
-| `pii_dev` | samples, eval, eval2 (64 documents) | 75 | 255 | 116 | 52 | 31 | 56 |
-| `pii_test` | eval3 (30 documents) | 35 | 162 | 66 | 53 | 15 | 28 |
+| Set | Page text from | Pages | Values | Inserted | Person | Phone | E-mail | Bank | Role |
+|---|---|---|---|---|---|---|---|---|---|
+| `pii_dev` | samples, eval, eval2 (64 documents) | 75 | 255 | 183 | 116 | 52 | 31 | 56 | development |
+| `pii_test` | eval3 (30 documents) | 35 | 162 | 120 | 66 | 53 | 15 | 28 | test, run once; development since |
+| `pii_test2` | eval, eval2, eval3 (90 documents) | 105 | 436 | 322 | 194 | 105 | 38 | 99 | test, run once |
 
-The two sets share no name, no e-mail domain, no bank name, no phone or account format and no
-sentence. The test set has formats the dev set has not: names with an initial (`K. Benjelloun`),
-`Prénom NOM`, names inside a sentence, Moroccan IBANs, French RIBs, `+212 (0)5...`,
-`06.12.34.56.78`, French numbers, and other decoys (`Approved by: Purchasing Department`).
+The sets share no name, no e-mail domain, no bank name, no phone or account format and no
+inserted sentence (tests check the pools and the decoys). Each test set has formats the sets
+before it have not: `pii_test` names with an initial, `Prénom NOM`, names inside a sentence,
+Moroccan IBANs, French RIBs; `pii_test2` compound first names (`Fatima-Zahra`), new labels
+(`Bénéficiaire :`, `Responsable du dépôt:`, `Interlocuteur commercial :`), two names on a line,
+IBANs and RIBs without spaces or with dashes, Spanish IBANs, `00212 ...`, `(+212) 522 ...`,
+`+212 6-12-...`, mobile numbers in `07`, upper-case e-mail addresses, and new decoys. The page
+text of `pii_test2` comes from documents already seen; only its inserted lines are new.
 
 ### Metric (fixed before the first run, `tools/evaluate_pii.py`)
 
@@ -114,88 +137,121 @@ sentence. The test set has formats the dev set has not: names with an initial (`
 - **typed**: masked by a span of the right type.
 - **over-masking**: detected spans touching no true value (text hidden from the analysis for
   nothing); **precision** = detected spans touching a true value / all detected spans.
+- **inserted values only**: the masking recall without the three values the documents carry.
 
 ### Protocol
 
-1. The detector was written from the design above, then both sets were generated, before the
-   detector had run on any of their texts. Before writing the rules, the lines of the generated
-   documents that hold personal data (all sets, eval3 included) were listed, and the small
-   spaCy model was tried on samples and two documents of set 1.
+1. The detector was written from the design, then `pii_dev` and `pii_test` were generated,
+   before the detector had run on any of their texts. Before writing the rules, the lines of the
+   generated documents that hold personal data (all sets, eval3 included) were listed, and the
+   small spaCy model was tried on samples and two documents of set 1.
 2. Rules corrected on `pii_dev` only.
-3. `pii_test` frozen by commit `d167a0f` (with the code, the generator and the metric), then run
-   once. Its result is reported as is. SHA-256 of the file as committed (LF line endings; a
-   Windows checkout with `core.autocrlf` shows CRLF and another hash):
-   `630abbc339a80756066b94c7b53b51e30ee98a7a3033ba568e71f1323778ad0a`, checked with
-   `git show d167a0f:doc_service/data/pii_test/pages.json | sha256sum`. A test checks that the
-   committed sets are what the generator produces.
+3. `pii_test` frozen by commit `d167a0f`, run once (result commit `88814ab`).
+4. `pii_test2` generated and frozen by commit `3786e2a`, **before** any rule was changed after
+   that run.
+5. Rules corrected on `pii_dev` and `pii_test` (commit `4586652`), never on `pii_test2`.
+6. `pii_test2` run once. Its result is reported as is.
+
+SHA-256 of the frozen files as committed (LF line endings; a Windows checkout with
+`core.autocrlf` shows CRLF and another hash), checked with
+`git show <commit>:doc_service/data/<set>/pages.json | sha256sum`:
+
+| Set | Commit | SHA-256 |
+|---|---|---|
+| `pii_test` | `d167a0f` | `630abbc339a80756066b94c7b53b51e30ee98a7a3033ba568e71f1323778ad0a` |
+| `pii_test2` | `3786e2a` | `c00eb4d83adbbb31454cc482c64fa8757b80e4b6b976f9892be741a957cd0b7e` |
+
+A test checks that the committed sets are what the generator produces.
 
 ### Results
 
-**Development set** (`pii_dev`), first run: masking recall 95.3 % (243 / 255), names 89.7 %,
-precision 92.7 % (19 over-masked spans). Corrected on it: dates and identifiers taken for phones
-(`05-01-2027`, `004954159444272`), `Main Warehouse` taken for a name (organisation words added,
-also for `Coopérative Laitière Saïss`, which the new name-only-line rule would have taken), a
-place name in an address line (`Aït Melloul`), names alone on a line missed (rule added). After the corrections: 100 % recall, 100 % precision. **This says
-nothing about other documents**: the rules were corrected on these texts.
+Single runs of the frozen test sets, with the rules of their time:
 
-**Test set** (`pii_test`), single run ([privacy_run_test.txt](privacy_run_test.txt)):
+| Set (rules) | All values | Inserted only | Person | Phone | E-mail | Bank | Precision |
+|---|---|---|---|---|---|---|---|
+| `pii_test` (`d167a0f`) | 85.8 % (139/162) | not measured then | 66.7 % | 98.1 % | 100 % | 100 % | 99.3 % (1 over-mask) |
+| `pii_test2` (`4586652`) | **92.2 % (402/436)** | **89.4 % (288/322)** | **88.1 %** | 100 % | 100 % | **88.9 %** | **92.8 % (31 over-masks)** |
 
-| Type | Values | Masked | Partly | Missed | Recall | Over-masked |
-|---|---|---|---|---|---|---|
-| Person | 66 | 44 | 1 | 21 | **66.7 %** | 1 |
-| Phone | 53 | 52 | 0 | 1 | 98.1 % | 0 |
-| E-mail | 15 | 15 | 0 | 0 | 100.0 % | 0 |
-| Bank account | 28 | 28 | 0 | 0 | 100.0 % | 0 |
-| **All** | **162** | **139** | **1** | **22** | **85.8 %** | **1** |
+Raw outputs: [privacy_run_test.txt](privacy_run_test.txt),
+[privacy_run_test2.txt](privacy_run_test2.txt). Every masked value had the right type in both
+runs.
 
-Precision 99.3 % (140 / 141 detected spans). Every masked value had the right type. Time: models
-loaded in 3.5 s, 74 ms per page.
+Development sets, after the corrections: 100 % recall and 100 % precision on `pii_dev` and
+`pii_test`. **This says nothing about other documents**: the rules were corrected on these texts.
 
-### Causes of what leaked
+#### `pii_test` (first test set): causes and corrections
+
+| Cause on `pii_test` | Values | Correction (on `pii_dev` + `pii_test`) |
+|---|---|---|
+| Name written with an initial (`Prepared by K. Benjelloun`; `M. Sqalli`, where `M.` was read as "Monsieur") | 15 (14 missed, 1 partly) | initials allowed before a name; `M.` masked with the name |
+| Name inside a sentence, after a verb rather than a label (`contactez SMITH Meryem au ...`) | 5 | names after a lower-case word |
+| Name followed by something else on its line (`Hicham Martin — e-mail`) | 2 | names alone in a part of a line |
+| Phone in an unallocated range (`+212686069178`) | 1 | `phonenumbers` leniency "possible" instead of "valid" |
+| Over-mask: `Sidi Ghanem` in `Zone industrielle Sidi Ghanem, lot 77` | 1 | address word anywhere earlier in the part of the line |
+
+The new rules then over-masked on the development sets, corrected there: `Full HD` (words in
+capitals now need three letters, particles in capitals allowed: `EL IDRISSI`), reference
+fragments and amounts taken for phones with the new leniency (`02-16` in `CHA-ERG-02-16`,
+`067.00`: at least 8 digits now), `Africa Agadir` in `Bank of Africa Agadir` (organisation
+names continued after `of`, `de`, `du`...), and `Le Directeur Général` (job titles added).
+
+#### `pii_test2`: causes of what leaked or was over-masked (not corrected)
 
 | Cause | Values | Example |
 |---|---|---|
-| Name written with an initial: the name pattern needs words of two letters or more; this format was not in the dev set | 15 (14 missed, 1 partly) | `Prepared by K. Benjelloun`; `Visa du responsable : M. Sqalli` (here `M.` was read as "Monsieur": `Sqalli` masked, the initial left) |
-| Name inside a sentence, after a verb rather than a label, not tagged by the small model | 5 | `Pour toute question, contactez SMITH Meryem au ...` |
-| Name followed by something else on its line: the name-only-line rule needs the whole line | 2 | `Hicham Martin — ouazzani.khadija@...` |
-| Phone in an unallocated range: `phonenumbers` only accepts numbers valid in their region (the generator drew random digits) | 1 | `+212686069178` |
+| Label unknown to the rules, and the small model did not tag the name | 14 of 21 `Bénéficiaire :` names | `Bénéficiaire : BROWN Pierre — RIB ...` |
+| Label with a complement before its colon: `Responsable` is a label only when the colon follows it | 9 of 18 `Responsable du dépôt:` names | `Responsable du dépôt: F. Tahiri` |
+| Moroccan RIB written with dashes, a layout the rules do not have | 11 of 11 | `050-466-4087762768767467-63` |
+| Over-mask: an article code shaped like a national phone number | 11 | `Code article : 0522001144` |
+| Over-mask: a department or carrier name, two capitalised words after a person label | 20 | `Checked by Quality Control` (9), `Livreur : Messagerie Express` (6), `Contact : Plateforme Ouest` (5) |
 
-Names written in full: 44 masked out of 51 (86.3 %). Names with an initial: none fully masked.
+Names: 147 of the 170 inserted names masked (86.5 %); every name after a known label or a title,
+in a sentence or alone on a line part was masked. Bank accounts: 39 of the 50 inserted (78.0 %);
+all IBANs and RIBs with spaces or without separators were masked. The decoys `M. le Responsable
+des achats`, `Madame la Directrice Financière`, `Réf. dossier : 2026/77/0612` and `Imprimé le
+05.12.2026 à 10:42` were not masked.
 
-Over-masked: `Sidi Ghanem` in `Zone industrielle Sidi Ghanem, lot 77` (a place name built on a
-person's name; the street-word check looks at the previous word only, `industrielle`).
-
-These causes are not corrected in this step: correcting them on `pii_test` would make it
-development data, like the field-extraction test sets (docs/evaluation.md), and a new frozen set
-would be needed to measure the result.
+The causes show where the rules stand: a name is found from its **context**, and a context the
+rules do not know (a new label) is missed unless the small model finds the name; a department
+named like a person (`Quality Control`) after a known label is masked. Correcting these on
+`pii_test2` would make it development data too; a new frozen set would then be needed to
+measure the result.
 
 ## Consumer guidance
 
-- Masked text **reduces** personal data, it does not guarantee its absence: on the test set, 14 %
-  of the values leaked, mostly names. Keep the masked text on the local network and send it to
-  the local model only, as the specification plans.
-- A placeholder is a value, not a gap: `Réceptionné par : M. <PERSON_1>` means a named person
+- Masked text **reduces** personal data, it does not guarantee its absence: on the last test set
+  about 8 % of the values leaked, mostly names after labels unknown to the rules and bank
+  accounts in an unknown layout. Keep the masked text on the local network and send it to the
+  local model only, as the specification plans.
+- A placeholder is a value, not a gap: `Réceptionné par : <PERSON_1>` means a named person
   signed. Do not ask the model to guess who.
+- Some text is masked although it is not personal (a department after `Checked by`, an article
+  code shaped like a phone number): a placeholder may hide a business value. Read amounts,
+  references and parties from the extracted fields, not from the page text.
 - Do not use the page text to compare bank details between documents: the placeholders are
   numbered per document. Compare the extracted fields instead.
 
 ## Limits
 
-- Names: written with an initial, inside running sentences without a label, or sharing their
-  line with other text are often missed (see causes). Names of a single word are found only after
-  a civility title.
+- Names are found from their context: after a label the rules do not know, or a label followed
+  by a complement (`Responsable du dépôt:`), a name is masked only if the small model tags it.
+  Names of a single word are found only after a civility title.
+- A department, service or carrier named with two capitalised words after a person label
+  (`Livreur : Messagerie Express`) is masked as a person.
 - A company named after a person (`Ets Karim Alaoui SARL`) is kept, by rule: it is a company
   name.
-- Phones: only numbers valid in their region (MA, FR, ES, BE, GB, US, DE, IT for national
-  formats; any country with `+`); a mistyped number, or one written without `+`, `0` or `(` and
-  without a phone word on its line, is not masked.
-- Bank accounts: any 24-digit number in the Moroccan RIB layouts is masked (key not checked), so
-  another identifier with that shape would be over-masked; IBAN and French RIB are checked.
+- Phones: numbers of a possible length for their region (MA, FR, ES, BE, GB, US, DE, IT for
+  national formats; any country with `+` or `00`), 8 digits or more. A number written without
+  `+`, `0` or `(` and without a phone word on its line is not masked; a 10-digit code starting
+  with `0` (`0522001144`) is masked as a phone.
+- Bank accounts: Moroccan RIBs written with dashes or dots are missed; any 24-digit number in
+  the Moroccan RIB layouts is masked (key not checked), so another identifier with that shape
+  would be over-masked; IBAN and French RIB are checked.
 - Addresses of individuals are not masked (company addresses are kept on purpose, and the text
   alone cannot tell them apart).
 - One language model per page (French unless the page has more English function words).
 - **OCR text is not in the evaluation** (native PDFs only): OCR errors in a name or a number can
   make it missed.
-- The evaluation is synthetic and its sentences were written by the author of the rules; real
-  documents will vary more.
+- The evaluation is synthetic, its sentences were written by the author of the rules, and the
+  page text of the test sets comes from documents already seen; real documents will vary more.
 - The correspondence table lives in memory: lost on restart, readable in the process only.

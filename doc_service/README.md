@@ -23,7 +23,7 @@ structured JSON: document type, validated fields, confidence and page-level evid
 | 8 | Extraction API: `POST /documents/extract`, `GET /documents/{id}`, `GET /documents/{id}/pages`, see [docs/api.md](docs/api.md) | done (results in memory) |
 | 9a | Evaluation on frozen, separate test sets of 38 documents, see [docs/evaluation.md](docs/evaluation.md) | set 1: 72.2 % of mandatory fields at its frozen run; rules then improved on it (now development data, 99.9 %); set 2, frozen before, run once: **66.8 %, 20 silent errors, 12 invented: target of 95 % not met**, causes listed; rules then improved on set 2 (now development data, 100 %); set 3, frozen before, run once: **46.2 %, 21 silent errors, 9 invented: target not met**, causes listed |
 | 9b | MinIO storage | to do |
-| 9c | Personal data masking of the page text (Presidio + spaCy + dedicated rules, placeholders, separate correspondence table), see [docs/privacy.md](docs/privacy.md) | done; frozen test set run once: **85.8 % of personal values masked, person names 66.7 %**, precision 99.3 %, causes listed |
+| 9c | Personal data masking of the page text (Presidio + spaCy + dedicated rules, placeholders, separate correspondence table), see [docs/privacy.md](docs/privacy.md) | done; first frozen test set run once: 85.8 % of personal values masked; rules corrected, then a second test set frozen before the corrections and run once: **92.2 % masked, person names 88.1 %, bank accounts 88.9 %**, precision 92.8 %, causes listed |
 
 ## Layout
 
@@ -51,7 +51,7 @@ doc_service/
     make_examples.py # writes the clean contract examples from the pipeline
     make_eval_set.py # generates data/eval/, eval2/ and eval3/ (separate generator, fixed seeds)
     evaluate_eval_set.py # mandatory-field accuracy on one set (run once each, see docs/evaluation.md)
-    make_pii_eval.py # generates data/pii_dev/ and pii_test/ (annotated page text)
+    make_pii_eval.py # generates data/pii_dev/, pii_test/ and pii_test2/ (annotated page text)
     evaluate_pii.py  # masking recall and precision on one annotated set
   tests/
   data/samples/      # sample PDFs + ground truth (synthetic only)
@@ -59,7 +59,8 @@ doc_service/
   data/eval2/        # test set 2: new variants, frozen before the rules were improved
   data/eval3/        # test set 3: its own new variants, frozen before the rules were improved on set 2
   data/pii_dev/      # annotated page text for the masking rules (development)
-  data/pii_test/     # annotated page text, frozen before its single run
+  data/pii_test/     # annotated page text, frozen before its single run (development since)
+  data/pii_test2/    # annotated page text, frozen before its single run
   docs/
     api.md                 # endpoints, errors, settings, measured times
     document_contract.md   # the document JSON, explained
@@ -69,7 +70,8 @@ doc_service/
     decisions/ocr_engine.md  # why RapidOCR with the PaddleOCR models
     decisions/pii_masking.md # why Presidio with small spaCy models and dedicated rules
     privacy.md             # personal data masking: scope, API, evaluation, results, limits
-    privacy_run_test.txt   # raw output of the run on the PII test set
+    privacy_run_test.txt   # raw output of the run on the first PII test set
+    privacy_run_test2.txt  # raw output of the run on the second PII test set
     classification.md      # type rules, confidence, results, limits
     fields.md              # field extraction rules, measure, results, limits
     validation.md          # value parsing, statuses, checks, issues, results, limits
