@@ -26,8 +26,7 @@ Options:
 - `-Model`: turn on the local-model fallback ([assist.md](assist.md)).
 - `-Queue`: also accept `POST /documents/extract/async` (needs `docker compose up -d redis
   minio` and MinIO storage); start the worker in another terminal with
-  `doc_service\scripts
-un-doc-worker.ps1` ([queue.md](queue.md)).
+  `doc_service\scripts\run-doc-worker.ps1` ([queue.md](queue.md)).
 - `-Port`: change the port.
 - With `DOC_SERVICE_API_KEY` set, callers send it in `X-API-Key` ([api.md](api.md)).
 
@@ -141,10 +140,25 @@ The page number is in **`number`** (from 1, as in `rag_service`'s citations), no
 the guide's sketch:
 
 ```python
+import os
+
+import httpx
+
+from rag_service.app.ingestion.loader import DocumentSource, Page
+
+DOC_SERVICE = os.environ.get("DOC_SERVICE_URL", "http://127.0.0.1:8001")
+
+
 class DocServiceSource(DocumentSource):
     def load(self, contract_id):
-        data = httpx.get(f"{DOC_SERVICE}/documents/{contract_id}/pages", timeout=30).json()
-        return [Page(number=p["number"], text=p["text"]) for p in data["pages"]]
+        key = os.environ.get("DOC_SERVICE_API_KEY")
+        response = httpx.get(
+            f"{DOC_SERVICE}/documents/{contract_id}/pages",
+            headers={"X-API-Key": key} if key else {},
+            timeout=30,
+        )
+        response.raise_for_status()  # 404 unknown id, 401 missing or wrong key
+        return [Page(number=p["number"], text=p["text"]) for p in response.json()["pages"]]
 ```
 
 The sample contract `CTR-FR-001`, put into a PDF and sent through the API, comes back as type

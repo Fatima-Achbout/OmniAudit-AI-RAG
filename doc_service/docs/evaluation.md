@@ -601,10 +601,11 @@ to set 5 titles. Neither touched a rule.
 
 Run once per configuration on 4 December 2026, rules only (local model off), as the protocol
 fixed: **A** from a checkout of the freeze commit `58f935f`, **B** from commit `49da182` (the
-table reading above, committed and pushed before the run). Raw outputs:
+table reading above, committed and pushed before the run). Raw outputs, as printed
+(re-encoded afterwards from the Windows console's cp1252 to UTF-8, text unchanged):
 [evaluation_run_set5_freeze.txt](evaluation_run_set5_freeze.txt) (A) and
-[evaluation_run_set5_columns.txt](evaluation_run_set5_columns.txt) (B). Nothing was changed
-after the runs.
+[evaluation_run_set5_columns.txt](evaluation_run_set5_columns.txt) (B). Nothing else was
+changed after the runs.
 
 | | A: rules of the freeze | B: with the table reading |
 |---|---|---|
