@@ -14,7 +14,7 @@ from doc_service.app.config import Settings
 from doc_service.app.extraction.ocr import OcrEngine
 from doc_service.app.privacy.detector import PiiDetector, default_detector
 from doc_service.app.privacy.masking import PiiVault
-from doc_service.app.store import DocumentStore
+from doc_service.app.store import DocumentStore, MemoryStore, StorageError
 
 logger = logging.getLogger("doc_service")
 
@@ -43,6 +43,18 @@ async def _validation_error(request: Request, exc: RequestValidationError) -> JS
     return _json(422, "validation_error", "Request validation failed.", {"errors": errors})
 
 
+async def _storage_error(request: Request, exc: StorageError) -> JSONResponse:
+    """Storage unreachable or unreadable: logged (operation and cause, no content), reported
+    as temporarily unavailable."""
+    logger.warning("%s on %s %s", exc, request.method, request.url.path)
+    return _json(
+        503,
+        "storage_unavailable",
+        "The result storage is unavailable; try again later.",
+        {"document_id": exc.document_id},
+    )
+
+
 async def _http_error(request: Request, exc: StarletteHTTPException) -> JSONResponse:
     code = "not_found" if exc.status_code == 404 else f"http_{exc.status_code}"
     return _json(exc.status_code, code, str(exc.detail))
@@ -65,17 +77,33 @@ def _configure_logging() -> None:
         logger.propagate = False
 
 
+def _default_store(settings: Settings) -> DocumentStore:
+    if settings.storage == "memory":
+        return MemoryStore(settings.store_size)
+    from doc_service.app.minio_store import MinioStore
+
+    host = settings.minio_endpoint.rsplit(":", 1)[0].strip("[]")
+    if not settings.minio_secure and host not in ("localhost", "127.0.0.1", "::1"):
+        logger.warning(
+            "MinIO at %s is reached without TLS: set DOC_SERVICE_MINIO_SECURE=true outside a "
+            "private network",
+            settings.minio_endpoint,
+        )
+    return MinioStore.from_settings(settings)
+
+
 def create_app(
     settings: Settings | None = None,
     ocr_engine: OcrEngine | None = None,
     pii_detector: PiiDetector | None = None,
+    store: DocumentStore | None = None,
 ) -> FastAPI:
     """Build the FastAPI application.
 
     ``settings`` default to the environment (``Settings.from_env``); ``ocr_engine`` defaults to
     the shared RapidOCR engine, loaded on the first scanned page; ``pii_detector`` defaults to
     the shared personal-data detector, loaded on the first extraction (unused when
-    ``settings.pii_masking`` is off).
+    ``settings.pii_masking`` is off); ``store`` defaults to the one ``settings.storage`` names.
     """
     settings = settings or Settings.from_env()
     _configure_logging()
@@ -89,10 +117,11 @@ def create_app(
     )
     application.add_exception_handler(ServiceError, _service_error)
     application.add_exception_handler(RequestValidationError, _validation_error)
+    application.add_exception_handler(StorageError, _storage_error)
     application.add_exception_handler(StarletteHTTPException, _http_error)
     application.add_exception_handler(Exception, _unexpected_error)
     application.state.settings = settings
-    application.state.store = DocumentStore(settings.store_size)
+    application.state.store = store if store is not None else _default_store(settings)
     application.state.ocr_engine = ocr_engine
     application.state.pii_detector = (
         (pii_detector or default_detector()) if settings.pii_masking else None

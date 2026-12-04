@@ -63,8 +63,10 @@ trader's account from a company's, and the analysis does not need the number its
   never returned by the API.
 - Re-identification (`PiiVault.reidentify(document_id, text)`) is available **inside the
   process only**. An HTTP endpoint needs authentication first, which the service does not have
-  yet (see [api.md](api.md), Limits). When results move to MinIO (step 9b), the table must stay
-  in a separate, access-restricted, encrypted place, or not be persisted at all.
+  yet (see [api.md](api.md), Limits).
+- With MinIO storage (step 9b, [storage.md](storage.md)) the table is **not persisted**: the
+  bucket holds the masked text only, and after a restart stored text cannot be re-identified.
+  Persisting it would need a separate, access-restricted, encrypted place.
 
 ## API
 

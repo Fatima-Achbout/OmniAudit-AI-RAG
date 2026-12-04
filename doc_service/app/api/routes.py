@@ -41,6 +41,12 @@ _UNREADABLE_STATUS = {
 }
 _NOT_FOUND = {404: {"model": ErrorResponse, "description": "No result stored for this id."}}
 _VALIDATION = {422: {"model": ErrorResponse, "description": "Request validation error."}}
+_STORAGE = {
+    503: {
+        "model": ErrorResponse,
+        "description": "The result storage is unavailable (storage_unavailable); try again.",
+    }
+}
 
 
 @router.post(
@@ -63,6 +69,7 @@ _VALIDATION = {422: {"model": ErrorResponse, "description": "Request validation 
             "(invalid_pdf, encrypted_pdf, empty_pdf, too_many_pages).",
         },
         500: {"model": ErrorResponse, "description": "OCR failed (ocr_failed)."},
+        **_STORAGE,
     },
 )
 def extract_document(
@@ -106,7 +113,7 @@ def extract_document(
     elapsed_ms = round((time.perf_counter() - started) * 1000)
 
     new = StoredDocument(sha256=sha256, result=result, pages=pages)
-    stored = store.put(document_id, new)
+    stored = store.put(document_id, new, data)
     if stored is new and mapping is not None:
         request.app.state.pii_vault.put(document_id, mapping)
     logger.info(
@@ -125,7 +132,7 @@ def extract_document(
     "/documents/{document_id}",
     response_model=ExtractionResult,
     summary="Stored extraction result",
-    responses={**_NOT_FOUND, **_VALIDATION},
+    responses={**_NOT_FOUND, **_VALIDATION, **_STORAGE},
 )
 def get_document(request: Request, document_id: DocumentIdPath) -> ExtractionResult:
     return _stored(request, document_id).result
@@ -148,7 +155,8 @@ def get_document(request: Request, document_id: DocumentIdPath) -> ExtractionRes
         503: {
             "model": ErrorResponse,
             "description": "Masking could not run when the document was extracted "
-            "(pii_masking_unavailable): the text is withheld rather than sent unmasked.",
+            "(pii_masking_unavailable): the text is withheld rather than sent unmasked; or the "
+            "result storage is unavailable (storage_unavailable).",
         },
     },
 )

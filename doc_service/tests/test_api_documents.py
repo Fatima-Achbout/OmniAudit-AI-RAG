@@ -10,7 +10,7 @@ from doc_service.app.api import routes
 from doc_service.app.config import Settings
 from doc_service.app.extraction.document import read_document
 from doc_service.app.main import create_app
-from doc_service.app.store import DocumentStore
+from doc_service.app.store import MemoryStore
 from doc_service.tests.helpers import load_example
 
 
@@ -274,6 +274,7 @@ def test_concurrent_requests_for_one_id_keep_the_first_result(client, invoice, o
             routes.StoredDocument(
                 sha256=hashlib.sha256(order).hexdigest(), result=other.result, pages=None
             ),
+            order,
         )
         return processed
 
@@ -285,4 +286,4 @@ def test_concurrent_requests_for_one_id_keep_the_first_result(client, invoice, o
 
 def test_store_capacity_must_be_positive():
     with pytest.raises(ValueError):
-        DocumentStore(0)
+        MemoryStore(0)

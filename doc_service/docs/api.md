@@ -48,7 +48,7 @@ Every error has the team body `{"error_code", "message", "detail"}` (same as `ra
 
 | HTTP | `error_code` | When |
 |---|---|---|
-| 404 | `document_not_found` | No result stored under this id (never extracted, or dropped, see below) |
+| 404 | `document_not_found` | No result stored under this id (never extracted, dropped or deleted, see below) |
 | 409 | `document_id_conflict` | The id is already used for another file |
 | 413 | `file_too_large` | File above the limit (`detail.max_bytes`) |
 | 422 | `invalid_pdf` | Not a PDF, or damaged |
@@ -58,6 +58,7 @@ Every error has the team body `{"error_code", "message", "detail"}` (same as `ra
 | 422 | `validation_error` | Missing file, malformed id (`detail.errors` lists the problems) |
 | 500 | `ocr_failed` | The OCR engine failed on a scanned page |
 | 500 | `internal_error` | Unexpected error; details only in the service log |
+| 503 | `storage_unavailable` | The result storage (MinIO) cannot be reached or read; nothing was stored, try again ([storage.md](storage.md)) |
 | 503 | `pii_masking_unavailable` | `GET .../pages` only: masking could not run when the document was extracted (a spaCy model missing); the text is withheld rather than sent unmasked. The extraction result itself is available |
 
 A document that is readable but not what was expected is **not** an error: the response is
@@ -69,15 +70,18 @@ A document that is readable but not what was expected is **not** an error: the r
 | Environment variable | Default | Meaning |
 |---|---|---|
 | `DOC_SERVICE_MAX_UPLOAD_MB` | 20 | Largest accepted file |
-| `DOC_SERVICE_STORE_SIZE` | 200 | Results kept; beyond it, the oldest is dropped |
+| `DOC_SERVICE_STORE_SIZE` | 200 | Results kept in memory; beyond it, the oldest is dropped (with MinIO, bounds the correspondence tables of masked values only) |
 | `DOC_SERVICE_PII_MASKING` | true | Mask personal data in the page text (`true`/`false`, also `1`/`0`, `yes`/`no`, `on`/`off`); turn off only for local debugging |
+
+| `DOC_SERVICE_STORAGE` | `memory` | `memory`, or `minio` to keep the original PDF, the result and the masked page text in MinIO; its `DOC_SERVICE_MINIO_*` settings are in [storage.md](storage.md) |
 
 An invalid value stops the service at start with a message naming the variable.
 
-**Results are kept in memory only**: they are lost when the service stops and the oldest are
-dropped beyond `DOC_SERVICE_STORE_SIZE`. Persistent storage (MinIO, as in the specification)
-is step 9. A caller that needs a result later should keep the response, or extract again
-(same file, same id: no conflict once the stored result is gone).
+**By default, results are kept in memory**: they are lost when the service stops and the oldest
+are dropped beyond `DOC_SERVICE_STORE_SIZE`. A caller that needs a result later should then
+keep the response, or extract again (same file, same id: no conflict once the stored result is
+gone). With `DOC_SERVICE_STORAGE=minio`, results survive restarts and are kept until deleted
+([storage.md](storage.md)).
 
 ## Measured times
 
@@ -108,5 +112,6 @@ masked value is logged.
 - Synchronous: the response comes when the extraction is done (a few seconds per scanned
   page). A queue (Celery, as for `rag_service` ingestion) is not needed for the demo's volumes.
 - No authentication: the service is meant to run on the local network behind the backend.
-- Results in memory only (see Settings), and so is the correspondence table of the masked
-  values; it is not readable over HTTP (no authentication yet).
+- Results in memory unless MinIO storage is set (see Settings); the correspondence table of
+  the masked values is in memory in both cases, and not readable over HTTP (no
+  authentication yet). No delete endpoint: deletion is a command ([storage.md](storage.md)).

@@ -22,7 +22,7 @@ structured JSON: document type, validated fields, confidence and page-level evid
 | 7 | Typed values, statuses, consistency checks and issues; full pipeline `process_pdf`, see [docs/validation.md](docs/validation.md) | done |
 | 8 | Extraction API: `POST /documents/extract`, `GET /documents/{id}`, `GET /documents/{id}/pages`, see [docs/api.md](docs/api.md) | done (results in memory) |
 | 9a | Evaluation on frozen, separate test sets of 38 documents, see [docs/evaluation.md](docs/evaluation.md) | set 1: 72.2 % of mandatory fields at its frozen run; rules then improved on it (now development data, 99.9 %); set 2, frozen before, run once: **66.8 %, 20 silent errors, 12 invented: target of 95 % not met**, causes listed; rules then improved on set 2 (now development data, 100 %); set 3, frozen before, run once: **46.2 %, 21 silent errors, 9 invented: target not met**, causes listed |
-| 9b | MinIO storage | to do |
+| 9b | MinIO storage of the original PDF, the result and the masked page text (optional, memory by default), deletion command, see [docs/storage.md](docs/storage.md) | done; integration tests pass against the repository's MinIO; about 10 ms added per extraction |
 | 9c | Personal data masking of the page text (Presidio + spaCy + dedicated rules, placeholders, separate correspondence table), see [docs/privacy.md](docs/privacy.md) | done; first frozen test set run once: 85.8 % of personal values masked; rules corrected, then a second test set frozen before the corrections and run once: **92.2 % masked, person names 88.1 %, bank accounts 88.9 %**, precision 92.8 %, causes listed |
 
 ## Layout
@@ -40,7 +40,8 @@ doc_service/
     privacy/         # personal data masking: detector (Presidio, spaCy, rules), placeholders, vault
     pipeline.py      # process_pdf: read, classify, extract, validate
     config.py        # settings from environment variables
-    store.py         # results kept in memory (MinIO at step 9b)
+    store.py         # storage interface; results kept in memory (default)
+    minio_store.py   # results kept in MinIO: original PDF, result, masked page text
     main.py          # FastAPI app factory
   tools/
     make_samples.py  # generates data/samples/ (deterministic)
@@ -53,6 +54,7 @@ doc_service/
     evaluate_eval_set.py # mandatory-field accuracy on one set (run once each, see docs/evaluation.md)
     make_pii_eval.py # generates data/pii_dev/, pii_test/ and pii_test2/ (annotated page text)
     evaluate_pii.py  # masking recall and precision on one annotated set
+    delete_document.py # deletion procedure of documents stored in MinIO
   tests/
   data/samples/      # sample PDFs + ground truth (synthetic only)
   data/eval/         # test set 1: 38 PDFs + ground truth (synthetic only)
@@ -70,6 +72,7 @@ doc_service/
     decisions/ocr_engine.md  # why RapidOCR with the PaddleOCR models
     decisions/pii_masking.md # why Presidio with small spaCy models and dedicated rules
     privacy.md             # personal data masking: scope, API, evaluation, results, limits
+    storage.md             # result storage: memory or MinIO, layout, retention, deletion
     privacy_run_test.txt   # raw output of the run on the first PII test set
     privacy_run_test2.txt  # raw output of the run on the second PII test set
     classification.md      # type rules, confidence, results, limits
