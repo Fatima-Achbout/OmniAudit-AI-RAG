@@ -68,6 +68,8 @@ class Settings:
     celery_eager: bool = False
     """Run each queued extraction at once inside the API process, without Redis or worker
     (``DOC_SERVICE_CELERY_EAGER``): for tests and a demo on one machine."""
+    fatura_root: str = ""
+    """External FATURA development dataset path (``DOC_SERVICE_FATURA_ROOT``)."""
 
     def __post_init__(self) -> None:
         if self.storage not in ("memory", "minio"):
@@ -159,6 +161,7 @@ class Settings:
                 "DOC_SERVICE_CELERY_RESULT_BACKEND", "redis://localhost:6379/3"
             ),
             celery_eager=_boolean("DOC_SERVICE_CELERY_EAGER", False),
+            fatura_root=_text("DOC_SERVICE_FATURA_ROOT", ""),
         )
 
 
