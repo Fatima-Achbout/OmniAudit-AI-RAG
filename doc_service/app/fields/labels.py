@@ -46,6 +46,7 @@ HEADER_FIELDS: dict[str, tuple[HeaderField, ...]] = {
                 "invoice no",
                 "invoice number",
                 "invoice n",
+                "invoice id",
                 "invoice ref",
                 "bill no",
             ),
@@ -291,7 +292,7 @@ TAX_ID_LABELS = (
     "tva intracommunautaire",
     "siret",
 )
-CONTACT_LABELS = ("tel", "telephone", "phone", "fax", "gsm", "mobile", "email", "e mail", "web")
+CONTACT_LABELS = ("tel", "telephone", "phone", "fax", "gsm", "mobile", "email", "e mail", "web", "site", "website")
 """Contact lines of a party block: skipped, they neither end the block nor join the address."""
 
 GuessedField = tuple[str, ValueKind, frozenset[str], bool]

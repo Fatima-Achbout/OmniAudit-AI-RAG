@@ -21,6 +21,7 @@ from doc_service.app.fields.layout import (
     Segment,
     Value,
     after_colon,
+    after_last_colon,
     has_digit,
     label_key,
     match_label,
@@ -68,6 +69,9 @@ _NUMBER = re.compile(r"[\d.,' ]*\d[\d.,' ]*")
 _PAGE_NUMBER = re.compile(r"page \d+( (sur|of) \d+| \d+)?")
 
 _CURRENCY = re.compile(r"[A-Za-z]{2,4}|[€$£]")
+_ISO_CURRENCY = re.compile(r"\b(MAD|EUR|USD|GBP|CHF|CAD|AUD|JPY|INR)\b")
+_ANY_CURRENCY_MARK = re.compile(r"\b(?:MAD|EUR|USD|GBP|CHF|CAD|AUD|JPY|INR)\b|[€$£₹¥]")
+_POSTAL_CITY_LINE = re.compile(r",\s*[A-Z]{2}\s+\d{5}\b")
 _TABLE_METHODS: dict[How, Method] = {
     "title": "table",
     "content": "table_content",
@@ -121,7 +125,6 @@ class _Builder:
             + tuple(p for _, phrases in L.TOTALS for p in phrases)
         )
 
-    # ------------------------------------------------------------------ output
 
     def put(self, path: str, value: Value, method: Method, split: bool = False) -> None:
         """Record a field found under ``document.<path>``; the first value found is kept."""
@@ -143,7 +146,6 @@ class _Builder:
     def has(self, path: str) -> bool:
         return f"document.{path}" in self.fields
 
-    # ------------------------------------------------------------------ helpers
 
     def is_label(self, segment: Segment) -> bool:
         found = match_label(segment, self.all_labels)
@@ -188,7 +190,6 @@ class _Builder:
                 return aligned
         return []
 
-    # ------------------------------------------------------------------ header
 
     def header_fields(self) -> None:
         for row, segment in self.segments():
@@ -225,7 +226,6 @@ class _Builder:
         if segment.page == 1 and (self.header_top is None or segment.bbox[1] < self.header_top):
             self.header_top = segment.bbox[1]
 
-    # ------------------------------------------------------------------ guessed header
 
     def guessed_header(self) -> None:
         """Header fields still missing, from pairs whose label the dictionaries do not know.
@@ -303,7 +303,6 @@ class _Builder:
         """Not used, or only set aside by the letterhead as the value of an unknown label."""
         return id(segment) not in self.used or id(segment) in self.label_values
 
-    # ------------------------------------------------------------------ parties
 
     def parties(self) -> None:
         """Parties under their headings; the letterhead is the supplier, except on a purchase
@@ -389,6 +388,10 @@ class _Builder:
             for segment in row.segments:
                 if id(segment) in self.used or segment.page_bbox == title or self.is_label(segment):
                     continue
+                if match_label(segment, L.CONTACT_LABELS) is not None:
+                    continue
+                if sum(ch.isalpha() for ch in segment.text) < 3 or _POSTAL_CITY_LINE.search(segment.text):
+                    continue
                 if _reads_as_pair(segment):
                     continue  # "Invoice ID: 0042": an unknown label and its value
                 if _LABEL_END.search(segment.text) or self._has_value_right(row, segment):
@@ -463,7 +466,6 @@ class _Builder:
     def _row_of(self, segment: Segment) -> Row:
         return next(r for r in self.rows[segment.page - 1] if segment in r.segments)
 
-    # ------------------------------------------------------------------ line items
 
     def table(self) -> tuple[int, float] | None:
         """Fill the line items; return where the table ends (page, bottom) or None.
@@ -619,7 +621,6 @@ class _Builder:
             )
             self.put(path, value, _TABLE_METHODS[self.column_how.get(name, "title")])
 
-    # ------------------------------------------------------------------ totals
 
     def totals(self, table_end: tuple[int, float] | None) -> None:
         if self.kind not in L.TOTALS_TYPES:
@@ -645,7 +646,8 @@ class _Builder:
                     if amounts:
                         value = whole(max(amounts, key=lambda s: s.bbox[2]))
                     elif rest is not None and has_digit(rest.text) and ":" in segment.text:
-                        value = rest
+                        tail = after_last_colon(segment) if ":" in rest.text else rest
+                        value = tail if tail is not None and has_digit(tail.text) else rest
                     else:
                         continue
                     found.setdefault(phrases[phrase], []).append((phrase, value))
@@ -664,6 +666,31 @@ class _Builder:
             else:
                 self.put(f"totals.{name}", hits[-1][1], "totals")
                 self.note(f"totals.{name}", f"{len(hits)} occurrences; the last one is kept.")
+        self._currency_from_totals()
+
+    def _currency_from_totals(self) -> None:
+        """Infer ISO currency code from extracted totals when no explicit currency label was found."""
+        if self.has("currency"):
+            return
+        iso_hits: list[tuple[str, FieldCandidate]] = []
+        all_marks: set[str] = set()
+        for key in ("document.totals.total_incl_tax", "document.totals.total_excl_tax", "document.totals.total_tax"):
+            cand = self.fields.get(key)
+            if cand is None:
+                continue
+            marks = _ANY_CURRENCY_MARK.findall(cand.raw_text)
+            all_marks.update(marks)
+            isos = _ISO_CURRENCY.findall(cand.raw_text)
+            if len(set(isos)) == 1:
+                iso_hits.append((isos[0], cand))
+        unique_isos = {code for code, _ in iso_hits}
+        if len(unique_isos) == 1 and all_marks == unique_isos:
+            code, ref = iso_hits[0]
+            self.put(
+                "currency",
+                Value(code, ref.bbox, ref.page, ref.source, ref.confidence),
+                "totals",
+            )
 
 
 def extract_fields(content: DocumentContent, classification: Classification) -> FieldExtraction:
