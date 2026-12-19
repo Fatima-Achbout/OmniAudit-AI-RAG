@@ -17,7 +17,6 @@ import unicodedata
 from doc_service.app.classification.rules import EXCLUDED_TITLES, LABELS, TITLES, normalise
 from doc_service.app.fields import labels as field_labels
 
-# --- Name shape -------------------------------------------------------------------------------
 
 _UPPER = "A-ZÀ-ÖØ-Þ"
 _LOWER = "a-zß-öø-ÿ"
@@ -47,7 +46,6 @@ NAME_IN_TEXT = re.compile(rf"(?<![{_UPPER}{_LOWER}0-9.'’-]){_NAME}")
 
 _TITLE_CASE = re.compile(rf"^{_TITLE_TOKEN}$")
 
-# --- Vocabulary that is not a name -----------------------------------------------------------
 
 _ORGANISATION_WORDS = """
 sarl sarlau sa sas sasu snc eurl ste ltd llc inc plc gmbh co corp company compagnie cie group
@@ -164,7 +162,6 @@ def plausible_name(span: str, *, min_words: int) -> bool:
     return min_words == 1 or any(_TITLE_CASE.match(w) for w in words)
 
 
-# --- Name contexts ----------------------------------------------------------------------------
 
 
 def _fold_table() -> dict[int, str]:
@@ -262,7 +259,6 @@ BY_CONTEXT = _label_pattern(_BY_LABELS, r"[ ]*[:.\-–]?[ ]*")
 ROLE_CONTEXT = _label_pattern(_ROLE_LABELS, r"[ ]*[:\-–][ ]*")
 """``Contact``, ``Chauffeur`` and the like: only with a separator, these words are frequent."""
 
-# --- Phones -----------------------------------------------------------------------------------
 
 PHONE_CONTEXT = re.compile(
     r"(?<![A-Za-z])(?:tel|telephone|phone|fax|gsm|mobile|portable|mob|cell|standard)"
@@ -293,7 +289,6 @@ def phone_shaped(candidate: str, before: str) -> bool:
     return PHONE_CONTEXT.search(fold(before[line_start:])) is not None
 
 
-# --- Bank accounts ----------------------------------------------------------------------------
 
 IBAN_CANDIDATE = re.compile(
     r"(?<![A-Z0-9])[A-Z]{2}\d{2}(?:[ ]?[A-Z0-9]{4}){2,7}(?:[ ]?[A-Z0-9]{1,3})?"
@@ -343,7 +338,6 @@ def french_rib_valid(candidate: str) -> bool:
     return 97 - total % 97 == int(key)
 
 
-# --- E-mail addresses -------------------------------------------------------------------------
 
 EMAIL = re.compile(r"(?<![\w.+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
 """A plain pattern: Presidio's own e-mail recogniser may download the public suffix list."""

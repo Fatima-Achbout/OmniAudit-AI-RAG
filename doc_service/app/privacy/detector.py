@@ -92,11 +92,33 @@ class PiiDetector:
         return self._engine
 
 
+def _skip_unusable_spacy_plugins(spacy_util) -> None:
+    """Ignore optional third-party spaCy entry-point plugins that fail to import on this host."""
+    reg = getattr(spacy_util.registry, "_entry_point_factories", None)
+    if reg is None or getattr(reg, "_safe_entry_points", False):
+        return
+    import catalogue
+
+    def _safe_get_entry_points() -> dict:
+        result = {}
+        for ep in catalogue.AVAILABLE_ENTRY_POINTS.select(group=reg.entry_point_namespace):
+            try:
+                result[ep.name] = ep.load()
+            except (ImportError, OSError):
+                continue
+        return result
+
+    reg.get_entry_points = _safe_get_entry_points
+    reg._safe_entry_points = True
+
+
 def _build_engine():  # noqa: ANN202
     try:
         import spacy.util
         from presidio_analyzer import AnalyzerEngine, RecognizerRegistry
         from presidio_analyzer.nlp_engine import NlpEngineProvider
+
+        _skip_unusable_spacy_plugins(spacy.util)
 
         # Presidio downloads a missing model: refused here, the service never goes online.
         missing = [name for name in SPACY_MODELS.values() if not spacy.util.is_package(name)]
