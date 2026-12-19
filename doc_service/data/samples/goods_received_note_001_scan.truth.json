@@ -1,0 +1,226 @@
+{
+  "document_id": "DOC-GRN-0001-SCAN",
+  "file": "goods_received_note_001_scan.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "ocr",
+  "page_count": 1,
+  "bbox_tolerance": 3.0,
+  "values": [
+    {
+      "path": "document.supplier.name",
+      "value": "Atlas Fournitures SARL",
+      "raw_text": "Atlas Fournitures SARL",
+      "page": 1,
+      "bbox": [
+        45.65,
+        45.3,
+        158.65,
+        60.84
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "12 rue des Orangers, 90000 Tanger",
+      "raw_text": "12 rue des Orangers, 90000 Tanger",
+      "page": 1,
+      "bbox": [
+        45.45,
+        59.32,
+        189.21,
+        73.94
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "001234567000089",
+      "raw_text": "001234567000089",
+      "page": 1,
+      "bbox": [
+        67.76,
+        72.67,
+        143.0,
+        86.22
+      ]
+    },
+    {
+      "path": "document.grn_number",
+      "value": "BR-2026-0107",
+      "raw_text": "BR-2026-0107",
+      "page": 1,
+      "bbox": [
+        445.14,
+        82.6,
+        503.86,
+        95.89
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-11-14",
+      "raw_text": "14/11/2026",
+      "page": 1,
+      "bbox": [
+        444.92,
+        96.6,
+        490.15,
+        109.67
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "PO-2026-0042",
+      "raw_text": "PO-2026-0042",
+      "page": 1,
+      "bbox": [
+        444.7,
+        110.59,
+        503.92,
+        123.89
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "PAP-A4-80",
+      "raw_text": "PAP-A4-80",
+      "page": 1,
+      "bbox": [
+        41.95,
+        282.29,
+        87.16,
+        295.37
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Ramette papier A4 80 g",
+      "raw_text": "Ramette papier A4 80 g",
+      "page": 1,
+      "bbox": [
+        111.94,
+        283.39,
+        207.18,
+        297.25
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "50",
+      "raw_text": "50",
+      "page": 1,
+      "bbox": [
+        411.9,
+        288.1,
+        422.1,
+        300.63
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "ramette",
+      "raw_text": "ramette",
+      "page": 1,
+      "bbox": [
+        436.9,
+        288.49,
+        467.6,
+        301.34
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "ENC-NOIR-12",
+      "raw_text": "ENC-NOIR-12",
+      "page": 1,
+      "bbox": [
+        41.67,
+        300.29,
+        99.36,
+        313.56
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Cartouche d'encre noire",
+      "raw_text": "Cartouche d'encre noire",
+      "page": 1,
+      "bbox": [
+        111.66,
+        301.39,
+        207.6,
+        315.26
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "10",
+      "raw_text": "10",
+      "page": 1,
+      "bbox": [
+        411.61,
+        306.1,
+        421.82,
+        318.62
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        436.62,
+        306.49,
+        456.32,
+        319.17
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "CLS-LEV-75",
+      "raw_text": "CLS-LEV-75",
+      "page": 1,
+      "bbox": [
+        41.39,
+        318.29,
+        92.09,
+        331.45
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Classeur à levier 75 mm",
+      "raw_text": "Classeur à levier 75 mm",
+      "page": 1,
+      "bbox": [
+        111.38,
+        319.38,
+        208.58,
+        333.28
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "40",
+      "raw_text": "40",
+      "page": 1,
+      "bbox": [
+        411.33,
+        324.1,
+        421.53,
+        336.62
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        436.34,
+        324.49,
+        456.04,
+        337.16
+      ]
+    }
+  ]
+}

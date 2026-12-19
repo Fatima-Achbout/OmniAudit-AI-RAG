@@ -1,0 +1,5 @@
+# Development tools (not needed to run the service).
+-r requirements.txt
+ruff>=0.17
+# Image processing used by tools/make_samples.py to simulate scans.
+pillow>=13.0

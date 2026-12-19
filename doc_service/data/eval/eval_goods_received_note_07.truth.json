@@ -1,0 +1,370 @@
+{
+  "document_id": "EVAL-GRN-07",
+  "file": "eval_goods_received_note_07.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "BR-2026-6208",
+      "raw_text": "BR-2026-6208",
+      "page": 1,
+      "bbox": [
+        40.0,
+        164.32,
+        98.53,
+        176.69
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-11-26",
+      "raw_text": "26 novembre 2026",
+      "page": 1,
+      "bbox": [
+        211.76,
+        164.32,
+        286.8,
+        176.69
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "CMD-00518",
+      "raw_text": "CMD-00518",
+      "page": 1,
+      "bbox": [
+        383.52,
+        164.32,
+        432.03,
+        176.69
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Médina Papeterie SARL",
+      "raw_text": "Médina Papeterie SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        205.23,
+        163.47,
+        220.38
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "006680974875681",
+      "raw_text": "006680974875681",
+      "page": 1,
+      "bbox": [
+        57.5,
+        247.32,
+        132.56,
+        259.69
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "7 place du 9 Avril 93000 Tétouan",
+      "raw_text": "7 place du 9 Avril 93000 Tétouan",
+      "page": 1,
+      "bbox": [
+        40.0,
+        221.32,
+        109.03,
+        246.69
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "TON-HP-26X",
+      "raw_text": "TON-HP-26X",
+      "page": 1,
+      "bbox": [
+        40.0,
+        295.32,
+        93.5,
+        307.69
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Toner noir HP 26X",
+      "raw_text": "Toner noir HP 26X",
+      "page": 1,
+      "bbox": [
+        156.08,
+        295.32,
+        230.61,
+        307.69
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "15",
+      "raw_text": "15",
+      "page": 1,
+      "bbox": [
+        466.49,
+        295.32,
+        476.5,
+        307.69
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        484.5,
+        295.32,
+        504.01,
+        307.69
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "GAN-NIT-M",
+      "raw_text": "GAN-NIT-M",
+      "page": 1,
+      "bbox": [
+        40.0,
+        310.32,
+        87.49,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Gants nitrile taille M, boîte de 100",
+      "raw_text": "Gants nitrile taille M, boîte de 100",
+      "page": 1,
+      "bbox": [
+        156.08,
+        310.32,
+        290.14,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "40",
+      "raw_text": "40",
+      "page": 1,
+      "bbox": [
+        466.49,
+        310.32,
+        476.5,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        484.5,
+        310.32,
+        504.52,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "STY-BL-50",
+      "raw_text": "STY-BL-50",
+      "page": 1,
+      "bbox": [
+        40.0,
+        325.32,
+        84.51,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Stylos bille bleus, boîte de 50",
+      "raw_text": "Stylos bille bleus, boîte de 50",
+      "page": 1,
+      "bbox": [
+        156.08,
+        325.32,
+        273.14,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "24",
+      "raw_text": "24",
+      "page": 1,
+      "bbox": [
+        466.49,
+        325.32,
+        476.5,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        484.5,
+        325.32,
+        504.52,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "ROU-6205",
+      "raw_text": "ROU-6205",
+      "page": 1,
+      "bbox": [
+        40.0,
+        340.32,
+        83.01,
+        352.69
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Roulement à billes 6205-2RS",
+      "raw_text": "Roulement à billes 6205-2RS",
+      "page": 1,
+      "bbox": [
+        156.08,
+        340.32,
+        273.12,
+        352.69
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity_received",
+      "value": "30",
+      "raw_text": "30",
+      "page": 1,
+      "bbox": [
+        466.49,
+        340.32,
+        476.5,
+        352.69
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "pièce",
+      "raw_text": "pièce",
+      "page": 1,
+      "bbox": [
+        484.5,
+        340.32,
+        506.01,
+        352.69
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "FIL-PET-1K",
+      "raw_text": "FIL-PET-1K",
+      "page": 1,
+      "bbox": [
+        40.0,
+        355.32,
+        87.51,
+        367.69
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Film étirable 500 mm, rouleau",
+      "raw_text": "Film étirable 500 mm, rouleau",
+      "page": 1,
+      "bbox": [
+        156.08,
+        355.32,
+        275.11,
+        367.69
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity_received",
+      "value": "8",
+      "raw_text": "8",
+      "page": 1,
+      "bbox": [
+        471.5,
+        355.32,
+        476.5,
+        367.69
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "rouleau",
+      "raw_text": "rouleau",
+      "page": 1,
+      "bbox": [
+        484.5,
+        355.32,
+        514.51,
+        367.69
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": "CLE-USB-64",
+      "raw_text": "CLE-USB-64",
+      "page": 1,
+      "bbox": [
+        40.0,
+        370.32,
+        92.01,
+        382.69
+      ]
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "Clé USB 64 Go",
+      "raw_text": "Clé USB 64 Go",
+      "page": 1,
+      "bbox": [
+        156.08,
+        370.32,
+        217.6,
+        382.69
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity_received",
+      "value": "120",
+      "raw_text": "120",
+      "page": 1,
+      "bbox": [
+        461.49,
+        370.32,
+        476.5,
+        382.69
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        484.5,
+        370.32,
+        504.01,
+        382.69
+      ]
+    }
+  ]
+}

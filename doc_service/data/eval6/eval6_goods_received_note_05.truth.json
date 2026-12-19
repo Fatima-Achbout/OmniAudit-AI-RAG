@@ -1,0 +1,418 @@
+{
+  "document_id": "EVAL6-GRN-05",
+  "file": "eval6_goods_received_note_05.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "GRN-7667",
+      "raw_text": "GRN-7667",
+      "page": 1,
+      "bbox": [
+        97.26,
+        150.86,
+        137.88,
+        162.54
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-10-06",
+      "raw_text": "06/10/2026",
+      "page": 1,
+      "bbox": [
+        75.9,
+        164.36,
+        118.44,
+        176.04
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "LC/0103/2026",
+      "raw_text": "LC/0103/2026",
+      "page": 1,
+      "bbox": [
+        130.33,
+        177.86,
+        183.73,
+        189.54
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Sahara Bureautique SARL",
+      "raw_text": "Sahara Bureautique SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        217.76,
+        170.69,
+        232.22
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "004319035209604",
+      "raw_text": "004319035209604",
+      "page": 1,
+      "bbox": [
+        68.35,
+        245.86,
+        139.24,
+        257.54
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "N° 14, rue Ibn Battouta, 90000 Tanger",
+      "raw_text": "N° 14, rue Ibn Battouta, 90000 Tanger",
+      "page": 1,
+      "bbox": [
+        40.0,
+        233.36,
+        184.21,
+        245.04
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "ENV-C4-250",
+      "raw_text": "ENV-C4-250",
+      "page": 1,
+      "bbox": [
+        40.0,
+        292.86,
+        88.18,
+        304.54
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Enveloppes C4 kraft, paquet de 250",
+      "raw_text": "Enveloppes C4 kraft, paquet de 250",
+      "page": 1,
+      "bbox": [
+        156.08,
+        292.86,
+        291.69,
+        304.54
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "3",
+      "raw_text": "3",
+      "page": 1,
+      "bbox": [
+        471.77,
+        292.86,
+        476.5,
+        304.54
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "paquet",
+      "raw_text": "paquet",
+      "page": 1,
+      "bbox": [
+        484.5,
+        292.86,
+        510.49,
+        304.54
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "SPB-100L",
+      "raw_text": "SPB-100L",
+      "page": 1,
+      "bbox": [
+        40.0,
+        307.36,
+        78.74,
+        319.04
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Sacs poubelle 100 L, rouleau de 25",
+      "raw_text": "Sacs poubelle 100 L, rouleau de 25",
+      "page": 1,
+      "bbox": [
+        156.08,
+        307.36,
+        289.8,
+        319.04
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "6",
+      "raw_text": "6",
+      "page": 1,
+      "bbox": [
+        471.77,
+        307.36,
+        476.5,
+        319.04
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "rouleau",
+      "raw_text": "rouleau",
+      "page": 1,
+      "bbox": [
+        484.5,
+        307.36,
+        512.85,
+        319.04
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "STY-BL-50",
+      "raw_text": "STY-BL-50",
+      "page": 1,
+      "bbox": [
+        40.0,
+        321.86,
+        82.04,
+        333.54
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Stylos bille bleus, boîte de 50",
+      "raw_text": "Stylos bille bleus, boîte de 50",
+      "page": 1,
+      "bbox": [
+        156.08,
+        321.86,
+        266.64,
+        333.54
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "4",
+      "raw_text": "4",
+      "page": 1,
+      "bbox": [
+        471.77,
+        321.86,
+        476.5,
+        333.54
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        484.5,
+        321.86,
+        503.4,
+        333.54
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "DET-SOL-5L",
+      "raw_text": "DET-SOL-5L",
+      "page": 1,
+      "bbox": [
+        40.0,
+        336.36,
+        89.12,
+        348.04
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Détergent sols, bidon 5 L",
+      "raw_text": "Détergent sols, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        156.08,
+        336.36,
+        250.57,
+        348.04
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity_received",
+      "value": "4",
+      "raw_text": "4",
+      "page": 1,
+      "bbox": [
+        471.77,
+        336.36,
+        476.5,
+        348.04
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        484.5,
+        336.36,
+        505.29,
+        348.04
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "PAP-A3-90",
+      "raw_text": "PAP-A3-90",
+      "page": 1,
+      "bbox": [
+        40.0,
+        350.86,
+        82.52,
+        362.54
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Papier A3 90 g, ramette de 500",
+      "raw_text": "Papier A3 90 g, ramette de 500",
+      "page": 1,
+      "bbox": [
+        156.08,
+        350.86,
+        274.2,
+        362.54
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity_received",
+      "value": "20",
+      "raw_text": "20",
+      "page": 1,
+      "bbox": [
+        467.05,
+        350.86,
+        476.5,
+        362.54
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "ramette",
+      "raw_text": "ramette",
+      "page": 1,
+      "bbox": [
+        484.5,
+        350.86,
+        513.31,
+        362.54
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": "FIL-PET-1K",
+      "raw_text": "FIL-PET-1K",
+      "page": 1,
+      "bbox": [
+        40.0,
+        365.36,
+        84.87,
+        377.04
+      ]
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "Film étirable 500 mm, rouleau",
+      "raw_text": "Film étirable 500 mm, rouleau",
+      "page": 1,
+      "bbox": [
+        156.08,
+        365.36,
+        268.5,
+        377.04
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity_received",
+      "value": "15",
+      "raw_text": "15",
+      "page": 1,
+      "bbox": [
+        467.05,
+        365.36,
+        476.5,
+        377.04
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": "rouleau",
+      "raw_text": "rouleau",
+      "page": 1,
+      "bbox": [
+        484.5,
+        365.36,
+        512.85,
+        377.04
+      ]
+    },
+    {
+      "path": "document.lines[6].reference",
+      "value": "PRS-DBL-16",
+      "raw_text": "PRS-DBL-16",
+      "page": 1,
+      "bbox": [
+        40.0,
+        379.86,
+        89.12,
+        391.54
+      ]
+    },
+    {
+      "path": "document.lines[6].description",
+      "value": "Prise murale double 16 A",
+      "raw_text": "Prise murale double 16 A",
+      "page": 1,
+      "bbox": [
+        156.08,
+        379.86,
+        251.51,
+        391.54
+      ]
+    },
+    {
+      "path": "document.lines[6].quantity_received",
+      "value": "4",
+      "raw_text": "4",
+      "page": 1,
+      "bbox": [
+        471.77,
+        379.86,
+        476.5,
+        391.54
+      ]
+    },
+    {
+      "path": "document.lines[6].unit",
+      "value": "pièce",
+      "raw_text": "pièce",
+      "page": 1,
+      "bbox": [
+        484.5,
+        379.86,
+        504.81,
+        391.54
+      ]
+    }
+  ]
+}

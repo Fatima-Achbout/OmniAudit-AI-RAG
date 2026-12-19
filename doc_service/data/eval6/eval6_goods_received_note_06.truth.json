@@ -1,0 +1,322 @@
+{
+  "document_id": "EVAL6-GRN-06",
+  "file": "eval6_goods_received_note_06.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "BR-2026-3059",
+      "raw_text": "BR-2026-3059",
+      "page": 1,
+      "bbox": [
+        40.0,
+        164.36,
+        95.28,
+        176.04
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-11-23",
+      "raw_text": "23-11-2026",
+      "page": 1,
+      "bbox": [
+        211.76,
+        164.36,
+        255.23,
+        176.04
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "LC/0495/2026",
+      "raw_text": "LC/0495/2026",
+      "page": 1,
+      "bbox": [
+        383.52,
+        164.36,
+        436.92,
+        176.04
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Sahara Bureautique SARL",
+      "raw_text": "Sahara Bureautique SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        204.26,
+        170.69,
+        218.72
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "008541382309544",
+      "raw_text": "008541382309544",
+      "page": 1,
+      "bbox": [
+        76.85,
+        244.86,
+        147.74,
+        256.54
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "N° 14, rue Ibn Battouta 90000 Tanger",
+      "raw_text": "N° 14, rue Ibn Battouta 90000 Tanger",
+      "page": 1,
+      "bbox": [
+        40.0,
+        219.86,
+        126.56,
+        244.04
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "HUI-15W40",
+      "raw_text": "HUI-15W40",
+      "page": 1,
+      "bbox": [
+        69.0,
+        291.86,
+        113.39,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "15W40 engine oil, 5 L can",
+      "raw_text": "15W40 engine oil, 5 L can",
+      "page": 1,
+      "bbox": [
+        160.46,
+        291.86,
+        258.73,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "2",
+      "raw_text": "2",
+      "page": 1,
+      "bbox": [
+        486.79,
+        291.86,
+        491.51,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "can",
+      "raw_text": "can",
+      "page": 1,
+      "bbox": [
+        499.51,
+        291.86,
+        513.22,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "PAP-A3-90",
+      "raw_text": "PAP-A3-90",
+      "page": 1,
+      "bbox": [
+        69.0,
+        306.36,
+        111.52,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "A3 paper 90 g, ream of 500",
+      "raw_text": "A3 paper 90 g, ream of 500",
+      "page": 1,
+      "bbox": [
+        160.46,
+        306.36,
+        263.93,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "12",
+      "raw_text": "12",
+      "page": 1,
+      "bbox": [
+        482.06,
+        306.36,
+        491.51,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "ream",
+      "raw_text": "ream",
+      "page": 1,
+      "bbox": [
+        499.51,
+        306.36,
+        518.88,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "FIL-PET-1K",
+      "raw_text": "FIL-PET-1K",
+      "page": 1,
+      "bbox": [
+        69.0,
+        320.86,
+        113.87,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Stretch film 500 mm, roll",
+      "raw_text": "Stretch film 500 mm, roll",
+      "page": 1,
+      "bbox": [
+        160.46,
+        320.86,
+        252.09,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "24",
+      "raw_text": "24",
+      "page": 1,
+      "bbox": [
+        482.06,
+        320.86,
+        491.51,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "roll",
+      "raw_text": "roll",
+      "page": 1,
+      "bbox": [
+        499.51,
+        320.86,
+        510.84,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "GAN-CR-10",
+      "raw_text": "GAN-CR-10",
+      "page": 1,
+      "bbox": [
+        69.0,
+        335.36,
+        114.8,
+        347.04
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Leather handling gloves, size 10",
+      "raw_text": "Leather handling gloves, size 10",
+      "page": 1,
+      "bbox": [
+        160.46,
+        335.36,
+        282.35,
+        347.04
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity_received",
+      "value": "4",
+      "raw_text": "4",
+      "page": 1,
+      "bbox": [
+        486.79,
+        335.36,
+        491.51,
+        347.04
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "pair",
+      "raw_text": "pair",
+      "page": 1,
+      "bbox": [
+        499.51,
+        335.36,
+        513.68,
+        347.04
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "ENV-C4-250",
+      "raw_text": "ENV-C4-250",
+      "page": 1,
+      "bbox": [
+        69.0,
+        349.86,
+        117.18,
+        361.54
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "C4 kraft envelopes, pack of 250",
+      "raw_text": "C4 kraft envelopes, pack of 250",
+      "page": 1,
+      "bbox": [
+        160.46,
+        349.86,
+        279.99,
+        361.54
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity_received",
+      "value": "49",
+      "raw_text": "49",
+      "page": 1,
+      "bbox": [
+        482.06,
+        349.86,
+        491.51,
+        361.54
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "pack",
+      "raw_text": "pack",
+      "page": 1,
+      "bbox": [
+        499.51,
+        349.86,
+        517.47,
+        361.54
+      ]
+    }
+  ]
+}

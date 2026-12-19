@@ -1,0 +1,370 @@
+{
+  "document_id": "EVAL4-GRN-01",
+  "file": "eval4_goods_received_note_01.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "BR-2026-0881",
+      "raw_text": "BR-2026-0881",
+      "page": 1,
+      "bbox": [
+        448.0,
+        79.79,
+        509.78,
+        92.84
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-10-05",
+      "raw_text": "05/10/2026",
+      "page": 1,
+      "bbox": [
+        448.0,
+        94.29,
+        495.54,
+        107.34
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "CMD-00217",
+      "raw_text": "CMD-00217",
+      "page": 1,
+      "bbox": [
+        448.0,
+        108.79,
+        499.2,
+        121.84
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Cèdre Logistique SARL",
+      "raw_text": "Cèdre Logistique SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        191.19,
+        168.43,
+        207.03
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "000113343459516",
+      "raw_text": "000113343459516",
+      "page": 1,
+      "bbox": [
+        83.82,
+        234.79,
+        163.05,
+        247.84
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Parc d'activités Ouled Saleh, lot 9, 27182 Bouskoura",
+      "raw_text": "Parc d'activités Ouled Saleh, lot 9, 27182 Bouskoura",
+      "page": 1,
+      "bbox": [
+        40.0,
+        207.79,
+        261.48,
+        220.84
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "PAL-EU-120",
+      "raw_text": "PAL-EU-120",
+      "page": 1,
+      "bbox": [
+        40.0,
+        283.79,
+        93.32,
+        296.84
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Palette bois 120 x 80 cm",
+      "raw_text": "Palette bois 120 x 80 cm",
+      "page": 1,
+      "bbox": [
+        156.08,
+        283.79,
+        260.1,
+        296.84
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "2",
+      "raw_text": "2",
+      "page": 1,
+      "bbox": [
+        471.22,
+        283.79,
+        476.5,
+        296.84
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        484.5,
+        283.79,
+        505.1,
+        296.84
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "PAP-A3-90",
+      "raw_text": "PAP-A3-90",
+      "page": 1,
+      "bbox": [
+        40.0,
+        299.29,
+        87.52,
+        312.34
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Papier A3 90 g, ramette de 500",
+      "raw_text": "Papier A3 90 g, ramette de 500",
+      "page": 1,
+      "bbox": [
+        156.08,
+        299.29,
+        288.1,
+        312.34
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "12",
+      "raw_text": "12",
+      "page": 1,
+      "bbox": [
+        465.94,
+        299.29,
+        476.5,
+        312.34
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "ramette",
+      "raw_text": "ramette",
+      "page": 1,
+      "bbox": [
+        484.5,
+        299.29,
+        516.7,
+        312.34
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "CAB-RJ45-5",
+      "raw_text": "CAB-RJ45-5",
+      "page": 1,
+      "bbox": [
+        40.0,
+        314.79,
+        93.31,
+        327.84
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Câble réseau RJ45 cat. 6, 5 m",
+      "raw_text": "Câble réseau RJ45 cat. 6, 5 m",
+      "page": 1,
+      "bbox": [
+        156.08,
+        314.79,
+        284.39,
+        327.84
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "5",
+      "raw_text": "5",
+      "page": 1,
+      "bbox": [
+        471.22,
+        314.79,
+        476.5,
+        327.84
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        484.5,
+        314.79,
+        505.1,
+        327.84
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "MAS-FFP2",
+      "raw_text": "MAS-FFP2",
+      "page": 1,
+      "bbox": [
+        40.0,
+        330.29,
+        86.98,
+        343.34
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Masques FFP2, boîte de 20",
+      "raw_text": "Masques FFP2, boîte de 20",
+      "page": 1,
+      "bbox": [
+        156.08,
+        330.29,
+        273.31,
+        343.34
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity_received",
+      "value": "120",
+      "raw_text": "120",
+      "page": 1,
+      "bbox": [
+        460.65,
+        330.29,
+        476.5,
+        343.34
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        484.5,
+        330.29,
+        505.63,
+        343.34
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "CHA-ERG-02",
+      "raw_text": "CHA-ERG-02",
+      "page": 1,
+      "bbox": [
+        40.0,
+        345.79,
+        97.53,
+        358.84
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Chaise de bureau ergonomique",
+      "raw_text": "Chaise de bureau ergonomique",
+      "page": 1,
+      "bbox": [
+        156.08,
+        345.79,
+        289.15,
+        358.84
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity_received",
+      "value": "120",
+      "raw_text": "120",
+      "page": 1,
+      "bbox": [
+        460.65,
+        345.79,
+        476.5,
+        358.84
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        484.5,
+        345.79,
+        505.1,
+        358.84
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": "FIL-PET-1K",
+      "raw_text": "FIL-PET-1K",
+      "page": 1,
+      "bbox": [
+        40.0,
+        361.29,
+        90.15,
+        374.34
+      ]
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "Film étirable 500 mm, rouleau",
+      "raw_text": "Film étirable 500 mm, rouleau",
+      "page": 1,
+      "bbox": [
+        156.08,
+        361.29,
+        281.73,
+        374.34
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity_received",
+      "value": "15",
+      "raw_text": "15",
+      "page": 1,
+      "bbox": [
+        465.94,
+        361.29,
+        476.5,
+        374.34
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": "rouleau",
+      "raw_text": "rouleau",
+      "page": 1,
+      "bbox": [
+        484.5,
+        361.29,
+        516.18,
+        374.34
+      ]
+    }
+  ]
+}

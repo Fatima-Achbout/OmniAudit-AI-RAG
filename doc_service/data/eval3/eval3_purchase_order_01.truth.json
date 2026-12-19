@@ -1,0 +1,413 @@
+{
+  "document_id": "EVAL3-PO-01",
+  "file": "eval3_purchase_order_01.pdf",
+  "document_type": "purchase_order",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.po_number",
+      "value": "PO/26/8058",
+      "raw_text": "PO/26/8058",
+      "page": 1,
+      "bbox": [
+        420.33,
+        80.86,
+        465.69,
+        92.54
+      ]
+    },
+    {
+      "path": "document.po_date",
+      "value": "2026-10-10",
+      "raw_text": "10 octobre 2026",
+      "page": 1,
+      "bbox": [
+        399.44,
+        94.36,
+        460.87,
+        106.04
+      ]
+    },
+    {
+      "path": "document.expected_delivery_date",
+      "value": "2026-10-20",
+      "raw_text": "20 octobre 2026",
+      "page": 1,
+      "bbox": [
+        375.82,
+        107.86,
+        437.25,
+        119.54
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Argan Services SARL",
+      "raw_text": "Argan Services SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        191.26,
+        147.95,
+        205.72
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "006275356429085",
+      "raw_text": "006275356429085",
+      "page": 1,
+      "bbox": [
+        68.43,
+        231.86,
+        139.32,
+        243.54
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "3 avenue Moulay Youssef 10000 Rabat",
+      "raw_text": "3 avenue Moulay Youssef 10000 Rabat",
+      "page": 1,
+      "bbox": [
+        40.0,
+        206.86,
+        137.8,
+        231.04
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Tanja Agro SA",
+      "raw_text": "Tanja Agro SA",
+      "page": 1,
+      "bbox": [
+        40.0,
+        38.62,
+        126.12,
+        55.84
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "Zone industrielle Mghogha, lot 120, 90000 Tanger",
+      "raw_text": "Zone industrielle Mghogha, lot 120, 90000 Tanger",
+      "page": 1,
+      "bbox": [
+        40.0,
+        57.36,
+        228.05,
+        69.04
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "EUR",
+      "raw_text": "Euro",
+      "page": 1,
+      "bbox": [
+        363.06,
+        121.36,
+        381.02,
+        133.04
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "TON-HP-26X",
+      "raw_text": "TON-HP-26X",
+      "page": 1,
+      "bbox": [
+        40.0,
+        278.86,
+        90.53,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Toner noir HP 26X",
+      "raw_text": "Toner noir HP 26X",
+      "page": 1,
+      "bbox": [
+        120.48,
+        278.86,
+        190.87,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "30",
+      "raw_text": "30",
+      "page": 1,
+      "bbox": [
+        304.23,
+        278.86,
+        313.69,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        321.69,
+        278.86,
+        340.11,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "1249.00",
+      "raw_text": "1249,00",
+      "page": 1,
+      "bbox": [
+        396.82,
+        278.86,
+        427.54,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "10.00",
+      "raw_text": "10,00 %",
+      "page": 1,
+      "bbox": [
+        441.5,
+        278.86,
+        472.69,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "37470.00",
+      "raw_text": "37470,00",
+      "page": 1,
+      "bbox": [
+        511.84,
+        278.86,
+        547.28,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "CLE-USB-64",
+      "raw_text": "CLE-USB-64",
+      "page": 1,
+      "bbox": [
+        40.0,
+        293.36,
+        89.12,
+        305.04
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Clé USB 64 Go",
+      "raw_text": "Clé USB 64 Go",
+      "page": 1,
+      "bbox": [
+        120.48,
+        293.36,
+        178.59,
+        305.04
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "12",
+      "raw_text": "12",
+      "page": 1,
+      "bbox": [
+        304.23,
+        293.36,
+        313.69,
+        305.04
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        321.69,
+        293.36,
+        340.11,
+        305.04
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "79.50",
+      "raw_text": "79,50",
+      "page": 1,
+      "bbox": [
+        406.27,
+        293.36,
+        427.54,
+        305.04
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "10.00",
+      "raw_text": "10,00 %",
+      "page": 1,
+      "bbox": [
+        441.5,
+        293.36,
+        472.69,
+        305.04
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "954.00",
+      "raw_text": "954,00",
+      "page": 1,
+      "bbox": [
+        521.29,
+        293.36,
+        547.28,
+        305.04
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "STY-BL-50",
+      "raw_text": "STY-BL-50",
+      "page": 1,
+      "bbox": [
+        40.0,
+        307.86,
+        82.04,
+        319.54
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Stylos bille bleus, boîte de 50",
+      "raw_text": "Stylos bille bleus, boîte de 50",
+      "page": 1,
+      "bbox": [
+        120.48,
+        307.86,
+        231.04,
+        319.54
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "120",
+      "raw_text": "120",
+      "page": 1,
+      "bbox": [
+        299.51,
+        307.86,
+        313.69,
+        319.54
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        321.69,
+        307.86,
+        340.59,
+        319.54
+      ]
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "38.90",
+      "raw_text": "38,90",
+      "page": 1,
+      "bbox": [
+        406.27,
+        307.86,
+        427.54,
+        319.54
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": "7.00",
+      "raw_text": "7,00 %",
+      "page": 1,
+      "bbox": [
+        446.23,
+        307.86,
+        472.69,
+        319.54
+      ]
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "4668.00",
+      "raw_text": "4668,00",
+      "page": 1,
+      "bbox": [
+        516.56,
+        307.86,
+        547.28,
+        319.54
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "43092.00",
+      "raw_text": "43092,00 Euro",
+      "page": 1,
+      "bbox": [
+        499.52,
+        336.36,
+        555.28,
+        348.04
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "4169.16",
+      "raw_text": "4169,16 Euro",
+      "page": 1,
+      "bbox": [
+        504.25,
+        350.86,
+        555.28,
+        362.54
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "47261.16",
+      "raw_text": "47261,16 Euro",
+      "page": 1,
+      "bbox": [
+        498.11,
+        365.4,
+        555.28,
+        377.11
+      ]
+    }
+  ]
+}

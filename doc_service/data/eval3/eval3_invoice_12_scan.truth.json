@@ -1,0 +1,800 @@
+{
+  "document_id": "EVAL3-INV-12-SCAN",
+  "file": "eval3_invoice_12_scan.pdf",
+  "document_type": "invoice",
+  "text_source": "ocr",
+  "page_count": 1,
+  "bbox_tolerance": 3.0,
+  "values": [
+    {
+      "path": "document.invoice_number",
+      "value": "INV-00969",
+      "raw_text": "INV-00969",
+      "page": 1,
+      "bbox": [
+        379.93,
+        80.43,
+        420.6,
+        92.25
+      ]
+    },
+    {
+      "path": "document.invoice_date",
+      "value": "2026-10-07",
+      "raw_text": "07/10/2026",
+      "page": 1,
+      "bbox": [
+        396.15,
+        93.87,
+        438.72,
+        105.69
+      ]
+    },
+    {
+      "path": "document.due_date",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.po_reference",
+      "value": "BC-2026-199",
+      "raw_text": "BC-2026-199",
+      "page": 1,
+      "bbox": [
+        400.72,
+        107.32,
+        451.31,
+        119.18
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Nord Équipement SA",
+      "raw_text": "Nord Équipement SA",
+      "page": 1,
+      "bbox": [
+        38.67,
+        41.3,
+        143.73,
+        56.12
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "006183271461827",
+      "raw_text": "006183271461827",
+      "page": 1,
+      "bbox": [
+        67.29,
+        94.41,
+        138.22,
+        106.34
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Zone industrielle Gzenaya, lot 52 90100 Tanger",
+      "raw_text": "Zone industrielle Gzenaya, lot 52 90100 Tanger",
+      "page": 1,
+      "bbox": [
+        38.73,
+        56.83,
+        163.06,
+        81.44
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Minoterie du Gharb SARL",
+      "raw_text": "Minoterie du Gharb SARL",
+      "page": 1,
+      "bbox": [
+        319.2,
+        190.74,
+        447.01,
+        205.64
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": "005932223730994",
+      "raw_text": "005932223730994",
+      "page": 1,
+      "bbox": [
+        347.77,
+        231.44,
+        418.7,
+        243.36
+      ]
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "Route de Sidi Kacem km 2 16000 Sidi Slimane",
+      "raw_text": "Route de Sidi Kacem km 2 16000 Sidi Slimane",
+      "page": 1,
+      "bbox": [
+        319.25,
+        206.43,
+        419.96,
+        230.96
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Ruban adhésif 50 mm, rouleau de 66 m",
+      "raw_text": "Ruban adhésif 50 mm, rouleau de 66 m",
+      "page": 1,
+      "bbox": [
+        39.51,
+        279.24,
+        188.84,
+        291.44
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "4",
+      "raw_text": "4",
+      "page": 1,
+      "bbox": [
+        323.38,
+        278.75,
+        328.15,
+        290.45
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "rouleau",
+      "raw_text": "rouleau",
+      "page": 1,
+      "bbox": [
+        225.61,
+        279.01,
+        254.0,
+        290.79
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "14.20",
+      "raw_text": "14,20",
+      "page": 1,
+      "bbox": [
+        383.61,
+        278.48,
+        404.91,
+        290.24
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        439.01,
+        278.3,
+        458.42,
+        290.05
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "56.80",
+      "raw_text": "56,80",
+      "page": 1,
+      "bbox": [
+        525.51,
+        277.99,
+        546.82,
+        289.74
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Film étirable 500 mm, rouleau",
+      "raw_text": "Film étirable 500 mm, rouleau",
+      "page": 1,
+      "bbox": [
+        39.56,
+        293.87,
+        152.02,
+        305.94
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "100",
+      "raw_text": "100",
+      "page": 1,
+      "bbox": [
+        313.98,
+        293.25,
+        328.21,
+        304.98
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "rouleau",
+      "raw_text": "rouleau",
+      "page": 1,
+      "bbox": [
+        225.67,
+        293.51,
+        254.05,
+        305.29
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "88.60",
+      "raw_text": "88,60",
+      "page": 1,
+      "bbox": [
+        383.66,
+        292.98,
+        404.96,
+        304.74
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        439.06,
+        292.8,
+        458.47,
+        304.55
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "8860.00",
+      "raw_text": "8 860,00",
+      "page": 1,
+      "bbox": [
+        513.75,
+        292.49,
+        546.87,
+        304.28
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Clé USB 64 Go",
+      "raw_text": "Clé USB 64 Go",
+      "page": 1,
+      "bbox": [
+        39.61,
+        308.56,
+        97.76,
+        320.44
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "4",
+      "raw_text": "4",
+      "page": 1,
+      "bbox": [
+        323.49,
+        307.75,
+        328.26,
+        319.45
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        225.72,
+        308.05,
+        244.18,
+        319.79
+      ]
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "79.50",
+      "raw_text": "79,50",
+      "page": 1,
+      "bbox": [
+        383.71,
+        307.48,
+        405.02,
+        319.24
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        439.11,
+        307.3,
+        458.53,
+        319.05
+      ]
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "318.00",
+      "raw_text": "318,00",
+      "page": 1,
+      "bbox": [
+        520.89,
+        306.99,
+        546.92,
+        318.76
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Détergent sols, bidon 5 L",
+      "raw_text": "Détergent sols, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        39.66,
+        322.93,
+        134.19,
+        334.94
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity",
+      "value": "7.5",
+      "raw_text": "7,5",
+      "page": 1,
+      "bbox": [
+        316.45,
+        322.25,
+        328.31,
+        333.97
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        225.77,
+        322.54,
+        246.6,
+        334.29
+      ]
+    },
+    {
+      "path": "document.lines[3].unit_price",
+      "value": "64.90",
+      "raw_text": "64,90",
+      "page": 1,
+      "bbox": [
+        383.77,
+        321.98,
+        405.07,
+        333.74
+      ]
+    },
+    {
+      "path": "document.lines[3].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        439.17,
+        321.8,
+        458.58,
+        333.55
+      ]
+    },
+    {
+      "path": "document.lines[3].line_total_excl_tax",
+      "value": "486.75",
+      "raw_text": "486,75",
+      "page": 1,
+      "bbox": [
+        520.94,
+        321.49,
+        546.98,
+        333.26
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Cartons double cannelure 40x30x30",
+      "raw_text": "Cartons double cannelure 40x30x30",
+      "page": 1,
+      "bbox": [
+        39.71,
+        337.28,
+        176.29,
+        349.44
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity",
+      "value": "1",
+      "raw_text": "1",
+      "page": 1,
+      "bbox": [
+        323.59,
+        336.75,
+        328.36,
+        348.45
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "lot",
+      "raw_text": "lot",
+      "page": 1,
+      "bbox": [
+        225.82,
+        337.08,
+        234.83,
+        348.79
+      ]
+    },
+    {
+      "path": "document.lines[4].unit_price",
+      "value": "412.00",
+      "raw_text": "412,00",
+      "page": 1,
+      "bbox": [
+        379.09,
+        336.48,
+        405.12,
+        348.26
+      ]
+    },
+    {
+      "path": "document.lines[4].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        439.22,
+        336.3,
+        458.63,
+        348.05
+      ]
+    },
+    {
+      "path": "document.lines[4].line_total_excl_tax",
+      "value": "412.00",
+      "raw_text": "412,00",
+      "page": 1,
+      "bbox": [
+        521.0,
+        335.99,
+        547.03,
+        347.76
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "Enveloppes C4 kraft, paquet de 250",
+      "raw_text": "Enveloppes C4 kraft, paquet de 250",
+      "page": 1,
+      "bbox": [
+        39.76,
+        351.79,
+        175.41,
+        363.94
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity",
+      "value": "30",
+      "raw_text": "30",
+      "page": 1,
+      "bbox": [
+        318.91,
+        351.25,
+        328.41,
+        362.97
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": "paquet",
+      "raw_text": "paquet",
+      "page": 1,
+      "bbox": [
+        225.87,
+        351.52,
+        251.9,
+        363.29
+      ]
+    },
+    {
+      "path": "document.lines[5].unit_price",
+      "value": "143.20",
+      "raw_text": "143,20",
+      "page": 1,
+      "bbox": [
+        379.14,
+        350.98,
+        405.17,
+        362.76
+      ]
+    },
+    {
+      "path": "document.lines[5].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        439.27,
+        350.8,
+        458.68,
+        362.55
+      ]
+    },
+    {
+      "path": "document.lines[5].line_total_excl_tax",
+      "value": "4296.00",
+      "raw_text": "4 296,00",
+      "page": 1,
+      "bbox": [
+        513.96,
+        350.49,
+        547.08,
+        362.28
+      ]
+    },
+    {
+      "path": "document.lines[6].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[6].description",
+      "value": "Toner noir HP 26X",
+      "raw_text": "Toner noir HP 26X",
+      "page": 1,
+      "bbox": [
+        39.81,
+        366.51,
+        110.24,
+        378.44
+      ]
+    },
+    {
+      "path": "document.lines[6].quantity",
+      "value": "5",
+      "raw_text": "5",
+      "page": 1,
+      "bbox": [
+        323.69,
+        365.75,
+        328.46,
+        377.45
+      ]
+    },
+    {
+      "path": "document.lines[6].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        225.92,
+        366.05,
+        244.38,
+        377.79
+      ]
+    },
+    {
+      "path": "document.lines[6].unit_price",
+      "value": "1249.00",
+      "raw_text": "1 249,00",
+      "page": 1,
+      "bbox": [
+        372.1,
+        365.48,
+        405.22,
+        377.28
+      ]
+    },
+    {
+      "path": "document.lines[6].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        439.32,
+        365.3,
+        458.73,
+        377.05
+      ]
+    },
+    {
+      "path": "document.lines[6].line_total_excl_tax",
+      "value": "6245.00",
+      "raw_text": "6 245,00",
+      "page": 1,
+      "bbox": [
+        514.01,
+        364.99,
+        547.13,
+        376.78
+      ]
+    },
+    {
+      "path": "document.lines[7].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[7].description",
+      "value": "Café en grains, sachet 1 kg",
+      "raw_text": "Café en grains, sachet 1 kg",
+      "page": 1,
+      "bbox": [
+        39.86,
+        380.9,
+        143.37,
+        392.94
+      ]
+    },
+    {
+      "path": "document.lines[7].quantity",
+      "value": "100",
+      "raw_text": "100",
+      "page": 1,
+      "bbox": [
+        314.29,
+        380.25,
+        328.51,
+        391.98
+      ]
+    },
+    {
+      "path": "document.lines[7].unit",
+      "value": "sachet",
+      "raw_text": "sachet",
+      "page": 1,
+      "bbox": [
+        225.97,
+        380.52,
+        251.05,
+        392.29
+      ]
+    },
+    {
+      "path": "document.lines[7].unit_price",
+      "value": "149.00",
+      "raw_text": "149,00",
+      "page": 1,
+      "bbox": [
+        379.24,
+        379.98,
+        405.27,
+        391.75
+      ]
+    },
+    {
+      "path": "document.lines[7].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        439.37,
+        379.8,
+        458.78,
+        391.54
+      ]
+    },
+    {
+      "path": "document.lines[7].line_total_excl_tax",
+      "value": "14900.00",
+      "raw_text": "14 900,00",
+      "page": 1,
+      "bbox": [
+        509.33,
+        379.49,
+        547.18,
+        391.3
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "35574.55",
+      "raw_text": "35 574,55",
+      "page": 1,
+      "bbox": [
+        517.43,
+        407.96,
+        555.28,
+        419.77
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "7114.91",
+      "raw_text": "7 114,91",
+      "page": 1,
+      "bbox": [
+        522.21,
+        422.46,
+        555.33,
+        434.26
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "42689.46",
+      "raw_text": "42 689,46",
+      "page": 1,
+      "bbox": [
+        517.53,
+        437.0,
+        555.38,
+        448.84
+      ]
+    }
+  ]
+}

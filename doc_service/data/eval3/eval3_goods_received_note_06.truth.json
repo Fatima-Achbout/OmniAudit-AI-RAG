@@ -1,0 +1,317 @@
+{
+  "document_id": "EVAL3-GRN-06",
+  "file": "eval3_goods_received_note_06.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "BR-2026-3899",
+      "raw_text": "BR-2026-3899",
+      "page": 1,
+      "bbox": [
+        448.0,
+        80.32,
+        506.53,
+        92.69
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-10-11",
+      "raw_text": "11/10/26",
+      "page": 1,
+      "bbox": [
+        448.0,
+        94.32,
+        483.03,
+        106.69
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Nord Équipement SA",
+      "raw_text": "Nord Équipement SA",
+      "page": 1,
+      "bbox": [
+        40.0,
+        191.23,
+        150.01,
+        206.38
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "002401917822851",
+      "raw_text": "002401917822851",
+      "page": 1,
+      "bbox": [
+        70.1,
+        233.32,
+        145.16,
+        245.69
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Zone industrielle Gzenaya, lot 52, 90100 Tanger",
+      "raw_text": "Zone industrielle Gzenaya, lot 52, 90100 Tanger",
+      "page": 1,
+      "bbox": [
+        40.0,
+        207.32,
+        232.6,
+        219.69
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "GAN-NIT-M",
+      "raw_text": "GAN-NIT-M",
+      "page": 1,
+      "bbox": [
+        40.0,
+        281.32,
+        87.49,
+        293.69
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Gants nitrile taille M, boîte de 100",
+      "raw_text": "Gants nitrile taille M, boîte de 100",
+      "page": 1,
+      "bbox": [
+        136.91,
+        281.32,
+        270.97,
+        293.69
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "30",
+      "raw_text": "30",
+      "page": 1,
+      "bbox": [
+        478.18,
+        281.32,
+        488.19,
+        293.69
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        496.19,
+        281.32,
+        516.2,
+        293.69
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "PAP-A3-90",
+      "raw_text": "PAP-A3-90",
+      "page": 1,
+      "bbox": [
+        40.0,
+        296.32,
+        85.02,
+        308.69
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Papier A3 90 g, ramette de 500",
+      "raw_text": "Papier A3 90 g, ramette de 500",
+      "page": 1,
+      "bbox": [
+        136.91,
+        296.32,
+        261.98,
+        308.69
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "10",
+      "raw_text": "10",
+      "page": 1,
+      "bbox": [
+        478.18,
+        296.32,
+        488.19,
+        308.69
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "ramette",
+      "raw_text": "ramette",
+      "page": 1,
+      "bbox": [
+        496.19,
+        296.32,
+        526.7,
+        308.69
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "STY-BL-50",
+      "raw_text": "STY-BL-50",
+      "page": 1,
+      "bbox": [
+        40.0,
+        311.32,
+        84.51,
+        323.69
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Stylos bille bleus, boîte de 50",
+      "raw_text": "Stylos bille bleus, boîte de 50",
+      "page": 1,
+      "bbox": [
+        136.91,
+        311.32,
+        253.97,
+        323.69
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "2",
+      "raw_text": "2",
+      "page": 1,
+      "bbox": [
+        483.18,
+        311.32,
+        488.19,
+        323.69
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        496.19,
+        311.32,
+        516.2,
+        323.69
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "RUB-AD-50",
+      "raw_text": "RUB-AD-50",
+      "page": 1,
+      "bbox": [
+        40.0,
+        326.32,
+        87.5,
+        338.69
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Ruban adhésif 50 mm, rouleau de 66 m",
+      "raw_text": "Ruban adhésif 50 mm, rouleau de 66 m",
+      "page": 1,
+      "bbox": [
+        136.91,
+        326.32,
+        294.99,
+        338.69
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity_received",
+      "value": "37",
+      "raw_text": "37",
+      "page": 1,
+      "bbox": [
+        478.18,
+        326.32,
+        488.19,
+        338.69
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "rouleau",
+      "raw_text": "rouleau",
+      "page": 1,
+      "bbox": [
+        496.19,
+        326.32,
+        526.2,
+        338.69
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "ROU-6205",
+      "raw_text": "ROU-6205",
+      "page": 1,
+      "bbox": [
+        40.0,
+        341.32,
+        83.01,
+        353.69
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Roulement à billes 6205-2RS",
+      "raw_text": "Roulement à billes 6205-2RS",
+      "page": 1,
+      "bbox": [
+        136.91,
+        341.32,
+        253.96,
+        353.69
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity_received",
+      "value": "117",
+      "raw_text": "117",
+      "page": 1,
+      "bbox": [
+        473.18,
+        341.32,
+        488.19,
+        353.69
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "pièce",
+      "raw_text": "pièce",
+      "page": 1,
+      "bbox": [
+        496.19,
+        341.32,
+        517.7,
+        353.69
+      ]
+    }
+  ]
+}

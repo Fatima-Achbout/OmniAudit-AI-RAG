@@ -6,3 +6,4 @@ __pycache__/
 .pytest_cache/
 *.log.tmp
 .model-cache/
+doc_service/data/fatura_dev/

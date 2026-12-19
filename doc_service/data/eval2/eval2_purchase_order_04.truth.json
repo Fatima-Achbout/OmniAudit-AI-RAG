@@ -1,0 +1,497 @@
+{
+  "document_id": "EVAL2-PO-04",
+  "file": "eval2_purchase_order_04.pdf",
+  "document_type": "purchase_order",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.po_number",
+      "value": "PO/26/8760",
+      "raw_text": "PO/26/8760",
+      "page": 1,
+      "bbox": [
+        158.0,
+        150.32,
+        206.03,
+        162.69
+      ]
+    },
+    {
+      "path": "document.po_date",
+      "value": "2026-10-12",
+      "raw_text": "12-10-2026",
+      "page": 1,
+      "bbox": [
+        158.0,
+        164.32,
+        204.03,
+        176.69
+      ]
+    },
+    {
+      "path": "document.expected_delivery_date",
+      "value": "2026-10-19",
+      "raw_text": "19-10-2026",
+      "page": 1,
+      "bbox": [
+        158.0,
+        178.32,
+        204.03,
+        190.69
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Médina Papeterie SARL",
+      "raw_text": "Médina Papeterie SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        233.23,
+        163.47,
+        248.38
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "009566940205857",
+      "raw_text": "009566940205857",
+      "page": 1,
+      "bbox": [
+        62.51,
+        275.32,
+        137.57,
+        287.69
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "7 place du 9 Avril 93000 Tétouan",
+      "raw_text": "7 place du 9 Avril 93000 Tétouan",
+      "page": 1,
+      "bbox": [
+        40.0,
+        249.32,
+        109.03,
+        274.69
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Tanja Agro SA",
+      "raw_text": "Tanja Agro SA",
+      "page": 1,
+      "bbox": [
+        320.0,
+        233.23,
+        395.79,
+        248.38
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "Zone industrielle Mghogha, lot 120 90000 Tanger",
+      "raw_text": "Zone industrielle Mghogha, lot 120 90000 Tanger",
+      "page": 1,
+      "bbox": [
+        320.0,
+        249.32,
+        458.07,
+        274.69
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "Dhs",
+      "page": 1,
+      "bbox": [
+        158.0,
+        192.32,
+        174.0,
+        204.69
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "DET-SOL-5L",
+      "raw_text": "DET-SOL-5L",
+      "page": 1,
+      "bbox": [
+        40.0,
+        323.32,
+        92.01,
+        335.69
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Détergent sols, bidon 5 L",
+      "raw_text": "Détergent sols, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        120.48,
+        323.32,
+        220.53,
+        335.69
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "40",
+      "raw_text": "40",
+      "page": 1,
+      "bbox": [
+        303.68,
+        323.32,
+        313.69,
+        335.69
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        321.69,
+        323.32,
+        343.7,
+        335.69
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "64.90",
+      "raw_text": "64,90",
+      "page": 1,
+      "bbox": [
+        405.02,
+        323.32,
+        427.54,
+        335.69
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "7.00",
+      "raw_text": "7%",
+      "page": 1,
+      "bbox": [
+        459.68,
+        323.32,
+        472.69,
+        335.69
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "2596.00",
+      "raw_text": "2 596,00",
+      "page": 1,
+      "bbox": [
+        512.25,
+        323.32,
+        547.28,
+        335.69
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "CAB-RJ45-5",
+      "raw_text": "CAB-RJ45-5",
+      "page": 1,
+      "bbox": [
+        40.0,
+        338.32,
+        90.51,
+        350.69
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Câble réseau RJ45 cat. 6, 5 m",
+      "raw_text": "Câble réseau RJ45 cat. 6, 5 m",
+      "page": 1,
+      "bbox": [
+        120.48,
+        338.32,
+        242.04,
+        350.69
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "50",
+      "raw_text": "50",
+      "page": 1,
+      "bbox": [
+        303.68,
+        338.32,
+        313.69,
+        350.69
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        321.69,
+        338.32,
+        341.2,
+        350.69
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "24.75",
+      "raw_text": "24,75",
+      "page": 1,
+      "bbox": [
+        405.02,
+        338.32,
+        427.54,
+        350.69
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20%",
+      "page": 1,
+      "bbox": [
+        454.68,
+        338.32,
+        472.69,
+        350.69
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "1237.50",
+      "raw_text": "1 237,50",
+      "page": 1,
+      "bbox": [
+        512.25,
+        338.32,
+        547.28,
+        350.69
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "SAC-PP-50",
+      "raw_text": "SAC-PP-50",
+      "page": 1,
+      "bbox": [
+        40.0,
+        353.32,
+        86.51,
+        365.69
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Sacs polypropylène 50 kg, lot de 100",
+      "raw_text": "Sacs polypropylène 50 kg, lot de 100",
+      "page": 1,
+      "bbox": [
+        120.48,
+        353.32,
+        268.06,
+        365.69
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "1",
+      "raw_text": "1",
+      "page": 1,
+      "bbox": [
+        308.68,
+        353.32,
+        313.69,
+        365.69
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "lot",
+      "raw_text": "lot",
+      "page": 1,
+      "bbox": [
+        321.69,
+        353.32,
+        331.19,
+        365.69
+      ]
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "310.00",
+      "raw_text": "310,00",
+      "page": 1,
+      "bbox": [
+        400.02,
+        353.32,
+        427.54,
+        365.69
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20%",
+      "page": 1,
+      "bbox": [
+        454.68,
+        353.32,
+        472.69,
+        365.69
+      ]
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "310.00",
+      "raw_text": "310,00",
+      "page": 1,
+      "bbox": [
+        519.76,
+        353.32,
+        547.28,
+        365.69
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "ROU-6205",
+      "raw_text": "ROU-6205",
+      "page": 1,
+      "bbox": [
+        40.0,
+        368.32,
+        83.01,
+        380.69
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Roulement à billes 6205-2RS",
+      "raw_text": "Roulement à billes 6205-2RS",
+      "page": 1,
+      "bbox": [
+        120.48,
+        368.32,
+        237.53,
+        380.69
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity",
+      "value": "40",
+      "raw_text": "40",
+      "page": 1,
+      "bbox": [
+        303.68,
+        368.32,
+        313.69,
+        380.69
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "pièce",
+      "raw_text": "pièce",
+      "page": 1,
+      "bbox": [
+        321.69,
+        368.32,
+        343.2,
+        380.69
+      ]
+    },
+    {
+      "path": "document.lines[3].unit_price",
+      "value": "31.80",
+      "raw_text": "31,80",
+      "page": 1,
+      "bbox": [
+        405.02,
+        368.32,
+        427.54,
+        380.69
+      ]
+    },
+    {
+      "path": "document.lines[3].tax_rate_percent",
+      "value": "7.00",
+      "raw_text": "7%",
+      "page": 1,
+      "bbox": [
+        459.68,
+        368.32,
+        472.69,
+        380.69
+      ]
+    },
+    {
+      "path": "document.lines[3].line_total_excl_tax",
+      "value": "1272.00",
+      "raw_text": "1 272,00",
+      "page": 1,
+      "bbox": [
+        512.25,
+        368.32,
+        547.28,
+        380.69
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "5415.50",
+      "raw_text": "5 415,50",
+      "page": 1,
+      "bbox": [
+        520.25,
+        397.32,
+        555.28,
+        409.69
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "580.26",
+      "raw_text": "580,26",
+      "page": 1,
+      "bbox": [
+        527.76,
+        412.32,
+        555.28,
+        424.69
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "5995.76",
+      "raw_text": "5 995,76",
+      "page": 1,
+      "bbox": [
+        520.25,
+        427.37,
+        555.28,
+        439.76
+      ]
+    }
+  ]
+}

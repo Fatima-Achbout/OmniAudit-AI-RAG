@@ -1,0 +1,173 @@
+{
+  "document_id": "EVAL5-GRN-01",
+  "file": "eval5_goods_received_note_01.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "CA-3103/26",
+      "raw_text": "CA-3103/26",
+      "page": 1,
+      "bbox": [
+        158.0,
+        150.86,
+        203.36,
+        162.54
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-10-06",
+      "raw_text": "06/10/26",
+      "page": 1,
+      "bbox": [
+        158.0,
+        164.36,
+        191.08,
+        176.04
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Argan Services SARL",
+      "raw_text": "Argan Services SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        204.26,
+        147.95,
+        218.72
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "003012987048054",
+      "raw_text": "003012987048054",
+      "page": 1,
+      "bbox": [
+        56.53,
+        244.86,
+        127.42,
+        256.54
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "3 avenue Moulay Youssef, 10000 Rabat",
+      "raw_text": "3 avenue Moulay Youssef, 10000 Rabat",
+      "page": 1,
+      "bbox": [
+        40.0,
+        219.86,
+        191.2,
+        231.54
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "CAR-DBL-A4",
+      "raw_text": "CAR-DBL-A4",
+      "page": 1,
+      "bbox": [
+        69.0,
+        291.86,
+        119.53,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Cartons double cannelure 40x30x30",
+      "raw_text": "Cartons double cannelure 40x30x30",
+      "page": 1,
+      "bbox": [
+        160.46,
+        291.86,
+        297.0,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "7",
+      "raw_text": "7",
+      "page": 1,
+      "bbox": [
+        486.79,
+        291.86,
+        491.51,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "lot",
+      "raw_text": "lot",
+      "page": 1,
+      "bbox": [
+        499.51,
+        291.86,
+        508.49,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "TON-HP-26X",
+      "raw_text": "TON-HP-26X",
+      "page": 1,
+      "bbox": [
+        69.0,
+        306.36,
+        119.53,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Toner noir HP 26X",
+      "raw_text": "Toner noir HP 26X",
+      "page": 1,
+      "bbox": [
+        160.46,
+        306.36,
+        230.84,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "120",
+      "raw_text": "120",
+      "page": 1,
+      "bbox": [
+        477.34,
+        306.36,
+        491.51,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        499.51,
+        306.36,
+        517.94,
+        318.04
+      ]
+    }
+  ]
+}

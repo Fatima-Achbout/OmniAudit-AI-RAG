@@ -1,0 +1,264 @@
+{
+  "document_id": "EVAL-GRN-04",
+  "file": "eval_goods_received_note_04.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "REC-26-1720",
+      "raw_text": "REC-26-1720",
+      "page": 1,
+      "bbox": [
+        40.0,
+        164.36,
+        91.96,
+        176.04
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-10-11",
+      "raw_text": "11 octobre 2026",
+      "page": 1,
+      "bbox": [
+        297.64,
+        164.36,
+        359.07,
+        176.04
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Sahara Bureautique SARL",
+      "raw_text": "Sahara Bureautique SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        204.26,
+        170.69,
+        218.72
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "N° 14, rue Ibn Battouta 90000 Tanger",
+      "raw_text": "N° 14, rue Ibn Battouta 90000 Tanger",
+      "page": 1,
+      "bbox": [
+        40.0,
+        219.86,
+        126.56,
+        244.04
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "HUI-15W40",
+      "raw_text": "HUI-15W40",
+      "page": 1,
+      "bbox": [
+        40.0,
+        291.86,
+        84.4,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Huile moteur 15W40, bidon 5 L",
+      "raw_text": "Huile moteur 15W40, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        136.91,
+        291.86,
+        254.07,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "9.5",
+      "raw_text": "9,5",
+      "page": 1,
+      "bbox": [
+        476.37,
+        291.86,
+        488.19,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        496.19,
+        291.86,
+        516.98,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "GAN-NIT-M",
+      "raw_text": "GAN-NIT-M",
+      "page": 1,
+      "bbox": [
+        40.0,
+        306.36,
+        84.85,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Gants nitrile taille M, boîte de 100",
+      "raw_text": "Gants nitrile taille M, boîte de 100",
+      "page": 1,
+      "bbox": [
+        136.91,
+        306.36,
+        263.53,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "5",
+      "raw_text": "5",
+      "page": 1,
+      "bbox": [
+        483.46,
+        306.36,
+        488.19,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        496.19,
+        306.36,
+        515.09,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "CAR-DBL-A4",
+      "raw_text": "CAR-DBL-A4",
+      "page": 1,
+      "bbox": [
+        40.0,
+        320.86,
+        90.53,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Cartons double cannelure 40x30x30",
+      "raw_text": "Cartons double cannelure 40x30x30",
+      "page": 1,
+      "bbox": [
+        136.91,
+        320.86,
+        273.45,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "59",
+      "raw_text": "59",
+      "page": 1,
+      "bbox": [
+        478.74,
+        320.86,
+        488.19,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "lot",
+      "raw_text": "lot",
+      "page": 1,
+      "bbox": [
+        496.19,
+        320.86,
+        505.16,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "CAB-RJ45-5",
+      "raw_text": "CAB-RJ45-5",
+      "page": 1,
+      "bbox": [
+        40.0,
+        335.36,
+        87.7,
+        347.04
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Câble réseau RJ45 cat. 6, 5 m",
+      "raw_text": "Câble réseau RJ45 cat. 6, 5 m",
+      "page": 1,
+      "bbox": [
+        136.91,
+        335.36,
+        251.71,
+        347.04
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity_received",
+      "value": "15",
+      "raw_text": "15",
+      "page": 1,
+      "bbox": [
+        478.74,
+        335.36,
+        488.19,
+        347.04
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        496.19,
+        335.36,
+        514.62,
+        347.04
+      ]
+    }
+  ]
+}

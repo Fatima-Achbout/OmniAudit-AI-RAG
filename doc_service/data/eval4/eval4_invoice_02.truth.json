@@ -1,0 +1,346 @@
+{
+  "document_id": "EVAL4-INV-02",
+  "file": "eval4_invoice_02.pdf",
+  "document_type": "invoice",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.invoice_number",
+      "value": "FA-2026-0642",
+      "raw_text": "FA-2026-0642",
+      "page": 1,
+      "bbox": [
+        448.0,
+        79.79,
+        508.72,
+        92.84
+      ]
+    },
+    {
+      "path": "document.invoice_date",
+      "value": "2026-11-07",
+      "raw_text": "07/11/2026",
+      "page": 1,
+      "bbox": [
+        448.0,
+        94.29,
+        495.54,
+        107.34
+      ]
+    },
+    {
+      "path": "document.due_date",
+      "value": "2027-01-06",
+      "raw_text": "06/01/2027",
+      "page": 1,
+      "bbox": [
+        448.0,
+        108.79,
+        495.54,
+        121.84
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "ACH-00511",
+      "raw_text": "ACH-00511",
+      "page": 1,
+      "bbox": [
+        448.0,
+        123.29,
+        497.63,
+        136.34
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Sahara Bureautique SARL",
+      "raw_text": "Sahara Bureautique SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        39.69,
+        183.14,
+        55.53
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "009438550962321",
+      "raw_text": "009438550962321",
+      "page": 1,
+      "bbox": [
+        63.76,
+        96.79,
+        142.99,
+        109.84
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "N° 14, rue Ibn Battouta 90000 Tanger",
+      "raw_text": "N° 14, rue Ibn Battouta 90000 Tanger",
+      "page": 1,
+      "bbox": [
+        40.0,
+        56.29,
+        136.75,
+        82.84
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Hôtel Les Remparts SA",
+      "raw_text": "Hôtel Les Remparts SA",
+      "page": 1,
+      "bbox": [
+        320.0,
+        191.19,
+        447.17,
+        207.03
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": "003716958958860",
+      "raw_text": "003716958958860",
+      "page": 1,
+      "bbox": [
+        343.76,
+        234.79,
+        422.99,
+        247.84
+      ]
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "Place Bab Mansour 50000 Meknès",
+      "raw_text": "Place Bab Mansour 50000 Meknès",
+      "page": 1,
+      "bbox": [
+        320.0,
+        207.79,
+        402.9,
+        234.34
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "Dhs",
+      "page": 1,
+      "bbox": [
+        448.0,
+        137.79,
+        464.89,
+        150.84
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "TON-HP-26X",
+      "raw_text": "TON-HP-26X",
+      "page": 1,
+      "bbox": [
+        64.31,
+        283.79,
+        120.79,
+        296.84
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Toner noir HP 26X",
+      "raw_text": "Toner noir HP 26X",
+      "page": 1,
+      "bbox": [
+        141.0,
+        283.79,
+        219.67,
+        296.84
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "5",
+      "raw_text": "5",
+      "page": 1,
+      "bbox": [
+        319.43,
+        283.79,
+        324.71,
+        296.84
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        332.71,
+        283.79,
+        353.3,
+        296.84
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "1249.00",
+      "raw_text": "1249,00",
+      "page": 1,
+      "bbox": [
+        398.86,
+        283.79,
+        433.19,
+        296.84
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20,00",
+      "page": 1,
+      "bbox": [
+        452.44,
+        283.79,
+        476.21,
+        296.84
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "6245.00",
+      "raw_text": "6245,00",
+      "page": 1,
+      "bbox": [
+        512.95,
+        283.79,
+        547.28,
+        296.84
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "GAN-NIT-100",
+      "raw_text": "GAN-NIT-100",
+      "page": 1,
+      "bbox": [
+        64.31,
+        299.29,
+        122.38,
+        312.34
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Gants nitrile, boîte de 100",
+      "raw_text": "Gants nitrile, boîte de 100",
+      "page": 1,
+      "bbox": [
+        141.0,
+        299.29,
+        249.78,
+        312.34
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "24",
+      "raw_text": "24",
+      "page": 1,
+      "bbox": [
+        314.14,
+        299.29,
+        324.71,
+        312.34
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        332.71,
+        299.29,
+        353.84,
+        312.34
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "79.50",
+      "raw_text": "79,50",
+      "page": 1,
+      "bbox": [
+        409.42,
+        299.29,
+        433.19,
+        312.34
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "7.00",
+      "raw_text": "7,00",
+      "page": 1,
+      "bbox": [
+        457.72,
+        299.29,
+        476.21,
+        312.34
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "1908.00",
+      "raw_text": "1908,00",
+      "page": 1,
+      "bbox": [
+        512.95,
+        299.29,
+        547.28,
+        312.34
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "8153.00",
+      "raw_text": "8153,00",
+      "page": 1,
+      "bbox": [
+        520.95,
+        328.79,
+        555.28,
+        341.84
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "1382.56",
+      "raw_text": "1382,56",
+      "page": 1,
+      "bbox": [
+        520.95,
+        344.29,
+        555.28,
+        357.34
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "9535.56",
+      "raw_text": "9535,56",
+      "page": 1,
+      "bbox": [
+        520.95,
+        359.83,
+        555.28,
+        372.92
+      ]
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "document_id": "EVAL4-GRN-05",
+  "file": "eval4_goods_received_note_05.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "AR/26/9735",
+      "raw_text": "AR/26/9735",
+      "page": 1,
+      "bbox": [
+        116.73,
+        150.86,
+        161.62,
+        162.54
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-09-12",
+      "raw_text": "12/09/2026",
+      "page": 1,
+      "bbox": [
+        65.04,
+        164.36,
+        107.57,
+        176.04
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "PO/26/0610",
+      "raw_text": "PO/26/0610",
+      "page": 1,
+      "bbox": [
+        82.05,
+        177.86,
+        127.41,
+        189.54
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Cèdre Logistique SARL",
+      "raw_text": "Cèdre Logistique SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        217.76,
+        157.26,
+        232.22
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "000964973914077",
+      "raw_text": "000964973914077",
+      "page": 1,
+      "bbox": [
+        61.26,
+        270.86,
+        132.15,
+        282.54
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Parc d'activités Ouled Saleh, lot 9 27182 Bouskoura",
+      "raw_text": "Parc d'activités Ouled Saleh, lot 9 27182 Bouskoura",
+      "page": 1,
+      "bbox": [
+        40.0,
+        233.36,
+        166.82,
+        257.54
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "PAL-EU-120",
+      "raw_text": "PAL-EU-120",
+      "page": 1,
+      "bbox": [
+        40.0,
+        317.86,
+        87.71,
+        329.54
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Palette bois 120 x 80 cm",
+      "raw_text": "Palette bois 120 x 80 cm",
+      "page": 1,
+      "bbox": [
+        156.08,
+        317.86,
+        249.15,
+        329.54
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "6",
+      "raw_text": "6",
+      "page": 1,
+      "bbox": [
+        471.77,
+        317.86,
+        476.5,
+        329.54
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        484.5,
+        317.86,
+        502.93,
+        329.54
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "MAS-FFP2",
+      "raw_text": "MAS-FFP2",
+      "page": 1,
+      "bbox": [
+        40.0,
+        332.36,
+        82.03,
+        344.04
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Masques FFP2, boîte de 20",
+      "raw_text": "Masques FFP2, boîte de 20",
+      "page": 1,
+      "bbox": [
+        156.08,
+        332.36,
+        260.97,
+        344.04
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "6",
+      "raw_text": "6",
+      "page": 1,
+      "bbox": [
+        471.77,
+        332.36,
+        476.5,
+        344.04
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        484.5,
+        332.36,
+        503.4,
+        344.04
+      ]
+    }
+  ]
+}

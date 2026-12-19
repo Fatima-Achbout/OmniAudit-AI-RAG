@@ -1,0 +1,764 @@
+{
+  "$defs": {
+    "AmountField": {
+      "additionalProperties": false,
+      "description": "Exact decimal (money, quantity, rate), a JSON string such as ``\"1440.00\"``.",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "raw_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Raw Text"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "uncertain",
+            "missing",
+            "invalid"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Evidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "raw_text",
+        "confidence",
+        "status",
+        "evidence"
+      ],
+      "title": "AmountField",
+      "type": "object"
+    },
+    "CurrencyField": {
+      "additionalProperties": false,
+      "description": "ISO 4217 currency code.",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z]{3}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "raw_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Raw Text"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "uncertain",
+            "missing",
+            "invalid"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Evidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "raw_text",
+        "confidence",
+        "status",
+        "evidence"
+      ],
+      "title": "CurrencyField",
+      "type": "object"
+    },
+    "DateField": {
+      "additionalProperties": false,
+      "description": "Calendar date, ISO 8601 in JSON (``2026-11-20``).",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "raw_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Raw Text"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "uncertain",
+            "missing",
+            "invalid"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Evidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "raw_text",
+        "confidence",
+        "status",
+        "evidence"
+      ],
+      "title": "DateField",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "description": "Anchor of an extracted value in its source document.",
+      "properties": {
+        "document_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,64}$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "page": {
+          "description": "1-based page number (same as PDF.js).",
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "bbox": {
+          "anyOf": [
+            {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "minimum": 0.0,
+                  "type": "number"
+                },
+                {
+                  "minimum": 0.0,
+                  "type": "number"
+                },
+                {
+                  "minimum": 0.0,
+                  "type": "number"
+                },
+                {
+                  "minimum": 0.0,
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Zone of the value on the page; null when the position is unknown.",
+          "title": "Bbox"
+        },
+        "source": {
+          "enum": [
+            "native_text",
+            "ocr"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document_id",
+        "page",
+        "bbox",
+        "source"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "GoodsReceivedNote": {
+      "additionalProperties": false,
+      "properties": {
+        "document_type": {
+          "const": "goods_received_note",
+          "title": "Document Type",
+          "type": "string"
+        },
+        "grn_number": {
+          "$ref": "#/$defs/TextField"
+        },
+        "receipt_date": {
+          "$ref": "#/$defs/DateField"
+        },
+        "po_reference": {
+          "$ref": "#/$defs/TextField"
+        },
+        "supplier": {
+          "$ref": "#/$defs/Party"
+        },
+        "lines": {
+          "items": {
+            "$ref": "#/$defs/ReceivedLineItem"
+          },
+          "title": "Lines",
+          "type": "array"
+        }
+      },
+      "required": [
+        "document_type",
+        "grn_number",
+        "receipt_date",
+        "po_reference",
+        "supplier",
+        "lines"
+      ],
+      "title": "GoodsReceivedNote",
+      "type": "object"
+    },
+    "Invoice": {
+      "additionalProperties": false,
+      "properties": {
+        "document_type": {
+          "const": "invoice",
+          "title": "Document Type",
+          "type": "string"
+        },
+        "invoice_number": {
+          "$ref": "#/$defs/TextField"
+        },
+        "invoice_date": {
+          "$ref": "#/$defs/DateField"
+        },
+        "due_date": {
+          "$ref": "#/$defs/DateField"
+        },
+        "po_reference": {
+          "$ref": "#/$defs/TextField"
+        },
+        "supplier": {
+          "$ref": "#/$defs/Party"
+        },
+        "buyer": {
+          "$ref": "#/$defs/Party"
+        },
+        "currency": {
+          "$ref": "#/$defs/CurrencyField"
+        },
+        "lines": {
+          "items": {
+            "$ref": "#/$defs/LineItem"
+          },
+          "title": "Lines",
+          "type": "array"
+        },
+        "totals": {
+          "$ref": "#/$defs/Totals"
+        }
+      },
+      "required": [
+        "document_type",
+        "invoice_number",
+        "invoice_date",
+        "due_date",
+        "po_reference",
+        "supplier",
+        "buyer",
+        "currency",
+        "lines",
+        "totals"
+      ],
+      "title": "Invoice",
+      "type": "object"
+    },
+    "Issue": {
+      "additionalProperties": false,
+      "description": "Problem noticed during extraction, kept visible for the human reviewer.",
+      "properties": {
+        "code": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Code",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "info",
+            "warning",
+            "error"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "field_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Path of the field concerned from the top level, 0-based list indexes, e.g. 'document.lines[1].quantity'.",
+          "title": "Field Path"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message",
+        "field_path"
+      ],
+      "title": "Issue",
+      "type": "object"
+    },
+    "LineItem": {
+      "additionalProperties": false,
+      "description": "Priced line of an invoice or a purchase order.",
+      "properties": {
+        "line_number": {
+          "description": "1-based position of the line in the document.",
+          "minimum": 1,
+          "title": "Line Number",
+          "type": "integer"
+        },
+        "reference": {
+          "$ref": "#/$defs/TextField"
+        },
+        "description": {
+          "$ref": "#/$defs/TextField"
+        },
+        "quantity": {
+          "$ref": "#/$defs/AmountField"
+        },
+        "unit": {
+          "$ref": "#/$defs/TextField"
+        },
+        "unit_price": {
+          "$ref": "#/$defs/AmountField"
+        },
+        "tax_rate_percent": {
+          "$ref": "#/$defs/AmountField"
+        },
+        "line_total_excl_tax": {
+          "$ref": "#/$defs/AmountField"
+        }
+      },
+      "required": [
+        "line_number",
+        "reference",
+        "description",
+        "quantity",
+        "unit",
+        "unit_price",
+        "tax_rate_percent",
+        "line_total_excl_tax"
+      ],
+      "title": "LineItem",
+      "type": "object"
+    },
+    "PageInfo": {
+      "additionalProperties": false,
+      "description": "Description of one page of the source PDF.",
+      "properties": {
+        "number": {
+          "minimum": 1,
+          "title": "Number",
+          "type": "integer"
+        },
+        "width": {
+          "description": "PDF points.",
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "number"
+        },
+        "height": {
+          "description": "PDF points.",
+          "exclusiveMinimum": 0,
+          "title": "Height",
+          "type": "number"
+        },
+        "text_source": {
+          "enum": [
+            "native_text",
+            "ocr"
+          ],
+          "title": "Text Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "number",
+        "width",
+        "height",
+        "text_source"
+      ],
+      "title": "PageInfo",
+      "type": "object"
+    },
+    "Party": {
+      "additionalProperties": false,
+      "description": "Supplier or buyer as printed on the document.",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/TextField"
+        },
+        "tax_id": {
+          "$ref": "#/$defs/TextField"
+        },
+        "address": {
+          "$ref": "#/$defs/TextField"
+        }
+      },
+      "required": [
+        "name",
+        "tax_id",
+        "address"
+      ],
+      "title": "Party",
+      "type": "object"
+    },
+    "PurchaseOrder": {
+      "additionalProperties": false,
+      "properties": {
+        "document_type": {
+          "const": "purchase_order",
+          "title": "Document Type",
+          "type": "string"
+        },
+        "po_number": {
+          "$ref": "#/$defs/TextField"
+        },
+        "po_date": {
+          "$ref": "#/$defs/DateField"
+        },
+        "expected_delivery_date": {
+          "$ref": "#/$defs/DateField"
+        },
+        "supplier": {
+          "$ref": "#/$defs/Party"
+        },
+        "buyer": {
+          "$ref": "#/$defs/Party"
+        },
+        "currency": {
+          "$ref": "#/$defs/CurrencyField"
+        },
+        "lines": {
+          "items": {
+            "$ref": "#/$defs/LineItem"
+          },
+          "title": "Lines",
+          "type": "array"
+        },
+        "totals": {
+          "$ref": "#/$defs/Totals"
+        }
+      },
+      "required": [
+        "document_type",
+        "po_number",
+        "po_date",
+        "expected_delivery_date",
+        "supplier",
+        "buyer",
+        "currency",
+        "lines",
+        "totals"
+      ],
+      "title": "PurchaseOrder",
+      "type": "object"
+    },
+    "ReceivedLineItem": {
+      "additionalProperties": false,
+      "description": "Line of a goods received note: what was physically received.",
+      "properties": {
+        "line_number": {
+          "description": "1-based position of the line in the document.",
+          "minimum": 1,
+          "title": "Line Number",
+          "type": "integer"
+        },
+        "reference": {
+          "$ref": "#/$defs/TextField"
+        },
+        "description": {
+          "$ref": "#/$defs/TextField"
+        },
+        "quantity_received": {
+          "$ref": "#/$defs/AmountField"
+        },
+        "unit": {
+          "$ref": "#/$defs/TextField"
+        }
+      },
+      "required": [
+        "line_number",
+        "reference",
+        "description",
+        "quantity_received",
+        "unit"
+      ],
+      "title": "ReceivedLineItem",
+      "type": "object"
+    },
+    "TextField": {
+      "additionalProperties": false,
+      "description": "Free text value.",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "raw_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Raw Text"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "uncertain",
+            "missing",
+            "invalid"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Evidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "raw_text",
+        "confidence",
+        "status",
+        "evidence"
+      ],
+      "title": "TextField",
+      "type": "object"
+    },
+    "Totals": {
+      "additionalProperties": false,
+      "description": "Document totals as printed (never recomputed here).",
+      "properties": {
+        "total_excl_tax": {
+          "$ref": "#/$defs/AmountField"
+        },
+        "total_tax": {
+          "$ref": "#/$defs/AmountField"
+        },
+        "total_incl_tax": {
+          "$ref": "#/$defs/AmountField"
+        }
+      },
+      "required": [
+        "total_excl_tax",
+        "total_tax",
+        "total_incl_tax"
+      ],
+      "title": "Totals",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "What the service returns for one PDF.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "document_id": {
+      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+      "title": "Document Id",
+      "type": "string"
+    },
+    "document_type": {
+      "enum": [
+        "invoice",
+        "purchase_order",
+        "goods_received_note",
+        "contract",
+        "unknown"
+      ],
+      "title": "Document Type",
+      "type": "string"
+    },
+    "type_confidence": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Type Confidence",
+      "type": "number"
+    },
+    "pages": {
+      "items": {
+        "$ref": "#/$defs/PageInfo"
+      },
+      "minItems": 1,
+      "title": "Pages",
+      "type": "array"
+    },
+    "document": {
+      "anyOf": [
+        {
+          "discriminator": {
+            "mapping": {
+              "goods_received_note": "#/$defs/GoodsReceivedNote",
+              "invoice": "#/$defs/Invoice",
+              "purchase_order": "#/$defs/PurchaseOrder"
+            },
+            "propertyName": "document_type"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Invoice"
+            },
+            {
+              "$ref": "#/$defs/PurchaseOrder"
+            },
+            {
+              "$ref": "#/$defs/GoodsReceivedNote"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Extracted fields for invoice, purchase_order and goods_received_note; null for contract and unknown.",
+      "title": "Document"
+    },
+    "issues": {
+      "items": {
+        "$ref": "#/$defs/Issue"
+      },
+      "title": "Issues",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "document_id",
+    "document_type",
+    "type_confidence",
+    "pages",
+    "document",
+    "issues"
+  ],
+  "title": "ExtractionResult",
+  "type": "object"
+}

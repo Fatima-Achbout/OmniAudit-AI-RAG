@@ -1,0 +1,691 @@
+{
+  "document_id": "EVAL3-INV-05",
+  "file": "eval3_invoice_05.pdf",
+  "document_type": "invoice",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.invoice_number",
+      "value": "FV-26-00637",
+      "raw_text": "FV-26-00637",
+      "page": 1,
+      "bbox": [
+        94.13,
+        150.32,
+        146.65,
+        162.69
+      ]
+    },
+    {
+      "path": "document.invoice_date",
+      "value": "2026-10-21",
+      "raw_text": "21/10/26",
+      "page": 1,
+      "bbox": [
+        84.52,
+        164.32,
+        119.55,
+        176.69
+      ]
+    },
+    {
+      "path": "document.due_date",
+      "value": "2026-11-20",
+      "raw_text": "20/11/26",
+      "page": 1,
+      "bbox": [
+        88.52,
+        178.32,
+        123.55,
+        190.69
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "CMD-00088",
+      "raw_text": "CMD-00088",
+      "page": 1,
+      "bbox": [
+        84.52,
+        192.32,
+        133.03,
+        204.69
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Médina Papeterie SARL",
+      "raw_text": "Médina Papeterie SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        40.23,
+        163.47,
+        55.38
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "007803825155922",
+      "raw_text": "007803825155922",
+      "page": 1,
+      "bbox": [
+        62.51,
+        95.32,
+        137.57,
+        107.69
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "7 place du 9 Avril 93000 Tétouan",
+      "raw_text": "7 place du 9 Avril 93000 Tétouan",
+      "page": 1,
+      "bbox": [
+        40.0,
+        56.32,
+        109.03,
+        81.69
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Tanja Agro SA",
+      "raw_text": "Tanja Agro SA",
+      "page": 1,
+      "bbox": [
+        320.0,
+        247.23,
+        395.79,
+        262.38
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": "004089711139033",
+      "raw_text": "004089711139033",
+      "page": 1,
+      "bbox": [
+        342.51,
+        289.32,
+        417.57,
+        301.69
+      ]
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "Zone industrielle Mghogha, lot 120 90000 Tanger",
+      "raw_text": "Zone industrielle Mghogha, lot 120 90000 Tanger",
+      "page": 1,
+      "bbox": [
+        320.0,
+        263.32,
+        458.07,
+        288.69
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "EUR",
+      "raw_text": "Euro",
+      "page": 1,
+      "bbox": [
+        137.05,
+        206.32,
+        156.05,
+        218.69
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "GAN-NIT-M",
+      "raw_text": "GAN-NIT-M",
+      "page": 1,
+      "bbox": [
+        40.0,
+        337.32,
+        87.49,
+        349.69
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Gants nitrile taille M, boîte de 100",
+      "raw_text": "Gants nitrile taille M, boîte de 100",
+      "page": 1,
+      "bbox": [
+        138.49,
+        337.32,
+        272.56,
+        349.69
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "8",
+      "raw_text": "8",
+      "page": 1,
+      "bbox": [
+        371.72,
+        337.32,
+        376.72,
+        349.69
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "56.00",
+      "raw_text": "56,00",
+      "page": 1,
+      "bbox": [
+        433.48,
+        337.32,
+        455.99,
+        349.69
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "448.00",
+      "raw_text": "448,00",
+      "page": 1,
+      "bbox": [
+        519.76,
+        337.32,
+        547.28,
+        349.69
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "CAF-GR-1K",
+      "raw_text": "CAF-GR-1K",
+      "page": 1,
+      "bbox": [
+        40.0,
+        352.32,
+        88.5,
+        364.69
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Café en grains, sachet 1 kg",
+      "raw_text": "Café en grains, sachet 1 kg",
+      "page": 1,
+      "bbox": [
+        138.49,
+        352.32,
+        248.05,
+        364.69
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "25",
+      "raw_text": "25",
+      "page": 1,
+      "bbox": [
+        366.71,
+        352.32,
+        376.72,
+        364.69
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "149.00",
+      "raw_text": "149,00",
+      "page": 1,
+      "bbox": [
+        428.47,
+        352.32,
+        455.99,
+        364.69
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "3725.00",
+      "raw_text": "3 725,00",
+      "page": 1,
+      "bbox": [
+        512.25,
+        352.32,
+        547.28,
+        364.69
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "CAB-RJ45-5",
+      "raw_text": "CAB-RJ45-5",
+      "page": 1,
+      "bbox": [
+        40.0,
+        367.32,
+        90.51,
+        379.69
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Câble réseau RJ45 cat. 6, 5 m",
+      "raw_text": "Câble réseau RJ45 cat. 6, 5 m",
+      "page": 1,
+      "bbox": [
+        138.49,
+        367.32,
+        260.05,
+        379.69
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "60",
+      "raw_text": "60",
+      "page": 1,
+      "bbox": [
+        366.71,
+        367.32,
+        376.72,
+        379.69
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "24.75",
+      "raw_text": "24,75",
+      "page": 1,
+      "bbox": [
+        433.48,
+        367.32,
+        455.99,
+        379.69
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "1485.00",
+      "raw_text": "1 485,00",
+      "page": 1,
+      "bbox": [
+        512.25,
+        367.32,
+        547.28,
+        379.69
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "LED-T8-18",
+      "raw_text": "LED-T8-18",
+      "page": 1,
+      "bbox": [
+        40.0,
+        382.32,
+        84.01,
+        394.69
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Tube LED 18 W, 120 cm",
+      "raw_text": "Tube LED 18 W, 120 cm",
+      "page": 1,
+      "bbox": [
+        138.49,
+        382.32,
+        237.03,
+        394.69
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity",
+      "value": "3",
+      "raw_text": "3",
+      "page": 1,
+      "bbox": [
+        371.72,
+        382.32,
+        376.72,
+        394.69
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[3].unit_price",
+      "value": "36.50",
+      "raw_text": "36,50",
+      "page": 1,
+      "bbox": [
+        433.48,
+        382.32,
+        455.99,
+        394.69
+      ]
+    },
+    {
+      "path": "document.lines[3].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[3].line_total_excl_tax",
+      "value": "109.50",
+      "raw_text": "109,50",
+      "page": 1,
+      "bbox": [
+        519.76,
+        382.32,
+        547.28,
+        394.69
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "FIL-PET-1K",
+      "raw_text": "FIL-PET-1K",
+      "page": 1,
+      "bbox": [
+        40.0,
+        397.32,
+        87.51,
+        409.69
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Film étirable 500 mm, rouleau",
+      "raw_text": "Film étirable 500 mm, rouleau",
+      "page": 1,
+      "bbox": [
+        138.49,
+        397.32,
+        257.53,
+        409.69
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity",
+      "value": "7.5",
+      "raw_text": "7,5",
+      "page": 1,
+      "bbox": [
+        364.21,
+        397.32,
+        376.72,
+        409.69
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[4].unit_price",
+      "value": "88.60",
+      "raw_text": "88,60",
+      "page": 1,
+      "bbox": [
+        433.48,
+        397.32,
+        455.99,
+        409.69
+      ]
+    },
+    {
+      "path": "document.lines[4].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[4].line_total_excl_tax",
+      "value": "664.50",
+      "raw_text": "664,50",
+      "page": 1,
+      "bbox": [
+        519.76,
+        397.32,
+        547.28,
+        409.69
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": "CAD-LT-40",
+      "raw_text": "CAD-LT-40",
+      "page": 1,
+      "bbox": [
+        40.0,
+        412.32,
+        85.5,
+        424.69
+      ]
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "Cadenas laiton 40 mm",
+      "raw_text": "Cadenas laiton 40 mm",
+      "page": 1,
+      "bbox": [
+        138.49,
+        412.32,
+        228.53,
+        424.69
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity",
+      "value": "250",
+      "raw_text": "250",
+      "page": 1,
+      "bbox": [
+        361.71,
+        412.32,
+        376.72,
+        424.69
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[5].unit_price",
+      "value": "58.90",
+      "raw_text": "58,90",
+      "page": 1,
+      "bbox": [
+        433.48,
+        412.32,
+        455.99,
+        424.69
+      ]
+    },
+    {
+      "path": "document.lines[5].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[5].line_total_excl_tax",
+      "value": "14725.00",
+      "raw_text": "14 725,00",
+      "page": 1,
+      "bbox": [
+        507.25,
+        412.32,
+        547.28,
+        424.69
+      ]
+    },
+    {
+      "path": "document.lines[6].reference",
+      "value": "GEL-HY-500",
+      "raw_text": "GEL-HY-500",
+      "page": 1,
+      "bbox": [
+        40.0,
+        427.32,
+        91.52,
+        439.69
+      ]
+    },
+    {
+      "path": "document.lines[6].description",
+      "value": "Gel hydroalcoolique, flacon 500 ml",
+      "raw_text": "Gel hydroalcoolique, flacon 500 ml",
+      "page": 1,
+      "bbox": [
+        138.49,
+        427.32,
+        276.55,
+        439.69
+      ]
+    },
+    {
+      "path": "document.lines[6].quantity",
+      "value": "1",
+      "raw_text": "1",
+      "page": 1,
+      "bbox": [
+        371.72,
+        427.32,
+        376.72,
+        439.69
+      ]
+    },
+    {
+      "path": "document.lines[6].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[6].unit_price",
+      "value": "42.00",
+      "raw_text": "42,00",
+      "page": 1,
+      "bbox": [
+        433.48,
+        427.32,
+        455.99,
+        439.69
+      ]
+    },
+    {
+      "path": "document.lines[6].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[6].line_total_excl_tax",
+      "value": "42.00",
+      "raw_text": "42,00",
+      "page": 1,
+      "bbox": [
+        524.76,
+        427.32,
+        547.28,
+        439.69
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "21199.00",
+      "raw_text": "21 199,00 Euro",
+      "page": 1,
+      "bbox": [
+        493.74,
+        456.32,
+        555.28,
+        468.69
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "25279.35",
+      "raw_text": "25 279,35 Euro",
+      "page": 1,
+      "bbox": [
+        492.24,
+        501.37,
+        555.28,
+        513.76
+      ]
+    }
+  ]
+}

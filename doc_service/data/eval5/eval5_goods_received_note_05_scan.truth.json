@@ -1,0 +1,178 @@
+{
+  "document_id": "EVAL5-GRN-05-SCAN",
+  "file": "eval5_goods_received_note_05_scan.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "ocr",
+  "page_count": 1,
+  "bbox_tolerance": 3.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "GRN-3369",
+      "raw_text": "GRN-3369",
+      "page": 1,
+      "bbox": [
+        32.94,
+        170.41,
+        76.27,
+        183.98
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-10-26",
+      "raw_text": "October 26, 2026",
+      "page": 1,
+      "bbox": [
+        204.63,
+        164.88,
+        274.49,
+        179.18
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "PO/26/0175",
+      "raw_text": "PO/26/0175",
+      "page": 1,
+      "bbox": [
+        376.32,
+        160.68,
+        424.68,
+        174.39
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Nord Équipement SA",
+      "raw_text": "Nord Équipement SA",
+      "page": 1,
+      "bbox": [
+        34.08,
+        209.44,
+        144.47,
+        227.65
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "001606382143406",
+      "raw_text": "001606382143406",
+      "page": 1,
+      "bbox": [
+        76.1,
+        264.35,
+        151.48,
+        278.81
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Zone industrielle Gzenaya, lot 52 90100 Tanger",
+      "raw_text": "Zone industrielle Gzenaya, lot 52 90100 Tanger",
+      "page": 1,
+      "bbox": [
+        34.53,
+        224.92,
+        166.74,
+        253.95
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "CAB-RJ45-5",
+      "raw_text": "CAB-RJ45-5",
+      "page": 1,
+      "bbox": [
+        71.29,
+        313.19,
+        122.13,
+        326.96
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "RJ45 cat. 6 network cable, 5 m",
+      "raw_text": "RJ45 cat. 6 network cable, 5 m",
+      "page": 1,
+      "bbox": [
+        179.59,
+        308.12,
+        303.44,
+        323.94
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "6",
+      "raw_text": "6",
+      "page": 1,
+      "bbox": [
+        473.0,
+        303.24,
+        478.35,
+        315.74
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "unit",
+      "raw_text": "unit",
+      "page": 1,
+      "bbox": [
+        486.0,
+        302.61,
+        500.85,
+        315.38
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "ROU-6205",
+      "raw_text": "ROU-6205",
+      "page": 1,
+      "bbox": [
+        71.71,
+        328.39,
+        115.05,
+        341.96
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Ball bearing 6205-2RS",
+      "raw_text": "Ball bearing 6205-2RS",
+      "page": 1,
+      "bbox": [
+        180.01,
+        324.04,
+        270.86,
+        338.93
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "5",
+      "raw_text": "5",
+      "page": 1,
+      "bbox": [
+        473.41,
+        318.23,
+        478.77,
+        330.74
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "piece",
+      "raw_text": "piece",
+      "page": 1,
+      "bbox": [
+        486.42,
+        317.41,
+        508.27,
+        330.37
+      ]
+    }
+  ]
+}

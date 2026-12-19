@@ -1,0 +1,665 @@
+{
+  "document_id": "EVAL-PO-05-SCAN",
+  "file": "eval_purchase_order_05_scan.pdf",
+  "document_type": "purchase_order",
+  "text_source": "ocr",
+  "page_count": 1,
+  "bbox_tolerance": 3.0,
+  "values": [
+    {
+      "path": "document.po_number",
+      "value": "PO/26/7809",
+      "raw_text": "PO/26/7809",
+      "page": 1,
+      "bbox": [
+        414.8,
+        84.94,
+        460.57,
+        98.28
+      ]
+    },
+    {
+      "path": "document.po_date",
+      "value": "2026-11-08",
+      "raw_text": "08.11.2026",
+      "page": 1,
+      "bbox": [
+        410.91,
+        98.31,
+        453.85,
+        111.54
+      ]
+    },
+    {
+      "path": "document.expected_delivery_date",
+      "value": "2026-11-23",
+      "raw_text": "23.11.2026",
+      "page": 1,
+      "bbox": [
+        430.25,
+        112.53,
+        473.19,
+        125.76
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Kasbah Informatique SA",
+      "raw_text": "Kasbah Informatique SA",
+      "page": 1,
+      "bbox": [
+        48.06,
+        181.97,
+        170.45,
+        200.89
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "000579841213102",
+      "raw_text": "000579841213102",
+      "page": 1,
+      "bbox": [
+        74.55,
+        236.08,
+        145.82,
+        250.35
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "112 boulevard Zerktouni 20000 Casablanca",
+      "raw_text": "112 boulevard Zerktouni 20000 Casablanca",
+      "page": 1,
+      "bbox": [
+        47.13,
+        197.56,
+        139.62,
+        225.09
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Tanja Agro SA",
+      "raw_text": "Tanja Agro SA",
+      "page": 1,
+      "bbox": [
+        53.55,
+        29.44,
+        140.24,
+        49.8
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "Zone industrielle Mghogha, lot 120, 90000 Tanger",
+      "raw_text": "Zone industrielle Mghogha, lot 120, 90000 Tanger",
+      "page": 1,
+      "bbox": [
+        53.07,
+        48.16,
+        241.42,
+        66.73
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "MAD",
+      "page": 1,
+      "bbox": [
+        380.19,
+        124.2,
+        399.49,
+        136.57
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "ECR-24-FHD",
+      "raw_text": "ECR-24-FHD",
+      "page": 1,
+      "bbox": [
+        44.49,
+        282.01,
+        95.41,
+        295.53
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Prestation de maintenance préventive trimestrielle des équipements de production",
+      "raw_text": "Prestation de maintenance préventive trimestrielle des équipements de production",
+      "page": 1,
+      "bbox": [
+        124.08,
+        284.96,
+        267.93,
+        324.84
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "3",
+      "raw_text": "3",
+      "page": 1,
+      "bbox": [
+        313.27,
+        291.86,
+        318.43,
+        303.71
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        325.99,
+        292.33,
+        344.83,
+        304.68
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "1375.00",
+      "raw_text": "1.375,00",
+      "page": 1,
+      "bbox": [
+        398.72,
+        294.99,
+        432.2,
+        307.88
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "10.00",
+      "raw_text": "10%",
+      "page": 1,
+      "bbox": [
+        459.89,
+        297.24,
+        477.32,
+        309.53
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "4125.00",
+      "raw_text": "4.125,00",
+      "page": 1,
+      "bbox": [
+        518.38,
+        299.38,
+        551.86,
+        312.27
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "HUI-15W40",
+      "raw_text": "HUI-15W40",
+      "page": 1,
+      "bbox": [
+        43.12,
+        319.48,
+        87.92,
+        332.78
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Huile moteur 15W40, bidon 5 L",
+      "raw_text": "Huile moteur 15W40, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        123.55,
+        322.43,
+        241.06,
+        338.4
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "40",
+      "raw_text": "40",
+      "page": 1,
+      "bbox": [
+        307.17,
+        329.16,
+        317.05,
+        341.18
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        324.62,
+        329.8,
+        345.82,
+        342.24
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "215.00",
+      "raw_text": "215,00",
+      "page": 1,
+      "bbox": [
+        404.43,
+        332.73,
+        430.83,
+        345.35
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "7.00",
+      "raw_text": "7%",
+      "page": 1,
+      "bbox": [
+        463.24,
+        334.89,
+        475.95,
+        347.01
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "8600.00",
+      "raw_text": "8.600,00",
+      "page": 1,
+      "bbox": [
+        517.0,
+        336.86,
+        550.49,
+        349.74
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "ENV-C4-250",
+      "raw_text": "ENV-C4-250",
+      "page": 1,
+      "bbox": [
+        42.59,
+        333.97,
+        91.16,
+        347.41
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Enveloppes C4 kraft, paquet de 250",
+      "raw_text": "Enveloppes C4 kraft, paquet de 250",
+      "page": 1,
+      "bbox": [
+        123.01,
+        336.92,
+        258.96,
+        353.56
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "2",
+      "raw_text": "2",
+      "page": 1,
+      "bbox": [
+        311.37,
+        343.83,
+        316.52,
+        355.67
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "paquet",
+      "raw_text": "paquet",
+      "page": 1,
+      "bbox": [
+        324.09,
+        344.29,
+        350.49,
+        356.92
+      ]
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "143.20",
+      "raw_text": "143,20",
+      "page": 1,
+      "bbox": [
+        403.9,
+        347.22,
+        430.3,
+        359.84
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": "7.00",
+      "raw_text": "7%",
+      "page": 1,
+      "bbox": [
+        462.71,
+        349.38,
+        475.42,
+        361.5
+      ]
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "286.40",
+      "raw_text": "286,40",
+      "page": 1,
+      "bbox": [
+        523.55,
+        351.61,
+        549.96,
+        364.23
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "GAN-NIT-M",
+      "raw_text": "GAN-NIT-M",
+      "page": 1,
+      "bbox": [
+        42.06,
+        348.46,
+        87.3,
+        361.78
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Gants nitrile taille M, boîte de 100",
+      "raw_text": "Gants nitrile taille M, boîte de 100",
+      "page": 1,
+      "bbox": [
+        122.48,
+        351.41,
+        249.45,
+        367.72
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity",
+      "value": "4",
+      "raw_text": "4",
+      "page": 1,
+      "bbox": [
+        310.84,
+        358.32,
+        315.99,
+        370.16
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        323.56,
+        358.78,
+        342.87,
+        371.15
+      ]
+    },
+    {
+      "path": "document.lines[3].unit_price",
+      "value": "56.00",
+      "raw_text": "56,00",
+      "page": 1,
+      "bbox": [
+        408.08,
+        361.88,
+        429.76,
+        374.33
+      ]
+    },
+    {
+      "path": "document.lines[3].tax_rate_percent",
+      "value": "10.00",
+      "raw_text": "10%",
+      "page": 1,
+      "bbox": [
+        457.46,
+        363.69,
+        474.88,
+        375.99
+      ]
+    },
+    {
+      "path": "document.lines[3].line_total_excl_tax",
+      "value": "224.00",
+      "raw_text": "224,00",
+      "page": 1,
+      "bbox": [
+        523.02,
+        366.1,
+        549.42,
+        378.72
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "CAF-GR-1K",
+      "raw_text": "CAF-GR-1K",
+      "page": 1,
+      "bbox": [
+        41.53,
+        362.95,
+        87.73,
+        376.3
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Café en grains, sachet 1 kg",
+      "raw_text": "Café en grains, sachet 1 kg",
+      "page": 1,
+      "bbox": [
+        121.95,
+        365.9,
+        225.78,
+        381.36
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity",
+      "value": "2",
+      "raw_text": "2",
+      "page": 1,
+      "bbox": [
+        310.3,
+        372.81,
+        315.46,
+        384.65
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "sachet",
+      "raw_text": "sachet",
+      "page": 1,
+      "bbox": [
+        323.03,
+        373.27,
+        348.48,
+        385.86
+      ]
+    },
+    {
+      "path": "document.lines[4].unit_price",
+      "value": "149.00",
+      "raw_text": "149,00",
+      "page": 1,
+      "bbox": [
+        402.83,
+        376.2,
+        429.23,
+        388.82
+      ]
+    },
+    {
+      "path": "document.lines[4].tax_rate_percent",
+      "value": "7.00",
+      "raw_text": "7%",
+      "page": 1,
+      "bbox": [
+        461.64,
+        378.36,
+        474.35,
+        390.48
+      ]
+    },
+    {
+      "path": "document.lines[4].line_total_excl_tax",
+      "value": "298.00",
+      "raw_text": "298,00",
+      "page": 1,
+      "bbox": [
+        522.49,
+        380.59,
+        548.89,
+        393.21
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": "PAP-A3-90",
+      "raw_text": "PAP-A3-90",
+      "page": 1,
+      "bbox": [
+        40.99,
+        377.44,
+        83.91,
+        390.67
+      ]
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "Papier A3 90 g, ramette de 500",
+      "raw_text": "Papier A3 90 g, ramette de 500",
+      "page": 1,
+      "bbox": [
+        121.42,
+        380.39,
+        239.9,
+        396.39
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity",
+      "value": "5",
+      "raw_text": "5",
+      "page": 1,
+      "bbox": [
+        309.77,
+        387.3,
+        314.93,
+        399.14
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": "ramette",
+      "raw_text": "ramette",
+      "page": 1,
+      "bbox": [
+        322.49,
+        387.76,
+        351.71,
+        400.49
+      ]
+    },
+    {
+      "path": "document.lines[5].unit_price",
+      "value": "62.40",
+      "raw_text": "62,40",
+      "page": 1,
+      "bbox": [
+        407.02,
+        390.86,
+        428.7,
+        403.32
+      ]
+    },
+    {
+      "path": "document.lines[5].tax_rate_percent",
+      "value": "7.00",
+      "raw_text": "7%",
+      "page": 1,
+      "bbox": [
+        461.11,
+        392.85,
+        473.82,
+        404.97
+      ]
+    },
+    {
+      "path": "document.lines[5].line_total_excl_tax",
+      "value": "312.00",
+      "raw_text": "312,00",
+      "page": 1,
+      "bbox": [
+        521.96,
+        395.08,
+        548.36,
+        407.7
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "13845.40",
+      "raw_text": "13.845,40",
+      "page": 1,
+      "bbox": [
+        517.1,
+        423.42,
+        555.31,
+        436.48
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "1099.65",
+      "raw_text": "1.099,65",
+      "page": 1,
+      "bbox": [
+        521.29,
+        438.08,
+        554.78,
+        450.97
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "14945.05",
+      "raw_text": "14.945,05",
+      "page": 1,
+      "bbox": [
+        516.03,
+        452.44,
+        554.25,
+        465.53
+      ]
+    }
+  ]
+}

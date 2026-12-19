@@ -1,0 +1,622 @@
+{
+  "document_id": "EVAL2-INV-06",
+  "file": "eval2_invoice_06.pdf",
+  "document_type": "invoice",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.invoice_number",
+      "value": "FCT007482",
+      "raw_text": "FCT007482",
+      "page": 1,
+      "bbox": [
+        40.0,
+        164.29,
+        90.16,
+        177.34
+      ]
+    },
+    {
+      "path": "document.invoice_date",
+      "value": "2026-11-01",
+      "raw_text": "01/11/26",
+      "page": 1,
+      "bbox": [
+        143.06,
+        164.29,
+        180.03,
+        177.34
+      ]
+    },
+    {
+      "path": "document.due_date",
+      "value": "2026-12-01",
+      "raw_text": "01/12/26",
+      "page": 1,
+      "bbox": [
+        246.11,
+        164.29,
+        283.09,
+        177.34
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "BC-2026-855",
+      "raw_text": "BC-2026-855",
+      "page": 1,
+      "bbox": [
+        349.17,
+        164.29,
+        405.66,
+        177.34
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Souss Emballages SARL",
+      "raw_text": "Souss Emballages SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        39.69,
+        176.13,
+        55.53
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "005110255540072",
+      "raw_text": "005110255540072",
+      "page": 1,
+      "bbox": [
+        78.54,
+        83.29,
+        157.77,
+        96.34
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Parc industriel Aït Melloul, lot 18, 80150 Agadir",
+      "raw_text": "Parc industriel Aït Melloul, lot 18, 80150 Agadir",
+      "page": 1,
+      "bbox": [
+        40.0,
+        56.29,
+        237.48,
+        69.34
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Coopérative Laitière Saïss",
+      "raw_text": "Coopérative Laitière Saïss",
+      "page": 1,
+      "bbox": [
+        320.0,
+        206.19,
+        463.81,
+        222.03
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": "001555463825029",
+      "raw_text": "001555463825029",
+      "page": 1,
+      "bbox": [
+        358.54,
+        236.29,
+        437.77,
+        249.34
+      ]
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "Route d'Imouzzer km 6, 30000 Fès",
+      "raw_text": "Route d'Imouzzer km 6, 30000 Fès",
+      "page": 1,
+      "bbox": [
+        320.0,
+        222.79,
+        467.54,
+        235.84
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "MAD",
+      "page": 1,
+      "bbox": [
+        452.22,
+        164.29,
+        473.33,
+        177.34
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Quarterly preventive maintenance service for the production equipment",
+      "raw_text": "Quarterly preventive maintenance service for the production equipment",
+      "page": 1,
+      "bbox": [
+        40.0,
+        285.29,
+        229.01,
+        310.84
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "60",
+      "raw_text": "60",
+      "page": 1,
+      "bbox": [
+        287.51,
+        285.29,
+        298.08,
+        298.34
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "unit",
+      "raw_text": "unit",
+      "page": 1,
+      "bbox": [
+        306.08,
+        285.29,
+        321.39,
+        298.34
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "1890.00",
+      "raw_text": "1890.00",
+      "page": 1,
+      "bbox": [
+        414.3,
+        285.29,
+        448.64,
+        298.34
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "113400.00",
+      "raw_text": "113400.00",
+      "page": 1,
+      "bbox": [
+        502.38,
+        285.29,
+        547.28,
+        298.34
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "15W40 engine oil, 5 L can",
+      "raw_text": "15W40 engine oil, 5 L can",
+      "page": 1,
+      "bbox": [
+        40.0,
+        313.29,
+        149.84,
+        326.34
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "2",
+      "raw_text": "2",
+      "page": 1,
+      "bbox": [
+        292.79,
+        313.29,
+        298.08,
+        326.34
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "can",
+      "raw_text": "can",
+      "page": 1,
+      "bbox": [
+        306.08,
+        313.29,
+        321.39,
+        326.34
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "215.00",
+      "raw_text": "215.00",
+      "page": 1,
+      "bbox": [
+        419.59,
+        313.29,
+        448.64,
+        326.34
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "430.00",
+      "raw_text": "430.00",
+      "page": 1,
+      "bbox": [
+        518.23,
+        313.29,
+        547.28,
+        326.34
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Stretch film 500 mm, roll",
+      "raw_text": "Stretch film 500 mm, roll",
+      "page": 1,
+      "bbox": [
+        40.0,
+        328.79,
+        142.41,
+        341.84
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "25",
+      "raw_text": "25",
+      "page": 1,
+      "bbox": [
+        287.51,
+        328.79,
+        298.08,
+        341.84
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "roll",
+      "raw_text": "roll",
+      "page": 1,
+      "bbox": [
+        306.08,
+        328.79,
+        318.74,
+        341.84
+      ]
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "88.60",
+      "raw_text": "88.60",
+      "page": 1,
+      "bbox": [
+        424.87,
+        328.79,
+        448.64,
+        341.84
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "2215.00",
+      "raw_text": "2215.00",
+      "page": 1,
+      "bbox": [
+        512.95,
+        328.79,
+        547.28,
+        341.84
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "A3 paper 90 g, ream of 500",
+      "raw_text": "A3 paper 90 g, ream of 500",
+      "page": 1,
+      "bbox": [
+        40.0,
+        344.29,
+        155.65,
+        357.34
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity",
+      "value": "8",
+      "raw_text": "8",
+      "page": 1,
+      "bbox": [
+        292.79,
+        344.29,
+        298.08,
+        357.34
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "ream",
+      "raw_text": "ream",
+      "page": 1,
+      "bbox": [
+        306.08,
+        344.29,
+        327.72,
+        357.34
+      ]
+    },
+    {
+      "path": "document.lines[3].unit_price",
+      "value": "62.40",
+      "raw_text": "62.40",
+      "page": 1,
+      "bbox": [
+        424.87,
+        344.29,
+        448.64,
+        357.34
+      ]
+    },
+    {
+      "path": "document.lines[3].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[3].line_total_excl_tax",
+      "value": "499.20",
+      "raw_text": "499.20",
+      "page": 1,
+      "bbox": [
+        518.23,
+        344.29,
+        547.28,
+        357.34
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "50 kg PP bags, lot of 100",
+      "raw_text": "50 kg PP bags, lot of 100",
+      "page": 1,
+      "bbox": [
+        40.0,
+        359.79,
+        146.15,
+        372.84
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity",
+      "value": "24",
+      "raw_text": "24",
+      "page": 1,
+      "bbox": [
+        287.51,
+        359.79,
+        298.08,
+        372.84
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "lot",
+      "raw_text": "lot",
+      "page": 1,
+      "bbox": [
+        306.08,
+        359.79,
+        316.11,
+        372.84
+      ]
+    },
+    {
+      "path": "document.lines[4].unit_price",
+      "value": "310.00",
+      "raw_text": "310.00",
+      "page": 1,
+      "bbox": [
+        419.59,
+        359.79,
+        448.64,
+        372.84
+      ]
+    },
+    {
+      "path": "document.lines[4].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[4].line_total_excl_tax",
+      "value": "7440.00",
+      "raw_text": "7440.00",
+      "page": 1,
+      "bbox": [
+        512.95,
+        359.79,
+        547.28,
+        372.84
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "24 inch Full HD monitor",
+      "raw_text": "24 inch Full HD monitor",
+      "page": 1,
+      "bbox": [
+        40.0,
+        375.29,
+        139.25,
+        388.34
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity",
+      "value": "30",
+      "raw_text": "30",
+      "page": 1,
+      "bbox": [
+        287.51,
+        375.29,
+        298.08,
+        388.34
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": "unit",
+      "raw_text": "unit",
+      "page": 1,
+      "bbox": [
+        306.08,
+        375.29,
+        321.39,
+        388.34
+      ]
+    },
+    {
+      "path": "document.lines[5].unit_price",
+      "value": "1375.00",
+      "raw_text": "1375.00",
+      "page": 1,
+      "bbox": [
+        414.3,
+        375.29,
+        448.64,
+        388.34
+      ]
+    },
+    {
+      "path": "document.lines[5].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[5].line_total_excl_tax",
+      "value": "41250.00",
+      "raw_text": "41250.00",
+      "page": 1,
+      "bbox": [
+        507.67,
+        375.29,
+        547.28,
+        388.34
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "165234.20",
+      "raw_text": "165234.20",
+      "page": 1,
+      "bbox": [
+        510.38,
+        404.79,
+        555.28,
+        417.84
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "32023.74",
+      "raw_text": "32023.74",
+      "page": 1,
+      "bbox": [
+        515.67,
+        451.29,
+        555.28,
+        464.34
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "197257.94",
+      "raw_text": "197257.94",
+      "page": 1,
+      "bbox": [
+        510.38,
+        466.83,
+        555.28,
+        479.92
+      ]
+    }
+  ]
+}

@@ -1,0 +1,370 @@
+{
+  "document_id": "EVAL2-GRN-05",
+  "file": "eval2_goods_received_note_05.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "GRN-3629",
+      "raw_text": "GRN-3629",
+      "page": 1,
+      "bbox": [
+        448.0,
+        80.32,
+        491.01,
+        92.69
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-11-10",
+      "raw_text": "10-11-2026",
+      "page": 1,
+      "bbox": [
+        448.0,
+        94.32,
+        494.03,
+        106.69
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "CMD-00156",
+      "raw_text": "CMD-00156",
+      "page": 1,
+      "bbox": [
+        448.0,
+        108.32,
+        496.51,
+        120.69
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Kasbah Informatique SA",
+      "raw_text": "Kasbah Informatique SA",
+      "page": 1,
+      "bbox": [
+        40.0,
+        191.23,
+        167.74,
+        206.38
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "002734568315820",
+      "raw_text": "002734568315820",
+      "page": 1,
+      "bbox": [
+        79.01,
+        233.32,
+        154.07,
+        245.69
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "112 boulevard Zerktouni 20000 Casablanca",
+      "raw_text": "112 boulevard Zerktouni 20000 Casablanca",
+      "page": 1,
+      "bbox": [
+        40.0,
+        207.32,
+        137.05,
+        232.69
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "FIL-PET-1K",
+      "raw_text": "FIL-PET-1K",
+      "page": 1,
+      "bbox": [
+        69.0,
+        281.32,
+        116.51,
+        293.69
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Stretch film 500 mm, roll",
+      "raw_text": "Stretch film 500 mm, roll",
+      "page": 1,
+      "bbox": [
+        160.46,
+        281.32,
+        257.48,
+        293.69
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "6.5",
+      "raw_text": "6.5",
+      "page": 1,
+      "bbox": [
+        479.0,
+        281.32,
+        491.51,
+        293.69
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "roll",
+      "raw_text": "roll",
+      "page": 1,
+      "bbox": [
+        499.51,
+        281.32,
+        511.51,
+        293.69
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "DET-SOL-5L",
+      "raw_text": "DET-SOL-5L",
+      "page": 1,
+      "bbox": [
+        69.0,
+        296.32,
+        121.01,
+        308.69
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Floor detergent, 5 L can",
+      "raw_text": "Floor detergent, 5 L can",
+      "page": 1,
+      "bbox": [
+        160.46,
+        296.32,
+        256.01,
+        308.69
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "100",
+      "raw_text": "100",
+      "page": 1,
+      "bbox": [
+        476.5,
+        296.32,
+        491.51,
+        308.69
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "can",
+      "raw_text": "can",
+      "page": 1,
+      "bbox": [
+        499.51,
+        296.32,
+        514.02,
+        308.69
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "PAP-A3-90",
+      "raw_text": "PAP-A3-90",
+      "page": 1,
+      "bbox": [
+        69.0,
+        311.32,
+        114.02,
+        323.69
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "A3 paper 90 g, ream of 500",
+      "raw_text": "A3 paper 90 g, ream of 500",
+      "page": 1,
+      "bbox": [
+        160.46,
+        311.32,
+        270.02,
+        323.69
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "250",
+      "raw_text": "250",
+      "page": 1,
+      "bbox": [
+        476.5,
+        311.32,
+        491.51,
+        323.69
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "ream",
+      "raw_text": "ream",
+      "page": 1,
+      "bbox": [
+        499.51,
+        311.32,
+        520.02,
+        323.69
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "VIS-M8-40",
+      "raw_text": "VIS-M8-40",
+      "page": 1,
+      "bbox": [
+        69.0,
+        326.32,
+        112.01,
+        338.69
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Stainless screws M8 x 40, box of 200",
+      "raw_text": "Stainless screws M8 x 40, box of 200",
+      "page": 1,
+      "bbox": [
+        160.46,
+        326.32,
+        309.02,
+        338.69
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity_received",
+      "value": "5",
+      "raw_text": "5",
+      "page": 1,
+      "bbox": [
+        486.51,
+        326.32,
+        491.51,
+        338.69
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "box",
+      "raw_text": "box",
+      "page": 1,
+      "bbox": [
+        499.51,
+        326.32,
+        514.02,
+        338.69
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "SAC-PP-50",
+      "raw_text": "SAC-PP-50",
+      "page": 1,
+      "bbox": [
+        69.0,
+        341.32,
+        115.51,
+        353.69
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "50 kg PP bags, lot of 100",
+      "raw_text": "50 kg PP bags, lot of 100",
+      "page": 1,
+      "bbox": [
+        160.46,
+        341.32,
+        261.02,
+        353.69
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity_received",
+      "value": "120",
+      "raw_text": "120",
+      "page": 1,
+      "bbox": [
+        476.5,
+        341.32,
+        491.51,
+        353.69
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "lot",
+      "raw_text": "lot",
+      "page": 1,
+      "bbox": [
+        499.51,
+        341.32,
+        509.02,
+        353.69
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": "DIS-SSD-1T",
+      "raw_text": "DIS-SSD-1T",
+      "page": 1,
+      "bbox": [
+        69.0,
+        356.32,
+        119.0,
+        368.69
+      ]
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "1 TB SSD drive",
+      "raw_text": "1 TB SSD drive",
+      "page": 1,
+      "bbox": [
+        160.46,
+        356.32,
+        222.47,
+        368.69
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity_received",
+      "value": "5",
+      "raw_text": "5",
+      "page": 1,
+      "bbox": [
+        486.51,
+        356.32,
+        491.51,
+        368.69
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": "unit",
+      "raw_text": "unit",
+      "page": 1,
+      "bbox": [
+        499.51,
+        356.32,
+        514.02,
+        368.69
+      ]
+    }
+  ]
+}

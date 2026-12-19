@@ -1,0 +1,497 @@
+{
+  "document_id": "EVAL6-PO-08",
+  "file": "eval6_purchase_order_08.pdf",
+  "document_type": "purchase_order",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.po_number",
+      "value": "CMD-01098",
+      "raw_text": "CMD-01098",
+      "page": 1,
+      "bbox": [
+        40.0,
+        164.36,
+        85.81,
+        176.04
+      ]
+    },
+    {
+      "path": "document.po_date",
+      "value": "2026-09-13",
+      "raw_text": "13-09-2026",
+      "page": 1,
+      "bbox": [
+        168.82,
+        164.36,
+        212.29,
+        176.04
+      ]
+    },
+    {
+      "path": "document.expected_delivery_date",
+      "value": "2026-09-23",
+      "raw_text": "23-09-2026",
+      "page": 1,
+      "bbox": [
+        297.64,
+        164.36,
+        341.11,
+        176.04
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Tadla Agro Services SA",
+      "raw_text": "Tadla Agro Services SA",
+      "page": 1,
+      "bbox": [
+        40.0,
+        204.26,
+        158.46,
+        218.72
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "008199559819117",
+      "raw_text": "008199559819117",
+      "page": 1,
+      "bbox": [
+        68.35,
+        232.36,
+        139.24,
+        244.04
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Boulevard Mohammed V, n° 140, 23000 Béni Mellal",
+      "raw_text": "Boulevard Mohammed V, n° 140, 23000 Béni Mellal",
+      "page": 1,
+      "bbox": [
+        40.0,
+        219.86,
+        235.21,
+        231.54
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Hôtel Palmeraie Ouarzazate SA",
+      "raw_text": "Hôtel Palmeraie Ouarzazate SA",
+      "page": 1,
+      "bbox": [
+        320.0,
+        204.26,
+        475.22,
+        218.72
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "Avenue Moulay Rachid, 45000 Ouarzazate",
+      "raw_text": "Avenue Moulay Rachid, 45000 Ouarzazate",
+      "page": 1,
+      "bbox": [
+        320.0,
+        219.86,
+        482.05,
+        231.54
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "DH",
+      "page": 1,
+      "bbox": [
+        426.46,
+        164.36,
+        438.73,
+        176.04
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "CAF-GR-1K",
+      "raw_text": "CAF-GR-1K",
+      "page": 1,
+      "bbox": [
+        64.31,
+        279.36,
+        110.12,
+        291.04
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Prestation de maintenance préventive trimestrielle des équipements de production",
+      "raw_text": "Prestation de maintenance préventive trimestrielle des équipements de production",
+      "page": 1,
+      "bbox": [
+        141.0,
+        279.36,
+        243.53,
+        314.04
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "15",
+      "raw_text": "15",
+      "page": 1,
+      "bbox": [
+        315.26,
+        279.36,
+        324.71,
+        291.04
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "sachet",
+      "raw_text": "sachet",
+      "page": 1,
+      "bbox": [
+        332.71,
+        279.36,
+        357.75,
+        291.04
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "149.00",
+      "raw_text": "149,00",
+      "page": 1,
+      "bbox": [
+        407.2,
+        279.36,
+        433.19,
+        291.04
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20%",
+      "page": 1,
+      "bbox": [
+        459.2,
+        279.36,
+        476.21,
+        291.04
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "2235.00",
+      "raw_text": "2 235,00",
+      "page": 1,
+      "bbox": [
+        514.2,
+        279.36,
+        547.28,
+        291.04
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "GAN-NIT-M",
+      "raw_text": "GAN-NIT-M",
+      "page": 1,
+      "bbox": [
+        64.31,
+        316.86,
+        109.17,
+        328.54
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Gants nitrile taille M, boîte de 100",
+      "raw_text": "Gants nitrile taille M, boîte de 100",
+      "page": 1,
+      "bbox": [
+        141.0,
+        316.86,
+        267.61,
+        328.54
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "3",
+      "raw_text": "3",
+      "page": 1,
+      "bbox": [
+        319.98,
+        316.86,
+        324.71,
+        328.54
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        332.71,
+        316.86,
+        351.61,
+        328.54
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "56.00",
+      "raw_text": "56,00",
+      "page": 1,
+      "bbox": [
+        411.92,
+        316.86,
+        433.19,
+        328.54
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20%",
+      "page": 1,
+      "bbox": [
+        459.2,
+        316.86,
+        476.21,
+        328.54
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "168.00",
+      "raw_text": "168,00",
+      "page": 1,
+      "bbox": [
+        521.29,
+        316.86,
+        547.28,
+        328.54
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "FIL-PET-1K",
+      "raw_text": "FIL-PET-1K",
+      "page": 1,
+      "bbox": [
+        64.31,
+        331.36,
+        109.19,
+        343.04
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Film étirable 500 mm, rouleau",
+      "raw_text": "Film étirable 500 mm, rouleau",
+      "page": 1,
+      "bbox": [
+        141.0,
+        331.36,
+        253.42,
+        343.04
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "3",
+      "raw_text": "3",
+      "page": 1,
+      "bbox": [
+        319.98,
+        331.36,
+        324.71,
+        343.04
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "rouleau",
+      "raw_text": "rouleau",
+      "page": 1,
+      "bbox": [
+        332.71,
+        331.36,
+        361.06,
+        343.04
+      ]
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "88.60",
+      "raw_text": "88,60",
+      "page": 1,
+      "bbox": [
+        411.92,
+        331.36,
+        433.19,
+        343.04
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20%",
+      "page": 1,
+      "bbox": [
+        459.2,
+        331.36,
+        476.21,
+        343.04
+      ]
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "265.80",
+      "raw_text": "265,80",
+      "page": 1,
+      "bbox": [
+        521.29,
+        331.36,
+        547.28,
+        343.04
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "ECR-24-FHD",
+      "raw_text": "ECR-24-FHD",
+      "page": 1,
+      "bbox": [
+        64.31,
+        345.86,
+        114.84,
+        357.54
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Écran 24 pouces Full HD",
+      "raw_text": "Écran 24 pouces Full HD",
+      "page": 1,
+      "bbox": [
+        141.0,
+        345.86,
+        235.48,
+        357.54
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity",
+      "value": "250",
+      "raw_text": "250",
+      "page": 1,
+      "bbox": [
+        310.53,
+        345.86,
+        324.71,
+        357.54
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        332.71,
+        345.86,
+        351.14,
+        357.54
+      ]
+    },
+    {
+      "path": "document.lines[3].unit_price",
+      "value": "1375.00",
+      "raw_text": "1 375,00",
+      "page": 1,
+      "bbox": [
+        400.11,
+        345.86,
+        433.19,
+        357.54
+      ]
+    },
+    {
+      "path": "document.lines[3].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20%",
+      "page": 1,
+      "bbox": [
+        459.2,
+        345.86,
+        476.21,
+        357.54
+      ]
+    },
+    {
+      "path": "document.lines[3].line_total_excl_tax",
+      "value": "343750.00",
+      "raw_text": "343 750,00",
+      "page": 1,
+      "bbox": [
+        504.75,
+        345.86,
+        547.28,
+        357.54
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "346418.80",
+      "raw_text": "346 418,80",
+      "page": 1,
+      "bbox": [
+        512.75,
+        374.36,
+        555.28,
+        386.04
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "69283.76",
+      "raw_text": "69 283,76",
+      "page": 1,
+      "bbox": [
+        517.47,
+        388.86,
+        555.28,
+        400.54
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "415702.56",
+      "raw_text": "415 702,56",
+      "page": 1,
+      "bbox": [
+        512.75,
+        403.4,
+        555.28,
+        415.11
+      ]
+    }
+  ]
+}

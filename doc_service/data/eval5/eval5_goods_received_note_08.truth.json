@@ -1,0 +1,466 @@
+{
+  "document_id": "EVAL5-GRN-08",
+  "file": "eval5_goods_received_note_08.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "GRN-1057",
+      "raw_text": "GRN-1057",
+      "page": 1,
+      "bbox": [
+        448.0,
+        80.32,
+        491.01,
+        92.69
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-10-28",
+      "raw_text": "28 octobre 2026",
+      "page": 1,
+      "bbox": [
+        448.0,
+        94.32,
+        513.04,
+        106.69
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "CMD-00053",
+      "raw_text": "CMD-00053",
+      "page": 1,
+      "bbox": [
+        448.0,
+        108.32,
+        496.51,
+        120.69
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Nord Équipement SA",
+      "raw_text": "Nord Équipement SA",
+      "page": 1,
+      "bbox": [
+        40.0,
+        191.23,
+        150.01,
+        206.38
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "001112032644009",
+      "raw_text": "001112032644009",
+      "page": 1,
+      "bbox": [
+        70.1,
+        246.32,
+        145.16,
+        258.69
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Zone industrielle Gzenaya, lot 52 90100 Tanger",
+      "raw_text": "Zone industrielle Gzenaya, lot 52 90100 Tanger",
+      "page": 1,
+      "bbox": [
+        40.0,
+        207.32,
+        171.56,
+        232.69
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "CLE-USB-64",
+      "raw_text": "CLE-USB-64",
+      "page": 1,
+      "bbox": [
+        40.0,
+        294.32,
+        92.01,
+        306.69
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Clé USB 64 Go",
+      "raw_text": "Clé USB 64 Go",
+      "page": 1,
+      "bbox": [
+        136.91,
+        294.32,
+        198.43,
+        306.69
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "2",
+      "raw_text": "2",
+      "page": 1,
+      "bbox": [
+        483.18,
+        294.32,
+        488.19,
+        306.69
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        496.19,
+        294.32,
+        515.7,
+        306.69
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "TUY-PVC-50",
+      "raw_text": "TUY-PVC-50",
+      "page": 1,
+      "bbox": [
+        40.0,
+        309.32,
+        92.51,
+        321.69
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Tube PVC diamètre 50 mm, 4 m",
+      "raw_text": "Tube PVC diamètre 50 mm, 4 m",
+      "page": 1,
+      "bbox": [
+        136.91,
+        309.32,
+        265.95,
+        321.69
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "120",
+      "raw_text": "120",
+      "page": 1,
+      "bbox": [
+        473.18,
+        309.32,
+        488.19,
+        321.69
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "barre",
+      "raw_text": "barre",
+      "page": 1,
+      "bbox": [
+        496.19,
+        309.32,
+        517.19,
+        321.69
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "TON-HP-26X",
+      "raw_text": "TON-HP-26X",
+      "page": 1,
+      "bbox": [
+        40.0,
+        324.32,
+        93.5,
+        336.69
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Toner noir HP 26X",
+      "raw_text": "Toner noir HP 26X",
+      "page": 1,
+      "bbox": [
+        136.91,
+        324.32,
+        211.44,
+        336.69
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "47",
+      "raw_text": "47",
+      "page": 1,
+      "bbox": [
+        478.18,
+        324.32,
+        488.19,
+        336.69
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        496.19,
+        324.32,
+        515.7,
+        336.69
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "GAN-NIT-M",
+      "raw_text": "GAN-NIT-M",
+      "page": 1,
+      "bbox": [
+        40.0,
+        339.32,
+        87.49,
+        351.69
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Gants nitrile taille M, boîte de 100",
+      "raw_text": "Gants nitrile taille M, boîte de 100",
+      "page": 1,
+      "bbox": [
+        136.91,
+        339.32,
+        270.97,
+        351.69
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity_received",
+      "value": "9",
+      "raw_text": "9",
+      "page": 1,
+      "bbox": [
+        483.18,
+        339.32,
+        488.19,
+        351.69
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        496.19,
+        339.32,
+        516.2,
+        351.69
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "PAP-A3-90",
+      "raw_text": "PAP-A3-90",
+      "page": 1,
+      "bbox": [
+        40.0,
+        354.32,
+        85.02,
+        366.69
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Papier A3 90 g, ramette de 500",
+      "raw_text": "Papier A3 90 g, ramette de 500",
+      "page": 1,
+      "bbox": [
+        136.91,
+        354.32,
+        261.98,
+        366.69
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity_received",
+      "value": "25",
+      "raw_text": "25",
+      "page": 1,
+      "bbox": [
+        478.18,
+        354.32,
+        488.19,
+        366.69
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "ramette",
+      "raw_text": "ramette",
+      "page": 1,
+      "bbox": [
+        496.19,
+        354.32,
+        526.7,
+        366.69
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": "ENC-NR-305",
+      "raw_text": "ENC-NR-305",
+      "page": 1,
+      "bbox": [
+        40.0,
+        369.32,
+        93.0,
+        381.69
+      ]
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "Cartouche d'encre noire 305",
+      "raw_text": "Cartouche d'encre noire 305",
+      "page": 1,
+      "bbox": [
+        136.91,
+        369.32,
+        250.18,
+        381.69
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity_received",
+      "value": "40",
+      "raw_text": "40",
+      "page": 1,
+      "bbox": [
+        478.18,
+        369.32,
+        488.19,
+        381.69
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        496.19,
+        369.32,
+        515.7,
+        381.69
+      ]
+    },
+    {
+      "path": "document.lines[6].reference",
+      "value": "HUI-15W40",
+      "raw_text": "HUI-15W40",
+      "page": 1,
+      "bbox": [
+        40.0,
+        384.32,
+        87.01,
+        396.69
+      ]
+    },
+    {
+      "path": "document.lines[6].description",
+      "value": "Huile moteur 15W40, bidon 5 L",
+      "raw_text": "Huile moteur 15W40, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        136.91,
+        384.32,
+        260.97,
+        396.69
+      ]
+    },
+    {
+      "path": "document.lines[6].quantity_received",
+      "value": "7.5",
+      "raw_text": "7,5",
+      "page": 1,
+      "bbox": [
+        475.68,
+        384.32,
+        488.19,
+        396.69
+      ]
+    },
+    {
+      "path": "document.lines[6].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        496.19,
+        384.32,
+        518.2,
+        396.69
+      ]
+    },
+    {
+      "path": "document.lines[7].reference",
+      "value": "MAS-FFP2",
+      "raw_text": "MAS-FFP2",
+      "page": 1,
+      "bbox": [
+        40.0,
+        399.32,
+        84.5,
+        411.69
+      ]
+    },
+    {
+      "path": "document.lines[7].description",
+      "value": "Masques FFP2, boîte de 20",
+      "raw_text": "Masques FFP2, boîte de 20",
+      "page": 1,
+      "bbox": [
+        136.91,
+        399.32,
+        247.97,
+        411.69
+      ]
+    },
+    {
+      "path": "document.lines[7].quantity_received",
+      "value": "60",
+      "raw_text": "60",
+      "page": 1,
+      "bbox": [
+        478.18,
+        399.32,
+        488.19,
+        411.69
+      ]
+    },
+    {
+      "path": "document.lines[7].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        496.19,
+        399.32,
+        516.2,
+        411.69
+      ]
+    }
+  ]
+}

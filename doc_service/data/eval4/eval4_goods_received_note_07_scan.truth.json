@@ -1,0 +1,370 @@
+{
+  "document_id": "EVAL4-GRN-07-SCAN",
+  "file": "eval4_goods_received_note_07_scan.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "ocr",
+  "page_count": 1,
+  "bbox_tolerance": 3.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "REC-26-2738",
+      "raw_text": "REC-26-2738",
+      "page": 1,
+      "bbox": [
+        150.95,
+        152.02,
+        209.34,
+        166.58
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-10-07",
+      "raw_text": "07/10/26",
+      "page": 1,
+      "bbox": [
+        151.33,
+        167.07,
+        188.63,
+        181.08
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "PO/26/0220",
+      "raw_text": "PO/26/0220",
+      "page": 1,
+      "bbox": [
+        151.71,
+        181.2,
+        202.73,
+        195.57
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Oasis Emballages SARL",
+      "raw_text": "Oasis Emballages SARL",
+      "page": 1,
+      "bbox": [
+        34.85,
+        224.02,
+        168.16,
+        243.34
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "004012132033142",
+      "raw_text": "004012132033142",
+      "page": 1,
+      "bbox": [
+        91.93,
+        267.55,
+        171.47,
+        282.67
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Lotissement Al Massira, lot 214 45000 Ouarzazate",
+      "raw_text": "Lotissement Al Massira, lot 214 45000 Ouarzazate",
+      "page": 1,
+      "bbox": [
+        35.28,
+        240.64,
+        167.92,
+        270.64
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "GAN-NIT-100",
+      "raw_text": "GAN-NIT-100",
+      "page": 1,
+      "bbox": [
+        37.27,
+        318.55,
+        95.65,
+        333.12
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Nitrile gloves, box of 100",
+      "raw_text": "Nitrile gloves, box of 100",
+      "page": 1,
+      "bbox": [
+        134.15,
+        314.81,
+        238.47,
+        330.58
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "22",
+      "raw_text": "22",
+      "page": 1,
+      "bbox": [
+        474.74,
+        308.34,
+        485.65,
+        321.66
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "box",
+      "raw_text": "box",
+      "page": 1,
+      "bbox": [
+        493.3,
+        307.73,
+        508.95,
+        321.17
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "MAS-FFP2",
+      "raw_text": "MAS-FFP2",
+      "page": 1,
+      "bbox": [
+        37.68,
+        334.34,
+        84.98,
+        348.61
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "FFP2 masks, box of 20",
+      "raw_text": "FFP2 masks, box of 20",
+      "page": 1,
+      "bbox": [
+        134.55,
+        330.47,
+        232.54,
+        346.07
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "23",
+      "raw_text": "23",
+      "page": 1,
+      "bbox": [
+        475.15,
+        323.83,
+        486.05,
+        337.16
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "box",
+      "raw_text": "box",
+      "page": 1,
+      "bbox": [
+        493.71,
+        323.22,
+        509.36,
+        336.67
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "HUI-15W40",
+      "raw_text": "HUI-15W40",
+      "page": 1,
+      "bbox": [
+        38.08,
+        349.76,
+        88.03,
+        364.11
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "15W40 engine oil, 5 L can",
+      "raw_text": "15W40 engine oil, 5 L can",
+      "page": 1,
+      "bbox": [
+        134.96,
+        345.65,
+        245.1,
+        361.57
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "15",
+      "raw_text": "15",
+      "page": 1,
+      "bbox": [
+        475.55,
+        339.33,
+        486.46,
+        352.65
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "can",
+      "raw_text": "can",
+      "page": 1,
+      "bbox": [
+        494.12,
+        338.72,
+        509.76,
+        352.16
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "SAV-LQ-5L",
+      "raw_text": "SAV-LQ-5L",
+      "page": 1,
+      "bbox": [
+        38.49,
+        365.28,
+        87.38,
+        379.6
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Liquid soap, 5 L can",
+      "raw_text": "Liquid soap, 5 L can",
+      "page": 1,
+      "bbox": [
+        135.36,
+        361.79,
+        220.71,
+        377.06
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity_received",
+      "value": "7.5",
+      "raw_text": "7.5",
+      "page": 1,
+      "bbox": [
+        473.32,
+        354.82,
+        486.87,
+        368.21
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "can",
+      "raw_text": "can",
+      "page": 1,
+      "bbox": [
+        494.52,
+        354.21,
+        510.17,
+        367.66
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "PAP-A3-90",
+      "raw_text": "PAP-A3-90",
+      "page": 1,
+      "bbox": [
+        38.89,
+        380.81,
+        86.74,
+        395.1
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "A3 paper 90 g, ream of 500",
+      "raw_text": "A3 paper 90 g, ream of 500",
+      "page": 1,
+      "bbox": [
+        135.77,
+        376.49,
+        251.72,
+        392.56
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity_received",
+      "value": "20",
+      "raw_text": "20",
+      "page": 1,
+      "bbox": [
+        476.36,
+        370.32,
+        487.27,
+        383.64
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "ream",
+      "raw_text": "ream",
+      "page": 1,
+      "bbox": [
+        494.93,
+        369.54,
+        516.9,
+        383.15
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": "CAR-DBL-A4",
+      "raw_text": "CAR-DBL-A4",
+      "page": 1,
+      "bbox": [
+        39.3,
+        396.07,
+        96.1,
+        410.59
+      ]
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "Double wall boxes 40x30x30",
+      "raw_text": "Double wall boxes 40x30x30",
+      "page": 1,
+      "bbox": [
+        136.18,
+        391.84,
+        257.4,
+        408.05
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity_received",
+      "value": "120",
+      "raw_text": "120",
+      "page": 1,
+      "bbox": [
+        471.49,
+        385.81,
+        487.68,
+        399.27
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": "lot",
+      "raw_text": "lot",
+      "page": 1,
+      "bbox": [
+        495.33,
+        385.34,
+        505.7,
+        398.65
+      ]
+    }
+  ]
+}

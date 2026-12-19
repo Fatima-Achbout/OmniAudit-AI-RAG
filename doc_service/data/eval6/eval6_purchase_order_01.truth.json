@@ -1,0 +1,699 @@
+{
+  "document_id": "EVAL6-PO-01",
+  "file": "eval6_purchase_order_01.pdf",
+  "document_type": "purchase_order",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.po_number",
+      "value": "BC-2026-4139",
+      "raw_text": "BC-2026-4139",
+      "page": 1,
+      "bbox": [
+        40.0,
+        164.32,
+        98.53,
+        176.69
+      ]
+    },
+    {
+      "path": "document.po_date",
+      "value": "2026-10-01",
+      "raw_text": "01.10.2026",
+      "page": 1,
+      "bbox": [
+        297.64,
+        164.32,
+        342.68,
+        176.69
+      ]
+    },
+    {
+      "path": "document.expected_delivery_date",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Cèdre Logistique SARL",
+      "raw_text": "Cèdre Logistique SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        205.23,
+        162.85,
+        220.38
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Parc d'activités Ouled Saleh, lot 9 27182 Bouskoura",
+      "raw_text": "Parc d'activités Ouled Saleh, lot 9 27182 Bouskoura",
+      "page": 1,
+      "bbox": [
+        40.0,
+        221.32,
+        174.28,
+        246.69
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Rif Textile SARL",
+      "raw_text": "Rif Textile SARL",
+      "page": 1,
+      "bbox": [
+        320.0,
+        205.23,
+        405.57,
+        220.38
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "25 rue de Fès 93000 Tétouan",
+      "raw_text": "25 rue de Fès 93000 Tétouan",
+      "page": 1,
+      "bbox": [
+        320.0,
+        221.32,
+        380.54,
+        246.69
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "CLE-USB-64",
+      "raw_text": "CLE-USB-64",
+      "page": 1,
+      "bbox": [
+        66.53,
+        295.32,
+        118.54,
+        307.69
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Clé USB 64 Go",
+      "raw_text": "Clé USB 64 Go",
+      "page": 1,
+      "bbox": [
+        150.2,
+        295.32,
+        211.72,
+        307.69
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "1",
+      "raw_text": "1",
+      "page": 1,
+      "bbox": [
+        397.39,
+        295.32,
+        402.39,
+        307.69
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        313.46,
+        295.32,
+        332.97,
+        307.69
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "79.50",
+      "raw_text": "79,50",
+      "page": 1,
+      "bbox": [
+        447.21,
+        295.32,
+        469.73,
+        307.69
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "79.50",
+      "raw_text": "79,50",
+      "page": 1,
+      "bbox": [
+        524.76,
+        295.32,
+        547.28,
+        307.69
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "GAN-CR-10",
+      "raw_text": "GAN-CR-10",
+      "page": 1,
+      "bbox": [
+        66.53,
+        310.32,
+        115.03,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Gants de manutention cuir, taille 10",
+      "raw_text": "Gants de manutention cuir, taille 10",
+      "page": 1,
+      "bbox": [
+        150.2,
+        310.32,
+        291.77,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "120",
+      "raw_text": "120",
+      "page": 1,
+      "bbox": [
+        387.38,
+        310.32,
+        402.39,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "paire",
+      "raw_text": "paire",
+      "page": 1,
+      "bbox": [
+        313.46,
+        310.32,
+        333.46,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "33.00",
+      "raw_text": "33,00",
+      "page": 1,
+      "bbox": [
+        447.21,
+        310.32,
+        469.73,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "3960.00",
+      "raw_text": "3.960,00",
+      "page": 1,
+      "bbox": [
+        512.25,
+        310.32,
+        547.28,
+        322.69
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "SPB-100L",
+      "raw_text": "SPB-100L",
+      "page": 1,
+      "bbox": [
+        66.53,
+        325.32,
+        107.55,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Sacs poubelle 100 L, rouleau de 25",
+      "raw_text": "Sacs poubelle 100 L, rouleau de 25",
+      "page": 1,
+      "bbox": [
+        150.2,
+        325.32,
+        291.79,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "4",
+      "raw_text": "4",
+      "page": 1,
+      "bbox": [
+        397.39,
+        325.32,
+        402.39,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "rouleau",
+      "raw_text": "rouleau",
+      "page": 1,
+      "bbox": [
+        313.46,
+        325.32,
+        343.47,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "18.60",
+      "raw_text": "18,60",
+      "page": 1,
+      "bbox": [
+        447.21,
+        325.32,
+        469.73,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "74.40",
+      "raw_text": "74,40",
+      "page": 1,
+      "bbox": [
+        524.76,
+        325.32,
+        547.28,
+        337.69
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "PRS-DBL-16",
+      "raw_text": "PRS-DBL-16",
+      "page": 1,
+      "bbox": [
+        66.53,
+        340.32,
+        118.54,
+        352.69
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Prise murale double 16 A",
+      "raw_text": "Prise murale double 16 A",
+      "page": 1,
+      "bbox": [
+        150.2,
+        340.32,
+        251.24,
+        352.69
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity",
+      "value": "100",
+      "raw_text": "100",
+      "page": 1,
+      "bbox": [
+        387.38,
+        340.32,
+        402.39,
+        352.69
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "pièce",
+      "raw_text": "pièce",
+      "page": 1,
+      "bbox": [
+        313.46,
+        340.32,
+        334.97,
+        352.69
+      ]
+    },
+    {
+      "path": "document.lines[3].unit_price",
+      "value": "27.40",
+      "raw_text": "27,40",
+      "page": 1,
+      "bbox": [
+        447.21,
+        340.32,
+        469.73,
+        352.69
+      ]
+    },
+    {
+      "path": "document.lines[3].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[3].line_total_excl_tax",
+      "value": "2740.00",
+      "raw_text": "2.740,00",
+      "page": 1,
+      "bbox": [
+        512.25,
+        340.32,
+        547.28,
+        352.69
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "PAP-A3-90",
+      "raw_text": "PAP-A3-90",
+      "page": 1,
+      "bbox": [
+        66.53,
+        355.32,
+        111.55,
+        367.69
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Papier A3 90 g, ramette de 500",
+      "raw_text": "Papier A3 90 g, ramette de 500",
+      "page": 1,
+      "bbox": [
+        150.2,
+        355.32,
+        275.27,
+        367.69
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity",
+      "value": "12",
+      "raw_text": "12",
+      "page": 1,
+      "bbox": [
+        392.38,
+        355.32,
+        402.39,
+        367.69
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "ramette",
+      "raw_text": "ramette",
+      "page": 1,
+      "bbox": [
+        313.46,
+        355.32,
+        343.97,
+        367.69
+      ]
+    },
+    {
+      "path": "document.lines[4].unit_price",
+      "value": "62.40",
+      "raw_text": "62,40",
+      "page": 1,
+      "bbox": [
+        447.21,
+        355.32,
+        469.73,
+        367.69
+      ]
+    },
+    {
+      "path": "document.lines[4].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[4].line_total_excl_tax",
+      "value": "748.80",
+      "raw_text": "748,80",
+      "page": 1,
+      "bbox": [
+        519.76,
+        355.32,
+        547.28,
+        367.69
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": "STY-BL-50",
+      "raw_text": "STY-BL-50",
+      "page": 1,
+      "bbox": [
+        66.53,
+        370.32,
+        111.04,
+        382.69
+      ]
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "Stylos bille bleus, boîte de 50",
+      "raw_text": "Stylos bille bleus, boîte de 50",
+      "page": 1,
+      "bbox": [
+        150.2,
+        370.32,
+        267.26,
+        382.69
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity",
+      "value": "10",
+      "raw_text": "10",
+      "page": 1,
+      "bbox": [
+        392.38,
+        370.32,
+        402.39,
+        382.69
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        313.46,
+        370.32,
+        333.47,
+        382.69
+      ]
+    },
+    {
+      "path": "document.lines[5].unit_price",
+      "value": "38.90",
+      "raw_text": "38,90",
+      "page": 1,
+      "bbox": [
+        447.21,
+        370.32,
+        469.73,
+        382.69
+      ]
+    },
+    {
+      "path": "document.lines[5].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[5].line_total_excl_tax",
+      "value": "389.00",
+      "raw_text": "389,00",
+      "page": 1,
+      "bbox": [
+        519.76,
+        370.32,
+        547.28,
+        382.69
+      ]
+    },
+    {
+      "path": "document.lines[6].reference",
+      "value": "DISJ-16A",
+      "raw_text": "DISJ-16A",
+      "page": 1,
+      "bbox": [
+        66.53,
+        385.32,
+        105.04,
+        397.69
+      ]
+    },
+    {
+      "path": "document.lines[6].description",
+      "value": "Disjoncteur modulaire 16 A",
+      "raw_text": "Disjoncteur modulaire 16 A",
+      "page": 1,
+      "bbox": [
+        150.2,
+        385.32,
+        258.23,
+        397.69
+      ]
+    },
+    {
+      "path": "document.lines[6].quantity",
+      "value": "40",
+      "raw_text": "40",
+      "page": 1,
+      "bbox": [
+        392.38,
+        385.32,
+        402.39,
+        397.69
+      ]
+    },
+    {
+      "path": "document.lines[6].unit",
+      "value": "pièce",
+      "raw_text": "pièce",
+      "page": 1,
+      "bbox": [
+        313.46,
+        385.32,
+        334.97,
+        397.69
+      ]
+    },
+    {
+      "path": "document.lines[6].unit_price",
+      "value": "64.50",
+      "raw_text": "64,50",
+      "page": 1,
+      "bbox": [
+        447.21,
+        385.32,
+        469.73,
+        397.69
+      ]
+    },
+    {
+      "path": "document.lines[6].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[6].line_total_excl_tax",
+      "value": "2580.00",
+      "raw_text": "2.580,00",
+      "page": 1,
+      "bbox": [
+        512.25,
+        385.32,
+        547.28,
+        397.69
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "10571.70",
+      "raw_text": "10.571,70",
+      "page": 1,
+      "bbox": [
+        515.25,
+        414.32,
+        555.28,
+        426.69
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "2114.34",
+      "raw_text": "2.114,34",
+      "page": 1,
+      "bbox": [
+        520.25,
+        429.32,
+        555.28,
+        441.69
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "12686.04",
+      "raw_text": "12.686,04",
+      "page": 1,
+      "bbox": [
+        515.25,
+        444.37,
+        555.28,
+        456.76
+      ]
+    }
+  ]
+}

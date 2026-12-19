@@ -1,0 +1,1762 @@
+{
+  "document_id": "EVAL6-GRN-03",
+  "file": "eval6_goods_received_note_03.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 2,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "BR-2026-5592",
+      "raw_text": "BR-2026-5592",
+      "page": 1,
+      "bbox": [
+        97.26,
+        150.86,
+        152.53,
+        162.54
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-11-03",
+      "raw_text": "03/11/26",
+      "page": 1,
+      "bbox": [
+        96.43,
+        164.36,
+        129.51,
+        176.04
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "CMD-00813",
+      "raw_text": "CMD-00813",
+      "page": 1,
+      "bbox": [
+        82.05,
+        177.86,
+        127.86,
+        189.54
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Sahara Bureautique SARL",
+      "raw_text": "Sahara Bureautique SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        217.76,
+        170.69,
+        232.22
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "001029240313285",
+      "raw_text": "001029240313285",
+      "page": 1,
+      "bbox": [
+        68.35,
+        258.36,
+        139.24,
+        270.04
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "N° 14, rue Ibn Battouta 90000 Tanger",
+      "raw_text": "N° 14, rue Ibn Battouta 90000 Tanger",
+      "page": 1,
+      "bbox": [
+        40.0,
+        233.36,
+        126.56,
+        257.54
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "SPB-100L-01",
+      "raw_text": "SPB-100L-01",
+      "page": 1,
+      "bbox": [
+        40.0,
+        305.36,
+        91.03,
+        317.04
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Sacs poubelle 100 L, rouleau de 25",
+      "raw_text": "Sacs poubelle 100 L, rouleau de 25",
+      "page": 1,
+      "bbox": [
+        136.91,
+        305.36,
+        270.63,
+        317.04
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "1",
+      "raw_text": "1",
+      "page": 1,
+      "bbox": [
+        483.46,
+        305.36,
+        488.19,
+        317.04
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "rouleau",
+      "raw_text": "rouleau",
+      "page": 1,
+      "bbox": [
+        496.19,
+        305.36,
+        524.54,
+        317.04
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "CAF-GR-1K-02",
+      "raw_text": "CAF-GR-1K-02",
+      "page": 1,
+      "bbox": [
+        40.0,
+        319.86,
+        98.09,
+        331.54
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Café en grains, sachet 1 kg",
+      "raw_text": "Café en grains, sachet 1 kg",
+      "page": 1,
+      "bbox": [
+        136.91,
+        319.86,
+        240.38,
+        331.54
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "250",
+      "raw_text": "250",
+      "page": 1,
+      "bbox": [
+        474.01,
+        319.86,
+        488.19,
+        331.54
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "sachet",
+      "raw_text": "sachet",
+      "page": 1,
+      "bbox": [
+        496.19,
+        319.86,
+        521.23,
+        331.54
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "TON-HP-26X-03",
+      "raw_text": "TON-HP-26X-03",
+      "page": 1,
+      "bbox": [
+        40.0,
+        334.36,
+        102.81,
+        346.04
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Toner noir HP 26X",
+      "raw_text": "Toner noir HP 26X",
+      "page": 1,
+      "bbox": [
+        136.91,
+        334.36,
+        207.3,
+        346.04
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "50",
+      "raw_text": "50",
+      "page": 1,
+      "bbox": [
+        478.74,
+        334.36,
+        488.19,
+        346.04
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        496.19,
+        334.36,
+        514.62,
+        346.04
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "DISJ-16A-04",
+      "raw_text": "DISJ-16A-04",
+      "page": 1,
+      "bbox": [
+        40.0,
+        348.86,
+        88.65,
+        360.54
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Disjoncteur modulaire 16 A",
+      "raw_text": "Disjoncteur modulaire 16 A",
+      "page": 1,
+      "bbox": [
+        136.91,
+        348.86,
+        238.94,
+        360.54
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity_received",
+      "value": "15",
+      "raw_text": "15",
+      "page": 1,
+      "bbox": [
+        478.74,
+        348.86,
+        488.19,
+        360.54
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "pièce",
+      "raw_text": "pièce",
+      "page": 1,
+      "bbox": [
+        496.19,
+        348.86,
+        516.5,
+        360.54
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "CAR-DBL-A4-05",
+      "raw_text": "CAR-DBL-A4-05",
+      "page": 1,
+      "bbox": [
+        40.0,
+        363.36,
+        102.81,
+        375.04
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Cartons double cannelure 40x30x30",
+      "raw_text": "Cartons double cannelure 40x30x30",
+      "page": 1,
+      "bbox": [
+        136.91,
+        363.36,
+        273.45,
+        375.04
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity_received",
+      "value": "25",
+      "raw_text": "25",
+      "page": 1,
+      "bbox": [
+        478.74,
+        363.36,
+        488.19,
+        375.04
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "lot",
+      "raw_text": "lot",
+      "page": 1,
+      "bbox": [
+        496.19,
+        363.36,
+        505.16,
+        375.04
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": "ECR-24-FHD-06",
+      "raw_text": "ECR-24-FHD-06",
+      "page": 1,
+      "bbox": [
+        40.0,
+        377.86,
+        102.81,
+        389.54
+      ]
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "Écran 24 pouces Full HD",
+      "raw_text": "Écran 24 pouces Full HD",
+      "page": 1,
+      "bbox": [
+        136.91,
+        377.86,
+        231.39,
+        389.54
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity_received",
+      "value": "24",
+      "raw_text": "24",
+      "page": 1,
+      "bbox": [
+        478.74,
+        377.86,
+        488.19,
+        389.54
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        496.19,
+        377.86,
+        514.62,
+        389.54
+      ]
+    },
+    {
+      "path": "document.lines[6].reference",
+      "value": "DET-SOL-5L-07",
+      "raw_text": "DET-SOL-5L-07",
+      "page": 1,
+      "bbox": [
+        40.0,
+        392.36,
+        101.4,
+        404.04
+      ]
+    },
+    {
+      "path": "document.lines[6].description",
+      "value": "Détergent sols, bidon 5 L",
+      "raw_text": "Détergent sols, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        136.91,
+        392.36,
+        231.4,
+        404.04
+      ]
+    },
+    {
+      "path": "document.lines[6].quantity_received",
+      "value": "120",
+      "raw_text": "120",
+      "page": 1,
+      "bbox": [
+        474.01,
+        392.36,
+        488.19,
+        404.04
+      ]
+    },
+    {
+      "path": "document.lines[6].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        496.19,
+        392.36,
+        516.98,
+        404.04
+      ]
+    },
+    {
+      "path": "document.lines[7].reference",
+      "value": "GAN-NIT-M-08",
+      "raw_text": "GAN-NIT-M-08",
+      "page": 1,
+      "bbox": [
+        40.0,
+        406.86,
+        97.14,
+        418.54
+      ]
+    },
+    {
+      "path": "document.lines[7].description",
+      "value": "Gants nitrile taille M, boîte de 100",
+      "raw_text": "Gants nitrile taille M, boîte de 100",
+      "page": 1,
+      "bbox": [
+        136.91,
+        406.86,
+        263.53,
+        418.54
+      ]
+    },
+    {
+      "path": "document.lines[7].quantity_received",
+      "value": "3",
+      "raw_text": "3",
+      "page": 1,
+      "bbox": [
+        483.46,
+        406.86,
+        488.19,
+        418.54
+      ]
+    },
+    {
+      "path": "document.lines[7].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        496.19,
+        406.86,
+        515.09,
+        418.54
+      ]
+    },
+    {
+      "path": "document.lines[8].reference",
+      "value": "MAS-FFP2-09",
+      "raw_text": "MAS-FFP2-09",
+      "page": 1,
+      "bbox": [
+        40.0,
+        421.36,
+        94.31,
+        433.04
+      ]
+    },
+    {
+      "path": "document.lines[8].description",
+      "value": "Masques FFP2, boîte de 20",
+      "raw_text": "Masques FFP2, boîte de 20",
+      "page": 1,
+      "bbox": [
+        136.91,
+        421.36,
+        241.8,
+        433.04
+      ]
+    },
+    {
+      "path": "document.lines[8].quantity_received",
+      "value": "8",
+      "raw_text": "8",
+      "page": 1,
+      "bbox": [
+        483.46,
+        421.36,
+        488.19,
+        433.04
+      ]
+    },
+    {
+      "path": "document.lines[8].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        496.19,
+        421.36,
+        515.09,
+        433.04
+      ]
+    },
+    {
+      "path": "document.lines[9].reference",
+      "value": "CAB-RJ45-5-10",
+      "raw_text": "CAB-RJ45-5-10",
+      "page": 1,
+      "bbox": [
+        40.0,
+        435.86,
+        99.98,
+        447.54
+      ]
+    },
+    {
+      "path": "document.lines[9].description",
+      "value": "Câble réseau RJ45 cat. 6, 5 m",
+      "raw_text": "Câble réseau RJ45 cat. 6, 5 m",
+      "page": 1,
+      "bbox": [
+        136.91,
+        435.86,
+        251.71,
+        447.54
+      ]
+    },
+    {
+      "path": "document.lines[9].quantity_received",
+      "value": "5",
+      "raw_text": "5",
+      "page": 1,
+      "bbox": [
+        483.46,
+        435.86,
+        488.19,
+        447.54
+      ]
+    },
+    {
+      "path": "document.lines[9].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        496.19,
+        435.86,
+        514.62,
+        447.54
+      ]
+    },
+    {
+      "path": "document.lines[10].reference",
+      "value": "PRS-DBL-16-11",
+      "raw_text": "PRS-DBL-16-11",
+      "page": 1,
+      "bbox": [
+        40.0,
+        450.36,
+        101.4,
+        462.04
+      ]
+    },
+    {
+      "path": "document.lines[10].description",
+      "value": "Prise murale double 16 A",
+      "raw_text": "Prise murale double 16 A",
+      "page": 1,
+      "bbox": [
+        136.91,
+        450.36,
+        232.34,
+        462.04
+      ]
+    },
+    {
+      "path": "document.lines[10].quantity_received",
+      "value": "1",
+      "raw_text": "1",
+      "page": 1,
+      "bbox": [
+        483.46,
+        450.36,
+        488.19,
+        462.04
+      ]
+    },
+    {
+      "path": "document.lines[10].unit",
+      "value": "pièce",
+      "raw_text": "pièce",
+      "page": 1,
+      "bbox": [
+        496.19,
+        450.36,
+        516.5,
+        462.04
+      ]
+    },
+    {
+      "path": "document.lines[11].reference",
+      "value": "FIL-PET-1K-12",
+      "raw_text": "FIL-PET-1K-12",
+      "page": 1,
+      "bbox": [
+        40.0,
+        464.86,
+        97.15,
+        476.54
+      ]
+    },
+    {
+      "path": "document.lines[11].description",
+      "value": "Film étirable 500 mm, rouleau",
+      "raw_text": "Film étirable 500 mm, rouleau",
+      "page": 1,
+      "bbox": [
+        136.91,
+        464.86,
+        249.33,
+        476.54
+      ]
+    },
+    {
+      "path": "document.lines[11].quantity_received",
+      "value": "12.5",
+      "raw_text": "12,5",
+      "page": 1,
+      "bbox": [
+        471.65,
+        464.86,
+        488.19,
+        476.54
+      ]
+    },
+    {
+      "path": "document.lines[11].unit",
+      "value": "rouleau",
+      "raw_text": "rouleau",
+      "page": 1,
+      "bbox": [
+        496.19,
+        464.86,
+        524.54,
+        476.54
+      ]
+    },
+    {
+      "path": "document.lines[12].reference",
+      "value": "PAP-A3-90-13",
+      "raw_text": "PAP-A3-90-13",
+      "page": 1,
+      "bbox": [
+        40.0,
+        479.36,
+        94.8,
+        491.04
+      ]
+    },
+    {
+      "path": "document.lines[12].description",
+      "value": "Papier A3 90 g, ramette de 500",
+      "raw_text": "Papier A3 90 g, ramette de 500",
+      "page": 1,
+      "bbox": [
+        136.91,
+        479.36,
+        255.03,
+        491.04
+      ]
+    },
+    {
+      "path": "document.lines[12].quantity_received",
+      "value": "250",
+      "raw_text": "250",
+      "page": 1,
+      "bbox": [
+        474.01,
+        479.36,
+        488.19,
+        491.04
+      ]
+    },
+    {
+      "path": "document.lines[12].unit",
+      "value": "ramette",
+      "raw_text": "ramette",
+      "page": 1,
+      "bbox": [
+        496.19,
+        479.36,
+        525.0,
+        491.04
+      ]
+    },
+    {
+      "path": "document.lines[13].reference",
+      "value": "HUI-15W40-14",
+      "raw_text": "HUI-15W40-14",
+      "page": 1,
+      "bbox": [
+        40.0,
+        493.86,
+        96.68,
+        505.54
+      ]
+    },
+    {
+      "path": "document.lines[13].description",
+      "value": "Huile moteur 15W40, bidon 5 L",
+      "raw_text": "Huile moteur 15W40, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        136.91,
+        493.86,
+        254.07,
+        505.54
+      ]
+    },
+    {
+      "path": "document.lines[13].quantity_received",
+      "value": "23",
+      "raw_text": "23",
+      "page": 1,
+      "bbox": [
+        478.74,
+        493.86,
+        488.19,
+        505.54
+      ]
+    },
+    {
+      "path": "document.lines[13].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        496.19,
+        493.86,
+        516.98,
+        505.54
+      ]
+    },
+    {
+      "path": "document.lines[14].reference",
+      "value": "CHA-ERG-02-15",
+      "raw_text": "CHA-ERG-02-15",
+      "page": 1,
+      "bbox": [
+        40.0,
+        508.36,
+        103.76,
+        520.04
+      ]
+    },
+    {
+      "path": "document.lines[14].description",
+      "value": "Chaise de bureau ergonomique",
+      "raw_text": "Chaise de bureau ergonomique",
+      "page": 1,
+      "bbox": [
+        136.91,
+        508.36,
+        255.97,
+        520.04
+      ]
+    },
+    {
+      "path": "document.lines[14].quantity_received",
+      "value": "100",
+      "raw_text": "100",
+      "page": 1,
+      "bbox": [
+        474.01,
+        508.36,
+        488.19,
+        520.04
+      ]
+    },
+    {
+      "path": "document.lines[14].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        496.19,
+        508.36,
+        514.62,
+        520.04
+      ]
+    },
+    {
+      "path": "document.lines[15].reference",
+      "value": "ROU-6205-16",
+      "raw_text": "ROU-6205-16",
+      "page": 1,
+      "bbox": [
+        40.0,
+        522.86,
+        92.9,
+        534.54
+      ]
+    },
+    {
+      "path": "document.lines[15].description",
+      "value": "Roulement à billes 6205-2RS",
+      "raw_text": "Roulement à billes 6205-2RS",
+      "page": 1,
+      "bbox": [
+        136.91,
+        522.86,
+        247.45,
+        534.54
+      ]
+    },
+    {
+      "path": "document.lines[15].quantity_received",
+      "value": "10",
+      "raw_text": "10",
+      "page": 1,
+      "bbox": [
+        478.74,
+        522.86,
+        488.19,
+        534.54
+      ]
+    },
+    {
+      "path": "document.lines[15].unit",
+      "value": "pièce",
+      "raw_text": "pièce",
+      "page": 1,
+      "bbox": [
+        496.19,
+        522.86,
+        516.5,
+        534.54
+      ]
+    },
+    {
+      "path": "document.lines[16].reference",
+      "value": "STY-BL-50-17",
+      "raw_text": "STY-BL-50-17",
+      "page": 1,
+      "bbox": [
+        40.0,
+        537.36,
+        94.32,
+        549.04
+      ]
+    },
+    {
+      "path": "document.lines[16].description",
+      "value": "Stylos bille bleus, boîte de 50",
+      "raw_text": "Stylos bille bleus, boîte de 50",
+      "page": 1,
+      "bbox": [
+        136.91,
+        537.36,
+        247.47,
+        549.04
+      ]
+    },
+    {
+      "path": "document.lines[16].quantity_received",
+      "value": "24",
+      "raw_text": "24",
+      "page": 1,
+      "bbox": [
+        478.74,
+        537.36,
+        488.19,
+        549.04
+      ]
+    },
+    {
+      "path": "document.lines[16].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        496.19,
+        537.36,
+        515.09,
+        549.04
+      ]
+    },
+    {
+      "path": "document.lines[17].reference",
+      "value": "CLE-USB-64-18",
+      "raw_text": "CLE-USB-64-18",
+      "page": 1,
+      "bbox": [
+        40.0,
+        551.86,
+        101.4,
+        563.54
+      ]
+    },
+    {
+      "path": "document.lines[17].description",
+      "value": "Clé USB 64 Go",
+      "raw_text": "Clé USB 64 Go",
+      "page": 1,
+      "bbox": [
+        136.91,
+        551.86,
+        195.02,
+        563.54
+      ]
+    },
+    {
+      "path": "document.lines[17].quantity_received",
+      "value": "20",
+      "raw_text": "20",
+      "page": 1,
+      "bbox": [
+        478.74,
+        551.86,
+        488.19,
+        563.54
+      ]
+    },
+    {
+      "path": "document.lines[17].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        496.19,
+        551.86,
+        514.62,
+        563.54
+      ]
+    },
+    {
+      "path": "document.lines[18].reference",
+      "value": "ENV-C4-250-19",
+      "raw_text": "ENV-C4-250-19",
+      "page": 1,
+      "bbox": [
+        40.0,
+        566.36,
+        100.46,
+        578.04
+      ]
+    },
+    {
+      "path": "document.lines[18].description",
+      "value": "Enveloppes C4 kraft, paquet de 250",
+      "raw_text": "Enveloppes C4 kraft, paquet de 250",
+      "page": 1,
+      "bbox": [
+        136.91,
+        566.36,
+        272.52,
+        578.04
+      ]
+    },
+    {
+      "path": "document.lines[18].quantity_received",
+      "value": "40",
+      "raw_text": "40",
+      "page": 1,
+      "bbox": [
+        478.74,
+        566.36,
+        488.19,
+        578.04
+      ]
+    },
+    {
+      "path": "document.lines[18].unit",
+      "value": "paquet",
+      "raw_text": "paquet",
+      "page": 1,
+      "bbox": [
+        496.19,
+        566.36,
+        522.18,
+        578.04
+      ]
+    },
+    {
+      "path": "document.lines[19].reference",
+      "value": "GAN-CR-10-20",
+      "raw_text": "GAN-CR-10-20",
+      "page": 1,
+      "bbox": [
+        40.0,
+        580.86,
+        98.09,
+        592.54
+      ]
+    },
+    {
+      "path": "document.lines[19].description",
+      "value": "Gants de manutention cuir, taille 10",
+      "raw_text": "Gants de manutention cuir, taille 10",
+      "page": 1,
+      "bbox": [
+        136.91,
+        580.86,
+        270.62,
+        592.54
+      ]
+    },
+    {
+      "path": "document.lines[19].quantity_received",
+      "value": "100",
+      "raw_text": "100",
+      "page": 1,
+      "bbox": [
+        474.01,
+        580.86,
+        488.19,
+        592.54
+      ]
+    },
+    {
+      "path": "document.lines[19].unit",
+      "value": "paire",
+      "raw_text": "paire",
+      "page": 1,
+      "bbox": [
+        496.19,
+        580.86,
+        515.08,
+        592.54
+      ]
+    },
+    {
+      "path": "document.lines[20].reference",
+      "value": "CAR-DBL-A4-21",
+      "raw_text": "CAR-DBL-A4-21",
+      "page": 1,
+      "bbox": [
+        40.0,
+        595.36,
+        102.81,
+        607.04
+      ]
+    },
+    {
+      "path": "document.lines[20].description",
+      "value": "Cartons double cannelure 40x30x30",
+      "raw_text": "Cartons double cannelure 40x30x30",
+      "page": 1,
+      "bbox": [
+        136.91,
+        595.36,
+        273.45,
+        607.04
+      ]
+    },
+    {
+      "path": "document.lines[20].quantity_received",
+      "value": "20",
+      "raw_text": "20",
+      "page": 1,
+      "bbox": [
+        478.74,
+        595.36,
+        488.19,
+        607.04
+      ]
+    },
+    {
+      "path": "document.lines[20].unit",
+      "value": "lot",
+      "raw_text": "lot",
+      "page": 1,
+      "bbox": [
+        496.19,
+        595.36,
+        505.16,
+        607.04
+      ]
+    },
+    {
+      "path": "document.lines[21].reference",
+      "value": "DISJ-16A-22",
+      "raw_text": "DISJ-16A-22",
+      "page": 1,
+      "bbox": [
+        40.0,
+        609.86,
+        88.65,
+        621.54
+      ]
+    },
+    {
+      "path": "document.lines[21].description",
+      "value": "Disjoncteur modulaire 16 A",
+      "raw_text": "Disjoncteur modulaire 16 A",
+      "page": 1,
+      "bbox": [
+        136.91,
+        609.86,
+        238.94,
+        621.54
+      ]
+    },
+    {
+      "path": "document.lines[21].quantity_received",
+      "value": "40",
+      "raw_text": "40",
+      "page": 1,
+      "bbox": [
+        478.74,
+        609.86,
+        488.19,
+        621.54
+      ]
+    },
+    {
+      "path": "document.lines[21].unit",
+      "value": "pièce",
+      "raw_text": "pièce",
+      "page": 1,
+      "bbox": [
+        496.19,
+        609.86,
+        516.5,
+        621.54
+      ]
+    },
+    {
+      "path": "document.lines[22].reference",
+      "value": "GAN-NIT-M-23",
+      "raw_text": "GAN-NIT-M-23",
+      "page": 1,
+      "bbox": [
+        40.0,
+        624.36,
+        97.14,
+        636.04
+      ]
+    },
+    {
+      "path": "document.lines[22].description",
+      "value": "Gants nitrile taille M, boîte de 100",
+      "raw_text": "Gants nitrile taille M, boîte de 100",
+      "page": 1,
+      "bbox": [
+        136.91,
+        624.36,
+        263.53,
+        636.04
+      ]
+    },
+    {
+      "path": "document.lines[22].quantity_received",
+      "value": "8",
+      "raw_text": "8",
+      "page": 1,
+      "bbox": [
+        483.46,
+        624.36,
+        488.19,
+        636.04
+      ]
+    },
+    {
+      "path": "document.lines[22].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        496.19,
+        624.36,
+        515.09,
+        636.04
+      ]
+    },
+    {
+      "path": "document.lines[23].reference",
+      "value": "CHA-ERG-02-24",
+      "raw_text": "CHA-ERG-02-24",
+      "page": 1,
+      "bbox": [
+        40.0,
+        638.86,
+        103.76,
+        650.54
+      ]
+    },
+    {
+      "path": "document.lines[23].description",
+      "value": "Chaise de bureau ergonomique",
+      "raw_text": "Chaise de bureau ergonomique",
+      "page": 1,
+      "bbox": [
+        136.91,
+        638.86,
+        255.97,
+        650.54
+      ]
+    },
+    {
+      "path": "document.lines[23].quantity_received",
+      "value": "3",
+      "raw_text": "3",
+      "page": 1,
+      "bbox": [
+        483.46,
+        638.86,
+        488.19,
+        650.54
+      ]
+    },
+    {
+      "path": "document.lines[23].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        496.19,
+        638.86,
+        514.62,
+        650.54
+      ]
+    },
+    {
+      "path": "document.lines[24].reference",
+      "value": "CHA-ERG-02-25",
+      "raw_text": "CHA-ERG-02-25",
+      "page": 1,
+      "bbox": [
+        40.0,
+        653.36,
+        103.76,
+        665.04
+      ]
+    },
+    {
+      "path": "document.lines[24].description",
+      "value": "Chaise de bureau ergonomique",
+      "raw_text": "Chaise de bureau ergonomique",
+      "page": 1,
+      "bbox": [
+        136.91,
+        653.36,
+        255.97,
+        665.04
+      ]
+    },
+    {
+      "path": "document.lines[24].quantity_received",
+      "value": "12",
+      "raw_text": "12",
+      "page": 1,
+      "bbox": [
+        478.74,
+        653.36,
+        488.19,
+        665.04
+      ]
+    },
+    {
+      "path": "document.lines[24].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        496.19,
+        653.36,
+        514.62,
+        665.04
+      ]
+    },
+    {
+      "path": "document.lines[25].reference",
+      "value": "SPB-100L-26",
+      "raw_text": "SPB-100L-26",
+      "page": 1,
+      "bbox": [
+        40.0,
+        667.86,
+        91.03,
+        679.54
+      ]
+    },
+    {
+      "path": "document.lines[25].description",
+      "value": "Sacs poubelle 100 L, rouleau de 25",
+      "raw_text": "Sacs poubelle 100 L, rouleau de 25",
+      "page": 1,
+      "bbox": [
+        136.91,
+        667.86,
+        270.63,
+        679.54
+      ]
+    },
+    {
+      "path": "document.lines[25].quantity_received",
+      "value": "1",
+      "raw_text": "1",
+      "page": 1,
+      "bbox": [
+        483.46,
+        667.86,
+        488.19,
+        679.54
+      ]
+    },
+    {
+      "path": "document.lines[25].unit",
+      "value": "rouleau",
+      "raw_text": "rouleau",
+      "page": 1,
+      "bbox": [
+        496.19,
+        667.86,
+        524.54,
+        679.54
+      ]
+    },
+    {
+      "path": "document.lines[26].reference",
+      "value": "ECR-24-FHD-27",
+      "raw_text": "ECR-24-FHD-27",
+      "page": 1,
+      "bbox": [
+        40.0,
+        682.36,
+        102.81,
+        694.04
+      ]
+    },
+    {
+      "path": "document.lines[26].description",
+      "value": "Écran 24 pouces Full HD",
+      "raw_text": "Écran 24 pouces Full HD",
+      "page": 1,
+      "bbox": [
+        136.91,
+        682.36,
+        231.39,
+        694.04
+      ]
+    },
+    {
+      "path": "document.lines[26].quantity_received",
+      "value": "2",
+      "raw_text": "2",
+      "page": 1,
+      "bbox": [
+        483.46,
+        682.36,
+        488.19,
+        694.04
+      ]
+    },
+    {
+      "path": "document.lines[26].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        496.19,
+        682.36,
+        514.62,
+        694.04
+      ]
+    },
+    {
+      "path": "document.lines[27].reference",
+      "value": "DISJ-16A-28",
+      "raw_text": "DISJ-16A-28",
+      "page": 1,
+      "bbox": [
+        40.0,
+        696.86,
+        88.65,
+        708.54
+      ]
+    },
+    {
+      "path": "document.lines[27].description",
+      "value": "Disjoncteur modulaire 16 A",
+      "raw_text": "Disjoncteur modulaire 16 A",
+      "page": 1,
+      "bbox": [
+        136.91,
+        696.86,
+        238.94,
+        708.54
+      ]
+    },
+    {
+      "path": "document.lines[27].quantity_received",
+      "value": "20",
+      "raw_text": "20",
+      "page": 1,
+      "bbox": [
+        478.74,
+        696.86,
+        488.19,
+        708.54
+      ]
+    },
+    {
+      "path": "document.lines[27].unit",
+      "value": "pièce",
+      "raw_text": "pièce",
+      "page": 1,
+      "bbox": [
+        496.19,
+        696.86,
+        516.5,
+        708.54
+      ]
+    },
+    {
+      "path": "document.lines[28].reference",
+      "value": "FIL-PET-1K-29",
+      "raw_text": "FIL-PET-1K-29",
+      "page": 1,
+      "bbox": [
+        40.0,
+        711.36,
+        97.15,
+        723.04
+      ]
+    },
+    {
+      "path": "document.lines[28].description",
+      "value": "Film étirable 500 mm, rouleau",
+      "raw_text": "Film étirable 500 mm, rouleau",
+      "page": 1,
+      "bbox": [
+        136.91,
+        711.36,
+        249.33,
+        723.04
+      ]
+    },
+    {
+      "path": "document.lines[28].quantity_received",
+      "value": "1",
+      "raw_text": "1",
+      "page": 1,
+      "bbox": [
+        483.46,
+        711.36,
+        488.19,
+        723.04
+      ]
+    },
+    {
+      "path": "document.lines[28].unit",
+      "value": "rouleau",
+      "raw_text": "rouleau",
+      "page": 1,
+      "bbox": [
+        496.19,
+        711.36,
+        524.54,
+        723.04
+      ]
+    },
+    {
+      "path": "document.lines[29].reference",
+      "value": "SPB-100L-30",
+      "raw_text": "SPB-100L-30",
+      "page": 1,
+      "bbox": [
+        40.0,
+        725.86,
+        91.03,
+        737.54
+      ]
+    },
+    {
+      "path": "document.lines[29].description",
+      "value": "Sacs poubelle 100 L, rouleau de 25",
+      "raw_text": "Sacs poubelle 100 L, rouleau de 25",
+      "page": 1,
+      "bbox": [
+        136.91,
+        725.86,
+        270.63,
+        737.54
+      ]
+    },
+    {
+      "path": "document.lines[29].quantity_received",
+      "value": "2.5",
+      "raw_text": "2,5",
+      "page": 1,
+      "bbox": [
+        476.37,
+        725.86,
+        488.19,
+        737.54
+      ]
+    },
+    {
+      "path": "document.lines[29].unit",
+      "value": "rouleau",
+      "raw_text": "rouleau",
+      "page": 1,
+      "bbox": [
+        496.19,
+        725.86,
+        524.54,
+        737.54
+      ]
+    },
+    {
+      "path": "document.lines[30].reference",
+      "value": "DET-SOL-5L-31",
+      "raw_text": "DET-SOL-5L-31",
+      "page": 2,
+      "bbox": [
+        40.0,
+        67.36,
+        101.4,
+        79.04
+      ]
+    },
+    {
+      "path": "document.lines[30].description",
+      "value": "Détergent sols, bidon 5 L",
+      "raw_text": "Détergent sols, bidon 5 L",
+      "page": 2,
+      "bbox": [
+        136.91,
+        67.36,
+        231.4,
+        79.04
+      ]
+    },
+    {
+      "path": "document.lines[30].quantity_received",
+      "value": "7.5",
+      "raw_text": "7,5",
+      "page": 2,
+      "bbox": [
+        476.37,
+        67.36,
+        488.19,
+        79.04
+      ]
+    },
+    {
+      "path": "document.lines[30].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 2,
+      "bbox": [
+        496.19,
+        67.36,
+        516.98,
+        79.04
+      ]
+    },
+    {
+      "path": "document.lines[31].reference",
+      "value": "FIL-PET-1K-32",
+      "raw_text": "FIL-PET-1K-32",
+      "page": 2,
+      "bbox": [
+        40.0,
+        81.86,
+        97.15,
+        93.54
+      ]
+    },
+    {
+      "path": "document.lines[31].description",
+      "value": "Film étirable 500 mm, rouleau",
+      "raw_text": "Film étirable 500 mm, rouleau",
+      "page": 2,
+      "bbox": [
+        136.91,
+        81.86,
+        249.33,
+        93.54
+      ]
+    },
+    {
+      "path": "document.lines[31].quantity_received",
+      "value": "2.5",
+      "raw_text": "2,5",
+      "page": 2,
+      "bbox": [
+        476.37,
+        81.86,
+        488.19,
+        93.54
+      ]
+    },
+    {
+      "path": "document.lines[31].unit",
+      "value": "rouleau",
+      "raw_text": "rouleau",
+      "page": 2,
+      "bbox": [
+        496.19,
+        81.86,
+        524.54,
+        93.54
+      ]
+    },
+    {
+      "path": "document.lines[32].reference",
+      "value": "ROU-6205-33",
+      "raw_text": "ROU-6205-33",
+      "page": 2,
+      "bbox": [
+        40.0,
+        96.36,
+        92.9,
+        108.04
+      ]
+    },
+    {
+      "path": "document.lines[32].description",
+      "value": "Roulement à billes 6205-2RS",
+      "raw_text": "Roulement à billes 6205-2RS",
+      "page": 2,
+      "bbox": [
+        136.91,
+        96.36,
+        247.45,
+        108.04
+      ]
+    },
+    {
+      "path": "document.lines[32].quantity_received",
+      "value": "2",
+      "raw_text": "2",
+      "page": 2,
+      "bbox": [
+        483.46,
+        96.36,
+        488.19,
+        108.04
+      ]
+    },
+    {
+      "path": "document.lines[32].unit",
+      "value": "pièce",
+      "raw_text": "pièce",
+      "page": 2,
+      "bbox": [
+        496.19,
+        96.36,
+        516.5,
+        108.04
+      ]
+    },
+    {
+      "path": "document.lines[33].reference",
+      "value": "CHA-ERG-02-34",
+      "raw_text": "CHA-ERG-02-34",
+      "page": 2,
+      "bbox": [
+        40.0,
+        110.86,
+        103.76,
+        122.54
+      ]
+    },
+    {
+      "path": "document.lines[33].description",
+      "value": "Chaise de bureau ergonomique",
+      "raw_text": "Chaise de bureau ergonomique",
+      "page": 2,
+      "bbox": [
+        136.91,
+        110.86,
+        255.97,
+        122.54
+      ]
+    },
+    {
+      "path": "document.lines[33].quantity_received",
+      "value": "3",
+      "raw_text": "3",
+      "page": 2,
+      "bbox": [
+        483.46,
+        110.86,
+        488.19,
+        122.54
+      ]
+    },
+    {
+      "path": "document.lines[33].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 2,
+      "bbox": [
+        496.19,
+        110.86,
+        514.62,
+        122.54
+      ]
+    },
+    {
+      "path": "document.lines[34].reference",
+      "value": "GAN-CR-10-35",
+      "raw_text": "GAN-CR-10-35",
+      "page": 2,
+      "bbox": [
+        40.0,
+        125.36,
+        98.09,
+        137.04
+      ]
+    },
+    {
+      "path": "document.lines[34].description",
+      "value": "Gants de manutention cuir, taille 10",
+      "raw_text": "Gants de manutention cuir, taille 10",
+      "page": 2,
+      "bbox": [
+        136.91,
+        125.36,
+        270.62,
+        137.04
+      ]
+    },
+    {
+      "path": "document.lines[34].quantity_received",
+      "value": "1",
+      "raw_text": "1",
+      "page": 2,
+      "bbox": [
+        483.46,
+        125.36,
+        488.19,
+        137.04
+      ]
+    },
+    {
+      "path": "document.lines[34].unit",
+      "value": "paire",
+      "raw_text": "paire",
+      "page": 2,
+      "bbox": [
+        496.19,
+        125.36,
+        515.08,
+        137.04
+      ]
+    }
+  ]
+}

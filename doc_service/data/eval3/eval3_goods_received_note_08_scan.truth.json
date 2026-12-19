@@ -1,0 +1,322 @@
+{
+  "document_id": "EVAL3-GRN-08-SCAN",
+  "file": "eval3_goods_received_note_08_scan.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "ocr",
+  "page_count": 1,
+  "bbox_tolerance": 3.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "PVR-0455",
+      "raw_text": "PVR-0455",
+      "page": 1,
+      "bbox": [
+        102.61,
+        154.25,
+        144.44,
+        167.7
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-10-23",
+      "raw_text": "23-10-2026",
+      "page": 1,
+      "bbox": [
+        69.87,
+        168.99,
+        116.21,
+        182.56
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "PO/26/0724",
+      "raw_text": "PO/26/0724",
+      "page": 1,
+      "bbox": [
+        72.24,
+        182.88,
+        120.58,
+        196.5
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Cèdre Logistique SARL",
+      "raw_text": "Cèdre Logistique SARL",
+      "page": 1,
+      "bbox": [
+        34.81,
+        222.83,
+        158.01,
+        241.19
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "007670913325667",
+      "raw_text": "007670913325667",
+      "page": 1,
+      "bbox": [
+        58.75,
+        278.56,
+        134.11,
+        292.89
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Parc d'activités Ouled Saleh, lot 9 27182 Bouskoura",
+      "raw_text": "Parc d'activités Ouled Saleh, lot 9 27182 Bouskoura",
+      "page": 1,
+      "bbox": [
+        35.23,
+        238.61,
+        170.13,
+        267.49
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "CLE-USB-64",
+      "raw_text": "CLE-USB-64",
+      "page": 1,
+      "bbox": [
+        37.51,
+        327.74,
+        89.82,
+        341.46
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Clé USB 64 Go",
+      "raw_text": "Clé USB 64 Go",
+      "page": 1,
+      "bbox": [
+        134.38,
+        324.95,
+        196.21,
+        338.93
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "28",
+      "raw_text": "28",
+      "page": 1,
+      "bbox": [
+        475.54,
+        317.37,
+        485.87,
+        329.99
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        493.54,
+        316.65,
+        513.37,
+        329.52
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "TON-HP-26X",
+      "raw_text": "TON-HP-26X",
+      "page": 1,
+      "bbox": [
+        37.9,
+        342.69,
+        91.7,
+        356.46
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Toner noir HP 26X",
+      "raw_text": "Toner noir HP 26X",
+      "page": 1,
+      "bbox": [
+        134.78,
+        339.61,
+        209.6,
+        353.92
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "2",
+      "raw_text": "2",
+      "page": 1,
+      "bbox": [
+        480.93,
+        332.36,
+        486.26,
+        344.86
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        493.93,
+        331.64,
+        513.76,
+        344.52
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "CAF-GR-1K",
+      "raw_text": "CAF-GR-1K",
+      "page": 1,
+      "bbox": [
+        38.29,
+        357.82,
+        87.1,
+        371.45
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Café en grains, sachet 1 kg",
+      "raw_text": "Café en grains, sachet 1 kg",
+      "page": 1,
+      "bbox": [
+        135.17,
+        353.68,
+        245.01,
+        368.92
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "15",
+      "raw_text": "15",
+      "page": 1,
+      "bbox": [
+        476.32,
+        347.36,
+        486.65,
+        359.98
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "sachet",
+      "raw_text": "sachet",
+      "page": 1,
+      "bbox": [
+        494.33,
+        346.45,
+        521.15,
+        359.51
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "GEL-HY-500",
+      "raw_text": "GEL-HY-500",
+      "page": 1,
+      "bbox": [
+        38.68,
+        372.73,
+        90.51,
+        386.45
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Gel hydroalcoolique, flacon 500 ml",
+      "raw_text": "Gel hydroalcoolique, flacon 500 ml",
+      "page": 1,
+      "bbox": [
+        135.56,
+        367.93,
+        273.9,
+        383.91
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity_received",
+      "value": "24",
+      "raw_text": "24",
+      "page": 1,
+      "bbox": [
+        476.71,
+        362.35,
+        487.04,
+        374.98
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "flacon",
+      "raw_text": "flacon",
+      "page": 1,
+      "bbox": [
+        494.72,
+        361.51,
+        519.04,
+        374.51
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "HUI-15W40",
+      "raw_text": "HUI-15W40",
+      "page": 1,
+      "bbox": [
+        39.08,
+        387.85,
+        86.39,
+        401.44
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Huile moteur 15W40, bidon 5 L",
+      "raw_text": "Huile moteur 15W40, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        135.95,
+        383.29,
+        260.3,
+        398.91
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity_received",
+      "value": "7.5",
+      "raw_text": "7,5",
+      "page": 1,
+      "bbox": [
+        474.61,
+        377.35,
+        487.44,
+        390.04
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        495.11,
+        376.56,
+        517.44,
+        389.5
+      ]
+    }
+  ]
+}

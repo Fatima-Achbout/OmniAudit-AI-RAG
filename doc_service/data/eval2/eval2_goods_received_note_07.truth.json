@@ -1,0 +1,226 @@
+{
+  "document_id": "EVAL2-GRN-07",
+  "file": "eval2_goods_received_note_07.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "BR-2026-8018",
+      "raw_text": "BR-2026-8018",
+      "page": 1,
+      "bbox": [
+        81.51,
+        150.32,
+        140.03,
+        162.69
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-11-12",
+      "raw_text": "November 12, 2026",
+      "page": 1,
+      "bbox": [
+        64.01,
+        164.32,
+        143.05,
+        176.69
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "OA-26-0910",
+      "raw_text": "OA-26-0910",
+      "page": 1,
+      "bbox": [
+        92.51,
+        178.32,
+        141.54,
+        190.69
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Oriental Matériaux SARL",
+      "raw_text": "Oriental Matériaux SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        219.23,
+        168.97,
+        234.38
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "004746902596999",
+      "raw_text": "004746902596999",
+      "page": 1,
+      "bbox": [
+        71.51,
+        248.32,
+        146.57,
+        260.69
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Route de Taourirt km 4, 60000 Oujda",
+      "raw_text": "Route de Taourirt km 4, 60000 Oujda",
+      "page": 1,
+      "bbox": [
+        40.0,
+        235.32,
+        188.57,
+        247.69
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "FIL-PET-1K",
+      "raw_text": "FIL-PET-1K",
+      "page": 1,
+      "bbox": [
+        40.0,
+        296.32,
+        87.51,
+        308.69
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Stretch film 500 mm, roll",
+      "raw_text": "Stretch film 500 mm, roll",
+      "page": 1,
+      "bbox": [
+        136.91,
+        296.32,
+        233.93,
+        308.69
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "20",
+      "raw_text": "20",
+      "page": 1,
+      "bbox": [
+        478.18,
+        296.32,
+        488.19,
+        308.69
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "roll",
+      "raw_text": "roll",
+      "page": 1,
+      "bbox": [
+        496.19,
+        296.32,
+        508.19,
+        308.69
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "MAS-FFP2",
+      "raw_text": "MAS-FFP2",
+      "page": 1,
+      "bbox": [
+        40.0,
+        311.32,
+        84.5,
+        323.69
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "FFP2 masks, box of 20",
+      "raw_text": "FFP2 masks, box of 20",
+      "page": 1,
+      "bbox": [
+        136.91,
+        311.32,
+        229.45,
+        323.69
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "250",
+      "raw_text": "250",
+      "page": 1,
+      "bbox": [
+        473.18,
+        311.32,
+        488.19,
+        323.69
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "box",
+      "raw_text": "box",
+      "page": 1,
+      "bbox": [
+        496.19,
+        311.32,
+        510.7,
+        323.69
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "DET-SOL-5L",
+      "raw_text": "DET-SOL-5L",
+      "page": 1,
+      "bbox": [
+        40.0,
+        326.32,
+        92.01,
+        338.69
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Floor detergent, 5 L can",
+      "raw_text": "Floor detergent, 5 L can",
+      "page": 1,
+      "bbox": [
+        136.91,
+        326.32,
+        232.46,
+        338.69
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "1",
+      "raw_text": "1",
+      "page": 1,
+      "bbox": [
+        483.18,
+        326.32,
+        488.19,
+        338.69
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "can",
+      "raw_text": "can",
+      "page": 1,
+      "bbox": [
+        496.19,
+        326.32,
+        510.7,
+        338.69
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+ROLE: admin (Administrateur IT / System & Compliance Guardian)
+Goal: Keep the sovereign local platform secure, configured, healthy, and compliant (GDPR / Moroccan Law 09-08).
+
+WHAT THEY CAN DO:
+- Create, edit, activate, and deactivate user accounts.
+- Assign and update RBAC roles (analyst, approver, admin) and reset user passwords.
+- Manage master referentials: supplier registry (ICE <-> supplier_id <-> contract_id) and master contract ingestion/re-indexing in rag_service.
+- Monitor local service health and hardware limits (doc_service :8001, rag_service :8000, reconciliation_service :8002, Ollama 4 GB VRAM, 16 GB RAM, offline mode).
+- Inspect technical error traces for dossiers stuck in "Erreur de traitement" and click "Retry Job" to re-run failed pipelines.
+- Configure tolerance rules if needed and manage data retention, document deletion, and local PostgreSQL / MinIO backups.
+- Inspect the complete immutable security and activity Audit Log (logins, role changes, document deletions, rule updates, model versions, timestamps).
+- View dossiers and audit reports in read-only mode for troubleshooting or compliance audits.
+
+WHAT THEY CANNOT DO (SEGREGATION OF DUTIES):
+- Cannot approve or reject financial invoices (IT administration is strictly separated from financial authorization).
+- Cannot approve or send supplier dispute letters.
+- Cannot create financial dossiers or manually alter extracted invoice amounts.

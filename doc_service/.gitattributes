@@ -1,0 +1,4 @@
+# Sample documents must reach every clone byte for byte.
+*.pdf binary
+*.png binary
+*.jpg binary

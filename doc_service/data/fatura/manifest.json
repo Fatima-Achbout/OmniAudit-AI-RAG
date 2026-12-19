@@ -1,0 +1,1975 @@
+{
+ "source": {
+  "name": "FATURA",
+  "authors": "Mahmoud Limam, Marwa Dhiaf, Yousri Kessentini",
+  "record": "https://zenodo.org/records/10371464",
+  "doi": "10.5281/zenodo.10371464",
+  "licence": "CC BY 4.0",
+  "archive": "FATURA2.zip",
+  "archive_md5": "4c9404462f22c5241eb1a290a02eb2a2"
+ },
+ "sample": {
+  "templates": 50,
+  "per_template": 2,
+  "seed": 20261204
+ },
+ "documents": [
+  {
+   "document_id": "FATURA-T01-I125",
+   "template": 1,
+   "instance": 125,
+   "image": "images/Template1_Instance125.jpg",
+   "image_sha256": "699cf48ebaea9cf886f3cd758fc5896149d0fdee639520569223256e6b9a2772",
+   "annotation": "Annotations/Original_Format/Template1_Instance125.json",
+   "annotation_sha256": "98316df1d02385361d093897d7a02f7abf403743be36e7f1bf5ca87596c7ea2b",
+   "expected": {
+    "document.buyer.name": "Donna Berry",
+    "document.currency": "USD",
+    "document.due_date": "2022-06-03",
+    "document.invoice_date": "2016-07-18",
+    "document.po_reference": "87",
+    "document.totals.total_incl_tax": "644.88"
+   },
+   "excluded": {
+    "document.totals.total_excl_tax": "discount after the subtotal",
+    "document.totals.total_tax": "GST lines next to the VAT line"
+   }
+  },
+  {
+   "document_id": "FATURA-T01-I187",
+   "template": 1,
+   "instance": 187,
+   "image": "images/Template1_Instance187.jpg",
+   "image_sha256": "5d89c2e5824b6a0f394e286a059666c537bf975f2806137f0fc6d4a7037810c6",
+   "annotation": "Annotations/Original_Format/Template1_Instance187.json",
+   "annotation_sha256": "e7b84229b1d3827dba80b749c9564b699df964e4ebd41aace463f22dd3a773b9",
+   "expected": {
+    "document.buyer.name": "Debra Wilson",
+    "document.due_date": "1996-11-23",
+    "document.invoice_date": "2002-05-10",
+    "document.po_reference": "56",
+    "document.totals.total_incl_tax": "660.76"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)",
+    "document.totals.total_excl_tax": "discount after the subtotal",
+    "document.totals.total_tax": "GST lines next to the VAT line"
+   }
+  },
+  {
+   "document_id": "FATURA-T02-I002",
+   "template": 2,
+   "instance": 2,
+   "image": "images/Template2_Instance2.jpg",
+   "image_sha256": "ee8c5500061bc837dd816c2343dad402b04378428b2aac52c5299613d3d07e50",
+   "annotation": "Annotations/Original_Format/Template2_Instance2.json",
+   "annotation_sha256": "7290f6e99a3d4de1f8be989c56b33b1c1f7edec2de6ec4b6d6d089129e14eb70",
+   "expected": {
+    "document.buyer.name": "Catherine Williams",
+    "document.invoice_date": "1993-05-01",
+    "document.invoice_number": "INV/10-47/300",
+    "document.supplier.name": "Barnes, Garcia and Martin",
+    "document.totals.total_excl_tax": "1523.30",
+    "document.totals.total_incl_tax": "1500.59"
+   },
+   "excluded": {
+    "document.currency": "another currency printed elsewhere ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T02-I090",
+   "template": 2,
+   "instance": 90,
+   "image": "images/Template2_Instance90.jpg",
+   "image_sha256": "bc7d056f2182834b02970b9ca34c446857e2abe1de61e05397e9edff12fa4362",
+   "annotation": "Annotations/Original_Format/Template2_Instance90.json",
+   "annotation_sha256": "1ba510fc9efb4628ec1146055bd9c56ff6c04dbda501443a6425678a99684021",
+   "expected": {
+    "document.buyer.name": "Lynn Sullivan",
+    "document.invoice_date": "2013-10-15",
+    "document.invoice_number": "INV99700514",
+    "document.supplier.name": "Barnes, Garcia and Martin",
+    "document.totals.total_excl_tax": "155.13",
+    "document.totals.total_incl_tax": "160.38"
+   },
+   "excluded": {
+    "document.currency": "another currency printed elsewhere ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T03-I021",
+   "template": 3,
+   "instance": 21,
+   "image": "images/Template3_Instance21.jpg",
+   "image_sha256": "c852094204a84c79d7145c35787b257ed116e4e61ad1368e43a4312ad4968fc0",
+   "annotation": "Annotations/Original_Format/Template3_Instance21.json",
+   "annotation_sha256": "f2215712ec177a0e12dfe1bfd894792c50db164c3467e388565f6b40e036adc2",
+   "expected": {
+    "document.buyer.name": "Gary White",
+    "document.due_date": "2017-05-21",
+    "document.invoice_date": "2012-10-21",
+    "document.invoice_number": "INV/52-44/476",
+    "document.po_reference": "09",
+    "document.supplier.name": "Kirk, Murphy and Daniels",
+    "document.totals.total_incl_tax": "354.99",
+    "document.totals.total_tax": "17.93"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T03-I052",
+   "template": 3,
+   "instance": 52,
+   "image": "images/Template3_Instance52.jpg",
+   "image_sha256": "cb672eab7af2781d2a1084884a2fb0ccf3173736ea2e07c4d01171e8c3fc0b1a",
+   "annotation": "Annotations/Original_Format/Template3_Instance52.json",
+   "annotation_sha256": "29f43913ea7187ee367204031f2df156acfd8de043fca48cbe4fe6d9d519e3ff",
+   "expected": {
+    "document.buyer.name": "Daniel Kline",
+    "document.currency": "USD",
+    "document.due_date": "2003-05-23",
+    "document.invoice_date": "1996-09-12",
+    "document.invoice_number": "INV/02-12/052",
+    "document.po_reference": "62",
+    "document.supplier.name": "Kirk, Murphy and Daniels",
+    "document.totals.total_incl_tax": "920.38",
+    "document.totals.total_tax": "39.87"
+   },
+   "excluded": {}
+  },
+  {
+   "document_id": "FATURA-T04-I044",
+   "template": 4,
+   "instance": 44,
+   "image": "images/Template4_Instance44.jpg",
+   "image_sha256": "5f3ccb66a97f02d38851a5f2e5041b128f5b1c77fb3d2998b468a1fb283ad52a",
+   "annotation": "Annotations/Original_Format/Template4_Instance44.json",
+   "annotation_sha256": "ec6ee04acf77a1632b04e182d68fc990f623f5ea505ec78ab63a6e868e4ab7a2",
+   "expected": {
+    "document.buyer.name": "Susan Lopez",
+    "document.due_date": "2017-05-26",
+    "document.invoice_date": "2009-07-26",
+    "document.supplier.name": "Huff-Bryan",
+    "document.totals.total_incl_tax": "293.10"
+   },
+   "excluded": {
+    "document.currency": "another currency printed elsewhere ($)",
+    "document.totals.total_excl_tax": "discount after the subtotal"
+   }
+  },
+  {
+   "document_id": "FATURA-T04-I197",
+   "template": 4,
+   "instance": 197,
+   "image": "images/Template4_Instance197.jpg",
+   "image_sha256": "e3852b5ef93527cb4d142809fee52532aafd41bc76f367ea2f00cf7d43191336",
+   "annotation": "Annotations/Original_Format/Template4_Instance197.json",
+   "annotation_sha256": "a08d96ecb37b2f67e287096533d6698bea34f7ddc518dbd43f85bb5573bd0faf",
+   "expected": {
+    "document.buyer.name": "Raymond Mosley",
+    "document.due_date": "2020-07-12",
+    "document.invoice_date": "2013-06-27",
+    "document.supplier.name": "Huff-Bryan",
+    "document.totals.total_incl_tax": "220.80"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)",
+    "document.totals.total_excl_tax": "discount after the subtotal"
+   }
+  },
+  {
+   "document_id": "FATURA-T05-I025",
+   "template": 5,
+   "instance": 25,
+   "image": "images/Template5_Instance25.jpg",
+   "image_sha256": "622f3343334546bcc906c8ba63995f731ba56b857353206f076d65bf5cf8ef91",
+   "annotation": "Annotations/Original_Format/Template5_Instance25.json",
+   "annotation_sha256": "62b841842fc6f6502c92d7901666eaa440c4aa82640ebdbe62fef1deb69c9994",
+   "expected": {
+    "document.buyer.name": "Jennifer Gray",
+    "document.currency": "EUR",
+    "document.invoice_date": "2021-08-26",
+    "document.invoice_number": "INV/06-00/537",
+    "document.po_reference": "89",
+    "document.supplier.name": "Bailey Group",
+    "document.totals.total_excl_tax": "411.94",
+    "document.totals.total_tax": "16.83"
+   },
+   "excluded": {
+    "document.totals.total_incl_tax": "labelled BALANCE DUE, not a total"
+   }
+  },
+  {
+   "document_id": "FATURA-T05-I135",
+   "template": 5,
+   "instance": 135,
+   "image": "images/Template5_Instance135.jpg",
+   "image_sha256": "ba1c47ecc8802be3072268f09b2cf74a7318a21c74e9f9a058f9c65bdd9eafce",
+   "annotation": "Annotations/Original_Format/Template5_Instance135.json",
+   "annotation_sha256": "62c3aae204dc9c90287bf5f575dce3da3e02ac06a1d0284c58ff7c535357f793",
+   "expected": {
+    "document.buyer.name": "Terri Smith",
+    "document.currency": "EUR",
+    "document.invoice_date": "2007-08-05",
+    "document.invoice_number": "8184-718",
+    "document.po_reference": "94",
+    "document.supplier.name": "Bailey Group",
+    "document.totals.total_excl_tax": "804.93",
+    "document.totals.total_tax": "30.42"
+   },
+   "excluded": {
+    "document.totals.total_incl_tax": "labelled BALANCE DUE, not a total"
+   }
+  },
+  {
+   "document_id": "FATURA-T06-I052",
+   "template": 6,
+   "instance": 52,
+   "image": "images/Template6_Instance52.jpg",
+   "image_sha256": "46437a0376534faeab804de60bc5637decf4dee8d48d4d072e03320d9dd3d9cb",
+   "annotation": "Annotations/Original_Format/Template6_Instance52.json",
+   "annotation_sha256": "16568b3fd62723071505cf468ca60b8f8c5dd22331768aebfb3aba9a265cb311",
+   "expected": {
+    "document.buyer.name": "Chelsea Caldwell",
+    "document.invoice_date": "2001-10-25",
+    "document.invoice_number": "INV/15-87/343",
+    "document.po_reference": "01",
+    "document.supplier.name": "Phillips, Thomas and Malone",
+    "document.totals.total_excl_tax": "491.35",
+    "document.totals.total_incl_tax": "505.43",
+    "document.totals.total_tax": "33.24"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T06-I143",
+   "template": 6,
+   "instance": 143,
+   "image": "images/Template6_Instance143.jpg",
+   "image_sha256": "cf7655ed772ef72313c3ccbf6d8c09c57e026da3ae65a12f42659ef90096a85e",
+   "annotation": "Annotations/Original_Format/Template6_Instance143.json",
+   "annotation_sha256": "28d37158490f63cda20b92929f371046960a94cd151c0817e2baf5a86bb87cab",
+   "expected": {
+    "document.buyer.name": "Daniel Graves",
+    "document.invoice_date": "1999-09-27",
+    "document.invoice_number": "9Y8M5d-580",
+    "document.po_reference": "13",
+    "document.supplier.name": "Phillips, Thomas and Malone",
+    "document.totals.total_excl_tax": "672.19",
+    "document.totals.total_incl_tax": "691.38",
+    "document.totals.total_tax": "31.36"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T07-I045",
+   "template": 7,
+   "instance": 45,
+   "image": "images/Template7_Instance45.jpg",
+   "image_sha256": "b93a6a44b362d7cffcad61aa63b85e7d8dd79b9916d9764770397881aa1b0efb",
+   "annotation": "Annotations/Original_Format/Template7_Instance45.json",
+   "annotation_sha256": "929006b1963154ed7c325a5c04b94d2b75ed1864c7cb0dde64f3dbabb5bd2359",
+   "expected": {
+    "document.buyer.name": "Kayla Hardin MD",
+    "document.due_date": "2000-03-31",
+    "document.invoice_date": "2002-02-14",
+    "document.invoice_number": "INV98483657",
+    "document.supplier.name": "White and Sons",
+    "document.totals.total_excl_tax": "129.25",
+    "document.totals.total_incl_tax": "132.61"
+   },
+   "excluded": {
+    "document.currency": "another currency printed elsewhere ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T07-I095",
+   "template": 7,
+   "instance": 95,
+   "image": "images/Template7_Instance95.jpg",
+   "image_sha256": "95c7aa236dbe54269f504b5dfb84c6736b10d0d483f49fa3bab2cdf8eb16ce22",
+   "annotation": "Annotations/Original_Format/Template7_Instance95.json",
+   "annotation_sha256": "104ef4f76c1c342d21e1ef250b9b1ce7f37ecb9bc69c1b9dee42161b7b8e368d",
+   "expected": {
+    "document.buyer.name": "Eric Lopez",
+    "document.due_date": "2022-12-08",
+    "document.invoice_date": "2022-04-27",
+    "document.invoice_number": "2Y3M5d-117",
+    "document.supplier.name": "White and Sons",
+    "document.totals.total_excl_tax": "1146.36",
+    "document.totals.total_incl_tax": "1168.28"
+   },
+   "excluded": {
+    "document.currency": "another currency printed elsewhere ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T08-I141",
+   "template": 8,
+   "instance": 141,
+   "image": "images/Template8_Instance141.jpg",
+   "image_sha256": "ea20a1ea78090c785787bab9bde500cbb94666d1ee0d2ba459b337fd7452f6b8",
+   "annotation": "Annotations/Original_Format/Template8_Instance141.json",
+   "annotation_sha256": "c9c27ca9bc373c6472661098c2c01d3d92fbb73010354f4050b8ac8917639d8c",
+   "expected": {
+    "document.buyer.name": "Hannah Lee",
+    "document.due_date": "1996-06-15",
+    "document.invoice_date": "2000-12-29",
+    "document.invoice_number": "4Y4M2d-245",
+    "document.supplier.name": "Graham, Carrillo and Stark",
+    "document.totals.total_excl_tax": "596.01",
+    "document.totals.total_incl_tax": "618.54"
+   },
+   "excluded": {
+    "document.currency": "another currency printed elsewhere ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T08-I164",
+   "template": 8,
+   "instance": 164,
+   "image": "images/Template8_Instance164.jpg",
+   "image_sha256": "b07e74749795fd480b51e8430450196bad0937693a969d577e3ab3c9147f6d9d",
+   "annotation": "Annotations/Original_Format/Template8_Instance164.json",
+   "annotation_sha256": "c829a31d2884351a7e52ad393ad599002fb015e84b91490c585b74fba8a29527",
+   "expected": {
+    "document.buyer.name": "Brian Yang",
+    "document.due_date": "1997-04-18",
+    "document.invoice_date": "2013-06-16",
+    "document.invoice_number": "5254-446",
+    "document.supplier.name": "Graham, Carrillo and Stark",
+    "document.totals.total_excl_tax": "167.11",
+    "document.totals.total_incl_tax": "167.57"
+   },
+   "excluded": {
+    "document.currency": "another currency printed elsewhere ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T09-I005",
+   "template": 9,
+   "instance": 5,
+   "image": "images/Template9_Instance5.jpg",
+   "image_sha256": "08b6d6ff9de0a4263f6c10efc7555bfaeedc00c1e8e3920cdfb05b3b2ffd8beb",
+   "annotation": "Annotations/Original_Format/Template9_Instance5.json",
+   "annotation_sha256": "5e11c6499a73220f2f05bfaf86fc4a7461d23a8fcbbdddfe8202710cb0ede1f5",
+   "expected": {
+    "document.buyer.name": "Walter Jimenez",
+    "document.currency": "EUR",
+    "document.invoice_date": "2017-06-08",
+    "document.invoice_number": "INV/40-43/635",
+    "document.supplier.name": "Navarro, Ford and Bryan",
+    "document.totals.total_incl_tax": "166.02"
+   },
+   "excluded": {}
+  },
+  {
+   "document_id": "FATURA-T09-I085",
+   "template": 9,
+   "instance": 85,
+   "image": "images/Template9_Instance85.jpg",
+   "image_sha256": "2db1b0bd9463c08d9d2dafb2f8ae1141dde69afe63c3295256af91a31e15f54b",
+   "annotation": "Annotations/Original_Format/Template9_Instance85.json",
+   "annotation_sha256": "a59c680c017302e6c2e389f3a315c56e923b25f5be91fc4df946140219b917d8",
+   "expected": {
+    "document.buyer.name": "Carlos Franklin",
+    "document.invoice_date": "2000-02-11",
+    "document.invoice_number": "9970-725",
+    "document.supplier.name": "Navarro, Ford and Bryan",
+    "document.totals.total_incl_tax": "597.07"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T10-I095",
+   "template": 10,
+   "instance": 95,
+   "image": "images/Template10_Instance95.jpg",
+   "image_sha256": "ddfaab7ce3b06118240edea67c2ab1bf21c06a30ff6a430db5b6f67a469f7dfd",
+   "annotation": "Annotations/Original_Format/Template10_Instance95.json",
+   "annotation_sha256": "66f4248f5749cdd01ff3a515bad6579e08236cbfd796443247c0f90cb56e4fa9",
+   "expected": {
+    "document.buyer.name": "Robert Decker",
+    "document.due_date": "1997-04-02",
+    "document.invoice_date": "2017-06-19",
+    "document.invoice_number": "INV20335135",
+    "document.supplier.name": "Mclean-Cochran",
+    "document.totals.total_incl_tax": "1362.99"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T10-I160",
+   "template": 10,
+   "instance": 160,
+   "image": "images/Template10_Instance160.jpg",
+   "image_sha256": "a09383e7d4ca9b41498a191acc09fce8bcf283fa85a07edf820b89986963b98f",
+   "annotation": "Annotations/Original_Format/Template10_Instance160.json",
+   "annotation_sha256": "e6a9cf63975350c187505cf00aee03e5bc4d64c93cba06d3675e6b02d3e8aace",
+   "expected": {
+    "document.buyer.name": "Paul Johnson",
+    "document.due_date": "2010-08-08",
+    "document.invoice_date": "1995-06-02",
+    "document.invoice_number": "2516-061",
+    "document.supplier.name": "Mclean-Cochran",
+    "document.totals.total_incl_tax": "718.49"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T11-I019",
+   "template": 11,
+   "instance": 19,
+   "image": "images/Template11_Instance19.jpg",
+   "image_sha256": "e47f7d82d8c4a88b20d763a932d2183f70eb62a272f8d3a3b20a66d0bf78a5f2",
+   "annotation": "Annotations/Original_Format/Template11_Instance19.json",
+   "annotation_sha256": "90a1bebeef29455f9b44c78edf7f67079124d31af41129e74f1d6b2b192a340d",
+   "expected": {
+    "document.due_date": "1999-08-01",
+    "document.invoice_date": "2019-09-30",
+    "document.invoice_number": "1Y4M1d-512",
+    "document.totals.total_incl_tax": "637.00",
+    "document.totals.total_tax": "41.15"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)",
+    "document.totals.total_excl_tax": "discount after the subtotal"
+   }
+  },
+  {
+   "document_id": "FATURA-T11-I151",
+   "template": 11,
+   "instance": 151,
+   "image": "images/Template11_Instance151.jpg",
+   "image_sha256": "e227ef17cfaa1013b03a1a5fbd20e4c4c4f7a9e4f34579edcffe25a4b82040f9",
+   "annotation": "Annotations/Original_Format/Template11_Instance151.json",
+   "annotation_sha256": "2714d2b6a1a4a97ff5a969bdcd4820d8c8bfc41ab54cbe7dbcb7d0f3d6a427c8",
+   "expected": {
+    "document.due_date": "1995-12-15",
+    "document.invoice_date": "2011-04-26",
+    "document.invoice_number": "INV/89-20/573",
+    "document.totals.total_incl_tax": "235.27",
+    "document.totals.total_tax": "7.69"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)",
+    "document.totals.total_excl_tax": "discount after the subtotal"
+   }
+  },
+  {
+   "document_id": "FATURA-T12-I046",
+   "template": 12,
+   "instance": 46,
+   "image": "images/Template12_Instance46.jpg",
+   "image_sha256": "d152e3e2fda3a557e67e348b5fc649938b06b1fe985d94c6a98e394eee92c37b",
+   "annotation": "Annotations/Original_Format/Template12_Instance46.json",
+   "annotation_sha256": "f9bb9b746e6f6d6686bd6c2a18788e8c21248b68f136c4cd18ed9f3be95e4a73",
+   "expected": {
+    "document.buyer.name": "Veronica Chan",
+    "document.due_date": "2015-07-13",
+    "document.invoice_date": "1995-12-08",
+    "document.invoice_number": "2Y7M9d-633",
+    "document.supplier.name": "Richardson-Davis",
+    "document.totals.total_incl_tax": "825.57",
+    "document.totals.total_tax": "53.81"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)",
+    "document.totals.total_excl_tax": "discount after the subtotal"
+   }
+  },
+  {
+   "document_id": "FATURA-T12-I095",
+   "template": 12,
+   "instance": 95,
+   "image": "images/Template12_Instance95.jpg",
+   "image_sha256": "6f1a8b4e91955c5120567dc9451b77237f6d2f53f213ba3dc38ca2b52641a277",
+   "annotation": "Annotations/Original_Format/Template12_Instance95.json",
+   "annotation_sha256": "d21b4eb65ed137722c2db634ea145c517fcdfbf2aeebb06611ee36c7ae0f426a",
+   "expected": {
+    "document.buyer.name": "Matthew Cohen",
+    "document.currency": "EUR",
+    "document.due_date": "2022-06-13",
+    "document.invoice_date": "2010-11-23",
+    "document.invoice_number": "INV83832035",
+    "document.supplier.name": "Richardson-Davis",
+    "document.totals.total_incl_tax": "312.34",
+    "document.totals.total_tax": "10.10"
+   },
+   "excluded": {
+    "document.totals.total_excl_tax": "discount after the subtotal"
+   }
+  },
+  {
+   "document_id": "FATURA-T13-I096",
+   "template": 13,
+   "instance": 96,
+   "image": "images/Template13_Instance96.jpg",
+   "image_sha256": "c7575f065e293aa2971017d621be7410c839c3d1b03c9886e1106b53b0c8a3ce",
+   "annotation": "Annotations/Original_Format/Template13_Instance96.json",
+   "annotation_sha256": "e8d10cafd010d5107edc0868c07ea90f874578838e5671e0e4089a97337de6be",
+   "expected": {
+    "document.due_date": "1994-04-14",
+    "document.invoice_date": "2019-03-19",
+    "document.supplier.name": "Fernandez PLC",
+    "document.totals.total_incl_tax": "1204.07"
+   },
+   "excluded": {
+    "document.currency": "another currency printed elsewhere ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T13-I176",
+   "template": 13,
+   "instance": 176,
+   "image": "images/Template13_Instance176.jpg",
+   "image_sha256": "ab644d0193ed4efdcada81f48f7e01f9fbd4908f4367617536bc9f0c85c7bbbf",
+   "annotation": "Annotations/Original_Format/Template13_Instance176.json",
+   "annotation_sha256": "75b308a034d2e6a0c031dd151cbabda21ba3253c5843483e9f7767313ef6b64c",
+   "expected": {
+    "document.due_date": "1993-05-07",
+    "document.invoice_date": "1994-08-05",
+    "document.supplier.name": "Fernandez PLC",
+    "document.totals.total_incl_tax": "111.90"
+   },
+   "excluded": {
+    "document.currency": "another currency printed elsewhere ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T14-I002",
+   "template": 14,
+   "instance": 2,
+   "image": "images/Template14_Instance2.jpg",
+   "image_sha256": "f2328b2b84dbee46975e8611bfb1172e6f8bb18f307fe175fe9800ed0a33ae2a",
+   "annotation": "Annotations/Original_Format/Template14_Instance2.json",
+   "annotation_sha256": "9ca6fb4cca173323f049fa7e401d66ede9e2fb1bd1e89fa51fb8726ebcb14955",
+   "expected": {
+    "document.buyer.name": "Craig Harris",
+    "document.due_date": "1998-09-09",
+    "document.invoice_date": "2010-07-31",
+    "document.invoice_number": "6Y6M7d-178",
+    "document.supplier.name": "Faulkner LLC",
+    "document.totals.total_incl_tax": "267.09"
+   },
+   "excluded": {
+    "document.currency": "another currency printed elsewhere ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T14-I150",
+   "template": 14,
+   "instance": 150,
+   "image": "images/Template14_Instance150.jpg",
+   "image_sha256": "e098f47b4d2a37b601917b2f120a15036b648c464f3fef13194f0cf9810b273e",
+   "annotation": "Annotations/Original_Format/Template14_Instance150.json",
+   "annotation_sha256": "d73825f96e24d634a71f02b3551de636edef0bafbc384c0f55aec49c7df865b1",
+   "expected": {
+    "document.buyer.name": "Brad Wilson",
+    "document.due_date": "1997-11-12",
+    "document.invoice_date": "2018-09-11",
+    "document.invoice_number": "INV/21-89/446",
+    "document.supplier.name": "Faulkner LLC",
+    "document.totals.total_incl_tax": "704.90"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T15-I119",
+   "template": 15,
+   "instance": 119,
+   "image": "images/Template15_Instance119.jpg",
+   "image_sha256": "ae4bd8a3c39faab91bac696863be23eb87f52acb59754dc8f09d8b4a5be8936b",
+   "annotation": "Annotations/Original_Format/Template15_Instance119.json",
+   "annotation_sha256": "530a98b50a9553603c90fc56cc0415a0d9695caff150f88035b2444375307411",
+   "expected": {
+    "document.buyer.name": "Mark Armstrong",
+    "document.currency": "USD",
+    "document.due_date": "2009-02-23",
+    "document.invoice_date": "2009-06-28",
+    "document.invoice_number": "INV17465851"
+   },
+   "excluded": {
+    "document.totals.total_excl_tax": "discount after the subtotal"
+   }
+  },
+  {
+   "document_id": "FATURA-T15-I128",
+   "template": 15,
+   "instance": 128,
+   "image": "images/Template15_Instance128.jpg",
+   "image_sha256": "f269ce18efa5848cc5bf84258e17b971aefcaf727b5b40436c79a39b31cce293",
+   "annotation": "Annotations/Original_Format/Template15_Instance128.json",
+   "annotation_sha256": "1e7482c271ebcb1d995c9ffd58ff51020350bbd3db90663a631ccc6bdcc0065b",
+   "expected": {
+    "document.buyer.name": "Robert Berry",
+    "document.currency": "EUR",
+    "document.due_date": "2019-01-14",
+    "document.invoice_date": "2015-10-24",
+    "document.invoice_number": "8289-234"
+   },
+   "excluded": {
+    "document.totals.total_excl_tax": "discount after the subtotal"
+   }
+  },
+  {
+   "document_id": "FATURA-T16-I102",
+   "template": 16,
+   "instance": 102,
+   "image": "images/Template16_Instance102.jpg",
+   "image_sha256": "85f43a9d960c441bfb1d6eb4b4b0b8a767d939302d19a8f9fee6c3cd3f4aea7b",
+   "annotation": "Annotations/Original_Format/Template16_Instance102.json",
+   "annotation_sha256": "83dfc9651c645444140c4427986ceb63c70e29e61aa76688454d0aca1a744ca5",
+   "expected": {
+    "document.buyer.name": "Brad Hubbard",
+    "document.invoice_date": "2008-03-20",
+    "document.invoice_number": "7002-996",
+    "document.supplier.name": "Woods-Gibbs",
+    "document.totals.total_excl_tax": "823.54",
+    "document.totals.total_incl_tax": "852.00"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T16-I141",
+   "template": 16,
+   "instance": 141,
+   "image": "images/Template16_Instance141.jpg",
+   "image_sha256": "bf804896ce33107118327690f0141b9671cac8022eeed5fdda2d9f5d1259e6f1",
+   "annotation": "Annotations/Original_Format/Template16_Instance141.json",
+   "annotation_sha256": "ec545f995e809426b694856a3cea98388dcadd64ef4cde2443bae2c945ffbdd1",
+   "expected": {
+    "document.buyer.name": "John Little",
+    "document.invoice_date": "1999-05-24",
+    "document.invoice_number": "3Y4M6d-469",
+    "document.supplier.name": "Woods-Gibbs",
+    "document.totals.total_excl_tax": "497.60",
+    "document.totals.total_incl_tax": "506.47"
+   },
+   "excluded": {
+    "document.currency": "another currency printed elsewhere ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T17-I000",
+   "template": 17,
+   "instance": 0,
+   "image": "images/Template17_Instance0.jpg",
+   "image_sha256": "1e4333bdd603a41dfeb5b445f1f36af69f71270887bd514302f12f559abe24db",
+   "annotation": "Annotations/Original_Format/Template17_Instance0.json",
+   "annotation_sha256": "df523a1bab46a8b1b7e6465bdf6984704eb107665e0925bbd8966c445235bff8",
+   "expected": {
+    "document.buyer.name": "Joshua Jimenez",
+    "document.due_date": "1994-07-27",
+    "document.invoice_date": "1997-04-02",
+    "document.invoice_number": "INV18097255",
+    "document.supplier.name": "Berg, Ward and Wright",
+    "document.totals.total_excl_tax": "383.26",
+    "document.totals.total_incl_tax": "392.61"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)",
+    "document.totals.total_tax": "GST lines next to the VAT line"
+   }
+  },
+  {
+   "document_id": "FATURA-T17-I050",
+   "template": 17,
+   "instance": 50,
+   "image": "images/Template17_Instance50.jpg",
+   "image_sha256": "4c055f0632e1a1f7cc2d2f5bd846a2bf83d667bdc96a7e71675315c238498f0b",
+   "annotation": "Annotations/Original_Format/Template17_Instance50.json",
+   "annotation_sha256": "17502ec44d8c6e8154c04df66af8a40c7843893d0c4ac76576bf8756a8fb7e05",
+   "expected": {
+    "document.buyer.name": "Daniel Morton",
+    "document.due_date": "2018-03-17",
+    "document.invoice_date": "2010-09-21",
+    "document.invoice_number": "INV51278884",
+    "document.supplier.name": "Berg, Ward and Wright",
+    "document.totals.total_excl_tax": "598.24",
+    "document.totals.total_incl_tax": "610.54"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)",
+    "document.totals.total_tax": "GST lines next to the VAT line"
+   }
+  },
+  {
+   "document_id": "FATURA-T18-I075",
+   "template": 18,
+   "instance": 75,
+   "image": "images/Template18_Instance75.jpg",
+   "image_sha256": "ad45b6c0995c13fc1cd3c55b77ff604756a14c60ef1df0bb2aa290894a9e80a7",
+   "annotation": "Annotations/Original_Format/Template18_Instance75.json",
+   "annotation_sha256": "157dd6d4a12fc7a14d02ff4440104262196a8edeccbff6cf242a89ce052a6c5f",
+   "expected": {
+    "document.due_date": "2009-07-31",
+    "document.invoice_date": "2018-04-09",
+    "document.invoice_number": "1Y9M2d-975",
+    "document.supplier.name": "Montgomery, Harrison and Vaughan",
+    "document.totals.total_incl_tax": "1047.78",
+    "document.totals.total_tax": "68.60"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)",
+    "document.totals.total_excl_tax": "discount after the subtotal"
+   }
+  },
+  {
+   "document_id": "FATURA-T18-I144",
+   "template": 18,
+   "instance": 144,
+   "image": "images/Template18_Instance144.jpg",
+   "image_sha256": "6811de62ffcb4f69f203ef46ed5a2ae03a11d4842da85a9cb1fdfdca70250476",
+   "annotation": "Annotations/Original_Format/Template18_Instance144.json",
+   "annotation_sha256": "6fd4fb0871575fe4ea4fb4885b84abc4a451b3bb0fa7f86a7ea43e78aa21ad43",
+   "expected": {
+    "document.currency": "EUR",
+    "document.due_date": "1993-06-03",
+    "document.invoice_date": "2011-12-21",
+    "document.invoice_number": "INV29751801",
+    "document.supplier.name": "Montgomery, Harrison and Vaughan",
+    "document.totals.total_incl_tax": "159.72",
+    "document.totals.total_tax": "8.64"
+   },
+   "excluded": {
+    "document.totals.total_excl_tax": "discount after the subtotal"
+   }
+  },
+  {
+   "document_id": "FATURA-T19-I041",
+   "template": 19,
+   "instance": 41,
+   "image": "images/Template19_Instance41.jpg",
+   "image_sha256": "0ba9bc1833681c98ad5b1ca228f4182e14411858e3e05baa8df62d1a06f97b8c",
+   "annotation": "Annotations/Original_Format/Template19_Instance41.json",
+   "annotation_sha256": "ffc2e6ed60cb7579f375d74aeb7325a34880afe724b4555fa2e5f1e65802d5bb",
+   "expected": {
+    "document.buyer.name": "Denise Wolf",
+    "document.due_date": "1999-11-20",
+    "document.invoice_date": "1998-04-04",
+    "document.invoice_number": "INV/94-09/117",
+    "document.supplier.name": "Yoder LLC"
+   },
+   "excluded": {}
+  },
+  {
+   "document_id": "FATURA-T19-I068",
+   "template": 19,
+   "instance": 68,
+   "image": "images/Template19_Instance68.jpg",
+   "image_sha256": "5816be4ee4af148a63c2f6312acb0d65d19b5e3fd154de8624cb5cde8539a6ba",
+   "annotation": "Annotations/Original_Format/Template19_Instance68.json",
+   "annotation_sha256": "1e192ccb289bd0a5d692f2d4866e4425c5ed78390e50854f28bd883995622116",
+   "expected": {
+    "document.buyer.name": "Danielle Anderson",
+    "document.due_date": "2018-10-23",
+    "document.invoice_date": "2004-05-25",
+    "document.invoice_number": "7772-706",
+    "document.supplier.name": "Yoder LLC"
+   },
+   "excluded": {}
+  },
+  {
+   "document_id": "FATURA-T20-I011",
+   "template": 20,
+   "instance": 11,
+   "image": "images/Template20_Instance11.jpg",
+   "image_sha256": "44674c8fb3fcc58104ac73d7e1157eb81a90ede0b31468db6eeabf7547c74a8d",
+   "annotation": "Annotations/Original_Format/Template20_Instance11.json",
+   "annotation_sha256": "905ae937eacab66611d69c3ab5ac422a2471d9f1c53360c28374f4149e52f10f",
+   "expected": {
+    "document.invoice_number": "INV/38-00/124",
+    "document.supplier.name": "Foster, Wells and Martin",
+    "document.totals.total_excl_tax": "109.34",
+    "document.totals.total_incl_tax": "115.46"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T20-I127",
+   "template": 20,
+   "instance": 127,
+   "image": "images/Template20_Instance127.jpg",
+   "image_sha256": "a9e64cfe700ff5d30e9e65d5cbfaba215b0463072442f29d9f011baffc7ec7b6",
+   "annotation": "Annotations/Original_Format/Template20_Instance127.json",
+   "annotation_sha256": "dcb19758d397b39111bc02894f1658fd9d03a608fad8d56dbd3f1a7b30896099",
+   "expected": {
+    "document.currency": "USD",
+    "document.invoice_number": "9Y5M3d-911",
+    "document.supplier.name": "Foster, Wells and Martin",
+    "document.totals.total_excl_tax": "1215.72",
+    "document.totals.total_incl_tax": "1268.78"
+   },
+   "excluded": {}
+  },
+  {
+   "document_id": "FATURA-T21-I146",
+   "template": 21,
+   "instance": 146,
+   "image": "images/Template21_Instance146.jpg",
+   "image_sha256": "cee0a3a47a5d0022070a349b1c979c14ee063cb459d205527263b166589590b2",
+   "annotation": "Annotations/Original_Format/Template21_Instance146.json",
+   "annotation_sha256": "6b3f06a25f6444d39c2c0a1de45a3ca8984084d4d36b426b440e810d91abf357",
+   "expected": {
+    "document.due_date": "2019-11-05",
+    "document.invoice_date": "2016-11-27",
+    "document.invoice_number": "3469-721",
+    "document.supplier.name": "Murphy-Gallegos",
+    "document.totals.total_incl_tax": "878.03",
+    "document.totals.total_tax": "52.96"
+   },
+   "excluded": {
+    "document.currency": "another currency printed elsewhere ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T21-I181",
+   "template": 21,
+   "instance": 181,
+   "image": "images/Template21_Instance181.jpg",
+   "image_sha256": "dbea0514c57bc4d0880791e326198c0338ae72ecdf386d195fabf816f559be19",
+   "annotation": "Annotations/Original_Format/Template21_Instance181.json",
+   "annotation_sha256": "2eca1d4180ea62f21555964ceaa58bde7e721b283896533bf50adfbd328f91df",
+   "expected": {
+    "document.due_date": "2014-03-28",
+    "document.invoice_date": "2021-12-02",
+    "document.invoice_number": "INV89006816",
+    "document.supplier.name": "Murphy-Gallegos",
+    "document.totals.total_incl_tax": "1688.13",
+    "document.totals.total_tax": "73.39"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T22-I020",
+   "template": 22,
+   "instance": 20,
+   "image": "images/Template22_Instance20.jpg",
+   "image_sha256": "5f82a197261a50175075178677c40644c33e830b7bae0a5aec71172f62c8ea43",
+   "annotation": "Annotations/Original_Format/Template22_Instance20.json",
+   "annotation_sha256": "57ce8d890f9b683a0a31c094518a46582c67351ac71a08637b1476f96a239eb2",
+   "expected": {
+    "document.due_date": "1999-11-05",
+    "document.invoice_date": "2016-09-15",
+    "document.invoice_number": "INV/59-95/624",
+    "document.totals.total_incl_tax": "901.77",
+    "document.totals.total_tax": "32.96"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T22-I051",
+   "template": 22,
+   "instance": 51,
+   "image": "images/Template22_Instance51.jpg",
+   "image_sha256": "db07cac23547f70a098fc3fcd3203bdb91793814e3dd3b4f10938483d365eb92",
+   "annotation": "Annotations/Original_Format/Template22_Instance51.json",
+   "annotation_sha256": "9b0edf6234555351e1dfb0c25dee0a7d06cfc296ae710e384e96471f96056fd7",
+   "expected": {
+    "document.due_date": "2008-02-08",
+    "document.invoice_date": "2008-02-09",
+    "document.invoice_number": "3Y7M6d-211",
+    "document.totals.total_incl_tax": "213.78",
+    "document.totals.total_tax": "6.52"
+   },
+   "excluded": {
+    "document.currency": "another currency printed elsewhere ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T23-I004",
+   "template": 23,
+   "instance": 4,
+   "image": "images/Template23_Instance4.jpg",
+   "image_sha256": "84f699ea096d8425cce6f1105c761974dd8e34cc678bb0b11359b2b2904cca7c",
+   "annotation": "Annotations/Original_Format/Template23_Instance4.json",
+   "annotation_sha256": "a560dac80322c9ffd549ad9b73c908fb2b62f55e3db1dc8fe543949b3b382065",
+   "expected": {
+    "document.buyer.name": "Brian Boyle",
+    "document.invoice_date": "2002-03-22",
+    "document.invoice_number": "9Y9M6d-111",
+    "document.supplier.name": "King, Richards and Roy",
+    "document.totals.total_incl_tax": "396.02"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T23-I067",
+   "template": 23,
+   "instance": 67,
+   "image": "images/Template23_Instance67.jpg",
+   "image_sha256": "53a658c3c78c11869b62fbc622ae6c9983f4a1343a6398b305ee57758c58745b",
+   "annotation": "Annotations/Original_Format/Template23_Instance67.json",
+   "annotation_sha256": "9391fdc72a9f86ba45aeb5bd612bef6a39dad1271ad4b14cb2f2da5570b3d965",
+   "expected": {
+    "document.buyer.name": "Dustin Nelson",
+    "document.currency": "USD",
+    "document.invoice_date": "2016-07-03",
+    "document.invoice_number": "7685-675",
+    "document.supplier.name": "King, Richards and Roy",
+    "document.totals.total_incl_tax": "595.55"
+   },
+   "excluded": {}
+  },
+  {
+   "document_id": "FATURA-T24-I147",
+   "template": 24,
+   "instance": 147,
+   "image": "images/Template24_Instance147.jpg",
+   "image_sha256": "61dc671c601e455e75511cdcc5d10e0e1c82bcae46eff2988429b7d9bf803713",
+   "annotation": "Annotations/Original_Format/Template24_Instance147.json",
+   "annotation_sha256": "8487f17bac25af5ec2ac7e278070e04f41d11f50424b275eda5f4116f0850b84",
+   "expected": {
+    "document.buyer.name": "Christopher Harrison",
+    "document.invoice_date": "2002-09-25",
+    "document.invoice_number": "1Y5M1d-341",
+    "document.supplier.name": "Patel-Reid",
+    "document.totals.total_excl_tax": "500.60"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T24-I150",
+   "template": 24,
+   "instance": 150,
+   "image": "images/Template24_Instance150.jpg",
+   "image_sha256": "3c18753a6ea7aa54dda7b6fdd51755706e554a2af8150cd63f42534b28271b48",
+   "annotation": "Annotations/Original_Format/Template24_Instance150.json",
+   "annotation_sha256": "77aee0fc2f0983149715580ff1d0baf69d44a87a8089704e5dc8212fdef8fa6f",
+   "expected": {
+    "document.buyer.name": "James Evans",
+    "document.invoice_date": "1994-03-29",
+    "document.invoice_number": "1Y1M5d-999",
+    "document.supplier.name": "Patel-Reid",
+    "document.totals.total_excl_tax": "279.81"
+   },
+   "excluded": {
+    "document.currency": "another currency printed elsewhere ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T25-I048",
+   "template": 25,
+   "instance": 48,
+   "image": "images/Template25_Instance48.jpg",
+   "image_sha256": "2a3e67002e463cfafd643807c1076f302ecaf505b65ed43af49550bf3c52f5f0",
+   "annotation": "Annotations/Original_Format/Template25_Instance48.json",
+   "annotation_sha256": "32834e76625d2aeb0ec62fa41ec1dbfe1a2aefc7f9385ff761af7c8623b2489b",
+   "expected": {
+    "document.buyer.name": "William Brown",
+    "document.due_date": "1998-08-21",
+    "document.invoice_date": "1999-10-19",
+    "document.invoice_number": "INV/12-68/706",
+    "document.supplier.name": "Kelly-Moss",
+    "document.totals.total_excl_tax": "186.06",
+    "document.totals.total_incl_tax": "191.78"
+   },
+   "excluded": {
+    "document.currency": "another currency printed elsewhere ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T25-I099",
+   "template": 25,
+   "instance": 99,
+   "image": "images/Template25_Instance99.jpg",
+   "image_sha256": "9eaced474b9f485b3c4dba1d1d287327f27acc90a0e9b2b64c2d0ef5a85eb99d",
+   "annotation": "Annotations/Original_Format/Template25_Instance99.json",
+   "annotation_sha256": "c9815c4dbd1c5b0c834134332107176a457ee5125cdc32863e4bd897aec844bc",
+   "expected": {
+    "document.buyer.name": "Jeffrey Price",
+    "document.due_date": "1995-07-28",
+    "document.invoice_date": "1997-08-25",
+    "document.invoice_number": "INV37870769",
+    "document.supplier.name": "Kelly-Moss",
+    "document.totals.total_excl_tax": "390.07",
+    "document.totals.total_incl_tax": "401.29"
+   },
+   "excluded": {
+    "document.currency": "another currency printed elsewhere ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T26-I051",
+   "template": 26,
+   "instance": 51,
+   "image": "images/Template26_Instance51.jpg",
+   "image_sha256": "233c178eaaa78d60b4437192501d7b41fc6c5f03f6b101812ef26fea40b61e60",
+   "annotation": "Annotations/Original_Format/Template26_Instance51.json",
+   "annotation_sha256": "38ed6e2eafd9b0aadef8a16299f7bcc53d16730ed6f872d12d0899d48fc507c0",
+   "expected": {
+    "document.due_date": "2014-09-26",
+    "document.invoice_date": "1995-08-27",
+    "document.invoice_number": "0417-328",
+    "document.supplier.name": "Jensen Group"
+   },
+   "excluded": {}
+  },
+  {
+   "document_id": "FATURA-T26-I155",
+   "template": 26,
+   "instance": 155,
+   "image": "images/Template26_Instance155.jpg",
+   "image_sha256": "b8f28c73c1bc1934237752cfcc3c051a7eddd94fbf3dae5468e3924acdbc7aa9",
+   "annotation": "Annotations/Original_Format/Template26_Instance155.json",
+   "annotation_sha256": "2bc1fadef54c9fe107208202f69ecab727ccbed65ed2ea425999c90eb2cecc3b",
+   "expected": {
+    "document.due_date": "2005-08-13",
+    "document.invoice_date": "2001-11-02",
+    "document.invoice_number": "INV/68-02/083",
+    "document.supplier.name": "Jensen Group"
+   },
+   "excluded": {}
+  },
+  {
+   "document_id": "FATURA-T27-I138",
+   "template": 27,
+   "instance": 138,
+   "image": "images/Template27_Instance138.jpg",
+   "image_sha256": "4b2521fb902eac7ac4a8f197b8d46b5b2c78e18540547095dd37b950bedcb276",
+   "annotation": "Annotations/Original_Format/Template27_Instance138.json",
+   "annotation_sha256": "db22a210078ac58cca90f3590edd92854754f8fb2f27a168e1d1a59a7110216e",
+   "expected": {
+    "document.buyer.name": "Tonya Jordan",
+    "document.invoice_date": "2001-09-07",
+    "document.invoice_number": "6750-391"
+   },
+   "excluded": {}
+  },
+  {
+   "document_id": "FATURA-T27-I197",
+   "template": 27,
+   "instance": 197,
+   "image": "images/Template27_Instance197.jpg",
+   "image_sha256": "8c295250c6d589c8ddf1c273e7f5decded346527310998a19b15e6d095a3e4b0",
+   "annotation": "Annotations/Original_Format/Template27_Instance197.json",
+   "annotation_sha256": "d073cb9e4add89dde49ead084a968af38d3348475b45facd485709936505e867",
+   "expected": {
+    "document.buyer.name": "Jennifer Holland",
+    "document.invoice_date": "2000-03-24",
+    "document.invoice_number": "9Y1M3d-268"
+   },
+   "excluded": {}
+  },
+  {
+   "document_id": "FATURA-T28-I033",
+   "template": 28,
+   "instance": 33,
+   "image": "images/Template28_Instance33.jpg",
+   "image_sha256": "8f16f9a6941c366dcc66b42fa6deebd20475acc90c1084f98a287237d9902e87",
+   "annotation": "Annotations/Original_Format/Template28_Instance33.json",
+   "annotation_sha256": "78bdf5150ac662e7ded509908dde362653fc9977417e7a21b4df3da7a4ce9f2a",
+   "expected": {
+    "document.buyer.name": "Joseph Miller",
+    "document.invoice_date": "2009-08-08",
+    "document.totals.total_excl_tax": "591.44",
+    "document.totals.total_incl_tax": "595.52",
+    "document.totals.total_tax": "26.67"
+   },
+   "excluded": {
+    "document.currency": "another currency printed elsewhere ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T28-I056",
+   "template": 28,
+   "instance": 56,
+   "image": "images/Template28_Instance56.jpg",
+   "image_sha256": "6e9451b224f95c6fd7d1600832df513b11806b3f9c0e081b3cf4dff32c5899af",
+   "annotation": "Annotations/Original_Format/Template28_Instance56.json",
+   "annotation_sha256": "b21bcfa32e6b4fa8cd739b12cd51883fbdd58361de0444ca047f9f3ccf7b15d3",
+   "expected": {
+    "document.buyer.name": "Alexis Yang",
+    "document.invoice_date": "2021-10-12",
+    "document.totals.total_excl_tax": "919.99",
+    "document.totals.total_incl_tax": "957.65",
+    "document.totals.total_tax": "55.23"
+   },
+   "excluded": {
+    "document.currency": "another currency printed elsewhere ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T29-I003",
+   "template": 29,
+   "instance": 3,
+   "image": "images/Template29_Instance3.jpg",
+   "image_sha256": "1cd5e3ac13b5f77cd8b58ed5ac85ae6842aadffdcd99aee9288447d982aaf587",
+   "annotation": "Annotations/Original_Format/Template29_Instance3.json",
+   "annotation_sha256": "7da217c536e1db041603857906ab0c67ae20da214870f44059774e38307fa583",
+   "expected": {
+    "document.buyer.name": "James Richards",
+    "document.currency": "USD",
+    "document.invoice_date": "2013-11-13",
+    "document.invoice_number": "9960-961",
+    "document.totals.total_excl_tax": "345.53",
+    "document.totals.total_incl_tax": "357.15"
+   },
+   "excluded": {
+    "document.totals.total_tax": "GST lines next to the VAT line"
+   }
+  },
+  {
+   "document_id": "FATURA-T29-I176",
+   "template": 29,
+   "instance": 176,
+   "image": "images/Template29_Instance176.jpg",
+   "image_sha256": "3dac5ce3ebba8a71f5b1700b41443588b22873339c776ee8d396c27ef3ea8829",
+   "annotation": "Annotations/Original_Format/Template29_Instance176.json",
+   "annotation_sha256": "9b2a77c70d8811263b27f19535a31b5ec036612e35d8dcd5b37b0833bd37a41f",
+   "expected": {
+    "document.buyer.name": "Carol Webster",
+    "document.currency": "USD",
+    "document.invoice_date": "2000-10-08",
+    "document.invoice_number": "INV14150858",
+    "document.totals.total_excl_tax": "162.74",
+    "document.totals.total_incl_tax": "161.67"
+   },
+   "excluded": {
+    "document.totals.total_tax": "GST lines next to the VAT line"
+   }
+  },
+  {
+   "document_id": "FATURA-T30-I017",
+   "template": 30,
+   "instance": 17,
+   "image": "images/Template30_Instance17.jpg",
+   "image_sha256": "e260aace55a1ec84b608fad1000c6f43db20dd18be12be5ea8d1aa7a2cb347c7",
+   "annotation": "Annotations/Original_Format/Template30_Instance17.json",
+   "annotation_sha256": "ac4472f183a26607b56a437422892a261db98b4da8f30d9d1304aec9bc81d7f9",
+   "expected": {
+    "document.currency": "USD",
+    "document.invoice_date": "2017-10-02",
+    "document.invoice_number": "INV45752177",
+    "document.totals.total_excl_tax": "385.70"
+   },
+   "excluded": {}
+  },
+  {
+   "document_id": "FATURA-T30-I198",
+   "template": 30,
+   "instance": 198,
+   "image": "images/Template30_Instance198.jpg",
+   "image_sha256": "578a14f5362554c29507b4a01c10a14f5b75e2e2576f16ae1fdb4fb6415b0ee1",
+   "annotation": "Annotations/Original_Format/Template30_Instance198.json",
+   "annotation_sha256": "7be0da28a0934c3b7fc1c35a58b16a4db832867a885c48f5e4d8c9aae27571c0",
+   "expected": {
+    "document.invoice_date": "2001-02-23",
+    "document.invoice_number": "6Y1M1d-208",
+    "document.totals.total_excl_tax": "1136.56"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T31-I013",
+   "template": 31,
+   "instance": 13,
+   "image": "images/Template31_Instance13.jpg",
+   "image_sha256": "6a2752d9a8d34fa142897b86f4f377ef12cd246cb53a00fdbe3c406f27058c8f",
+   "annotation": "Annotations/Original_Format/Template31_Instance13.json",
+   "annotation_sha256": "3ab0cb695c694205e34ada3d0c32cb60dc955d3c4ef3d76bf3f47452b2c5061a",
+   "expected": {
+    "document.buyer.name": "Lori Hunter",
+    "document.invoice_date": "1999-06-15",
+    "document.invoice_number": "2587-784",
+    "document.totals.total_excl_tax": "595.91",
+    "document.totals.total_incl_tax": "609.99",
+    "document.totals.total_tax": "23.85"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T31-I115",
+   "template": 31,
+   "instance": 115,
+   "image": "images/Template31_Instance115.jpg",
+   "image_sha256": "aa27db8e6932614889b69478d3b41716f7f57c8105941cfb1e76d557b32c8d6f",
+   "annotation": "Annotations/Original_Format/Template31_Instance115.json",
+   "annotation_sha256": "8dd62a3790b935b102928cad6fc2873a6e2096e7666ea376f2d2496de126a6c3",
+   "expected": {
+    "document.buyer.name": "Sean Hammond",
+    "document.currency": "USD",
+    "document.invoice_date": "2006-12-14",
+    "document.invoice_number": "INV95235539",
+    "document.totals.total_excl_tax": "617.92",
+    "document.totals.total_incl_tax": "632.84",
+    "document.totals.total_tax": "36.36"
+   },
+   "excluded": {}
+  },
+  {
+   "document_id": "FATURA-T32-I058",
+   "template": 32,
+   "instance": 58,
+   "image": "images/Template32_Instance58.jpg",
+   "image_sha256": "aa9d0fe973a57fb452319d8aa47b0af488975e8ec92f17c0e248eaaae9456586",
+   "annotation": "Annotations/Original_Format/Template32_Instance58.json",
+   "annotation_sha256": "a640e3055c059eab16ab4c84fd5ef6550912337d8aac8f184059db743100ccb8",
+   "expected": {
+    "document.buyer.name": "Timothy Rodriguez",
+    "document.invoice_date": "2003-10-01",
+    "document.invoice_number": "7199-209",
+    "document.supplier.name": "Miller Inc",
+    "document.totals.total_excl_tax": "686.13",
+    "document.totals.total_incl_tax": "682.69"
+   },
+   "excluded": {
+    "document.currency": "another currency printed elsewhere ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T32-I061",
+   "template": 32,
+   "instance": 61,
+   "image": "images/Template32_Instance61.jpg",
+   "image_sha256": "434f557c7313a8ab42eb846b0640f6476911b374b45a078057f10c3cbdc98faf",
+   "annotation": "Annotations/Original_Format/Template32_Instance61.json",
+   "annotation_sha256": "b0cf24b9ce889e1c43e4dc09c3d7e730a3c2caa4f2720d7895f5971ca573bda3",
+   "expected": {
+    "document.buyer.name": "Rita Smith MD",
+    "document.invoice_date": "2008-09-12",
+    "document.invoice_number": "2642-018",
+    "document.supplier.name": "Miller Inc",
+    "document.totals.total_excl_tax": "753.52",
+    "document.totals.total_incl_tax": "780.46"
+   },
+   "excluded": {
+    "document.currency": "another currency printed elsewhere ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T33-I123",
+   "template": 33,
+   "instance": 123,
+   "image": "images/Template33_Instance123.jpg",
+   "image_sha256": "745f9a6bb6b64c8a4244157aaad389cdbe544706c679c0fdd418ef37e203040c",
+   "annotation": "Annotations/Original_Format/Template33_Instance123.json",
+   "annotation_sha256": "16ddcfe2fad74bc1b8d43bf57d51cf33b0f16187c76f0784669fbac87c249640",
+   "expected": {
+    "document.buyer.name": "Lisa Carter",
+    "document.due_date": "2001-02-22",
+    "document.invoice_date": "2010-04-12",
+    "document.invoice_number": "3660-722",
+    "document.supplier.name": "Duran, Morgan and Lopez",
+    "document.totals.total_excl_tax": "220.23"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)",
+    "document.totals.total_incl_tax": "labelled BALANCE DUE, not a total"
+   }
+  },
+  {
+   "document_id": "FATURA-T33-I165",
+   "template": 33,
+   "instance": 165,
+   "image": "images/Template33_Instance165.jpg",
+   "image_sha256": "934304bf9dc23f7d6e36499745311d10a6c67e81aa45ecffa867da33fc28032a",
+   "annotation": "Annotations/Original_Format/Template33_Instance165.json",
+   "annotation_sha256": "5858bd82baf54f3e51b3e5dbbdd98224e7af4011ee772b827615138efe3b250c",
+   "expected": {
+    "document.buyer.name": "Teresa Murphy",
+    "document.due_date": "2008-09-08",
+    "document.invoice_date": "2008-05-18",
+    "document.invoice_number": "9489-843",
+    "document.supplier.name": "Duran, Morgan and Lopez",
+    "document.totals.total_excl_tax": "774.39"
+   },
+   "excluded": {
+    "document.currency": "another currency printed elsewhere ($)",
+    "document.totals.total_incl_tax": "labelled BALANCE DUE, not a total"
+   }
+  },
+  {
+   "document_id": "FATURA-T34-I071",
+   "template": 34,
+   "instance": 71,
+   "image": "images/Template34_Instance71.jpg",
+   "image_sha256": "757e9134807b4b7b88fabf7848577343925b652e9cf7fe68a12be45ee610b7d5",
+   "annotation": "Annotations/Original_Format/Template34_Instance71.json",
+   "annotation_sha256": "679847ea62759efe18a377322d0e877e83cc7d653869190062aa99432f59a80c",
+   "expected": {
+    "document.invoice_date": "1993-09-02",
+    "document.invoice_number": "4Y2M4d-522",
+    "document.totals.total_incl_tax": "535.97"
+   },
+   "excluded": {
+    "document.currency": "another currency printed elsewhere ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T34-I157",
+   "template": 34,
+   "instance": 157,
+   "image": "images/Template34_Instance157.jpg",
+   "image_sha256": "c8b468495f55ffecbc29ee9d12ffe48fb46b5156258cabecabb347bcdca6e1f7",
+   "annotation": "Annotations/Original_Format/Template34_Instance157.json",
+   "annotation_sha256": "e3273a5203a4927df67900bdab3c311a1f5be6b37ed38df59913a6bfe3723550",
+   "expected": {
+    "document.invoice_date": "2011-02-18",
+    "document.invoice_number": "INV55098961",
+    "document.totals.total_incl_tax": "967.98"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T35-I040",
+   "template": 35,
+   "instance": 40,
+   "image": "images/Template35_Instance40.jpg",
+   "image_sha256": "fbe2dc144200434340c35f139bc9d7c0227c0814e8623de9cdbd1d5e3b88db7c",
+   "annotation": "Annotations/Original_Format/Template35_Instance40.json",
+   "annotation_sha256": "45bfc47ab68f0b7d0f7654c746647b06cac15794a803d5f779003c0853ebf4db",
+   "expected": {
+    "document.buyer.name": "Heather Turner",
+    "document.invoice_date": "2017-11-26",
+    "document.invoice_number": "INV93551172",
+    "document.totals.total_incl_tax": "353.28"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T35-I124",
+   "template": 35,
+   "instance": 124,
+   "image": "images/Template35_Instance124.jpg",
+   "image_sha256": "2d14b611450a9337572daa198b57185c06436db8edb0260e89f3bc9e1396d951",
+   "annotation": "Annotations/Original_Format/Template35_Instance124.json",
+   "annotation_sha256": "fe7a4a2312504c746081b8266e34af0625769796dfd550b75fe26153502dfdb0",
+   "expected": {
+    "document.buyer.name": "Kristy Jackson",
+    "document.invoice_date": "1996-02-26",
+    "document.invoice_number": "INV/55-53/318",
+    "document.totals.total_incl_tax": "535.92"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T36-I000",
+   "template": 36,
+   "instance": 0,
+   "image": "images/Template36_Instance0.jpg",
+   "image_sha256": "0c5e40818e670bf5fc3595a0ee0d1ffe866b455537d39fcabbcaecf95b69bd0f",
+   "annotation": "Annotations/Original_Format/Template36_Instance0.json",
+   "annotation_sha256": "64fcb98aaa3894e1c54a2f21707a21865783600c212146dee69640c5e519c104",
+   "expected": {
+    "document.buyer.name": "Michael Green",
+    "document.currency": "USD",
+    "document.invoice_date": "2021-08-02",
+    "document.invoice_number": "INV37478055",
+    "document.totals.total_excl_tax": "1113.41"
+   },
+   "excluded": {}
+  },
+  {
+   "document_id": "FATURA-T36-I196",
+   "template": 36,
+   "instance": 196,
+   "image": "images/Template36_Instance196.jpg",
+   "image_sha256": "8bd6a32b3dd3fee1e4dc9eee9262d3e568b72c529454f5c795a3775457bc3f49",
+   "annotation": "Annotations/Original_Format/Template36_Instance196.json",
+   "annotation_sha256": "8b25cee7d1c2c95fc97023c77f6a97d4b338bfaeb58eec48b0dfc0f9c5531bf5",
+   "expected": {
+    "document.buyer.name": "Douglas Terry",
+    "document.currency": "USD",
+    "document.invoice_date": "1997-03-04",
+    "document.invoice_number": "2Y3M4d-345",
+    "document.totals.total_excl_tax": "421.69"
+   },
+   "excluded": {}
+  },
+  {
+   "document_id": "FATURA-T37-I059",
+   "template": 37,
+   "instance": 59,
+   "image": "images/Template37_Instance59.jpg",
+   "image_sha256": "9b99724117041ddb8a1ec1307c69eed005c671b1ccd058b2f27cc68fb4babb34",
+   "annotation": "Annotations/Original_Format/Template37_Instance59.json",
+   "annotation_sha256": "553ca8d935425d6086d2b64819faaedbded7e3818a2ca25db03802c094a105db",
+   "expected": {
+    "document.buyer.name": "David Lewis",
+    "document.currency": "EUR",
+    "document.due_date": "1995-02-01",
+    "document.invoice_date": "2017-09-14",
+    "document.po_reference": "43",
+    "document.totals.total_excl_tax": "283.64",
+    "document.totals.total_tax": "13.02"
+   },
+   "excluded": {}
+  },
+  {
+   "document_id": "FATURA-T37-I191",
+   "template": 37,
+   "instance": 191,
+   "image": "images/Template37_Instance191.jpg",
+   "image_sha256": "d902a2afaa6450cceeceecdb8cafc66774516b6972e271b2571f501943c05eba",
+   "annotation": "Annotations/Original_Format/Template37_Instance191.json",
+   "annotation_sha256": "c0ba7776dac5c6a20f0786f66c70ef7c9a68a878d98ca7b4e46a46c7e6ca36e7",
+   "expected": {
+    "document.buyer.name": "Dr. Judith Mitchell",
+    "document.currency": "USD",
+    "document.due_date": "2023-01-18",
+    "document.invoice_date": "1997-06-25",
+    "document.po_reference": "88",
+    "document.totals.total_excl_tax": "497.03",
+    "document.totals.total_tax": "16.57"
+   },
+   "excluded": {}
+  },
+  {
+   "document_id": "FATURA-T38-I046",
+   "template": 38,
+   "instance": 46,
+   "image": "images/Template38_Instance46.jpg",
+   "image_sha256": "51f4ce79abc087d0aaca5a4fb2f535a0583e27b83345b4f15402d8acdcc1ef75",
+   "annotation": "Annotations/Original_Format/Template38_Instance46.json",
+   "annotation_sha256": "be6e1753bf5d1855c61b8821d6386daeedca09d45b2181dd66ae3ec9a22c4fe8",
+   "expected": {
+    "document.currency": "EUR",
+    "document.due_date": "2022-10-18",
+    "document.invoice_date": "2018-11-06",
+    "document.invoice_number": "INV/50-88/587",
+    "document.totals.total_excl_tax": "869.96"
+   },
+   "excluded": {
+    "document.totals.total_incl_tax": "labelled BALANCE DUE, not a total"
+   }
+  },
+  {
+   "document_id": "FATURA-T38-I090",
+   "template": 38,
+   "instance": 90,
+   "image": "images/Template38_Instance90.jpg",
+   "image_sha256": "8984ca97795a93493760a9dba295918e551e64300a724ddd2d9275c6348e00d3",
+   "annotation": "Annotations/Original_Format/Template38_Instance90.json",
+   "annotation_sha256": "e3302a0f5f04fc69a88f24b184394a52a4004c7490b8b7b371e4f74629370344",
+   "expected": {
+    "document.currency": "EUR",
+    "document.due_date": "1997-06-18",
+    "document.invoice_date": "2016-07-21",
+    "document.invoice_number": "9307-704",
+    "document.totals.total_excl_tax": "575.59"
+   },
+   "excluded": {
+    "document.totals.total_incl_tax": "labelled BALANCE DUE, not a total"
+   }
+  },
+  {
+   "document_id": "FATURA-T39-I084",
+   "template": 39,
+   "instance": 84,
+   "image": "images/Template39_Instance84.jpg",
+   "image_sha256": "e46d69dec0e87e7a5121f1ea6606aa7b8b3f26cfbf35f56873670c1371efd1dc",
+   "annotation": "Annotations/Original_Format/Template39_Instance84.json",
+   "annotation_sha256": "97e10215458d7fa91bbaa3523d983046602531fe228cbd3d6c66c637b0bf0ceb",
+   "expected": {
+    "document.buyer.name": "Kevin Stout",
+    "document.due_date": "2020-05-26",
+    "document.invoice_date": "1996-12-24",
+    "document.invoice_number": "4984-393",
+    "document.totals.total_tax": "6.84"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)",
+    "document.totals.total_excl_tax": "discount after the subtotal"
+   }
+  },
+  {
+   "document_id": "FATURA-T39-I130",
+   "template": 39,
+   "instance": 130,
+   "image": "images/Template39_Instance130.jpg",
+   "image_sha256": "67ef3f8440197daba99b92ded2af28e6a0213336ae2b9850c93be32847001fc1",
+   "annotation": "Annotations/Original_Format/Template39_Instance130.json",
+   "annotation_sha256": "457b308b323b8ccf1cdbcd3f894a88fb14ac446589f2c05ce68f401ce3029efb",
+   "expected": {
+    "document.buyer.name": "Michael Brady",
+    "document.due_date": "2014-02-06",
+    "document.invoice_date": "2008-08-29",
+    "document.invoice_number": "3Y1M1d-587",
+    "document.totals.total_tax": "20.08"
+   },
+   "excluded": {
+    "document.currency": "another currency printed elsewhere ($)",
+    "document.totals.total_excl_tax": "discount after the subtotal"
+   }
+  },
+  {
+   "document_id": "FATURA-T40-I047",
+   "template": 40,
+   "instance": 47,
+   "image": "images/Template40_Instance47.jpg",
+   "image_sha256": "bd410ae26d07bc7d2e93036d450b40bf100182b3cf6e4ac960593085c759ba09",
+   "annotation": "Annotations/Original_Format/Template40_Instance47.json",
+   "annotation_sha256": "2b6c0949bab8026c4fd2f75eb010f1a8fbc4b131d930bd859dc82292cdc4fd70",
+   "expected": {
+    "document.buyer.name": "Frank Booth",
+    "document.due_date": "2010-07-24",
+    "document.invoice_date": "2014-10-06",
+    "document.invoice_number": "INV90577652",
+    "document.supplier.name": "Parker, Phillips and Thomas",
+    "document.totals.total_excl_tax": "756.61",
+    "document.totals.total_incl_tax": "759.96"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T40-I061",
+   "template": 40,
+   "instance": 61,
+   "image": "images/Template40_Instance61.jpg",
+   "image_sha256": "45fa73c0d4e253cfb37b4b3363898d5aed59d23b6ac60a1c7a52332f701c2450",
+   "annotation": "Annotations/Original_Format/Template40_Instance61.json",
+   "annotation_sha256": "c0f043f29f2bdef5adeef585d0eed82ad5b65ea7488133eaba88ff61437f4216",
+   "expected": {
+    "document.buyer.name": "Charles Petty",
+    "document.due_date": "1997-07-11",
+    "document.invoice_date": "2021-01-18",
+    "document.invoice_number": "INV36938752",
+    "document.supplier.name": "Parker, Phillips and Thomas",
+    "document.totals.total_excl_tax": "643.73",
+    "document.totals.total_incl_tax": "637.30"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T41-I031",
+   "template": 41,
+   "instance": 31,
+   "image": "images/Template41_Instance31.jpg",
+   "image_sha256": "9d966aea680db4e20edda3407730b8bc753742ec30b36d9b401374fa6fe09e3d",
+   "annotation": "Annotations/Original_Format/Template41_Instance31.json",
+   "annotation_sha256": "ed180d872499341c8469d9e2b458e8aa9944df30987e2e9808206abe58af2516",
+   "expected": {
+    "document.buyer.name": "Vanessa Larsen",
+    "document.currency": "USD",
+    "document.invoice_date": "1996-09-29",
+    "document.invoice_number": "INV/28-86/732",
+    "document.supplier.name": "Buchanan and Sons",
+    "document.totals.total_excl_tax": "171.02",
+    "document.totals.total_incl_tax": "171.79"
+   },
+   "excluded": {}
+  },
+  {
+   "document_id": "FATURA-T41-I173",
+   "template": 41,
+   "instance": 173,
+   "image": "images/Template41_Instance173.jpg",
+   "image_sha256": "30cf5751f01fa135251e8bb6ada2464bf941fea4562688dd53acec74aa61c242",
+   "annotation": "Annotations/Original_Format/Template41_Instance173.json",
+   "annotation_sha256": "3e2f52d5d3d9e82e02b6584c1e1280a285850c8afa8084bb81676e50dcd97b79",
+   "expected": {
+    "document.buyer.name": "Shawna Griffith",
+    "document.currency": "USD",
+    "document.invoice_date": "2017-10-28",
+    "document.invoice_number": "INV/89-20/030",
+    "document.supplier.name": "Buchanan and Sons",
+    "document.totals.total_excl_tax": "709.70",
+    "document.totals.total_incl_tax": "737.03"
+   },
+   "excluded": {}
+  },
+  {
+   "document_id": "FATURA-T42-I009",
+   "template": 42,
+   "instance": 9,
+   "image": "images/Template42_Instance9.jpg",
+   "image_sha256": "aaad94b7918c2d9b7946fd532d44e2cc2e0fc523bdfc57dc9e0e4b97186d6538",
+   "annotation": "Annotations/Original_Format/Template42_Instance9.json",
+   "annotation_sha256": "00735e952b9e6a5841534444f7e88884e1f156cd5d47c9915f2e25a4e95bda4b",
+   "expected": {
+    "document.buyer.name": "Robert Thompson",
+    "document.due_date": "2016-02-06",
+    "document.invoice_date": "2014-12-31",
+    "document.invoice_number": "INV68037887",
+    "document.po_reference": "22",
+    "document.supplier.name": "White-Owens"
+   },
+   "excluded": {}
+  },
+  {
+   "document_id": "FATURA-T42-I174",
+   "template": 42,
+   "instance": 174,
+   "image": "images/Template42_Instance174.jpg",
+   "image_sha256": "ec84404f3060adcaa228aac63fb976d35996d9d94f822ba83a07145b10a1a8f8",
+   "annotation": "Annotations/Original_Format/Template42_Instance174.json",
+   "annotation_sha256": "08c2255ddc0d758238b9287e8b84ac40094bac1c797e4704aa142916560f453f",
+   "expected": {
+    "document.buyer.name": "Kenneth Morris",
+    "document.due_date": "1995-04-07",
+    "document.invoice_date": "2007-03-22",
+    "document.invoice_number": "INV78391429",
+    "document.po_reference": "66",
+    "document.supplier.name": "White-Owens"
+   },
+   "excluded": {}
+  },
+  {
+   "document_id": "FATURA-T43-I025",
+   "template": 43,
+   "instance": 25,
+   "image": "images/Template43_Instance25.jpg",
+   "image_sha256": "46dba5e020c40f8bae721691e2e3b6ef9e686d19e638b54cef2245dc6336edb6",
+   "annotation": "Annotations/Original_Format/Template43_Instance25.json",
+   "annotation_sha256": "77af7bb4033b4f806985d22a4c9a9c6a37fe2c12b75b734724275dafa57ac104",
+   "expected": {
+    "document.buyer.name": "Danny White",
+    "document.currency": "EUR",
+    "document.due_date": "2018-03-13",
+    "document.invoice_date": "2008-10-29",
+    "document.invoice_number": "INV/21-09/538",
+    "document.totals.total_incl_tax": "848.62",
+    "document.totals.total_tax": "44.98"
+   },
+   "excluded": {
+    "document.totals.total_excl_tax": "discount after the subtotal"
+   }
+  },
+  {
+   "document_id": "FATURA-T43-I151",
+   "template": 43,
+   "instance": 151,
+   "image": "images/Template43_Instance151.jpg",
+   "image_sha256": "ea8e662c854c88273c0ab76fe24f32e6468d6c574c0cf3320713a85123e6d0ee",
+   "annotation": "Annotations/Original_Format/Template43_Instance151.json",
+   "annotation_sha256": "8cb563bee353f03f13a43b6c4b0565a2339d8879abd091055cbbede261b6ada3",
+   "expected": {
+    "document.buyer.name": "Samuel Mcdaniel",
+    "document.due_date": "1999-03-15",
+    "document.invoice_date": "2016-11-19",
+    "document.invoice_number": "INV/02-47/093",
+    "document.totals.total_incl_tax": "596.74",
+    "document.totals.total_tax": "37.70"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)",
+    "document.totals.total_excl_tax": "discount after the subtotal"
+   }
+  },
+  {
+   "document_id": "FATURA-T44-I091",
+   "template": 44,
+   "instance": 91,
+   "image": "images/Template44_Instance91.jpg",
+   "image_sha256": "4c916ea58418e243b74351c9c06005e9031a4a16a0579f68769f1c4e90241829",
+   "annotation": "Annotations/Original_Format/Template44_Instance91.json",
+   "annotation_sha256": "a10ff7cbdaea6906a1741086dfea38ebf584a0b2cbebc8828388980bcd290807",
+   "expected": {
+    "document.currency": "USD",
+    "document.invoice_date": "2012-10-24",
+    "document.invoice_number": "INV74024547",
+    "document.supplier.name": "Knight, Huffman and Moore",
+    "document.totals.total_excl_tax": "1211.96",
+    "document.totals.total_incl_tax": "1236.60",
+    "document.totals.total_tax": "57.61"
+   },
+   "excluded": {}
+  },
+  {
+   "document_id": "FATURA-T44-I170",
+   "template": 44,
+   "instance": 170,
+   "image": "images/Template44_Instance170.jpg",
+   "image_sha256": "0cefeffb78b0c00feafe3775de488440e5eb779871c2971a2cfe78bed6820805",
+   "annotation": "Annotations/Original_Format/Template44_Instance170.json",
+   "annotation_sha256": "0322b2d70b0fa282bdd9fd598df435edc924d5d758db62de7bf714872aeb12f6",
+   "expected": {
+    "document.currency": "EUR",
+    "document.invoice_date": "2008-01-24",
+    "document.invoice_number": "INV/58-18/840",
+    "document.supplier.name": "Knight, Huffman and Moore",
+    "document.totals.total_excl_tax": "634.48",
+    "document.totals.total_incl_tax": "652.36",
+    "document.totals.total_tax": "36.72"
+   },
+   "excluded": {}
+  },
+  {
+   "document_id": "FATURA-T45-I159",
+   "template": 45,
+   "instance": 159,
+   "image": "images/Template45_Instance159.jpg",
+   "image_sha256": "c59b5baa82edc96f621431c9d179103bb76da2a52a17c72c5ae2ab4a99b47238",
+   "annotation": "Annotations/Original_Format/Template45_Instance159.json",
+   "annotation_sha256": "979129c8e4db2094e2d6717c565c466eb76fc517e2fb24c53644a4ccf2158342",
+   "expected": {
+    "document.buyer.name": "Norman Martinez",
+    "document.invoice_date": "2021-08-08",
+    "document.invoice_number": "INV95162586",
+    "document.supplier.name": "Patton, Ortiz and Moore",
+    "document.totals.total_incl_tax": "195.19"
+   },
+   "excluded": {
+    "document.currency": "another currency printed elsewhere ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T45-I161",
+   "template": 45,
+   "instance": 161,
+   "image": "images/Template45_Instance161.jpg",
+   "image_sha256": "185ed7850d46197e2f67755bd30a6caf45b0fd96fda66f98c215fda29c1e4ecb",
+   "annotation": "Annotations/Original_Format/Template45_Instance161.json",
+   "annotation_sha256": "fdd078237df5ce3b3376161d488f9644f0fd2354dd408a2110889f30fd233db4",
+   "expected": {
+    "document.buyer.name": "Kelly King",
+    "document.invoice_date": "2002-05-12",
+    "document.invoice_number": "3Y9M8d-669",
+    "document.supplier.name": "Patton, Ortiz and Moore",
+    "document.totals.total_incl_tax": "810.70"
+   },
+   "excluded": {
+    "document.currency": "another currency printed elsewhere ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T46-I035",
+   "template": 46,
+   "instance": 35,
+   "image": "images/Template46_Instance35.jpg",
+   "image_sha256": "f054bde48dcc3fd553670ab7978813903e0798e19f0eebc39a39ec132ff46ab0",
+   "annotation": "Annotations/Original_Format/Template46_Instance35.json",
+   "annotation_sha256": "f459188119ac147118fd6698bd93a9fa86e1d9647f9446c6714a81a0bf155a54",
+   "expected": {
+    "document.buyer.name": "Lisa Kirby",
+    "document.due_date": "2014-11-25",
+    "document.invoice_date": "1996-07-19",
+    "document.invoice_number": "INV88926207",
+    "document.supplier.name": "Morton-Leach",
+    "document.totals.total_excl_tax": "642.94",
+    "document.totals.total_incl_tax": "661.61",
+    "document.totals.total_tax": "28.51"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T46-I174",
+   "template": 46,
+   "instance": 174,
+   "image": "images/Template46_Instance174.jpg",
+   "image_sha256": "11d853148dc2faa257d46c44b264e3ca315949740627c52d71776f21b0e001b6",
+   "annotation": "Annotations/Original_Format/Template46_Instance174.json",
+   "annotation_sha256": "a8a8b0ca52de5c573d3430b986fd54874f6653fe442237297ea64f8aee307767",
+   "expected": {
+    "document.buyer.name": "Mario Howell",
+    "document.due_date": "2015-04-17",
+    "document.invoice_date": "2011-03-11",
+    "document.invoice_number": "INV83079395",
+    "document.supplier.name": "Morton-Leach",
+    "document.totals.total_excl_tax": "624.18",
+    "document.totals.total_incl_tax": "643.17",
+    "document.totals.total_tax": "26.73"
+   },
+   "excluded": {
+    "document.currency": "another currency printed elsewhere ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T47-I013",
+   "template": 47,
+   "instance": 13,
+   "image": "images/Template47_Instance13.jpg",
+   "image_sha256": "444f02f9257a2d169b3de8ef564eaaf691fad102630e615a8f4c7b925edf31a6",
+   "annotation": "Annotations/Original_Format/Template47_Instance13.json",
+   "annotation_sha256": "e81aab2d265d9f78d4f182c864e395966094da0d78b808e538acfd7b4a466604",
+   "expected": {
+    "document.due_date": "2010-10-12",
+    "document.invoice_date": "2008-12-19",
+    "document.invoice_number": "INV41625356",
+    "document.po_reference": "41",
+    "document.supplier.name": "Rogers, Olson and Sanders",
+    "document.totals.total_incl_tax": "602.21"
+   },
+   "excluded": {
+    "document.currency": "no single ISO code printed ($)"
+   }
+  },
+  {
+   "document_id": "FATURA-T47-I160",
+   "template": 47,
+   "instance": 160,
+   "image": "images/Template47_Instance160.jpg",
+   "image_sha256": "8c319099886d3ba447d99f00628187b3a0fc4034b2de00513a65f9b8aa154fc5",
+   "annotation": "Annotations/Original_Format/Template47_Instance160.json",
+   "annotation_sha256": "406b8e21fb2c03122421c2185385b747f2f9f42e631a5a3c1161f072b0754894",
+   "expected": {
+    "document.currency": "USD",
+    "document.due_date": "2006-07-17",
+    "document.invoice_date": "2002-09-17",
+    "document.invoice_number": "8Y9M4d-334",
+    "document.po_reference": "11",
+    "document.supplier.name": "Rogers, Olson and Sanders",
+    "document.totals.total_incl_tax": "357.68"
+   },
+   "excluded": {}
+  },
+  {
+   "document_id": "FATURA-T48-I079",
+   "template": 48,
+   "instance": 79,
+   "image": "images/Template48_Instance79.jpg",
+   "image_sha256": "7ed949fa863458f027664794f999dbdcf3dc3320bd44d68816911a32127be8c7",
+   "annotation": "Annotations/Original_Format/Template48_Instance79.json",
+   "annotation_sha256": "369242510d28f57c2bce300d7c04fe30a8ae1b1882bc2ccad87e53bc9f6bfdde",
+   "expected": {
+    "document.buyer.name": "Amy Miller",
+    "document.currency": "USD",
+    "document.due_date": "2003-06-13",
+    "document.invoice_date": "2009-08-20",
+    "document.invoice_number": "INV/84-78/998",
+    "document.supplier.name": "Brooks LLC",
+    "document.totals.total_excl_tax": "575.48"
+   },
+   "excluded": {
+    "document.totals.total_incl_tax": "labelled BALANCE DUE, not a total"
+   }
+  },
+  {
+   "document_id": "FATURA-T48-I121",
+   "template": 48,
+   "instance": 121,
+   "image": "images/Template48_Instance121.jpg",
+   "image_sha256": "a0871f58061d26a4015f95711057ebf083df89cab3dbdb783459785d4b215c81",
+   "annotation": "Annotations/Original_Format/Template48_Instance121.json",
+   "annotation_sha256": "bed64769a611d1d7c89aa0ada176e413b7f9282eb3e485110d9c19b33bd9cf49",
+   "expected": {
+    "document.buyer.name": "Cody Aguirre",
+    "document.currency": "USD",
+    "document.due_date": "2016-07-31",
+    "document.invoice_date": "1993-02-02",
+    "document.invoice_number": "3Y4M3d-595",
+    "document.supplier.name": "Brooks LLC",
+    "document.totals.total_excl_tax": "694.57"
+   },
+   "excluded": {
+    "document.totals.total_incl_tax": "labelled BALANCE DUE, not a total"
+   }
+  },
+  {
+   "document_id": "FATURA-T49-I148",
+   "template": 49,
+   "instance": 148,
+   "image": "images/Template49_Instance148.jpg",
+   "image_sha256": "c25dbcb28492edeb9c0fb0d0ad19fe886b96348e9b6e7aabd25629db1b9d957c",
+   "annotation": "Annotations/Original_Format/Template49_Instance148.json",
+   "annotation_sha256": "d5cddaad903697c91ebfb902a178d3960d0dfc4302bbd877a22961425feac9dd",
+   "expected": {
+    "document.invoice_date": "2016-12-17",
+    "document.invoice_number": "INV/39-09/688",
+    "document.supplier.name": "Robinson-Carson",
+    "document.totals.total_excl_tax": "484.52"
+   },
+   "excluded": {
+    "document.buyer.name": "two buyer blocks (Bill to and BILL_TO)",
+    "document.currency": "another currency printed elsewhere ($)",
+    "document.totals.total_incl_tax": "labelled BALANCE DUE, not a total"
+   }
+  },
+  {
+   "document_id": "FATURA-T49-I188",
+   "template": 49,
+   "instance": 188,
+   "image": "images/Template49_Instance188.jpg",
+   "image_sha256": "975a8f0d2bb4ed341e20b3c4b2fd397d00e22322fb075d491295d9d376b6765a",
+   "annotation": "Annotations/Original_Format/Template49_Instance188.json",
+   "annotation_sha256": "f638673e6d721d6fd4037c7cddb78dba5638a2136ef9453ac85db4035bf538f5",
+   "expected": {
+    "document.invoice_date": "1998-09-21",
+    "document.invoice_number": "7Y2M9d-297",
+    "document.supplier.name": "Robinson-Carson",
+    "document.totals.total_excl_tax": "852.89"
+   },
+   "excluded": {
+    "document.buyer.name": "two buyer blocks (Bill to and BILL_TO)",
+    "document.currency": "no single ISO code printed ($)",
+    "document.totals.total_incl_tax": "labelled BALANCE DUE, not a total"
+   }
+  },
+  {
+   "document_id": "FATURA-T50-I142",
+   "template": 50,
+   "instance": 142,
+   "image": "images/Template50_Instance142.jpg",
+   "image_sha256": "cf62aa53fc166f71a20ae4bbdd8d0db6e1ff87e314e16943b1208e6ad1d3d62f",
+   "annotation": "Annotations/Original_Format/Template50_Instance142.json",
+   "annotation_sha256": "c4087b54b21d044dedb3ff567933342d5435300ab35fdae720cf0b7cfd4caba2",
+   "expected": {
+    "document.buyer.name": "Anthony Harris",
+    "document.currency": "EUR",
+    "document.due_date": "2014-09-18",
+    "document.invoice_date": "2018-08-07",
+    "document.supplier.name": "Stein-Fernandez",
+    "document.totals.total_incl_tax": "600.17",
+    "document.totals.total_tax": "20.77"
+   },
+   "excluded": {
+    "document.totals.total_excl_tax": "discount after the subtotal"
+   }
+  },
+  {
+   "document_id": "FATURA-T50-I165",
+   "template": 50,
+   "instance": 165,
+   "image": "images/Template50_Instance165.jpg",
+   "image_sha256": "547cbe59a9671cb5874707da6f5d2e4f44eeec46c30dc69f3cf9826f160ec583",
+   "annotation": "Annotations/Original_Format/Template50_Instance165.json",
+   "annotation_sha256": "bfcadf1eccc3eedce664647dc945bfd02fe3711f434e889e98d9e09a3ba912b1",
+   "expected": {
+    "document.buyer.name": "Kenneth Harris",
+    "document.currency": "USD",
+    "document.due_date": "1997-05-24",
+    "document.invoice_date": "2000-11-21",
+    "document.supplier.name": "Stein-Fernandez",
+    "document.totals.total_incl_tax": "408.01",
+    "document.totals.total_tax": "20.14"
+   },
+   "excluded": {
+    "document.totals.total_excl_tax": "discount after the subtotal"
+   }
+  }
+ ]
+}

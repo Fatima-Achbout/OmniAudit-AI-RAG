@@ -1,0 +1,1263 @@
+{
+  "case_id": "case_04_partial_delivery",
+  "description": "Two partial GRNs (60 + 40 = 100 received), but invoice bills 120 units.",
+  "expected_status": "Écart non justifié détecté",
+  "expected_discrepancies": [
+    "quantity_over_po"
+  ],
+  "purchase_order": {
+    "schema_version": "0.1",
+    "document_id": "SYN-PO-04",
+    "document_type": "purchase_order",
+    "type_confidence": 0.95,
+    "pages": [
+      {
+        "number": 1,
+        "width": 595.28,
+        "height": 841.89,
+        "text_source": "native_text"
+      }
+    ],
+    "document": {
+      "document_type": "purchase_order",
+      "po_number": {
+        "value": "PO-2026-1004",
+        "raw_text": "PO-2026-1004",
+        "confidence": 1.0,
+        "status": "ok",
+        "evidence": {
+          "document_id": "SYN-PO-04",
+          "page": 1,
+          "bbox": [
+            40.0,
+            100.0,
+            140.0,
+            112.0
+          ],
+          "source": "native_text"
+        }
+      },
+      "po_date": {
+        "value": "2026-11-04",
+        "raw_text": "2026-11-04",
+        "confidence": 1.0,
+        "status": "ok",
+        "evidence": {
+          "document_id": "SYN-PO-04",
+          "page": 1,
+          "bbox": [
+            40.0,
+            100.0,
+            140.0,
+            112.0
+          ],
+          "source": "native_text"
+        }
+      },
+      "expected_delivery_date": {
+        "value": "2026-11-25",
+        "raw_text": "2026-11-25",
+        "confidence": 1.0,
+        "status": "ok",
+        "evidence": {
+          "document_id": "SYN-PO-04",
+          "page": 1,
+          "bbox": [
+            40.0,
+            100.0,
+            140.0,
+            112.0
+          ],
+          "source": "native_text"
+        }
+      },
+      "supplier": {
+        "name": {
+          "value": "Atlas Composants SA",
+          "raw_text": "Atlas Composants SA",
+          "confidence": 0.95,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-PO-04",
+            "page": 1,
+            "bbox": [
+              40.0,
+              100.0,
+              140.0,
+              112.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "tax_id": {
+          "value": "001234567000089",
+          "raw_text": "001234567000089",
+          "confidence": 0.95,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-PO-04",
+            "page": 1,
+            "bbox": [
+              40.0,
+              100.0,
+              140.0,
+              112.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "address": {
+          "value": "14 rue Ibn Batouta, Casablanca",
+          "raw_text": "14 rue Ibn Batouta, Casablanca",
+          "confidence": 0.9,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-PO-04",
+            "page": 1,
+            "bbox": [
+              40.0,
+              100.0,
+              140.0,
+              112.0
+            ],
+            "source": "native_text"
+          }
+        }
+      },
+      "buyer": {
+        "name": {
+          "value": "Nordia Industrie SARL",
+          "raw_text": "Nordia Industrie SARL",
+          "confidence": 0.95,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-PO-04",
+            "page": 1,
+            "bbox": [
+              40.0,
+              100.0,
+              140.0,
+              112.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "tax_id": {
+          "value": "009988776000043",
+          "raw_text": "009988776000043",
+          "confidence": 0.95,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-PO-04",
+            "page": 1,
+            "bbox": [
+              40.0,
+              100.0,
+              140.0,
+              112.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "address": {
+          "value": "3 avenue Hassan II, Tanger",
+          "raw_text": "3 avenue Hassan II, Tanger",
+          "confidence": 0.9,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-PO-04",
+            "page": 1,
+            "bbox": [
+              40.0,
+              100.0,
+              140.0,
+              112.0
+            ],
+            "source": "native_text"
+          }
+        }
+      },
+      "currency": {
+        "value": "EUR",
+        "raw_text": "EUR",
+        "confidence": 1.0,
+        "status": "ok",
+        "evidence": {
+          "document_id": "SYN-PO-04",
+          "page": 1,
+          "bbox": [
+            40.0,
+            100.0,
+            140.0,
+            112.0
+          ],
+          "source": "native_text"
+        }
+      },
+      "lines": [
+        {
+          "line_number": 1,
+          "reference": {
+            "value": "VIS-M8-30",
+            "raw_text": "VIS-M8-30",
+            "confidence": 1.0,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-PO-04",
+              "page": 1,
+              "bbox": [
+                40.0,
+                280.0,
+                90.0,
+                292.0
+              ],
+              "source": "native_text"
+            }
+          },
+          "description": {
+            "value": "Vis M8x30 inox",
+            "raw_text": "Vis M8x30 inox",
+            "confidence": 1.0,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-PO-04",
+              "page": 1,
+              "bbox": [
+                110.0,
+                280.0,
+                210.0,
+                292.0
+              ],
+              "source": "native_text"
+            }
+          },
+          "quantity": {
+            "value": "100",
+            "raw_text": "100",
+            "confidence": 1.0,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-PO-04",
+              "page": 1,
+              "bbox": [
+                310.0,
+                280.0,
+                340.0,
+                292.0
+              ],
+              "source": "native_text"
+            }
+          },
+          "unit": {
+            "value": "unité",
+            "raw_text": "unité",
+            "confidence": 1.0,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-PO-04",
+              "page": 1,
+              "bbox": [
+                350.0,
+                280.0,
+                390.0,
+                292.0
+              ],
+              "source": "native_text"
+            }
+          },
+          "unit_price": {
+            "value": "0.45",
+            "raw_text": "0.45",
+            "confidence": 1.0,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-PO-04",
+              "page": 1,
+              "bbox": [
+                420.0,
+                280.0,
+                455.0,
+                292.0
+              ],
+              "source": "native_text"
+            }
+          },
+          "tax_rate_percent": {
+            "value": "20.00",
+            "raw_text": "20.00",
+            "confidence": 1.0,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-PO-04",
+              "page": 1,
+              "bbox": [
+                470.0,
+                280.0,
+                500.0,
+                292.0
+              ],
+              "source": "native_text"
+            }
+          },
+          "line_total_excl_tax": {
+            "value": "45.00",
+            "raw_text": "45.00",
+            "confidence": 1.0,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-PO-04",
+              "page": 1,
+              "bbox": [
+                515.0,
+                280.0,
+                555.0,
+                292.0
+              ],
+              "source": "native_text"
+            }
+          }
+        }
+      ],
+      "totals": {
+        "total_excl_tax": {
+          "value": "45.00",
+          "raw_text": "45.00",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-PO-04",
+            "page": 1,
+            "bbox": [
+              515.0,
+              360.0,
+              555.0,
+              372.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "total_tax": {
+          "value": "9.00",
+          "raw_text": "9.00",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-PO-04",
+            "page": 1,
+            "bbox": [
+              515.0,
+              375.0,
+              555.0,
+              387.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "total_incl_tax": {
+          "value": "54.00",
+          "raw_text": "54.00",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-PO-04",
+            "page": 1,
+            "bbox": [
+              515.0,
+              390.0,
+              555.0,
+              402.0
+            ],
+            "source": "native_text"
+          }
+        }
+      }
+    },
+    "issues": []
+  },
+  "goods_received_notes": [
+    {
+      "schema_version": "0.1",
+      "document_id": "SYN-GRN-04A",
+      "document_type": "goods_received_note",
+      "type_confidence": 0.95,
+      "pages": [
+        {
+          "number": 1,
+          "width": 595.28,
+          "height": 841.89,
+          "text_source": "native_text"
+        }
+      ],
+      "document": {
+        "document_type": "goods_received_note",
+        "grn_number": {
+          "value": "BR-2026-1004A",
+          "raw_text": "BR-2026-1004A",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-GRN-04A",
+            "page": 1,
+            "bbox": [
+              40.0,
+              100.0,
+              140.0,
+              112.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "receipt_date": {
+          "value": "2026-11-18",
+          "raw_text": "2026-11-18",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-GRN-04A",
+            "page": 1,
+            "bbox": [
+              40.0,
+              100.0,
+              140.0,
+              112.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "po_reference": {
+          "value": "PO-2026-1004",
+          "raw_text": "PO-2026-1004",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-GRN-04A",
+            "page": 1,
+            "bbox": [
+              40.0,
+              100.0,
+              140.0,
+              112.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "supplier": {
+          "name": {
+            "value": "Atlas Composants SA",
+            "raw_text": "Atlas Composants SA",
+            "confidence": 0.95,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-GRN-04A",
+              "page": 1,
+              "bbox": [
+                40.0,
+                100.0,
+                140.0,
+                112.0
+              ],
+              "source": "native_text"
+            }
+          },
+          "tax_id": {
+            "value": "001234567000089",
+            "raw_text": "001234567000089",
+            "confidence": 0.95,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-GRN-04A",
+              "page": 1,
+              "bbox": [
+                40.0,
+                100.0,
+                140.0,
+                112.0
+              ],
+              "source": "native_text"
+            }
+          },
+          "address": {
+            "value": "14 rue Ibn Batouta, Casablanca",
+            "raw_text": "14 rue Ibn Batouta, Casablanca",
+            "confidence": 0.9,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-GRN-04A",
+              "page": 1,
+              "bbox": [
+                40.0,
+                100.0,
+                140.0,
+                112.0
+              ],
+              "source": "native_text"
+            }
+          }
+        },
+        "buyer": {
+          "name": {
+            "value": "Nordia Industrie SARL",
+            "raw_text": "Nordia Industrie SARL",
+            "confidence": 0.95,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-GRN-04A",
+              "page": 1,
+              "bbox": [
+                40.0,
+                100.0,
+                140.0,
+                112.0
+              ],
+              "source": "native_text"
+            }
+          },
+          "tax_id": {
+            "value": "009988776000043",
+            "raw_text": "009988776000043",
+            "confidence": 0.95,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-GRN-04A",
+              "page": 1,
+              "bbox": [
+                40.0,
+                100.0,
+                140.0,
+                112.0
+              ],
+              "source": "native_text"
+            }
+          },
+          "address": {
+            "value": "3 avenue Hassan II, Tanger",
+            "raw_text": "3 avenue Hassan II, Tanger",
+            "confidence": 0.9,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-GRN-04A",
+              "page": 1,
+              "bbox": [
+                40.0,
+                100.0,
+                140.0,
+                112.0
+              ],
+              "source": "native_text"
+            }
+          }
+        },
+        "lines": [
+          {
+            "line_number": 1,
+            "reference": {
+              "value": "VIS-M8-30",
+              "raw_text": "VIS-M8-30",
+              "confidence": 1.0,
+              "status": "ok",
+              "evidence": {
+                "document_id": "SYN-GRN-04A",
+                "page": 1,
+                "bbox": [
+                  40.0,
+                  280.0,
+                  90.0,
+                  292.0
+                ],
+                "source": "native_text"
+              }
+            },
+            "description": {
+              "value": "Vis M8x30 inox",
+              "raw_text": "Vis M8x30 inox",
+              "confidence": 1.0,
+              "status": "ok",
+              "evidence": {
+                "document_id": "SYN-GRN-04A",
+                "page": 1,
+                "bbox": [
+                  110.0,
+                  280.0,
+                  210.0,
+                  292.0
+                ],
+                "source": "native_text"
+              }
+            },
+            "quantity_received": {
+              "value": "60",
+              "raw_text": "60",
+              "confidence": 1.0,
+              "status": "ok",
+              "evidence": {
+                "document_id": "SYN-GRN-04A",
+                "page": 1,
+                "bbox": [
+                  310.0,
+                  280.0,
+                  340.0,
+                  292.0
+                ],
+                "source": "native_text"
+              }
+            },
+            "unit": {
+              "value": "unité",
+              "raw_text": "unité",
+              "confidence": 1.0,
+              "status": "ok",
+              "evidence": {
+                "document_id": "SYN-GRN-04A",
+                "page": 1,
+                "bbox": [
+                  350.0,
+                  280.0,
+                  390.0,
+                  292.0
+                ],
+                "source": "native_text"
+              }
+            }
+          }
+        ]
+      },
+      "issues": []
+    },
+    {
+      "schema_version": "0.1",
+      "document_id": "SYN-GRN-04B",
+      "document_type": "goods_received_note",
+      "type_confidence": 0.95,
+      "pages": [
+        {
+          "number": 1,
+          "width": 595.28,
+          "height": 841.89,
+          "text_source": "native_text"
+        }
+      ],
+      "document": {
+        "document_type": "goods_received_note",
+        "grn_number": {
+          "value": "BR-2026-1004B",
+          "raw_text": "BR-2026-1004B",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-GRN-04B",
+            "page": 1,
+            "bbox": [
+              40.0,
+              100.0,
+              140.0,
+              112.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "receipt_date": {
+          "value": "2026-11-24",
+          "raw_text": "2026-11-24",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-GRN-04B",
+            "page": 1,
+            "bbox": [
+              40.0,
+              100.0,
+              140.0,
+              112.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "po_reference": {
+          "value": "PO-2026-1004",
+          "raw_text": "PO-2026-1004",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-GRN-04B",
+            "page": 1,
+            "bbox": [
+              40.0,
+              100.0,
+              140.0,
+              112.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "supplier": {
+          "name": {
+            "value": "Atlas Composants SA",
+            "raw_text": "Atlas Composants SA",
+            "confidence": 0.95,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-GRN-04B",
+              "page": 1,
+              "bbox": [
+                40.0,
+                100.0,
+                140.0,
+                112.0
+              ],
+              "source": "native_text"
+            }
+          },
+          "tax_id": {
+            "value": "001234567000089",
+            "raw_text": "001234567000089",
+            "confidence": 0.95,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-GRN-04B",
+              "page": 1,
+              "bbox": [
+                40.0,
+                100.0,
+                140.0,
+                112.0
+              ],
+              "source": "native_text"
+            }
+          },
+          "address": {
+            "value": "14 rue Ibn Batouta, Casablanca",
+            "raw_text": "14 rue Ibn Batouta, Casablanca",
+            "confidence": 0.9,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-GRN-04B",
+              "page": 1,
+              "bbox": [
+                40.0,
+                100.0,
+                140.0,
+                112.0
+              ],
+              "source": "native_text"
+            }
+          }
+        },
+        "buyer": {
+          "name": {
+            "value": "Nordia Industrie SARL",
+            "raw_text": "Nordia Industrie SARL",
+            "confidence": 0.95,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-GRN-04B",
+              "page": 1,
+              "bbox": [
+                40.0,
+                100.0,
+                140.0,
+                112.0
+              ],
+              "source": "native_text"
+            }
+          },
+          "tax_id": {
+            "value": "009988776000043",
+            "raw_text": "009988776000043",
+            "confidence": 0.95,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-GRN-04B",
+              "page": 1,
+              "bbox": [
+                40.0,
+                100.0,
+                140.0,
+                112.0
+              ],
+              "source": "native_text"
+            }
+          },
+          "address": {
+            "value": "3 avenue Hassan II, Tanger",
+            "raw_text": "3 avenue Hassan II, Tanger",
+            "confidence": 0.9,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-GRN-04B",
+              "page": 1,
+              "bbox": [
+                40.0,
+                100.0,
+                140.0,
+                112.0
+              ],
+              "source": "native_text"
+            }
+          }
+        },
+        "lines": [
+          {
+            "line_number": 1,
+            "reference": {
+              "value": "VIS-M8-30",
+              "raw_text": "VIS-M8-30",
+              "confidence": 1.0,
+              "status": "ok",
+              "evidence": {
+                "document_id": "SYN-GRN-04B",
+                "page": 1,
+                "bbox": [
+                  40.0,
+                  280.0,
+                  90.0,
+                  292.0
+                ],
+                "source": "native_text"
+              }
+            },
+            "description": {
+              "value": "Vis M8x30 inox",
+              "raw_text": "Vis M8x30 inox",
+              "confidence": 1.0,
+              "status": "ok",
+              "evidence": {
+                "document_id": "SYN-GRN-04B",
+                "page": 1,
+                "bbox": [
+                  110.0,
+                  280.0,
+                  210.0,
+                  292.0
+                ],
+                "source": "native_text"
+              }
+            },
+            "quantity_received": {
+              "value": "40",
+              "raw_text": "40",
+              "confidence": 1.0,
+              "status": "ok",
+              "evidence": {
+                "document_id": "SYN-GRN-04B",
+                "page": 1,
+                "bbox": [
+                  310.0,
+                  280.0,
+                  340.0,
+                  292.0
+                ],
+                "source": "native_text"
+              }
+            },
+            "unit": {
+              "value": "unité",
+              "raw_text": "unité",
+              "confidence": 1.0,
+              "status": "ok",
+              "evidence": {
+                "document_id": "SYN-GRN-04B",
+                "page": 1,
+                "bbox": [
+                  350.0,
+                  280.0,
+                  390.0,
+                  292.0
+                ],
+                "source": "native_text"
+              }
+            }
+          }
+        ]
+      },
+      "issues": []
+    }
+  ],
+  "invoices": [
+    {
+      "schema_version": "0.1",
+      "document_id": "SYN-INV-04",
+      "document_type": "invoice",
+      "type_confidence": 0.95,
+      "pages": [
+        {
+          "number": 1,
+          "width": 595.28,
+          "height": 841.89,
+          "text_source": "native_text"
+        }
+      ],
+      "document": {
+        "document_type": "invoice",
+        "invoice_number": {
+          "value": "FA-2026-1004",
+          "raw_text": "FA-2026-1004",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-INV-04",
+            "page": 1,
+            "bbox": [
+              40.0,
+              100.0,
+              140.0,
+              112.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "invoice_date": {
+          "value": "2026-11-26",
+          "raw_text": "2026-11-26",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-INV-04",
+            "page": 1,
+            "bbox": [
+              40.0,
+              100.0,
+              140.0,
+              112.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "due_date": {
+          "value": "2027-01-10",
+          "raw_text": "2027-01-10",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-INV-04",
+            "page": 1,
+            "bbox": [
+              40.0,
+              100.0,
+              140.0,
+              112.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "po_reference": {
+          "value": "PO-2026-1004",
+          "raw_text": "PO-2026-1004",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-INV-04",
+            "page": 1,
+            "bbox": [
+              40.0,
+              100.0,
+              140.0,
+              112.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "supplier": {
+          "name": {
+            "value": "Atlas Composants SA",
+            "raw_text": "Atlas Composants SA",
+            "confidence": 0.95,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-INV-04",
+              "page": 1,
+              "bbox": [
+                40.0,
+                100.0,
+                140.0,
+                112.0
+              ],
+              "source": "native_text"
+            }
+          },
+          "tax_id": {
+            "value": "001234567000089",
+            "raw_text": "001234567000089",
+            "confidence": 0.95,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-INV-04",
+              "page": 1,
+              "bbox": [
+                40.0,
+                100.0,
+                140.0,
+                112.0
+              ],
+              "source": "native_text"
+            }
+          },
+          "address": {
+            "value": "14 rue Ibn Batouta, Casablanca",
+            "raw_text": "14 rue Ibn Batouta, Casablanca",
+            "confidence": 0.9,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-INV-04",
+              "page": 1,
+              "bbox": [
+                40.0,
+                100.0,
+                140.0,
+                112.0
+              ],
+              "source": "native_text"
+            }
+          }
+        },
+        "buyer": {
+          "name": {
+            "value": "Nordia Industrie SARL",
+            "raw_text": "Nordia Industrie SARL",
+            "confidence": 0.95,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-INV-04",
+              "page": 1,
+              "bbox": [
+                40.0,
+                100.0,
+                140.0,
+                112.0
+              ],
+              "source": "native_text"
+            }
+          },
+          "tax_id": {
+            "value": "009988776000043",
+            "raw_text": "009988776000043",
+            "confidence": 0.95,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-INV-04",
+              "page": 1,
+              "bbox": [
+                40.0,
+                100.0,
+                140.0,
+                112.0
+              ],
+              "source": "native_text"
+            }
+          },
+          "address": {
+            "value": "3 avenue Hassan II, Tanger",
+            "raw_text": "3 avenue Hassan II, Tanger",
+            "confidence": 0.9,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-INV-04",
+              "page": 1,
+              "bbox": [
+                40.0,
+                100.0,
+                140.0,
+                112.0
+              ],
+              "source": "native_text"
+            }
+          }
+        },
+        "currency": {
+          "value": "EUR",
+          "raw_text": "EUR",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-INV-04",
+            "page": 1,
+            "bbox": [
+              40.0,
+              100.0,
+              140.0,
+              112.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "lines": [
+          {
+            "line_number": 1,
+            "reference": {
+              "value": "VIS-M8-30",
+              "raw_text": "VIS-M8-30",
+              "confidence": 1.0,
+              "status": "ok",
+              "evidence": {
+                "document_id": "SYN-INV-04",
+                "page": 1,
+                "bbox": [
+                  40.0,
+                  280.0,
+                  90.0,
+                  292.0
+                ],
+                "source": "native_text"
+              }
+            },
+            "description": {
+              "value": "Vis M8x30 inox",
+              "raw_text": "Vis M8x30 inox",
+              "confidence": 1.0,
+              "status": "ok",
+              "evidence": {
+                "document_id": "SYN-INV-04",
+                "page": 1,
+                "bbox": [
+                  110.0,
+                  280.0,
+                  210.0,
+                  292.0
+                ],
+                "source": "native_text"
+              }
+            },
+            "quantity": {
+              "value": "120",
+              "raw_text": "120",
+              "confidence": 1.0,
+              "status": "ok",
+              "evidence": {
+                "document_id": "SYN-INV-04",
+                "page": 1,
+                "bbox": [
+                  310.0,
+                  280.0,
+                  340.0,
+                  292.0
+                ],
+                "source": "native_text"
+              }
+            },
+            "unit": {
+              "value": "unité",
+              "raw_text": "unité",
+              "confidence": 1.0,
+              "status": "ok",
+              "evidence": {
+                "document_id": "SYN-INV-04",
+                "page": 1,
+                "bbox": [
+                  350.0,
+                  280.0,
+                  390.0,
+                  292.0
+                ],
+                "source": "native_text"
+              }
+            },
+            "unit_price": {
+              "value": "0.45",
+              "raw_text": "0.45",
+              "confidence": 1.0,
+              "status": "ok",
+              "evidence": {
+                "document_id": "SYN-INV-04",
+                "page": 1,
+                "bbox": [
+                  420.0,
+                  280.0,
+                  455.0,
+                  292.0
+                ],
+                "source": "native_text"
+              }
+            },
+            "tax_rate_percent": {
+              "value": "20.00",
+              "raw_text": "20.00",
+              "confidence": 1.0,
+              "status": "ok",
+              "evidence": {
+                "document_id": "SYN-INV-04",
+                "page": 1,
+                "bbox": [
+                  470.0,
+                  280.0,
+                  500.0,
+                  292.0
+                ],
+                "source": "native_text"
+              }
+            },
+            "line_total_excl_tax": {
+              "value": "54.00",
+              "raw_text": "54.00",
+              "confidence": 1.0,
+              "status": "ok",
+              "evidence": {
+                "document_id": "SYN-INV-04",
+                "page": 1,
+                "bbox": [
+                  515.0,
+                  280.0,
+                  555.0,
+                  292.0
+                ],
+                "source": "native_text"
+              }
+            }
+          }
+        ],
+        "totals": {
+          "total_excl_tax": {
+            "value": "54.00",
+            "raw_text": "54.00",
+            "confidence": 1.0,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-INV-04",
+              "page": 1,
+              "bbox": [
+                515.0,
+                360.0,
+                555.0,
+                372.0
+              ],
+              "source": "native_text"
+            }
+          },
+          "total_tax": {
+            "value": "10.80",
+            "raw_text": "10.80",
+            "confidence": 1.0,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-INV-04",
+              "page": 1,
+              "bbox": [
+                515.0,
+                375.0,
+                555.0,
+                387.0
+              ],
+              "source": "native_text"
+            }
+          },
+          "total_incl_tax": {
+            "value": "64.80",
+            "raw_text": "64.80",
+            "confidence": 1.0,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-INV-04",
+              "page": 1,
+              "bbox": [
+                515.0,
+                390.0,
+                555.0,
+                402.0
+              ],
+              "source": "native_text"
+            }
+          }
+        }
+      },
+      "issues": []
+    }
+  ]
+}

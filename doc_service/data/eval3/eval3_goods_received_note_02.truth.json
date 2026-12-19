@@ -1,0 +1,461 @@
+{
+  "document_id": "EVAL3-GRN-02",
+  "file": "eval3_goods_received_note_02.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "REC-26-4235",
+      "raw_text": "REC-26-4235",
+      "page": 1,
+      "bbox": [
+        123.25,
+        150.86,
+        175.21,
+        162.54
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-09-02",
+      "raw_text": "02-09-2026",
+      "page": 1,
+      "bbox": [
+        75.9,
+        164.36,
+        119.37,
+        176.04
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Kasbah Informatique SA",
+      "raw_text": "Kasbah Informatique SA",
+      "page": 1,
+      "bbox": [
+        40.0,
+        204.26,
+        161.94,
+        218.72
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "006006989568397",
+      "raw_text": "006006989568397",
+      "page": 1,
+      "bbox": [
+        83.94,
+        244.86,
+        154.83,
+        256.54
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "112 boulevard Zerktouni 20000 Casablanca",
+      "raw_text": "112 boulevard Zerktouni 20000 Casablanca",
+      "page": 1,
+      "bbox": [
+        40.0,
+        219.86,
+        131.66,
+        244.04
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "ENV-C4-250",
+      "raw_text": "ENV-C4-250",
+      "page": 1,
+      "bbox": [
+        69.0,
+        291.86,
+        117.18,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Enveloppes C4 kraft, paquet de 250",
+      "raw_text": "Enveloppes C4 kraft, paquet de 250",
+      "page": 1,
+      "bbox": [
+        160.46,
+        291.86,
+        296.06,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "30",
+      "raw_text": "30",
+      "page": 1,
+      "bbox": [
+        482.06,
+        291.86,
+        491.51,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "paquet",
+      "raw_text": "paquet",
+      "page": 1,
+      "bbox": [
+        499.51,
+        291.86,
+        525.51,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "CAB-RJ45-5",
+      "raw_text": "CAB-RJ45-5",
+      "page": 1,
+      "bbox": [
+        69.0,
+        306.36,
+        116.7,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Câble réseau RJ45 cat. 6, 5 m",
+      "raw_text": "Câble réseau RJ45 cat. 6, 5 m",
+      "page": 1,
+      "bbox": [
+        160.46,
+        306.36,
+        275.26,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "12",
+      "raw_text": "12",
+      "page": 1,
+      "bbox": [
+        482.06,
+        306.36,
+        491.51,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        499.51,
+        306.36,
+        517.94,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "TON-HP-26X",
+      "raw_text": "TON-HP-26X",
+      "page": 1,
+      "bbox": [
+        69.0,
+        320.86,
+        119.53,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Toner noir HP 26X",
+      "raw_text": "Toner noir HP 26X",
+      "page": 1,
+      "bbox": [
+        160.46,
+        320.86,
+        230.84,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "3",
+      "raw_text": "3",
+      "page": 1,
+      "bbox": [
+        486.79,
+        320.86,
+        491.51,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        499.51,
+        320.86,
+        517.94,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "CLE-USB-64",
+      "raw_text": "CLE-USB-64",
+      "page": 1,
+      "bbox": [
+        69.0,
+        335.36,
+        118.12,
+        347.04
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Clé USB 64 Go",
+      "raw_text": "Clé USB 64 Go",
+      "page": 1,
+      "bbox": [
+        160.46,
+        335.36,
+        218.56,
+        347.04
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity_received",
+      "value": "10",
+      "raw_text": "10",
+      "page": 1,
+      "bbox": [
+        482.06,
+        335.36,
+        491.51,
+        347.04
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        499.51,
+        335.36,
+        517.94,
+        347.04
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "GEL-HY-500",
+      "raw_text": "GEL-HY-500",
+      "page": 1,
+      "bbox": [
+        69.0,
+        349.86,
+        117.65,
+        361.54
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Gel hydroalcoolique, flacon 500 ml",
+      "raw_text": "Gel hydroalcoolique, flacon 500 ml",
+      "page": 1,
+      "bbox": [
+        160.46,
+        349.86,
+        290.85,
+        361.54
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity_received",
+      "value": "60",
+      "raw_text": "60",
+      "page": 1,
+      "bbox": [
+        482.06,
+        349.86,
+        491.51,
+        361.54
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "flacon",
+      "raw_text": "flacon",
+      "page": 1,
+      "bbox": [
+        499.51,
+        349.86,
+        522.19,
+        361.54
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": "FIL-PET-1K",
+      "raw_text": "FIL-PET-1K",
+      "page": 1,
+      "bbox": [
+        69.0,
+        364.36,
+        113.87,
+        376.04
+      ]
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "Film étirable 500 mm, rouleau",
+      "raw_text": "Film étirable 500 mm, rouleau",
+      "page": 1,
+      "bbox": [
+        160.46,
+        364.36,
+        272.88,
+        376.04
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity_received",
+      "value": "2.5",
+      "raw_text": "2,5",
+      "page": 1,
+      "bbox": [
+        479.7,
+        364.36,
+        491.51,
+        376.04
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": "rouleau",
+      "raw_text": "rouleau",
+      "page": 1,
+      "bbox": [
+        499.51,
+        364.36,
+        527.86,
+        376.04
+      ]
+    },
+    {
+      "path": "document.lines[6].reference",
+      "value": "STY-BL-50",
+      "raw_text": "STY-BL-50",
+      "page": 1,
+      "bbox": [
+        69.0,
+        378.86,
+        111.04,
+        390.54
+      ]
+    },
+    {
+      "path": "document.lines[6].description",
+      "value": "Stylos bille bleus, boîte de 50",
+      "raw_text": "Stylos bille bleus, boîte de 50",
+      "page": 1,
+      "bbox": [
+        160.46,
+        378.86,
+        271.01,
+        390.54
+      ]
+    },
+    {
+      "path": "document.lines[6].quantity_received",
+      "value": "50",
+      "raw_text": "50",
+      "page": 1,
+      "bbox": [
+        482.06,
+        378.86,
+        491.51,
+        390.54
+      ]
+    },
+    {
+      "path": "document.lines[6].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        499.51,
+        378.86,
+        518.42,
+        390.54
+      ]
+    },
+    {
+      "path": "document.lines[7].reference",
+      "value": "MAS-FFP2",
+      "raw_text": "MAS-FFP2",
+      "page": 1,
+      "bbox": [
+        69.0,
+        393.36,
+        111.03,
+        405.04
+      ]
+    },
+    {
+      "path": "document.lines[7].description",
+      "value": "Masques FFP2, boîte de 20",
+      "raw_text": "Masques FFP2, boîte de 20",
+      "page": 1,
+      "bbox": [
+        160.46,
+        393.36,
+        265.35,
+        405.04
+      ]
+    },
+    {
+      "path": "document.lines[7].quantity_received",
+      "value": "15",
+      "raw_text": "15",
+      "page": 1,
+      "bbox": [
+        482.06,
+        393.36,
+        491.51,
+        405.04
+      ]
+    },
+    {
+      "path": "document.lines[7].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        499.51,
+        393.36,
+        518.42,
+        405.04
+      ]
+    }
+  ]
+}

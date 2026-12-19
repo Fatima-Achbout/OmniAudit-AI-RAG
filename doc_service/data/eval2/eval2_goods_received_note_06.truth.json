@@ -1,0 +1,317 @@
+{
+  "document_id": "EVAL2-GRN-06",
+  "file": "eval2_goods_received_note_06.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "REC-26-2911",
+      "raw_text": "REC-26-2911",
+      "page": 1,
+      "bbox": [
+        40.0,
+        164.29,
+        98.07,
+        177.34
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-09-04",
+      "raw_text": "04.09.2026",
+      "page": 1,
+      "bbox": [
+        297.64,
+        164.29,
+        345.18,
+        177.34
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Oasis Industrie SARL",
+      "raw_text": "Oasis Industrie SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        206.19,
+        157.59,
+        222.03
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "000250685278078",
+      "raw_text": "000250685278078",
+      "page": 1,
+      "bbox": [
+        61.12,
+        236.29,
+        140.35,
+        249.34
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Route de Rabat km 8, 90000 Tanger",
+      "raw_text": "Route de Rabat km 8, 90000 Tanger",
+      "page": 1,
+      "bbox": [
+        40.0,
+        222.79,
+        194.19,
+        235.84
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "PAP-A3-90",
+      "raw_text": "PAP-A3-90",
+      "page": 1,
+      "bbox": [
+        40.0,
+        285.29,
+        87.52,
+        298.34
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "A3 paper 90 g, ream of 500",
+      "raw_text": "A3 paper 90 g, ream of 500",
+      "page": 1,
+      "bbox": [
+        156.08,
+        285.29,
+        271.73,
+        298.34
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "12",
+      "raw_text": "12",
+      "page": 1,
+      "bbox": [
+        465.94,
+        285.29,
+        476.5,
+        298.34
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "ream",
+      "raw_text": "ream",
+      "page": 1,
+      "bbox": [
+        484.5,
+        285.29,
+        506.14,
+        298.34
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "ECR-24-FHD",
+      "raw_text": "ECR-24-FHD",
+      "page": 1,
+      "bbox": [
+        40.0,
+        300.79,
+        96.47,
+        313.84
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "24 inch Full HD monitor",
+      "raw_text": "24 inch Full HD monitor",
+      "page": 1,
+      "bbox": [
+        156.08,
+        300.79,
+        255.33,
+        313.84
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "60",
+      "raw_text": "60",
+      "page": 1,
+      "bbox": [
+        465.94,
+        300.79,
+        476.5,
+        313.84
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "unit",
+      "raw_text": "unit",
+      "page": 1,
+      "bbox": [
+        484.5,
+        300.79,
+        499.81,
+        313.84
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "VIS-M8-40",
+      "raw_text": "VIS-M8-40",
+      "page": 1,
+      "bbox": [
+        40.0,
+        316.29,
+        85.4,
+        329.34
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Stainless screws M8 x 40, box of 200",
+      "raw_text": "Stainless screws M8 x 40, box of 200",
+      "page": 1,
+      "bbox": [
+        156.08,
+        316.29,
+        312.9,
+        329.34
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "15",
+      "raw_text": "15",
+      "page": 1,
+      "bbox": [
+        465.94,
+        316.29,
+        476.5,
+        329.34
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "box",
+      "raw_text": "box",
+      "page": 1,
+      "bbox": [
+        484.5,
+        316.29,
+        499.81,
+        329.34
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "ROU-6205",
+      "raw_text": "ROU-6205",
+      "page": 1,
+      "bbox": [
+        40.0,
+        331.79,
+        85.4,
+        344.84
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Ball bearing 6205-2RS",
+      "raw_text": "Ball bearing 6205-2RS",
+      "page": 1,
+      "bbox": [
+        156.08,
+        331.79,
+        251.65,
+        344.84
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity_received",
+      "value": "1",
+      "raw_text": "1",
+      "page": 1,
+      "bbox": [
+        471.22,
+        331.79,
+        476.5,
+        344.84
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "piece",
+      "raw_text": "piece",
+      "page": 1,
+      "bbox": [
+        484.5,
+        331.79,
+        507.2,
+        344.84
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "CAF-GR-1K",
+      "raw_text": "CAF-GR-1K",
+      "page": 1,
+      "bbox": [
+        40.0,
+        347.29,
+        91.2,
+        360.34
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Coffee beans, 1 kg bag",
+      "raw_text": "Coffee beans, 1 kg bag",
+      "page": 1,
+      "bbox": [
+        156.08,
+        347.29,
+        254.31,
+        360.34
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity_received",
+      "value": "50",
+      "raw_text": "50",
+      "page": 1,
+      "bbox": [
+        465.94,
+        347.29,
+        476.5,
+        360.34
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "bag",
+      "raw_text": "bag",
+      "page": 1,
+      "bbox": [
+        484.5,
+        347.29,
+        500.35,
+        360.34
+      ]
+    }
+  ]
+}

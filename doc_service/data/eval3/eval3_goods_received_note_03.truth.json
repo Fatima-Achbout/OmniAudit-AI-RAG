@@ -1,0 +1,1997 @@
+{
+  "document_id": "EVAL3-GRN-03",
+  "file": "eval3_goods_received_note_03.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 2,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "PVR-6154",
+      "raw_text": "PVR-6154",
+      "page": 1,
+      "bbox": [
+        413.52,
+        80.32,
+        455.04,
+        92.69
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-09-20",
+      "raw_text": "20/09/26",
+      "page": 1,
+      "bbox": [
+        385.03,
+        94.32,
+        420.05,
+        106.69
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Cèdre Logistique SARL",
+      "raw_text": "Cèdre Logistique SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        191.23,
+        162.85,
+        206.38
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "006199877212859",
+      "raw_text": "006199877212859",
+      "page": 1,
+      "bbox": [
+        71.51,
+        233.32,
+        146.57,
+        245.69
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Parc d'activités Ouled Saleh, lot 9, 27182 Bouskoura",
+      "raw_text": "Parc d'activités Ouled Saleh, lot 9, 27182 Bouskoura",
+      "page": 1,
+      "bbox": [
+        40.0,
+        207.32,
+        249.83,
+        219.69
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "PAP-A3-90-01",
+      "raw_text": "PAP-A3-90-01",
+      "page": 1,
+      "bbox": [
+        69.0,
+        281.32,
+        127.02,
+        293.69
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "A3 paper 90 g, ream of 500",
+      "raw_text": "A3 paper 90 g, ream of 500",
+      "page": 1,
+      "bbox": [
+        160.46,
+        281.32,
+        270.02,
+        293.69
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "10",
+      "raw_text": "10",
+      "page": 1,
+      "bbox": [
+        481.51,
+        281.32,
+        491.51,
+        293.69
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "ream",
+      "raw_text": "ream",
+      "page": 1,
+      "bbox": [
+        499.51,
+        281.32,
+        520.02,
+        293.69
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "CAR-DBL-A4-02",
+      "raw_text": "CAR-DBL-A4-02",
+      "page": 1,
+      "bbox": [
+        69.0,
+        296.32,
+        135.51,
+        308.69
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Double wall boxes 40x30x30",
+      "raw_text": "Double wall boxes 40x30x30",
+      "page": 1,
+      "bbox": [
+        160.46,
+        296.32,
+        275.01,
+        308.69
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "8",
+      "raw_text": "8",
+      "page": 1,
+      "bbox": [
+        486.51,
+        296.32,
+        491.51,
+        308.69
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "lot",
+      "raw_text": "lot",
+      "page": 1,
+      "bbox": [
+        499.51,
+        296.32,
+        509.02,
+        308.69
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "ROU-6205-03",
+      "raw_text": "ROU-6205-03",
+      "page": 1,
+      "bbox": [
+        69.0,
+        311.32,
+        125.01,
+        323.69
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Ball bearing 6205-2RS",
+      "raw_text": "Ball bearing 6205-2RS",
+      "page": 1,
+      "bbox": [
+        160.46,
+        311.32,
+        251.0,
+        323.69
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "8",
+      "raw_text": "8",
+      "page": 1,
+      "bbox": [
+        486.51,
+        311.32,
+        491.51,
+        323.69
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "piece",
+      "raw_text": "piece",
+      "page": 1,
+      "bbox": [
+        499.51,
+        311.32,
+        521.02,
+        323.69
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "CAD-LT-40-04",
+      "raw_text": "CAD-LT-40-04",
+      "page": 1,
+      "bbox": [
+        69.0,
+        326.32,
+        127.51,
+        338.69
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "40 mm brass padlock",
+      "raw_text": "40 mm brass padlock",
+      "page": 1,
+      "bbox": [
+        160.46,
+        326.32,
+        245.98,
+        338.69
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity_received",
+      "value": "1",
+      "raw_text": "1",
+      "page": 1,
+      "bbox": [
+        486.51,
+        326.32,
+        491.51,
+        338.69
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "piece",
+      "raw_text": "piece",
+      "page": 1,
+      "bbox": [
+        499.51,
+        326.32,
+        521.02,
+        338.69
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "LED-T8-18-05",
+      "raw_text": "LED-T8-18-05",
+      "page": 1,
+      "bbox": [
+        69.0,
+        341.32,
+        126.01,
+        353.69
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "18 W LED tube, 120 cm",
+      "raw_text": "18 W LED tube, 120 cm",
+      "page": 1,
+      "bbox": [
+        160.46,
+        341.32,
+        256.0,
+        353.69
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity_received",
+      "value": "20",
+      "raw_text": "20",
+      "page": 1,
+      "bbox": [
+        481.51,
+        341.32,
+        491.51,
+        353.69
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "unit",
+      "raw_text": "unit",
+      "page": 1,
+      "bbox": [
+        499.51,
+        341.32,
+        514.02,
+        353.69
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": "GAN-NIT-M-06",
+      "raw_text": "GAN-NIT-M-06",
+      "page": 1,
+      "bbox": [
+        69.0,
+        356.32,
+        129.5,
+        368.69
+      ]
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "Nitrile gloves size M, box of 100",
+      "raw_text": "Nitrile gloves size M, box of 100",
+      "page": 1,
+      "bbox": [
+        160.46,
+        356.32,
+        287.5,
+        368.69
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity_received",
+      "value": "4",
+      "raw_text": "4",
+      "page": 1,
+      "bbox": [
+        486.51,
+        356.32,
+        491.51,
+        368.69
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": "box",
+      "raw_text": "box",
+      "page": 1,
+      "bbox": [
+        499.51,
+        356.32,
+        514.02,
+        368.69
+      ]
+    },
+    {
+      "path": "document.lines[6].reference",
+      "value": "TON-HP-26X-07",
+      "raw_text": "TON-HP-26X-07",
+      "page": 1,
+      "bbox": [
+        69.0,
+        371.32,
+        135.51,
+        383.69
+      ]
+    },
+    {
+      "path": "document.lines[6].description",
+      "value": "HP 26X black toner",
+      "raw_text": "HP 26X black toner",
+      "page": 1,
+      "bbox": [
+        160.46,
+        371.32,
+        237.99,
+        383.69
+      ]
+    },
+    {
+      "path": "document.lines[6].quantity_received",
+      "value": "2",
+      "raw_text": "2",
+      "page": 1,
+      "bbox": [
+        486.51,
+        371.32,
+        491.51,
+        383.69
+      ]
+    },
+    {
+      "path": "document.lines[6].unit",
+      "value": "unit",
+      "raw_text": "unit",
+      "page": 1,
+      "bbox": [
+        499.51,
+        371.32,
+        514.02,
+        383.69
+      ]
+    },
+    {
+      "path": "document.lines[7].reference",
+      "value": "ECR-24-FHD-08",
+      "raw_text": "ECR-24-FHD-08",
+      "page": 1,
+      "bbox": [
+        69.0,
+        386.32,
+        135.5,
+        398.69
+      ]
+    },
+    {
+      "path": "document.lines[7].description",
+      "value": "24 inch Full HD monitor",
+      "raw_text": "24 inch Full HD monitor",
+      "page": 1,
+      "bbox": [
+        160.46,
+        386.32,
+        254.48,
+        398.69
+      ]
+    },
+    {
+      "path": "document.lines[7].quantity_received",
+      "value": "8",
+      "raw_text": "8",
+      "page": 1,
+      "bbox": [
+        486.51,
+        386.32,
+        491.51,
+        398.69
+      ]
+    },
+    {
+      "path": "document.lines[7].unit",
+      "value": "unit",
+      "raw_text": "unit",
+      "page": 1,
+      "bbox": [
+        499.51,
+        386.32,
+        514.02,
+        398.69
+      ]
+    },
+    {
+      "path": "document.lines[8].reference",
+      "value": "RUB-AD-50-09",
+      "raw_text": "RUB-AD-50-09",
+      "page": 1,
+      "bbox": [
+        69.0,
+        401.32,
+        129.51,
+        413.69
+      ]
+    },
+    {
+      "path": "document.lines[8].description",
+      "value": "50 mm packing tape, 66 m roll",
+      "raw_text": "50 mm packing tape, 66 m roll",
+      "page": 1,
+      "bbox": [
+        160.46,
+        401.32,
+        281.0,
+        413.69
+      ]
+    },
+    {
+      "path": "document.lines[8].quantity_received",
+      "value": "60",
+      "raw_text": "60",
+      "page": 1,
+      "bbox": [
+        481.51,
+        401.32,
+        491.51,
+        413.69
+      ]
+    },
+    {
+      "path": "document.lines[8].unit",
+      "value": "roll",
+      "raw_text": "roll",
+      "page": 1,
+      "bbox": [
+        499.51,
+        401.32,
+        511.51,
+        413.69
+      ]
+    },
+    {
+      "path": "document.lines[9].reference",
+      "value": "FIL-PET-1K-10",
+      "raw_text": "FIL-PET-1K-10",
+      "page": 1,
+      "bbox": [
+        69.0,
+        416.32,
+        129.51,
+        428.69
+      ]
+    },
+    {
+      "path": "document.lines[9].description",
+      "value": "Stretch film 500 mm, roll",
+      "raw_text": "Stretch film 500 mm, roll",
+      "page": 1,
+      "bbox": [
+        160.46,
+        416.32,
+        257.48,
+        428.69
+      ]
+    },
+    {
+      "path": "document.lines[9].quantity_received",
+      "value": "5",
+      "raw_text": "5",
+      "page": 1,
+      "bbox": [
+        486.51,
+        416.32,
+        491.51,
+        428.69
+      ]
+    },
+    {
+      "path": "document.lines[9].unit",
+      "value": "roll",
+      "raw_text": "roll",
+      "page": 1,
+      "bbox": [
+        499.51,
+        416.32,
+        511.51,
+        428.69
+      ]
+    },
+    {
+      "path": "document.lines[10].reference",
+      "value": "HUI-15W40-11",
+      "raw_text": "HUI-15W40-11",
+      "page": 1,
+      "bbox": [
+        69.0,
+        431.32,
+        129.01,
+        443.69
+      ]
+    },
+    {
+      "path": "document.lines[10].description",
+      "value": "15W40 engine oil, 5 L can",
+      "raw_text": "15W40 engine oil, 5 L can",
+      "page": 1,
+      "bbox": [
+        160.46,
+        431.32,
+        264.51,
+        443.69
+      ]
+    },
+    {
+      "path": "document.lines[10].quantity_received",
+      "value": "1.5",
+      "raw_text": "1.5",
+      "page": 1,
+      "bbox": [
+        479.0,
+        431.32,
+        491.51,
+        443.69
+      ]
+    },
+    {
+      "path": "document.lines[10].unit",
+      "value": "can",
+      "raw_text": "can",
+      "page": 1,
+      "bbox": [
+        499.51,
+        431.32,
+        514.02,
+        443.69
+      ]
+    },
+    {
+      "path": "document.lines[11].reference",
+      "value": "CAF-GR-1K-12",
+      "raw_text": "CAF-GR-1K-12",
+      "page": 1,
+      "bbox": [
+        69.0,
+        446.32,
+        130.5,
+        458.69
+      ]
+    },
+    {
+      "path": "document.lines[11].description",
+      "value": "Coffee beans, 1 kg bag",
+      "raw_text": "Coffee beans, 1 kg bag",
+      "page": 1,
+      "bbox": [
+        160.46,
+        446.32,
+        253.52,
+        458.69
+      ]
+    },
+    {
+      "path": "document.lines[11].quantity_received",
+      "value": "30",
+      "raw_text": "30",
+      "page": 1,
+      "bbox": [
+        481.51,
+        446.32,
+        491.51,
+        458.69
+      ]
+    },
+    {
+      "path": "document.lines[11].unit",
+      "value": "bag",
+      "raw_text": "bag",
+      "page": 1,
+      "bbox": [
+        499.51,
+        446.32,
+        514.53,
+        458.69
+      ]
+    },
+    {
+      "path": "document.lines[12].reference",
+      "value": "GEL-HY-500-13",
+      "raw_text": "GEL-HY-500-13",
+      "page": 1,
+      "bbox": [
+        69.0,
+        461.32,
+        133.52,
+        473.69
+      ]
+    },
+    {
+      "path": "document.lines[12].description",
+      "value": "Hand sanitiser gel, 500 ml bottle",
+      "raw_text": "Hand sanitiser gel, 500 ml bottle",
+      "page": 1,
+      "bbox": [
+        160.46,
+        461.32,
+        289.01,
+        473.69
+      ]
+    },
+    {
+      "path": "document.lines[12].quantity_received",
+      "value": "30",
+      "raw_text": "30",
+      "page": 1,
+      "bbox": [
+        481.51,
+        461.32,
+        491.51,
+        473.69
+      ]
+    },
+    {
+      "path": "document.lines[12].unit",
+      "value": "bottle",
+      "raw_text": "bottle",
+      "page": 1,
+      "bbox": [
+        499.51,
+        461.32,
+        521.53,
+        473.69
+      ]
+    },
+    {
+      "path": "document.lines[13].reference",
+      "value": "CHA-ERG-02-14",
+      "raw_text": "CHA-ERG-02-14",
+      "page": 1,
+      "bbox": [
+        69.0,
+        476.32,
+        136.51,
+        488.69
+      ]
+    },
+    {
+      "path": "document.lines[13].description",
+      "value": "Ergonomic office chair",
+      "raw_text": "Ergonomic office chair",
+      "page": 1,
+      "bbox": [
+        160.46,
+        476.32,
+        249.48,
+        488.69
+      ]
+    },
+    {
+      "path": "document.lines[13].quantity_received",
+      "value": "50",
+      "raw_text": "50",
+      "page": 1,
+      "bbox": [
+        481.51,
+        476.32,
+        491.51,
+        488.69
+      ]
+    },
+    {
+      "path": "document.lines[13].unit",
+      "value": "unit",
+      "raw_text": "unit",
+      "page": 1,
+      "bbox": [
+        499.51,
+        476.32,
+        514.02,
+        488.69
+      ]
+    },
+    {
+      "path": "document.lines[14].reference",
+      "value": "ENV-C4-250-15",
+      "raw_text": "ENV-C4-250-15",
+      "page": 1,
+      "bbox": [
+        69.0,
+        491.32,
+        133.02,
+        503.69
+      ]
+    },
+    {
+      "path": "document.lines[14].description",
+      "value": "C4 kraft envelopes, pack of 250",
+      "raw_text": "C4 kraft envelopes, pack of 250",
+      "page": 1,
+      "bbox": [
+        160.46,
+        491.32,
+        287.02,
+        503.69
+      ]
+    },
+    {
+      "path": "document.lines[14].quantity_received",
+      "value": "10",
+      "raw_text": "10",
+      "page": 1,
+      "bbox": [
+        481.51,
+        491.32,
+        491.51,
+        503.69
+      ]
+    },
+    {
+      "path": "document.lines[14].unit",
+      "value": "pack",
+      "raw_text": "pack",
+      "page": 1,
+      "bbox": [
+        499.51,
+        491.32,
+        518.52,
+        503.69
+      ]
+    },
+    {
+      "path": "document.lines[15].reference",
+      "value": "CLE-USB-64-16",
+      "raw_text": "CLE-USB-64-16",
+      "page": 1,
+      "bbox": [
+        69.0,
+        506.32,
+        134.01,
+        518.69
+      ]
+    },
+    {
+      "path": "document.lines[15].description",
+      "value": "USB stick 64 GB",
+      "raw_text": "USB stick 64 GB",
+      "page": 1,
+      "bbox": [
+        160.46,
+        506.32,
+        227.48,
+        518.69
+      ]
+    },
+    {
+      "path": "document.lines[15].quantity_received",
+      "value": "40",
+      "raw_text": "40",
+      "page": 1,
+      "bbox": [
+        481.51,
+        506.32,
+        491.51,
+        518.69
+      ]
+    },
+    {
+      "path": "document.lines[15].unit",
+      "value": "unit",
+      "raw_text": "unit",
+      "page": 1,
+      "bbox": [
+        499.51,
+        506.32,
+        514.02,
+        518.69
+      ]
+    },
+    {
+      "path": "document.lines[16].reference",
+      "value": "CAB-RJ45-5-17",
+      "raw_text": "CAB-RJ45-5-17",
+      "page": 1,
+      "bbox": [
+        69.0,
+        521.32,
+        132.51,
+        533.69
+      ]
+    },
+    {
+      "path": "document.lines[16].description",
+      "value": "RJ45 cat. 6 network cable, 5 m",
+      "raw_text": "RJ45 cat. 6 network cable, 5 m",
+      "page": 1,
+      "bbox": [
+        160.46,
+        521.32,
+        284.01,
+        533.69
+      ]
+    },
+    {
+      "path": "document.lines[16].quantity_received",
+      "value": "24",
+      "raw_text": "24",
+      "page": 1,
+      "bbox": [
+        481.51,
+        521.32,
+        491.51,
+        533.69
+      ]
+    },
+    {
+      "path": "document.lines[16].unit",
+      "value": "unit",
+      "raw_text": "unit",
+      "page": 1,
+      "bbox": [
+        499.51,
+        521.32,
+        514.02,
+        533.69
+      ]
+    },
+    {
+      "path": "document.lines[17].reference",
+      "value": "STY-BL-50-18",
+      "raw_text": "STY-BL-50-18",
+      "page": 1,
+      "bbox": [
+        69.0,
+        536.32,
+        126.52,
+        548.69
+      ]
+    },
+    {
+      "path": "document.lines[17].description",
+      "value": "Blue ballpoint pens, box of 50",
+      "raw_text": "Blue ballpoint pens, box of 50",
+      "page": 1,
+      "bbox": [
+        160.46,
+        536.32,
+        278.53,
+        548.69
+      ]
+    },
+    {
+      "path": "document.lines[17].quantity_received",
+      "value": "250",
+      "raw_text": "250",
+      "page": 1,
+      "bbox": [
+        476.5,
+        536.32,
+        491.51,
+        548.69
+      ]
+    },
+    {
+      "path": "document.lines[17].unit",
+      "value": "box",
+      "raw_text": "box",
+      "page": 1,
+      "bbox": [
+        499.51,
+        536.32,
+        514.02,
+        548.69
+      ]
+    },
+    {
+      "path": "document.lines[18].reference",
+      "value": "DET-SOL-5L-19",
+      "raw_text": "DET-SOL-5L-19",
+      "page": 1,
+      "bbox": [
+        69.0,
+        551.32,
+        134.01,
+        563.69
+      ]
+    },
+    {
+      "path": "document.lines[18].description",
+      "value": "Floor detergent, 5 L can",
+      "raw_text": "Floor detergent, 5 L can",
+      "page": 1,
+      "bbox": [
+        160.46,
+        551.32,
+        256.01,
+        563.69
+      ]
+    },
+    {
+      "path": "document.lines[18].quantity_received",
+      "value": "100",
+      "raw_text": "100",
+      "page": 1,
+      "bbox": [
+        476.5,
+        551.32,
+        491.51,
+        563.69
+      ]
+    },
+    {
+      "path": "document.lines[18].unit",
+      "value": "can",
+      "raw_text": "can",
+      "page": 1,
+      "bbox": [
+        499.51,
+        551.32,
+        514.02,
+        563.69
+      ]
+    },
+    {
+      "path": "document.lines[19].reference",
+      "value": "MAS-FFP2-20",
+      "raw_text": "MAS-FFP2-20",
+      "page": 1,
+      "bbox": [
+        69.0,
+        566.32,
+        126.51,
+        578.69
+      ]
+    },
+    {
+      "path": "document.lines[19].description",
+      "value": "FFP2 masks, box of 20",
+      "raw_text": "FFP2 masks, box of 20",
+      "page": 1,
+      "bbox": [
+        160.46,
+        566.32,
+        252.99,
+        578.69
+      ]
+    },
+    {
+      "path": "document.lines[19].quantity_received",
+      "value": "20",
+      "raw_text": "20",
+      "page": 1,
+      "bbox": [
+        481.51,
+        566.32,
+        491.51,
+        578.69
+      ]
+    },
+    {
+      "path": "document.lines[19].unit",
+      "value": "box",
+      "raw_text": "box",
+      "page": 1,
+      "bbox": [
+        499.51,
+        566.32,
+        514.02,
+        578.69
+      ]
+    },
+    {
+      "path": "document.lines[20].reference",
+      "value": "MAS-FFP2-21",
+      "raw_text": "MAS-FFP2-21",
+      "page": 1,
+      "bbox": [
+        69.0,
+        581.32,
+        126.51,
+        593.69
+      ]
+    },
+    {
+      "path": "document.lines[20].description",
+      "value": "FFP2 masks, box of 20",
+      "raw_text": "FFP2 masks, box of 20",
+      "page": 1,
+      "bbox": [
+        160.46,
+        581.32,
+        252.99,
+        593.69
+      ]
+    },
+    {
+      "path": "document.lines[20].quantity_received",
+      "value": "8",
+      "raw_text": "8",
+      "page": 1,
+      "bbox": [
+        486.51,
+        581.32,
+        491.51,
+        593.69
+      ]
+    },
+    {
+      "path": "document.lines[20].unit",
+      "value": "box",
+      "raw_text": "box",
+      "page": 1,
+      "bbox": [
+        499.51,
+        581.32,
+        514.02,
+        593.69
+      ]
+    },
+    {
+      "path": "document.lines[21].reference",
+      "value": "GAN-NIT-M-22",
+      "raw_text": "GAN-NIT-M-22",
+      "page": 1,
+      "bbox": [
+        69.0,
+        596.32,
+        129.5,
+        608.69
+      ]
+    },
+    {
+      "path": "document.lines[21].description",
+      "value": "Nitrile gloves size M, box of 100",
+      "raw_text": "Nitrile gloves size M, box of 100",
+      "page": 1,
+      "bbox": [
+        160.46,
+        596.32,
+        287.5,
+        608.69
+      ]
+    },
+    {
+      "path": "document.lines[21].quantity_received",
+      "value": "15",
+      "raw_text": "15",
+      "page": 1,
+      "bbox": [
+        481.51,
+        596.32,
+        491.51,
+        608.69
+      ]
+    },
+    {
+      "path": "document.lines[21].unit",
+      "value": "box",
+      "raw_text": "box",
+      "page": 1,
+      "bbox": [
+        499.51,
+        596.32,
+        514.02,
+        608.69
+      ]
+    },
+    {
+      "path": "document.lines[22].reference",
+      "value": "GEL-HY-500-23",
+      "raw_text": "GEL-HY-500-23",
+      "page": 1,
+      "bbox": [
+        69.0,
+        611.32,
+        133.52,
+        623.69
+      ]
+    },
+    {
+      "path": "document.lines[22].description",
+      "value": "Hand sanitiser gel, 500 ml bottle",
+      "raw_text": "Hand sanitiser gel, 500 ml bottle",
+      "page": 1,
+      "bbox": [
+        160.46,
+        611.32,
+        289.01,
+        623.69
+      ]
+    },
+    {
+      "path": "document.lines[22].quantity_received",
+      "value": "10",
+      "raw_text": "10",
+      "page": 1,
+      "bbox": [
+        481.51,
+        611.32,
+        491.51,
+        623.69
+      ]
+    },
+    {
+      "path": "document.lines[22].unit",
+      "value": "bottle",
+      "raw_text": "bottle",
+      "page": 1,
+      "bbox": [
+        499.51,
+        611.32,
+        521.53,
+        623.69
+      ]
+    },
+    {
+      "path": "document.lines[23].reference",
+      "value": "GEL-HY-500-24",
+      "raw_text": "GEL-HY-500-24",
+      "page": 1,
+      "bbox": [
+        69.0,
+        626.32,
+        133.52,
+        638.69
+      ]
+    },
+    {
+      "path": "document.lines[23].description",
+      "value": "Hand sanitiser gel, 500 ml bottle",
+      "raw_text": "Hand sanitiser gel, 500 ml bottle",
+      "page": 1,
+      "bbox": [
+        160.46,
+        626.32,
+        289.01,
+        638.69
+      ]
+    },
+    {
+      "path": "document.lines[23].quantity_received",
+      "value": "5",
+      "raw_text": "5",
+      "page": 1,
+      "bbox": [
+        486.51,
+        626.32,
+        491.51,
+        638.69
+      ]
+    },
+    {
+      "path": "document.lines[23].unit",
+      "value": "bottle",
+      "raw_text": "bottle",
+      "page": 1,
+      "bbox": [
+        499.51,
+        626.32,
+        521.53,
+        638.69
+      ]
+    },
+    {
+      "path": "document.lines[24].reference",
+      "value": "MAS-FFP2-25",
+      "raw_text": "MAS-FFP2-25",
+      "page": 1,
+      "bbox": [
+        69.0,
+        641.32,
+        126.51,
+        653.69
+      ]
+    },
+    {
+      "path": "document.lines[24].description",
+      "value": "FFP2 masks, box of 20",
+      "raw_text": "FFP2 masks, box of 20",
+      "page": 1,
+      "bbox": [
+        160.46,
+        641.32,
+        252.99,
+        653.69
+      ]
+    },
+    {
+      "path": "document.lines[24].quantity_received",
+      "value": "2",
+      "raw_text": "2",
+      "page": 1,
+      "bbox": [
+        486.51,
+        641.32,
+        491.51,
+        653.69
+      ]
+    },
+    {
+      "path": "document.lines[24].unit",
+      "value": "box",
+      "raw_text": "box",
+      "page": 1,
+      "bbox": [
+        499.51,
+        641.32,
+        514.02,
+        653.69
+      ]
+    },
+    {
+      "path": "document.lines[25].reference",
+      "value": "TON-HP-26X-26",
+      "raw_text": "TON-HP-26X-26",
+      "page": 1,
+      "bbox": [
+        69.0,
+        656.32,
+        135.51,
+        668.69
+      ]
+    },
+    {
+      "path": "document.lines[25].description",
+      "value": "HP 26X black toner",
+      "raw_text": "HP 26X black toner",
+      "page": 1,
+      "bbox": [
+        160.46,
+        656.32,
+        237.99,
+        668.69
+      ]
+    },
+    {
+      "path": "document.lines[25].quantity_received",
+      "value": "6",
+      "raw_text": "6",
+      "page": 1,
+      "bbox": [
+        486.51,
+        656.32,
+        491.51,
+        668.69
+      ]
+    },
+    {
+      "path": "document.lines[25].unit",
+      "value": "unit",
+      "raw_text": "unit",
+      "page": 1,
+      "bbox": [
+        499.51,
+        656.32,
+        514.02,
+        668.69
+      ]
+    },
+    {
+      "path": "document.lines[26].reference",
+      "value": "ROU-6205-27",
+      "raw_text": "ROU-6205-27",
+      "page": 1,
+      "bbox": [
+        69.0,
+        671.32,
+        125.01,
+        683.69
+      ]
+    },
+    {
+      "path": "document.lines[26].description",
+      "value": "Ball bearing 6205-2RS",
+      "raw_text": "Ball bearing 6205-2RS",
+      "page": 1,
+      "bbox": [
+        160.46,
+        671.32,
+        251.0,
+        683.69
+      ]
+    },
+    {
+      "path": "document.lines[26].quantity_received",
+      "value": "20",
+      "raw_text": "20",
+      "page": 1,
+      "bbox": [
+        481.51,
+        671.32,
+        491.51,
+        683.69
+      ]
+    },
+    {
+      "path": "document.lines[26].unit",
+      "value": "piece",
+      "raw_text": "piece",
+      "page": 1,
+      "bbox": [
+        499.51,
+        671.32,
+        521.02,
+        683.69
+      ]
+    },
+    {
+      "path": "document.lines[27].reference",
+      "value": "CAF-GR-1K-28",
+      "raw_text": "CAF-GR-1K-28",
+      "page": 1,
+      "bbox": [
+        69.0,
+        686.32,
+        130.5,
+        698.69
+      ]
+    },
+    {
+      "path": "document.lines[27].description",
+      "value": "Coffee beans, 1 kg bag",
+      "raw_text": "Coffee beans, 1 kg bag",
+      "page": 1,
+      "bbox": [
+        160.46,
+        686.32,
+        253.52,
+        698.69
+      ]
+    },
+    {
+      "path": "document.lines[27].quantity_received",
+      "value": "7",
+      "raw_text": "7",
+      "page": 1,
+      "bbox": [
+        486.51,
+        686.32,
+        491.51,
+        698.69
+      ]
+    },
+    {
+      "path": "document.lines[27].unit",
+      "value": "bag",
+      "raw_text": "bag",
+      "page": 1,
+      "bbox": [
+        499.51,
+        686.32,
+        514.53,
+        698.69
+      ]
+    },
+    {
+      "path": "document.lines[28].reference",
+      "value": "CAF-GR-1K-29",
+      "raw_text": "CAF-GR-1K-29",
+      "page": 1,
+      "bbox": [
+        69.0,
+        701.32,
+        130.5,
+        713.69
+      ]
+    },
+    {
+      "path": "document.lines[28].description",
+      "value": "Coffee beans, 1 kg bag",
+      "raw_text": "Coffee beans, 1 kg bag",
+      "page": 1,
+      "bbox": [
+        160.46,
+        701.32,
+        253.52,
+        713.69
+      ]
+    },
+    {
+      "path": "document.lines[28].quantity_received",
+      "value": "22",
+      "raw_text": "22",
+      "page": 1,
+      "bbox": [
+        481.51,
+        701.32,
+        491.51,
+        713.69
+      ]
+    },
+    {
+      "path": "document.lines[28].unit",
+      "value": "bag",
+      "raw_text": "bag",
+      "page": 1,
+      "bbox": [
+        499.51,
+        701.32,
+        514.53,
+        713.69
+      ]
+    },
+    {
+      "path": "document.lines[29].reference",
+      "value": "MAS-FFP2-30",
+      "raw_text": "MAS-FFP2-30",
+      "page": 1,
+      "bbox": [
+        69.0,
+        716.32,
+        126.51,
+        728.69
+      ]
+    },
+    {
+      "path": "document.lines[29].description",
+      "value": "FFP2 masks, box of 20",
+      "raw_text": "FFP2 masks, box of 20",
+      "page": 1,
+      "bbox": [
+        160.46,
+        716.32,
+        252.99,
+        728.69
+      ]
+    },
+    {
+      "path": "document.lines[29].quantity_received",
+      "value": "59",
+      "raw_text": "59",
+      "page": 1,
+      "bbox": [
+        481.51,
+        716.32,
+        491.51,
+        728.69
+      ]
+    },
+    {
+      "path": "document.lines[29].unit",
+      "value": "box",
+      "raw_text": "box",
+      "page": 1,
+      "bbox": [
+        499.51,
+        716.32,
+        514.02,
+        728.69
+      ]
+    },
+    {
+      "path": "document.lines[30].reference",
+      "value": "LED-T8-18-31",
+      "raw_text": "LED-T8-18-31",
+      "page": 2,
+      "bbox": [
+        69.0,
+        67.32,
+        126.01,
+        79.69
+      ]
+    },
+    {
+      "path": "document.lines[30].description",
+      "value": "18 W LED tube, 120 cm",
+      "raw_text": "18 W LED tube, 120 cm",
+      "page": 2,
+      "bbox": [
+        160.46,
+        67.32,
+        256.0,
+        79.69
+      ]
+    },
+    {
+      "path": "document.lines[30].quantity_received",
+      "value": "20",
+      "raw_text": "20",
+      "page": 2,
+      "bbox": [
+        481.51,
+        67.32,
+        491.51,
+        79.69
+      ]
+    },
+    {
+      "path": "document.lines[30].unit",
+      "value": "unit",
+      "raw_text": "unit",
+      "page": 2,
+      "bbox": [
+        499.51,
+        67.32,
+        514.02,
+        79.69
+      ]
+    },
+    {
+      "path": "document.lines[31].reference",
+      "value": "DET-SOL-5L-32",
+      "raw_text": "DET-SOL-5L-32",
+      "page": 2,
+      "bbox": [
+        69.0,
+        82.32,
+        134.01,
+        94.69
+      ]
+    },
+    {
+      "path": "document.lines[31].description",
+      "value": "Floor detergent, 5 L can",
+      "raw_text": "Floor detergent, 5 L can",
+      "page": 2,
+      "bbox": [
+        160.46,
+        82.32,
+        256.01,
+        94.69
+      ]
+    },
+    {
+      "path": "document.lines[31].quantity_received",
+      "value": "23",
+      "raw_text": "23",
+      "page": 2,
+      "bbox": [
+        481.51,
+        82.32,
+        491.51,
+        94.69
+      ]
+    },
+    {
+      "path": "document.lines[31].unit",
+      "value": "can",
+      "raw_text": "can",
+      "page": 2,
+      "bbox": [
+        499.51,
+        82.32,
+        514.02,
+        94.69
+      ]
+    },
+    {
+      "path": "document.lines[32].reference",
+      "value": "PAP-A3-90-33",
+      "raw_text": "PAP-A3-90-33",
+      "page": 2,
+      "bbox": [
+        69.0,
+        97.32,
+        127.02,
+        109.69
+      ]
+    },
+    {
+      "path": "document.lines[32].description",
+      "value": "A3 paper 90 g, ream of 500",
+      "raw_text": "A3 paper 90 g, ream of 500",
+      "page": 2,
+      "bbox": [
+        160.46,
+        97.32,
+        270.02,
+        109.69
+      ]
+    },
+    {
+      "path": "document.lines[32].quantity_received",
+      "value": "2",
+      "raw_text": "2",
+      "page": 2,
+      "bbox": [
+        486.51,
+        97.32,
+        491.51,
+        109.69
+      ]
+    },
+    {
+      "path": "document.lines[32].unit",
+      "value": "ream",
+      "raw_text": "ream",
+      "page": 2,
+      "bbox": [
+        499.51,
+        97.32,
+        520.02,
+        109.69
+      ]
+    },
+    {
+      "path": "document.lines[33].reference",
+      "value": "HUI-15W40-34",
+      "raw_text": "HUI-15W40-34",
+      "page": 2,
+      "bbox": [
+        69.0,
+        112.32,
+        129.01,
+        124.69
+      ]
+    },
+    {
+      "path": "document.lines[33].description",
+      "value": "15W40 engine oil, 5 L can",
+      "raw_text": "15W40 engine oil, 5 L can",
+      "page": 2,
+      "bbox": [
+        160.46,
+        112.32,
+        264.51,
+        124.69
+      ]
+    },
+    {
+      "path": "document.lines[33].quantity_received",
+      "value": "1.5",
+      "raw_text": "1.5",
+      "page": 2,
+      "bbox": [
+        479.0,
+        112.32,
+        491.51,
+        124.69
+      ]
+    },
+    {
+      "path": "document.lines[33].unit",
+      "value": "can",
+      "raw_text": "can",
+      "page": 2,
+      "bbox": [
+        499.51,
+        112.32,
+        514.02,
+        124.69
+      ]
+    },
+    {
+      "path": "document.lines[34].reference",
+      "value": "MAS-FFP2-35",
+      "raw_text": "MAS-FFP2-35",
+      "page": 2,
+      "bbox": [
+        69.0,
+        127.32,
+        126.51,
+        139.69
+      ]
+    },
+    {
+      "path": "document.lines[34].description",
+      "value": "FFP2 masks, box of 20",
+      "raw_text": "FFP2 masks, box of 20",
+      "page": 2,
+      "bbox": [
+        160.46,
+        127.32,
+        252.99,
+        139.69
+      ]
+    },
+    {
+      "path": "document.lines[34].quantity_received",
+      "value": "4",
+      "raw_text": "4",
+      "page": 2,
+      "bbox": [
+        486.51,
+        127.32,
+        491.51,
+        139.69
+      ]
+    },
+    {
+      "path": "document.lines[34].unit",
+      "value": "box",
+      "raw_text": "box",
+      "page": 2,
+      "bbox": [
+        499.51,
+        127.32,
+        514.02,
+        139.69
+      ]
+    },
+    {
+      "path": "document.lines[35].reference",
+      "value": "PAP-A3-90-36",
+      "raw_text": "PAP-A3-90-36",
+      "page": 2,
+      "bbox": [
+        69.0,
+        142.32,
+        127.02,
+        154.69
+      ]
+    },
+    {
+      "path": "document.lines[35].description",
+      "value": "A3 paper 90 g, ream of 500",
+      "raw_text": "A3 paper 90 g, ream of 500",
+      "page": 2,
+      "bbox": [
+        160.46,
+        142.32,
+        270.02,
+        154.69
+      ]
+    },
+    {
+      "path": "document.lines[35].quantity_received",
+      "value": "36",
+      "raw_text": "36",
+      "page": 2,
+      "bbox": [
+        481.51,
+        142.32,
+        491.51,
+        154.69
+      ]
+    },
+    {
+      "path": "document.lines[35].unit",
+      "value": "ream",
+      "raw_text": "ream",
+      "page": 2,
+      "bbox": [
+        499.51,
+        142.32,
+        520.02,
+        154.69
+      ]
+    },
+    {
+      "path": "document.lines[36].reference",
+      "value": "CAR-DBL-A4-37",
+      "raw_text": "CAR-DBL-A4-37",
+      "page": 2,
+      "bbox": [
+        69.0,
+        157.32,
+        135.51,
+        169.69
+      ]
+    },
+    {
+      "path": "document.lines[36].description",
+      "value": "Double wall boxes 40x30x30",
+      "raw_text": "Double wall boxes 40x30x30",
+      "page": 2,
+      "bbox": [
+        160.46,
+        157.32,
+        275.01,
+        169.69
+      ]
+    },
+    {
+      "path": "document.lines[36].quantity_received",
+      "value": "9",
+      "raw_text": "9",
+      "page": 2,
+      "bbox": [
+        486.51,
+        157.32,
+        491.51,
+        169.69
+      ]
+    },
+    {
+      "path": "document.lines[36].unit",
+      "value": "lot",
+      "raw_text": "lot",
+      "page": 2,
+      "bbox": [
+        499.51,
+        157.32,
+        509.02,
+        169.69
+      ]
+    },
+    {
+      "path": "document.lines[37].reference",
+      "value": "TON-HP-26X-38",
+      "raw_text": "TON-HP-26X-38",
+      "page": 2,
+      "bbox": [
+        69.0,
+        172.32,
+        135.51,
+        184.69
+      ]
+    },
+    {
+      "path": "document.lines[37].description",
+      "value": "HP 26X black toner",
+      "raw_text": "HP 26X black toner",
+      "page": 2,
+      "bbox": [
+        160.46,
+        172.32,
+        237.99,
+        184.69
+      ]
+    },
+    {
+      "path": "document.lines[37].quantity_received",
+      "value": "30",
+      "raw_text": "30",
+      "page": 2,
+      "bbox": [
+        481.51,
+        172.32,
+        491.51,
+        184.69
+      ]
+    },
+    {
+      "path": "document.lines[37].unit",
+      "value": "unit",
+      "raw_text": "unit",
+      "page": 2,
+      "bbox": [
+        499.51,
+        172.32,
+        514.02,
+        184.69
+      ]
+    },
+    {
+      "path": "document.lines[38].reference",
+      "value": "CHA-ERG-02-39",
+      "raw_text": "CHA-ERG-02-39",
+      "page": 2,
+      "bbox": [
+        69.0,
+        187.32,
+        136.51,
+        199.69
+      ]
+    },
+    {
+      "path": "document.lines[38].description",
+      "value": "Ergonomic office chair",
+      "raw_text": "Ergonomic office chair",
+      "page": 2,
+      "bbox": [
+        160.46,
+        187.32,
+        249.48,
+        199.69
+      ]
+    },
+    {
+      "path": "document.lines[38].quantity_received",
+      "value": "25",
+      "raw_text": "25",
+      "page": 2,
+      "bbox": [
+        481.51,
+        187.32,
+        491.51,
+        199.69
+      ]
+    },
+    {
+      "path": "document.lines[38].unit",
+      "value": "unit",
+      "raw_text": "unit",
+      "page": 2,
+      "bbox": [
+        499.51,
+        187.32,
+        514.02,
+        199.69
+      ]
+    },
+    {
+      "path": "document.lines[39].reference",
+      "value": "STY-BL-50-40",
+      "raw_text": "STY-BL-50-40",
+      "page": 2,
+      "bbox": [
+        69.0,
+        202.32,
+        126.52,
+        214.69
+      ]
+    },
+    {
+      "path": "document.lines[39].description",
+      "value": "Blue ballpoint pens, box of 50",
+      "raw_text": "Blue ballpoint pens, box of 50",
+      "page": 2,
+      "bbox": [
+        160.46,
+        202.32,
+        278.53,
+        214.69
+      ]
+    },
+    {
+      "path": "document.lines[39].quantity_received",
+      "value": "57",
+      "raw_text": "57",
+      "page": 2,
+      "bbox": [
+        481.51,
+        202.32,
+        491.51,
+        214.69
+      ]
+    },
+    {
+      "path": "document.lines[39].unit",
+      "value": "box",
+      "raw_text": "box",
+      "page": 2,
+      "bbox": [
+        499.51,
+        202.32,
+        514.02,
+        214.69
+      ]
+    }
+  ]
+}

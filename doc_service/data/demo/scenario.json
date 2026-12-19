@@ -1,0 +1,42 @@
+{
+  "supplier_id": "SUP-001",
+  "contract_id": "CTR-FR-001",
+  "documents": {
+    "purchase_order": "DEMO-PO-0081",
+    "goods_received_note": "DEMO-GRN-0215",
+    "invoice": "DEMO-INV-0342"
+  },
+  "expected_discrepancies": [
+    {
+      "type": "price_variance",
+      "reference": "ROUL-6204",
+      "description": "Invoiced unit price 12.50 EUR vs PO 11.90 EUR (+5.0 %); contract caps a yearly revision at 3 %.",
+      "evidence": [
+        "DEMO-INV-0342 lines[0].unit_price",
+        "DEMO-PO-0081 lines[0].unit_price"
+      ]
+    },
+    {
+      "type": "late_delivery",
+      "description": "Received on 2026-11-28, expected on 2026-11-23 (5 days late).",
+      "evidence": [
+        "DEMO-GRN-0215 receipt_date",
+        "DEMO-PO-0081 expected_delivery_date"
+      ]
+    },
+    {
+      "type": "quantity_over_po",
+      "reference": "JOINT-T40",
+      "description": "Quantity invoiced 110 vs 100 ordered and 100 received (+10 %).",
+      "evidence": [
+        "DEMO-INV-0342 lines[1].quantity",
+        "DEMO-PO-0081 lines[1].quantity",
+        "DEMO-GRN-0215 lines[1].quantity_received"
+      ]
+    }
+  ],
+  "consistent": [
+    "VIS-M8-30: same quantity and price on the three documents",
+    "Payment term: due date 45 days after the invoice date (article 5.1)"
+  ]
+}

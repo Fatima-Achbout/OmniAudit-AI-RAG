@@ -1,0 +1,331 @@
+{
+  "document_id": "EVAL3-INV-06-SCAN",
+  "file": "eval3_invoice_06_scan.pdf",
+  "document_type": "invoice",
+  "text_source": "ocr",
+  "page_count": 1,
+  "bbox_tolerance": 3.0,
+  "values": [
+    {
+      "path": "document.invoice_number",
+      "value": "F2026/07625",
+      "raw_text": "F2026/07625",
+      "page": 1,
+      "bbox": [
+        29.48,
+        173.11,
+        82.99,
+        187.69
+      ]
+    },
+    {
+      "path": "document.invoice_date",
+      "value": "2026-11-13",
+      "raw_text": "13 Nov 2026",
+      "page": 1,
+      "bbox": [
+        201.09,
+        166.0,
+        252.59,
+        180.5
+      ]
+    },
+    {
+      "path": "document.due_date",
+      "value": "2026-12-13",
+      "raw_text": "13 Dec 2026",
+      "page": 1,
+      "bbox": [
+        372.7,
+        158.81,
+        424.2,
+        173.31
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Kénitra Plastiques SA",
+      "raw_text": "Kénitra Plastiques SA",
+      "page": 1,
+      "bbox": [
+        24.28,
+        46.57,
+        139.13,
+        66.49
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "001911684339299",
+      "raw_text": "001911684339299",
+      "page": 1,
+      "bbox": [
+        81.56,
+        100.95,
+        157.07,
+        116.45
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Route de Mehdia km 3 14000 Kénitra",
+      "raw_text": "Route de Mehdia km 3 14000 Kénitra",
+      "page": 1,
+      "bbox": [
+        24.96,
+        63.64,
+        116.48,
+        92.78
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Atlantique Santé SA",
+      "raw_text": "Atlantique Santé SA",
+      "page": 1,
+      "bbox": [
+        310.95,
+        200.08,
+        416.62,
+        219.62
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": "005947449382976",
+      "raw_text": "005947449382976",
+      "page": 1,
+      "bbox": [
+        367.68,
+        241.09,
+        443.19,
+        256.59
+      ]
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "9 boulevard Mohammed VI 10000 Rabat",
+      "raw_text": "9 boulevard Mohammed VI 10000 Rabat",
+      "page": 1,
+      "bbox": [
+        311.62,
+        216.03,
+        420.63,
+        245.91
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "CLE-USB-64",
+      "raw_text": "CLE-USB-64",
+      "page": 1,
+      "bbox": [
+        34.97,
+        304.04,
+        87.45,
+        318.58
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Quarterly preventive maintenance service for the production equipment",
+      "raw_text": "Quarterly preventive maintenance service for the production equipment",
+      "page": 1,
+      "bbox": [
+        115.37,
+        296.75,
+        261.84,
+        327.2
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "50",
+      "raw_text": "50",
+      "page": 1,
+      "bbox": [
+        298.41,
+        294.76,
+        308.93,
+        307.54
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "unit",
+      "raw_text": "unit",
+      "page": 1,
+      "bbox": [
+        316.41,
+        293.82,
+        331.41,
+        306.78
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "79.50",
+      "raw_text": "79.50",
+      "page": 1,
+      "bbox": [
+        399.67,
+        289.99,
+        422.68,
+        303.29
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "7.00",
+      "raw_text": "7.00",
+      "page": 1,
+      "bbox": [
+        449.77,
+        288.1,
+        467.79,
+        301.19
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "3975.00",
+      "raw_text": "3,975.00",
+      "page": 1,
+      "bbox": [
+        506.8,
+        284.98,
+        542.32,
+        298.8
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "HUI-15W40",
+      "raw_text": "HUI-15W40",
+      "page": 1,
+      "bbox": [
+        36.1,
+        331.23,
+        83.58,
+        345.55
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "15W40 engine oil, 5 L can",
+      "raw_text": "15W40 engine oil, 5 L can",
+      "page": 1,
+      "bbox": [
+        116.51,
+        325.47,
+        220.99,
+        342.18
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "3",
+      "raw_text": "3",
+      "page": 1,
+      "bbox": [
+        304.54,
+        321.73,
+        310.06,
+        334.3
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "can",
+      "raw_text": "can",
+      "page": 1,
+      "bbox": [
+        317.54,
+        320.79,
+        332.54,
+        333.76
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "215.00",
+      "raw_text": "215.00",
+      "page": 1,
+      "bbox": [
+        395.8,
+        316.97,
+        423.81,
+        330.48
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20.00",
+      "page": 1,
+      "bbox": [
+        445.91,
+        315.08,
+        468.92,
+        328.38
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "645.00",
+      "raw_text": "645.00",
+      "page": 1,
+      "bbox": [
+        515.44,
+        311.95,
+        543.45,
+        325.46
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "4620.00",
+      "raw_text": "4,620.00",
+      "page": 1,
+      "bbox": [
+        517.14,
+        340.59,
+        552.66,
+        354.42
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "5027.25",
+      "raw_text": "5,027.25",
+      "page": 1,
+      "bbox": [
+        519.03,
+        385.6,
+        554.54,
+        399.45
+      ]
+    }
+  ]
+}

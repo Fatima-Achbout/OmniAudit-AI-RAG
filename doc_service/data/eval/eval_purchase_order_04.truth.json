@@ -1,0 +1,324 @@
+{
+  "document_id": "EVAL-PO-04",
+  "file": "eval_purchase_order_04.pdf",
+  "document_type": "purchase_order",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.po_number",
+      "value": "BC-2026-6627",
+      "raw_text": "BC-2026-6627",
+      "page": 1,
+      "bbox": [
+        158.0,
+        149.79,
+        219.78,
+        162.84
+      ]
+    },
+    {
+      "path": "document.po_date",
+      "value": "2026-11-10",
+      "raw_text": "10/11/2026",
+      "page": 1,
+      "bbox": [
+        158.0,
+        164.29,
+        205.54,
+        177.34
+      ]
+    },
+    {
+      "path": "document.expected_delivery_date",
+      "value": "2026-11-17",
+      "raw_text": "17/11/2026",
+      "page": 1,
+      "bbox": [
+        158.0,
+        178.79,
+        205.54,
+        191.84
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Médina Papeterie SARL",
+      "raw_text": "Médina Papeterie SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        235.19,
+        169.09,
+        251.03
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "000540804513433",
+      "raw_text": "000540804513433",
+      "page": 1,
+      "bbox": [
+        73.26,
+        278.79,
+        152.49,
+        291.84
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "7 place du 9 Avril 93000 Tétouan",
+      "raw_text": "7 place du 9 Avril 93000 Tétouan",
+      "page": 1,
+      "bbox": [
+        40.0,
+        251.79,
+        112.86,
+        278.34
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Groupe Horizon Distribution SA",
+      "raw_text": "Groupe Horizon Distribution SA",
+      "page": 1,
+      "bbox": [
+        320.0,
+        235.19,
+        493.79,
+        251.03
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": "008287481326340",
+      "raw_text": "008287481326340",
+      "page": 1,
+      "bbox": [
+        353.26,
+        278.79,
+        432.49,
+        291.84
+      ]
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "Avenue des FAR, immeuble Nour 20000 Casablanca",
+      "raw_text": "Avenue des FAR, immeuble Nour 20000 Casablanca",
+      "page": 1,
+      "bbox": [
+        320.0,
+        251.79,
+        461.49,
+        278.34
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "MAD",
+      "page": 1,
+      "bbox": [
+        158.0,
+        193.29,
+        179.11,
+        206.34
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "CAR-DBL-A4",
+      "raw_text": "CAR-DBL-A4",
+      "page": 1,
+      "bbox": [
+        40.0,
+        327.79,
+        96.48,
+        340.84
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Double wall boxes 40x30x30",
+      "raw_text": "Double wall boxes 40x30x30",
+      "page": 1,
+      "bbox": [
+        128.21,
+        327.79,
+        249.13,
+        340.84
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "2",
+      "raw_text": "2",
+      "page": 1,
+      "bbox": [
+        335.46,
+        327.79,
+        340.74,
+        340.84
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "lot",
+      "raw_text": "lot",
+      "page": 1,
+      "bbox": [
+        348.74,
+        327.79,
+        358.77,
+        340.84
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "412.00",
+      "raw_text": "412.00",
+      "page": 1,
+      "bbox": [
+        436.47,
+        327.79,
+        465.52,
+        340.84
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "824.00",
+      "raw_text": "824.00",
+      "page": 1,
+      "bbox": [
+        518.23,
+        327.79,
+        547.28,
+        340.84
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "PAP-A3-90",
+      "raw_text": "PAP-A3-90",
+      "page": 1,
+      "bbox": [
+        40.0,
+        343.29,
+        87.52,
+        356.34
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "A3 paper 90 g, ream of 500",
+      "raw_text": "A3 paper 90 g, ream of 500",
+      "page": 1,
+      "bbox": [
+        128.21,
+        343.29,
+        243.86,
+        356.34
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "250",
+      "raw_text": "250",
+      "page": 1,
+      "bbox": [
+        324.89,
+        343.29,
+        340.74,
+        356.34
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "ream",
+      "raw_text": "ream",
+      "page": 1,
+      "bbox": [
+        348.74,
+        343.29,
+        370.38,
+        356.34
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "62.40",
+      "raw_text": "62.40",
+      "page": 1,
+      "bbox": [
+        441.75,
+        343.29,
+        465.52,
+        356.34
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "15600.00",
+      "raw_text": "15600.00",
+      "page": 1,
+      "bbox": [
+        507.67,
+        343.29,
+        547.28,
+        356.34
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "16424.00",
+      "raw_text": "16424.00",
+      "page": 1,
+      "bbox": [
+        515.67,
+        372.79,
+        555.28,
+        385.84
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "3284.80",
+      "raw_text": "3284.80",
+      "page": 1,
+      "bbox": [
+        520.95,
+        403.79,
+        555.28,
+        416.84
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "19708.80",
+      "raw_text": "19708.80",
+      "page": 1,
+      "bbox": [
+        515.67,
+        419.33,
+        555.28,
+        432.42
+      ]
+    }
+  ]
+}

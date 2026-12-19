@@ -1,0 +1,71 @@
+FATURA-T01-I125    type=invoice              scored 5/6  4.07 s
+   missed: document.currency: expected 'USD', found None
+FATURA-T01-I187    type=invoice              scored 5/5  2.61 s
+FATURA-T02-I002    type=invoice              scored 5/6  2.39 s
+   missed: document.supplier.name: expected 'Barnes, Garcia and Martin', found None
+FATURA-T02-I090    type=invoice              scored 5/6  2.28 s
+   missed: document.supplier.name: expected 'Barnes, Garcia and Martin', found None
+FATURA-T03-I021    type=invoice              scored 7/8  2.37 s
+   invalid: document.totals.total_tax: expected '17.93', found None
+FATURA-T03-I052    type=invoice              scored 7/9  2.41 s
+   missed: document.currency: expected 'USD', found None
+   invalid: document.totals.total_tax: expected '39.87', found None
+FATURA-T04-I044    type=invoice              scored 5/5  2.21 s
+FATURA-T04-I197    type=invoice              scored 5/5  2.20 s
+FATURA-T05-I025    type=invoice              scored 4/8  2.44 s
+   missed: document.currency: expected 'EUR', found None
+   missed: document.invoice_number: expected 'INV/06-00/537', found None
+   missed: document.supplier.name: expected 'Bailey Group', found None
+   invalid: document.totals.total_tax: expected '16.83', found None
+FATURA-T05-I135    type=invoice              scored 4/8  2.41 s
+   missed: document.currency: expected 'EUR', found None
+   missed: document.invoice_number: expected '8184-718', found None
+   missed: document.supplier.name: expected 'Bailey Group', found None
+   invalid: document.totals.total_tax: expected '30.42', found None
+FATURA-T06-I052    type=invoice              scored 7/8  2.32 s
+   invalid: document.totals.total_tax: expected '33.24', found None
+FATURA-T06-I143    type=invoice              scored 7/8  2.21 s
+   invalid: document.totals.total_tax: expected '31.36', found None
+FATURA-T07-I045    type=invoice              scored 6/7  2.18 s
+   missed: document.invoice_number: expected 'INV98483657', found None
+FATURA-T07-I095    type=invoice              scored 7/7  2.35 s
+FATURA-T08-I141    type=invoice              scored 7/7  2.60 s
+FATURA-T08-I164    type=invoice              scored 6/7  2.56 s
+   missed: document.invoice_number: expected '5254-446', found None
+FATURA-T09-I005    type=invoice              scored 4/6  2.13 s
+   missed: document.currency: expected 'EUR', found None
+   missed: document.supplier.name: expected 'Navarro, Ford and Bryan', found None
+FATURA-T09-I085    type=invoice              scored 3/5  2.37 s
+   missed: document.invoice_number: expected '9970-725', found None
+   missed: document.supplier.name: expected 'Navarro, Ford and Bryan', found None
+FATURA-T10-I095    type=invoice              scored 5/6  2.41 s
+   wrong_silent: document.supplier.name: expected 'Mclean-Cochran', found 'Address:4894 Melanie Pass Apt. 742'
+FATURA-T10-I160    type=invoice              scored 5/6  2.33 s
+   wrong_silent: document.supplier.name: expected 'Mclean-Cochran', found 'Address:4894 Melanie Pass Apt. 742'
+doc_service\.venv\Scripts\python.exe : Traceback (most recent call last):
+Au caractère Ligne:1 : 383
++ ...  = 'utf-8'; doc_service\.venv\Scripts\python.exe -u -m doc_service.to ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\MSI PC\projects\OmniAudit-AI-RAG\doc_service\tools\evaluate_fatura.py", line 117, in <module>
+    main()
+  File "C:\Users\MSI PC\projects\OmniAudit-AI-RAG\doc_service\tools\evaluate_fatura.py", line 64, in main
+    result = run_pipeline(pdf, doc["document_id"]).result
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MSI PC\projects\OmniAudit-AI-RAG\doc_service\app\pipeline.py", line 38, in run_pipeline
+    extraction = extract_fields(content, classification)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MSI PC\projects\OmniAudit-AI-RAG\doc_service\app\fields\extract.py", line 516, in extract_fields
+    table_end = builder.table()
+                ^^^^^^^^^^^^^^^
+  File "C:\Users\MSI PC\projects\OmniAudit-AI-RAG\doc_service\app\fields\extract.py", line 398, in table
+    index, read_end, table_open = self._read_rows(rows[start:], header, pitch, top, index)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MSI PC\projects\OmniAudit-AI-RAG\doc_service\app\fields\extract.py", line 430, in _read_rows
+    last_item["description"].extend(cells["description"])
+    ~~~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'description'

@@ -1,0 +1,418 @@
+{
+  "document_id": "EVAL2-GRN-01",
+  "file": "eval2_goods_received_note_01.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "RM07274",
+      "raw_text": "RM07274",
+      "page": 1,
+      "bbox": [
+        72.61,
+        150.32,
+        111.62,
+        162.69
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-11-12",
+      "raw_text": "2026-11-12",
+      "page": 1,
+      "bbox": [
+        107.54,
+        164.32,
+        153.56,
+        176.69
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "CMD-00187",
+      "raw_text": "CMD-00187",
+      "page": 1,
+      "bbox": [
+        116.03,
+        178.32,
+        164.54,
+        190.69
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Fès Électro Distribution SA",
+      "raw_text": "Fès Électro Distribution SA",
+      "page": 1,
+      "bbox": [
+        40.0,
+        219.23,
+        182.42,
+        234.38
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "006210737110257",
+      "raw_text": "006210737110257",
+      "page": 1,
+      "bbox": [
+        70.1,
+        261.32,
+        145.16,
+        273.69
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "45 avenue des Almohades, 30000 Fès",
+      "raw_text": "45 avenue des Almohades, 30000 Fès",
+      "page": 1,
+      "bbox": [
+        40.0,
+        235.32,
+        194.09,
+        247.69
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "CAF-GR-1K",
+      "raw_text": "CAF-GR-1K",
+      "page": 1,
+      "bbox": [
+        40.0,
+        309.32,
+        88.5,
+        321.69
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Café en grains, sachet 1 kg",
+      "raw_text": "Café en grains, sachet 1 kg",
+      "page": 1,
+      "bbox": [
+        136.91,
+        309.32,
+        246.47,
+        321.69
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "5",
+      "raw_text": "5",
+      "page": 1,
+      "bbox": [
+        483.18,
+        309.32,
+        488.19,
+        321.69
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "sachet",
+      "raw_text": "sachet",
+      "page": 1,
+      "bbox": [
+        496.19,
+        309.32,
+        522.7,
+        321.69
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "FIL-PET-1K",
+      "raw_text": "FIL-PET-1K",
+      "page": 1,
+      "bbox": [
+        40.0,
+        324.32,
+        87.51,
+        336.69
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Film étirable 500 mm, rouleau",
+      "raw_text": "Film étirable 500 mm, rouleau",
+      "page": 1,
+      "bbox": [
+        136.91,
+        324.32,
+        255.94,
+        336.69
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "15",
+      "raw_text": "15",
+      "page": 1,
+      "bbox": [
+        478.18,
+        324.32,
+        488.19,
+        336.69
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "rouleau",
+      "raw_text": "rouleau",
+      "page": 1,
+      "bbox": [
+        496.19,
+        324.32,
+        526.2,
+        336.69
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "MAS-FFP2",
+      "raw_text": "MAS-FFP2",
+      "page": 1,
+      "bbox": [
+        40.0,
+        339.32,
+        84.5,
+        351.69
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Masques FFP2, boîte de 20",
+      "raw_text": "Masques FFP2, boîte de 20",
+      "page": 1,
+      "bbox": [
+        136.91,
+        339.32,
+        247.97,
+        351.69
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "1",
+      "raw_text": "1",
+      "page": 1,
+      "bbox": [
+        483.18,
+        339.32,
+        488.19,
+        351.69
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        496.19,
+        339.32,
+        516.2,
+        351.69
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "ENV-C4-250",
+      "raw_text": "ENV-C4-250",
+      "page": 1,
+      "bbox": [
+        40.0,
+        354.32,
+        91.01,
+        366.69
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Enveloppes C4 kraft, paquet de 250",
+      "raw_text": "Enveloppes C4 kraft, paquet de 250",
+      "page": 1,
+      "bbox": [
+        136.91,
+        354.32,
+        280.5,
+        366.69
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity_received",
+      "value": "5",
+      "raw_text": "5",
+      "page": 1,
+      "bbox": [
+        483.18,
+        354.32,
+        488.19,
+        366.69
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "paquet",
+      "raw_text": "paquet",
+      "page": 1,
+      "bbox": [
+        496.19,
+        354.32,
+        523.71,
+        366.69
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "CAB-RJ45-5",
+      "raw_text": "CAB-RJ45-5",
+      "page": 1,
+      "bbox": [
+        40.0,
+        369.32,
+        90.51,
+        381.69
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Câble réseau RJ45 cat. 6, 5 m",
+      "raw_text": "Câble réseau RJ45 cat. 6, 5 m",
+      "page": 1,
+      "bbox": [
+        136.91,
+        369.32,
+        258.46,
+        381.69
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity_received",
+      "value": "15",
+      "raw_text": "15",
+      "page": 1,
+      "bbox": [
+        478.18,
+        369.32,
+        488.19,
+        381.69
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        496.19,
+        369.32,
+        515.7,
+        381.69
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": "CLE-USB-64",
+      "raw_text": "CLE-USB-64",
+      "page": 1,
+      "bbox": [
+        40.0,
+        384.32,
+        92.01,
+        396.69
+      ]
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "Clé USB 64 Go",
+      "raw_text": "Clé USB 64 Go",
+      "page": 1,
+      "bbox": [
+        136.91,
+        384.32,
+        198.43,
+        396.69
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity_received",
+      "value": "100",
+      "raw_text": "100",
+      "page": 1,
+      "bbox": [
+        473.18,
+        384.32,
+        488.19,
+        396.69
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        496.19,
+        384.32,
+        515.7,
+        396.69
+      ]
+    },
+    {
+      "path": "document.lines[6].reference",
+      "value": "TON-HP-26X",
+      "raw_text": "TON-HP-26X",
+      "page": 1,
+      "bbox": [
+        40.0,
+        399.32,
+        93.5,
+        411.69
+      ]
+    },
+    {
+      "path": "document.lines[6].description",
+      "value": "Toner noir HP 26X",
+      "raw_text": "Toner noir HP 26X",
+      "page": 1,
+      "bbox": [
+        136.91,
+        399.32,
+        211.44,
+        411.69
+      ]
+    },
+    {
+      "path": "document.lines[6].quantity_received",
+      "value": "28",
+      "raw_text": "28",
+      "page": 1,
+      "bbox": [
+        478.18,
+        399.32,
+        488.19,
+        411.69
+      ]
+    },
+    {
+      "path": "document.lines[6].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        496.19,
+        399.32,
+        515.7,
+        411.69
+      ]
+    }
+  ]
+}

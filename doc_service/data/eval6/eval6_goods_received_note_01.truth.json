@@ -1,0 +1,274 @@
+{
+  "document_id": "EVAL6-GRN-01",
+  "file": "eval6_goods_received_note_01.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "BR-2026-1803",
+      "raw_text": "BR-2026-1803",
+      "page": 1,
+      "bbox": [
+        158.0,
+        149.79,
+        219.78,
+        162.84
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-11-25",
+      "raw_text": "25 novembre 2026",
+      "page": 1,
+      "bbox": [
+        158.0,
+        164.29,
+        237.21,
+        177.34
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "LC/0449/2026",
+      "raw_text": "LC/0449/2026",
+      "page": 1,
+      "bbox": [
+        158.0,
+        178.79,
+        217.68,
+        191.84
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Tadla Agro Services SA",
+      "raw_text": "Tadla Agro Services SA",
+      "page": 1,
+      "bbox": [
+        40.0,
+        220.69,
+        169.74,
+        236.53
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "000205570743304",
+      "raw_text": "000205570743304",
+      "page": 1,
+      "bbox": [
+        128.18,
+        277.79,
+        207.41,
+        290.84
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Boulevard Mohammed V, n° 140 23000 Béni Mellal",
+      "raw_text": "Boulevard Mohammed V, n° 140 23000 Béni Mellal",
+      "page": 1,
+      "bbox": [
+        40.0,
+        237.29,
+        177.39,
+        263.84
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "MAS-FFP2",
+      "raw_text": "MAS-FFP2",
+      "page": 1,
+      "bbox": [
+        69.0,
+        326.79,
+        115.98,
+        339.84
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Masques FFP2, boîte de 20",
+      "raw_text": "Masques FFP2, boîte de 20",
+      "page": 1,
+      "bbox": [
+        160.46,
+        326.79,
+        277.69,
+        339.84
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "4",
+      "raw_text": "4",
+      "page": 1,
+      "bbox": [
+        486.23,
+        326.79,
+        491.51,
+        339.84
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        499.51,
+        326.79,
+        520.64,
+        339.84
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "CHA-ERG-02",
+      "raw_text": "CHA-ERG-02",
+      "page": 1,
+      "bbox": [
+        69.0,
+        342.29,
+        126.53,
+        355.34
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Chaise de bureau ergonomique",
+      "raw_text": "Chaise de bureau ergonomique",
+      "page": 1,
+      "bbox": [
+        160.46,
+        342.29,
+        293.52,
+        355.34
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "97",
+      "raw_text": "97",
+      "page": 1,
+      "bbox": [
+        480.95,
+        342.29,
+        491.51,
+        355.34
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        499.51,
+        342.29,
+        520.11,
+        355.34
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "GAN-NIT-M",
+      "raw_text": "GAN-NIT-M",
+      "page": 1,
+      "bbox": [
+        69.0,
+        357.79,
+        119.13,
+        370.84
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Gants nitrile taille M, boîte de 100",
+      "raw_text": "Gants nitrile taille M, boîte de 100",
+      "page": 1,
+      "bbox": [
+        160.46,
+        357.79,
+        301.97,
+        370.84
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "7",
+      "raw_text": "7",
+      "page": 1,
+      "bbox": [
+        486.23,
+        357.79,
+        491.51,
+        370.84
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        499.51,
+        357.79,
+        520.64,
+        370.84
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "CAF-GR-1K",
+      "raw_text": "CAF-GR-1K",
+      "page": 1,
+      "bbox": [
+        69.0,
+        373.29,
+        120.19,
+        386.34
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Café en grains, sachet 1 kg",
+      "raw_text": "Café en grains, sachet 1 kg",
+      "page": 1,
+      "bbox": [
+        160.46,
+        373.29,
+        276.1,
+        386.34
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity_received",
+      "value": "12",
+      "raw_text": "12",
+      "page": 1,
+      "bbox": [
+        480.95,
+        373.29,
+        491.51,
+        386.34
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "sachet",
+      "raw_text": "sachet",
+      "page": 1,
+      "bbox": [
+        499.51,
+        373.29,
+        527.5,
+        386.34
+      ]
+    }
+  ]
+}

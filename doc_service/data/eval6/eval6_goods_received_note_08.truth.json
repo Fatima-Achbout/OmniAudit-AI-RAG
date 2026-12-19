@@ -1,0 +1,178 @@
+{
+  "document_id": "EVAL6-GRN-08",
+  "file": "eval6_goods_received_note_08.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "EM-26-8740",
+      "raw_text": "EM-26-8740",
+      "page": 1,
+      "bbox": [
+        448.0,
+        79.79,
+        500.27,
+        92.84
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-09-12",
+      "raw_text": "12 Sep 2026",
+      "page": 1,
+      "bbox": [
+        448.0,
+        94.29,
+        501.87,
+        107.34
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "LC/0935/2026",
+      "raw_text": "LC/0935/2026",
+      "page": 1,
+      "bbox": [
+        448.0,
+        108.79,
+        507.68,
+        121.84
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Argan Services SARL",
+      "raw_text": "Argan Services SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        191.19,
+        158.23,
+        207.03
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "008368645002863",
+      "raw_text": "008368645002863",
+      "page": 1,
+      "bbox": [
+        73.26,
+        248.29,
+        152.49,
+        261.34
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "3 avenue Moulay Youssef 10000 Rabat",
+      "raw_text": "3 avenue Moulay Youssef 10000 Rabat",
+      "page": 1,
+      "bbox": [
+        40.0,
+        207.79,
+        149.31,
+        234.34
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "GAN-NIT-M",
+      "raw_text": "GAN-NIT-M",
+      "page": 1,
+      "bbox": [
+        40.0,
+        297.29,
+        90.13,
+        310.34
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Nitrile gloves size M, box of 100",
+      "raw_text": "Nitrile gloves size M, box of 100",
+      "page": 1,
+      "bbox": [
+        136.91,
+        297.29,
+        271.01,
+        310.34
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "4",
+      "raw_text": "4",
+      "page": 1,
+      "bbox": [
+        482.91,
+        297.29,
+        488.19,
+        310.34
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "box",
+      "raw_text": "box",
+      "page": 1,
+      "bbox": [
+        496.19,
+        297.29,
+        511.5,
+        310.34
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "FIL-PET-1K",
+      "raw_text": "FIL-PET-1K",
+      "page": 1,
+      "bbox": [
+        40.0,
+        312.79,
+        90.15,
+        325.84
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Stretch film 500 mm, roll",
+      "raw_text": "Stretch film 500 mm, roll",
+      "page": 1,
+      "bbox": [
+        136.91,
+        312.79,
+        239.32,
+        325.84
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "2.5",
+      "raw_text": "2.5",
+      "page": 1,
+      "bbox": [
+        474.98,
+        312.79,
+        488.19,
+        325.84
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "roll",
+      "raw_text": "roll",
+      "page": 1,
+      "bbox": [
+        496.19,
+        312.79,
+        508.85,
+        325.84
+      ]
+    }
+  ]
+}

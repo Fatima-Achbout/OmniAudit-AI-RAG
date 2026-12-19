@@ -1,0 +1,77 @@
+<<<PAGE 1>>>
+Contrat-cadre Fournisseur CTR-MA-002 - Nord Équipement SA
+CONTRAT-CADRE FOURNISSEUR (CTR-MA-002)
+Le présent Contrat-cadre Fournisseur (« Contrat ») est conclu avec prise d'effet le 01/01/2026 (« Date d'effet »), pour une durée de vingt-quatre (24) mois, entre :
+Acheteur (Société) : Tanja Agro SA — Zone Franche Logistique, Lot 18, 90000 Tanger, Maroc — ICE : 002145890000042 — RC : 71420 Tanger — Représentée par M. Karim Benjelloun, Directeur des Achats.
+Fournisseur : Nord Équipement SA — Zone industrielle Gzenaya, lot 52, 90100 Tanger, Maroc — ICE : 000899260526324 — RC : 63901 Tanger — Représentée par M. Youssef Tazi, Directeur Commercial.
+La Société et le Fournisseur peuvent être désignés individuellement une « Partie » et collectivement les « Parties ».
+
+1. Objet du contrat
+Le présent Contrat régit l'approvisionnement strict en équipements, consommables industriels et fournitures d'emballage livrés par le Fournisseur à la Société, conformément aux prix fermes et définitifs de l'Annexe 1.
+
+2. Périmètre d'approvisionnement
+Le Fournisseur s'engage à fournir les articles listés à l'Annexe 1 — Grille Tarifaire, livrés franco ou selon le barème transport de l'article 5.1 sur les sites de Tanger de la Société. Tous les biens doivent respecter strictement les quantités et spécifications du bon de commande.
+
+3. Durée du contrat
+Le présent Contrat prend effet le 01/01/2026 pour une durée ferme de vingt-quatre (24) mois (échéance le 31/12/2027), sauf résiliation anticipée dans les conditions de l'article 12.
+Page 1 sur 4
+<<<PAGE 2>>>
+Contrat-cadre Fournisseur CTR-MA-002 - Nord Équipement SA
+4. Prix Fermes, Taxes et Facturation Stricte
+4.1 Prix unitaires fermes et non révisables (0 % de révision)
+Les prix unitaires sont exprimés en Dirhams marocains (MAD) hors taxes (HT) et figurent à l'Annexe 1. Les prix sont strictement fermes et non révisables (plafond de révision : 0 %) pendant toute la durée du Contrat. Aucune hausse de prix unitaire n'est autorisée sans avenant écrit signé par les deux Parties.
+4.2 Taxe sur la Valeur Ajoutée (TVA)
+La TVA applicable est de 20 % (taux normal marocain), appliquée sur le montant net HT facturé.
+4.3 Facturation strictement limitée au Bon de Réception (GRN)
+La facturation est strictement établie sur la base des quantités réellement réceptionnées et validées sur le bon de réception (GRN). Aucune tolérance de surfacturation de quantité n'est admise : toute unité facturée au-delà de la quantité réceptionnée sur le GRN est rejetée de plein droit et doit faire l'objet d'un avoir sous cinq (5) jours ouvrés.
+4.4 Délai de paiement
+Les factures conformes sont payables à trente (30) jours calendaires à compter de la date de validation du bon de réception (GRN) et de réception de la facture.
+
+5. Livraison, Transport et Pénalités Strictes
+5.1 Transport et franco de port
+Le transport est gratuit (à la charge exclusive du Fournisseur) pour toute commande supérieure à 10 000 MAD HT. Pour toute commande inférieure ou égale à 10 000 MAD HT, des frais de transport forfaitaires de 300 MAD HT sont appliqués.
+5.2 Délai de livraison et tolérance zéro sur excédent
+Le délai de livraison est de sept (7) jours calendaires à compter de la commande. Aucune livraison excédant la quantité commandée n'est acceptée (tolérance d'excédent : 0 %).
+5.3 Pénalités de retard majorées et déduction
+En cas de retard de livraison, le Fournisseur est redevable d'une pénalité stricte de 1 % par jour calendaire de retard sur la valeur HT des articles en retard, plafonnée à 15 % du montant HT de la commande. Les pénalités de retard sont déductibles de plein droit des factures exigibles ou font l'objet d'un avoir dédié, après notification écrite de l'Acheteur.
+Page 2 sur 4
+<<<PAGE 3>>>
+Contrat-cadre Fournisseur CTR-MA-002 - Nord Équipement SA
+6. Qualité et Conformité
+Le Fournisseur garantit la conformité intégrale des lots livrés aux spécifications techniques du bon de commande. Chaque livraison est accompagnée d'un bon de livraison détaillé par référence SKU.
+
+7. Réception et Contrôle
+L'Acheteur dispose de cinq (5) jours ouvrés après livraison pour émettre des réserves qualitatives ou quantitatives. Les articles défectueux sont remplacés aux frais du Fournisseur sous sept (7) jours ouvrés.
+
+8. Confidentialité
+Les Parties s'engagent à préserver la confidentialité des tarifs et conditions du présent Contrat pendant sa durée et cinq (5) ans après son expiration.
+
+9. Propriété Intellectuelle
+Chaque Partie conserve l'intégralité de ses droits de propriété intellectuelle antérieurs au Contrat.
+
+10. Responsabilité et Indemnisation
+Le Fournisseur indemnise la Société de tout dommage direct causé par une marchandise défectueuse ou un manquement contractuel.
+
+11. Force Majeure
+Les événements de force majeure suspendent les obligations de la Partie empêchée sous réserve d'une notification écrite dans les quarante-huit (48) heures.
+
+12. Résiliation, Droit Applicable et Litiges
+Résiliation pour manquement grave non réparé sous quinze (15) jours après mise en demeure écrite, ou pour convenance avec un préavis écrit de soixante (60) jours. Droit applicable : droit marocain. Juridiction compétente : Tribunal de Commerce de Tanger.
+Page 3 sur 4
+<<<PAGE 4>>>
+Contrat-cadre Fournisseur CTR-MA-002 - Nord Équipement SA
+Annexe 1 — Grille Tarifaire Contractuelle Ferme (MAD HT — TVA 20 %)
+Réf. article | Désignation | U.M. | Prix unitaire HT (MAD)
+FIL-PET-1K | Film étirable 500 mm, rouleau | rouleau | 88.60
+CAR-DBL-A4 | Cartons double cannelure 40x30x30 | lot | 412.00
+DET-SOL-5L | Détergent sols, bidon 5 L | bidon | 64.90
+HUI-15W40 | Huile moteur 15W40, bidon 5 L | bidon | 215.00
+CAF-GR-1K | Café en grains, sachet 1 kg | sachet | 149.00
+GAN-NIT-M | Gants nitrile taille M, boîte de 100 | boîte | 56.00
+TON-HP-26X | Toner noir HP 26X | unité | 1249.00
+ENV-C4-250 | Enveloppes C4 kraft, paquet de 250 | paquet | 143.20
+
+Signatures :
+Pour l'Acheteur (Tanja Agro SA) : M. Karim Benjelloun — Date : 01/01/2026
+Pour le Fournisseur (Nord Équipement SA) : M. Youssef Tazi — Date : 01/01/2026
+Page 4 sur 4

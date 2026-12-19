@@ -1,0 +1,1906 @@
+{
+  "document_id": "EVAL2-GRN-03",
+  "file": "eval2_goods_received_note_03.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 2,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "RM07347",
+      "raw_text": "RM07347",
+      "page": 1,
+      "bbox": [
+        40.0,
+        164.32,
+        79.01,
+        176.69
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-10-03",
+      "raw_text": "3 oct. 2026",
+      "page": 1,
+      "bbox": [
+        211.76,
+        164.32,
+        256.29,
+        176.69
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "CMD-00275",
+      "raw_text": "CMD-00275",
+      "page": 1,
+      "bbox": [
+        383.52,
+        164.32,
+        432.03,
+        176.69
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Nord Équipement SA",
+      "raw_text": "Nord Équipement SA",
+      "page": 1,
+      "bbox": [
+        40.0,
+        205.23,
+        150.01,
+        220.38
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "009971115420516",
+      "raw_text": "009971115420516",
+      "page": 1,
+      "bbox": [
+        75.11,
+        260.32,
+        150.17,
+        272.69
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Zone industrielle Gzenaya, lot 52 90100 Tanger",
+      "raw_text": "Zone industrielle Gzenaya, lot 52 90100 Tanger",
+      "page": 1,
+      "bbox": [
+        40.0,
+        221.32,
+        171.56,
+        246.69
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "CAB-RJ45-5-01",
+      "raw_text": "CAB-RJ45-5-01",
+      "page": 1,
+      "bbox": [
+        74.35,
+        308.32,
+        137.86,
+        320.69
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Câble réseau RJ45 cat. 6, 5 m",
+      "raw_text": "Câble réseau RJ45 cat. 6, 5 m",
+      "page": 1,
+      "bbox": [
+        182.69,
+        308.32,
+        304.25,
+        320.69
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "4",
+      "raw_text": "4",
+      "page": 1,
+      "bbox": [
+        476.21,
+        308.32,
+        481.22,
+        320.69
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        489.22,
+        308.32,
+        508.73,
+        320.69
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "ECR-24-FHD-02",
+      "raw_text": "ECR-24-FHD-02",
+      "page": 1,
+      "bbox": [
+        74.35,
+        323.32,
+        140.85,
+        335.69
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Écran 24 pouces Full HD",
+      "raw_text": "Écran 24 pouces Full HD",
+      "page": 1,
+      "bbox": [
+        182.69,
+        323.32,
+        282.73,
+        335.69
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "60",
+      "raw_text": "60",
+      "page": 1,
+      "bbox": [
+        471.21,
+        323.32,
+        481.22,
+        335.69
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        489.22,
+        323.32,
+        508.73,
+        335.69
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "TON-HP-26X-03",
+      "raw_text": "TON-HP-26X-03",
+      "page": 1,
+      "bbox": [
+        74.35,
+        338.32,
+        140.86,
+        350.69
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Toner noir HP 26X",
+      "raw_text": "Toner noir HP 26X",
+      "page": 1,
+      "bbox": [
+        182.69,
+        338.32,
+        257.22,
+        350.69
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "250",
+      "raw_text": "250",
+      "page": 1,
+      "bbox": [
+        466.21,
+        338.32,
+        481.22,
+        350.69
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        489.22,
+        338.32,
+        508.73,
+        350.69
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "HUI-15W40-04",
+      "raw_text": "HUI-15W40-04",
+      "page": 1,
+      "bbox": [
+        74.35,
+        353.32,
+        134.36,
+        365.69
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Huile moteur 15W40, bidon 5 L",
+      "raw_text": "Huile moteur 15W40, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        182.69,
+        353.32,
+        306.75,
+        365.69
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity_received",
+      "value": "5",
+      "raw_text": "5",
+      "page": 1,
+      "bbox": [
+        476.21,
+        353.32,
+        481.22,
+        365.69
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        489.22,
+        353.32,
+        511.23,
+        365.69
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "ROU-6205-05",
+      "raw_text": "ROU-6205-05",
+      "page": 1,
+      "bbox": [
+        74.35,
+        368.32,
+        130.37,
+        380.69
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Roulement à billes 6205-2RS",
+      "raw_text": "Roulement à billes 6205-2RS",
+      "page": 1,
+      "bbox": [
+        182.69,
+        368.32,
+        299.74,
+        380.69
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity_received",
+      "value": "250",
+      "raw_text": "250",
+      "page": 1,
+      "bbox": [
+        466.21,
+        368.32,
+        481.22,
+        380.69
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "pièce",
+      "raw_text": "pièce",
+      "page": 1,
+      "bbox": [
+        489.22,
+        368.32,
+        510.73,
+        380.69
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": "STY-BL-50-06",
+      "raw_text": "STY-BL-50-06",
+      "page": 1,
+      "bbox": [
+        74.35,
+        383.32,
+        131.87,
+        395.69
+      ]
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "Stylos bille bleus, boîte de 50",
+      "raw_text": "Stylos bille bleus, boîte de 50",
+      "page": 1,
+      "bbox": [
+        182.69,
+        383.32,
+        299.76,
+        395.69
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity_received",
+      "value": "19",
+      "raw_text": "19",
+      "page": 1,
+      "bbox": [
+        471.21,
+        383.32,
+        481.22,
+        395.69
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        489.22,
+        383.32,
+        509.23,
+        395.69
+      ]
+    },
+    {
+      "path": "document.lines[6].reference",
+      "value": "DET-SOL-5L-07",
+      "raw_text": "DET-SOL-5L-07",
+      "page": 1,
+      "bbox": [
+        74.35,
+        398.32,
+        139.37,
+        410.69
+      ]
+    },
+    {
+      "path": "document.lines[6].description",
+      "value": "Détergent sols, bidon 5 L",
+      "raw_text": "Détergent sols, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        182.69,
+        398.32,
+        282.75,
+        410.69
+      ]
+    },
+    {
+      "path": "document.lines[6].quantity_received",
+      "value": "12",
+      "raw_text": "12",
+      "page": 1,
+      "bbox": [
+        471.21,
+        398.32,
+        481.22,
+        410.69
+      ]
+    },
+    {
+      "path": "document.lines[6].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        489.22,
+        398.32,
+        511.23,
+        410.69
+      ]
+    },
+    {
+      "path": "document.lines[7].reference",
+      "value": "VIS-M8-40-08",
+      "raw_text": "VIS-M8-40-08",
+      "page": 1,
+      "bbox": [
+        74.35,
+        413.32,
+        130.37,
+        425.69
+      ]
+    },
+    {
+      "path": "document.lines[7].description",
+      "value": "Vis inox M8 x 40, boîte de 200",
+      "raw_text": "Vis inox M8 x 40, boîte de 200",
+      "page": 1,
+      "bbox": [
+        182.69,
+        413.32,
+        303.76,
+        425.69
+      ]
+    },
+    {
+      "path": "document.lines[7].quantity_received",
+      "value": "96",
+      "raw_text": "96",
+      "page": 1,
+      "bbox": [
+        471.21,
+        413.32,
+        481.22,
+        425.69
+      ]
+    },
+    {
+      "path": "document.lines[7].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        489.22,
+        413.32,
+        509.23,
+        425.69
+      ]
+    },
+    {
+      "path": "document.lines[8].reference",
+      "value": "SAC-PP-50-09",
+      "raw_text": "SAC-PP-50-09",
+      "page": 1,
+      "bbox": [
+        74.35,
+        428.32,
+        133.87,
+        440.69
+      ]
+    },
+    {
+      "path": "document.lines[8].description",
+      "value": "Sacs polypropylène 50 kg, lot de 100",
+      "raw_text": "Sacs polypropylène 50 kg, lot de 100",
+      "page": 1,
+      "bbox": [
+        182.69,
+        428.32,
+        330.27,
+        440.69
+      ]
+    },
+    {
+      "path": "document.lines[8].quantity_received",
+      "value": "50",
+      "raw_text": "50",
+      "page": 1,
+      "bbox": [
+        471.21,
+        428.32,
+        481.22,
+        440.69
+      ]
+    },
+    {
+      "path": "document.lines[8].unit",
+      "value": "lot",
+      "raw_text": "lot",
+      "page": 1,
+      "bbox": [
+        489.22,
+        428.32,
+        498.72,
+        440.69
+      ]
+    },
+    {
+      "path": "document.lines[9].reference",
+      "value": "FIL-PET-1K-10",
+      "raw_text": "FIL-PET-1K-10",
+      "page": 1,
+      "bbox": [
+        74.35,
+        443.32,
+        134.87,
+        455.69
+      ]
+    },
+    {
+      "path": "document.lines[9].description",
+      "value": "Film étirable 500 mm, rouleau",
+      "raw_text": "Film étirable 500 mm, rouleau",
+      "page": 1,
+      "bbox": [
+        182.69,
+        443.32,
+        301.73,
+        455.69
+      ]
+    },
+    {
+      "path": "document.lines[9].quantity_received",
+      "value": "12.5",
+      "raw_text": "12,5",
+      "page": 1,
+      "bbox": [
+        463.7,
+        443.32,
+        481.22,
+        455.69
+      ]
+    },
+    {
+      "path": "document.lines[9].unit",
+      "value": "rouleau",
+      "raw_text": "rouleau",
+      "page": 1,
+      "bbox": [
+        489.22,
+        443.32,
+        519.23,
+        455.69
+      ]
+    },
+    {
+      "path": "document.lines[10].reference",
+      "value": "PAL-1208-11",
+      "raw_text": "PAL-1208-11",
+      "page": 1,
+      "bbox": [
+        74.35,
+        458.32,
+        127.38,
+        470.69
+      ]
+    },
+    {
+      "path": "document.lines[10].description",
+      "value": "Palette bois 1200 x 800",
+      "raw_text": "Palette bois 1200 x 800",
+      "page": 1,
+      "bbox": [
+        182.69,
+        458.32,
+        276.75,
+        470.69
+      ]
+    },
+    {
+      "path": "document.lines[10].quantity_received",
+      "value": "1",
+      "raw_text": "1",
+      "page": 1,
+      "bbox": [
+        476.21,
+        458.32,
+        481.22,
+        470.69
+      ]
+    },
+    {
+      "path": "document.lines[10].unit",
+      "value": "pièce",
+      "raw_text": "pièce",
+      "page": 1,
+      "bbox": [
+        489.22,
+        458.32,
+        510.73,
+        470.69
+      ]
+    },
+    {
+      "path": "document.lines[11].reference",
+      "value": "CHA-ERG-02-12",
+      "raw_text": "CHA-ERG-02-12",
+      "page": 1,
+      "bbox": [
+        74.35,
+        473.32,
+        141.86,
+        485.69
+      ]
+    },
+    {
+      "path": "document.lines[11].description",
+      "value": "Chaise de bureau ergonomique",
+      "raw_text": "Chaise de bureau ergonomique",
+      "page": 1,
+      "bbox": [
+        182.69,
+        473.32,
+        308.76,
+        485.69
+      ]
+    },
+    {
+      "path": "document.lines[11].quantity_received",
+      "value": "8",
+      "raw_text": "8",
+      "page": 1,
+      "bbox": [
+        476.21,
+        473.32,
+        481.22,
+        485.69
+      ]
+    },
+    {
+      "path": "document.lines[11].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        489.22,
+        473.32,
+        508.73,
+        485.69
+      ]
+    },
+    {
+      "path": "document.lines[12].reference",
+      "value": "CLE-USB-64-13",
+      "raw_text": "CLE-USB-64-13",
+      "page": 1,
+      "bbox": [
+        74.35,
+        488.32,
+        139.37,
+        500.69
+      ]
+    },
+    {
+      "path": "document.lines[12].description",
+      "value": "Clé USB 64 Go",
+      "raw_text": "Clé USB 64 Go",
+      "page": 1,
+      "bbox": [
+        182.69,
+        488.32,
+        244.22,
+        500.69
+      ]
+    },
+    {
+      "path": "document.lines[12].quantity_received",
+      "value": "20",
+      "raw_text": "20",
+      "page": 1,
+      "bbox": [
+        471.21,
+        488.32,
+        481.22,
+        500.69
+      ]
+    },
+    {
+      "path": "document.lines[12].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        489.22,
+        488.32,
+        508.73,
+        500.69
+      ]
+    },
+    {
+      "path": "document.lines[13].reference",
+      "value": "PAP-A3-90-14",
+      "raw_text": "PAP-A3-90-14",
+      "page": 1,
+      "bbox": [
+        74.35,
+        503.32,
+        132.37,
+        515.69
+      ]
+    },
+    {
+      "path": "document.lines[13].description",
+      "value": "Papier A3 90 g, ramette de 500",
+      "raw_text": "Papier A3 90 g, ramette de 500",
+      "page": 1,
+      "bbox": [
+        182.69,
+        503.32,
+        307.77,
+        515.69
+      ]
+    },
+    {
+      "path": "document.lines[13].quantity_received",
+      "value": "6",
+      "raw_text": "6",
+      "page": 1,
+      "bbox": [
+        476.21,
+        503.32,
+        481.22,
+        515.69
+      ]
+    },
+    {
+      "path": "document.lines[13].unit",
+      "value": "ramette",
+      "raw_text": "ramette",
+      "page": 1,
+      "bbox": [
+        489.22,
+        503.32,
+        519.73,
+        515.69
+      ]
+    },
+    {
+      "path": "document.lines[14].reference",
+      "value": "GAN-NIT-M-15",
+      "raw_text": "GAN-NIT-M-15",
+      "page": 1,
+      "bbox": [
+        74.35,
+        518.32,
+        134.85,
+        530.69
+      ]
+    },
+    {
+      "path": "document.lines[14].description",
+      "value": "Gants nitrile taille M, boîte de 100",
+      "raw_text": "Gants nitrile taille M, boîte de 100",
+      "page": 1,
+      "bbox": [
+        182.69,
+        518.32,
+        316.76,
+        530.69
+      ]
+    },
+    {
+      "path": "document.lines[14].quantity_received",
+      "value": "2",
+      "raw_text": "2",
+      "page": 1,
+      "bbox": [
+        476.21,
+        518.32,
+        481.22,
+        530.69
+      ]
+    },
+    {
+      "path": "document.lines[14].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        489.22,
+        518.32,
+        509.23,
+        530.69
+      ]
+    },
+    {
+      "path": "document.lines[15].reference",
+      "value": "DIS-SSD-1T-16",
+      "raw_text": "DIS-SSD-1T-16",
+      "page": 1,
+      "bbox": [
+        74.35,
+        533.32,
+        137.36,
+        545.69
+      ]
+    },
+    {
+      "path": "document.lines[15].description",
+      "value": "Disque SSD 1 To",
+      "raw_text": "Disque SSD 1 To",
+      "page": 1,
+      "bbox": [
+        182.69,
+        533.32,
+        252.22,
+        545.69
+      ]
+    },
+    {
+      "path": "document.lines[15].quantity_received",
+      "value": "40",
+      "raw_text": "40",
+      "page": 1,
+      "bbox": [
+        471.21,
+        533.32,
+        481.22,
+        545.69
+      ]
+    },
+    {
+      "path": "document.lines[15].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        489.22,
+        533.32,
+        508.73,
+        545.69
+      ]
+    },
+    {
+      "path": "document.lines[16].reference",
+      "value": "ENV-C4-250-17",
+      "raw_text": "ENV-C4-250-17",
+      "page": 1,
+      "bbox": [
+        74.35,
+        548.32,
+        138.37,
+        560.69
+      ]
+    },
+    {
+      "path": "document.lines[16].description",
+      "value": "Enveloppes C4 kraft, paquet de 250",
+      "raw_text": "Enveloppes C4 kraft, paquet de 250",
+      "page": 1,
+      "bbox": [
+        182.69,
+        548.32,
+        326.28,
+        560.69
+      ]
+    },
+    {
+      "path": "document.lines[16].quantity_received",
+      "value": "40",
+      "raw_text": "40",
+      "page": 1,
+      "bbox": [
+        471.21,
+        548.32,
+        481.22,
+        560.69
+      ]
+    },
+    {
+      "path": "document.lines[16].unit",
+      "value": "paquet",
+      "raw_text": "paquet",
+      "page": 1,
+      "bbox": [
+        489.22,
+        548.32,
+        516.74,
+        560.69
+      ]
+    },
+    {
+      "path": "document.lines[17].reference",
+      "value": "MAS-FFP2-18",
+      "raw_text": "MAS-FFP2-18",
+      "page": 1,
+      "bbox": [
+        74.35,
+        563.32,
+        131.86,
+        575.69
+      ]
+    },
+    {
+      "path": "document.lines[17].description",
+      "value": "Masques FFP2, boîte de 20",
+      "raw_text": "Masques FFP2, boîte de 20",
+      "page": 1,
+      "bbox": [
+        182.69,
+        563.32,
+        293.75,
+        575.69
+      ]
+    },
+    {
+      "path": "document.lines[17].quantity_received",
+      "value": "8",
+      "raw_text": "8",
+      "page": 1,
+      "bbox": [
+        476.21,
+        563.32,
+        481.22,
+        575.69
+      ]
+    },
+    {
+      "path": "document.lines[17].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        489.22,
+        563.32,
+        509.23,
+        575.69
+      ]
+    },
+    {
+      "path": "document.lines[18].reference",
+      "value": "CAR-DBL-A4-19",
+      "raw_text": "CAR-DBL-A4-19",
+      "page": 1,
+      "bbox": [
+        74.35,
+        578.32,
+        140.86,
+        590.69
+      ]
+    },
+    {
+      "path": "document.lines[18].description",
+      "value": "Cartons double cannelure 40x30x30",
+      "raw_text": "Cartons double cannelure 40x30x30",
+      "page": 1,
+      "bbox": [
+        182.69,
+        578.32,
+        327.27,
+        590.69
+      ]
+    },
+    {
+      "path": "document.lines[18].quantity_received",
+      "value": "4",
+      "raw_text": "4",
+      "page": 1,
+      "bbox": [
+        476.21,
+        578.32,
+        481.22,
+        590.69
+      ]
+    },
+    {
+      "path": "document.lines[18].unit",
+      "value": "lot",
+      "raw_text": "lot",
+      "page": 1,
+      "bbox": [
+        489.22,
+        578.32,
+        498.72,
+        590.69
+      ]
+    },
+    {
+      "path": "document.lines[19].reference",
+      "value": "CAF-GR-1K-20",
+      "raw_text": "CAF-GR-1K-20",
+      "page": 1,
+      "bbox": [
+        74.35,
+        593.32,
+        135.86,
+        605.69
+      ]
+    },
+    {
+      "path": "document.lines[19].description",
+      "value": "Café en grains, sachet 1 kg",
+      "raw_text": "Café en grains, sachet 1 kg",
+      "page": 1,
+      "bbox": [
+        182.69,
+        593.32,
+        292.25,
+        605.69
+      ]
+    },
+    {
+      "path": "document.lines[19].quantity_received",
+      "value": "8",
+      "raw_text": "8",
+      "page": 1,
+      "bbox": [
+        476.21,
+        593.32,
+        481.22,
+        605.69
+      ]
+    },
+    {
+      "path": "document.lines[19].unit",
+      "value": "sachet",
+      "raw_text": "sachet",
+      "page": 1,
+      "bbox": [
+        489.22,
+        593.32,
+        515.73,
+        605.69
+      ]
+    },
+    {
+      "path": "document.lines[20].reference",
+      "value": "ECR-24-FHD-21",
+      "raw_text": "ECR-24-FHD-21",
+      "page": 1,
+      "bbox": [
+        74.35,
+        608.32,
+        140.85,
+        620.69
+      ]
+    },
+    {
+      "path": "document.lines[20].description",
+      "value": "Écran 24 pouces Full HD",
+      "raw_text": "Écran 24 pouces Full HD",
+      "page": 1,
+      "bbox": [
+        182.69,
+        608.32,
+        282.73,
+        620.69
+      ]
+    },
+    {
+      "path": "document.lines[20].quantity_received",
+      "value": "60",
+      "raw_text": "60",
+      "page": 1,
+      "bbox": [
+        471.21,
+        608.32,
+        481.22,
+        620.69
+      ]
+    },
+    {
+      "path": "document.lines[20].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        489.22,
+        608.32,
+        508.73,
+        620.69
+      ]
+    },
+    {
+      "path": "document.lines[21].reference",
+      "value": "ENV-C4-250-22",
+      "raw_text": "ENV-C4-250-22",
+      "page": 1,
+      "bbox": [
+        74.35,
+        623.32,
+        138.37,
+        635.69
+      ]
+    },
+    {
+      "path": "document.lines[21].description",
+      "value": "Enveloppes C4 kraft, paquet de 250",
+      "raw_text": "Enveloppes C4 kraft, paquet de 250",
+      "page": 1,
+      "bbox": [
+        182.69,
+        623.32,
+        326.28,
+        635.69
+      ]
+    },
+    {
+      "path": "document.lines[21].quantity_received",
+      "value": "250",
+      "raw_text": "250",
+      "page": 1,
+      "bbox": [
+        466.21,
+        623.32,
+        481.22,
+        635.69
+      ]
+    },
+    {
+      "path": "document.lines[21].unit",
+      "value": "paquet",
+      "raw_text": "paquet",
+      "page": 1,
+      "bbox": [
+        489.22,
+        623.32,
+        516.74,
+        635.69
+      ]
+    },
+    {
+      "path": "document.lines[22].reference",
+      "value": "DET-SOL-5L-23",
+      "raw_text": "DET-SOL-5L-23",
+      "page": 1,
+      "bbox": [
+        74.35,
+        638.32,
+        139.37,
+        650.69
+      ]
+    },
+    {
+      "path": "document.lines[22].description",
+      "value": "Détergent sols, bidon 5 L",
+      "raw_text": "Détergent sols, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        182.69,
+        638.32,
+        282.75,
+        650.69
+      ]
+    },
+    {
+      "path": "document.lines[22].quantity_received",
+      "value": "1.5",
+      "raw_text": "1,5",
+      "page": 1,
+      "bbox": [
+        468.71,
+        638.32,
+        481.22,
+        650.69
+      ]
+    },
+    {
+      "path": "document.lines[22].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        489.22,
+        638.32,
+        511.23,
+        650.69
+      ]
+    },
+    {
+      "path": "document.lines[23].reference",
+      "value": "CAF-GR-1K-24",
+      "raw_text": "CAF-GR-1K-24",
+      "page": 1,
+      "bbox": [
+        74.35,
+        653.32,
+        135.86,
+        665.69
+      ]
+    },
+    {
+      "path": "document.lines[23].description",
+      "value": "Café en grains, sachet 1 kg",
+      "raw_text": "Café en grains, sachet 1 kg",
+      "page": 1,
+      "bbox": [
+        182.69,
+        653.32,
+        292.25,
+        665.69
+      ]
+    },
+    {
+      "path": "document.lines[23].quantity_received",
+      "value": "23",
+      "raw_text": "23",
+      "page": 1,
+      "bbox": [
+        471.21,
+        653.32,
+        481.22,
+        665.69
+      ]
+    },
+    {
+      "path": "document.lines[23].unit",
+      "value": "sachet",
+      "raw_text": "sachet",
+      "page": 1,
+      "bbox": [
+        489.22,
+        653.32,
+        515.73,
+        665.69
+      ]
+    },
+    {
+      "path": "document.lines[24].reference",
+      "value": "DET-SOL-5L-25",
+      "raw_text": "DET-SOL-5L-25",
+      "page": 1,
+      "bbox": [
+        74.35,
+        668.32,
+        139.37,
+        680.69
+      ]
+    },
+    {
+      "path": "document.lines[24].description",
+      "value": "Détergent sols, bidon 5 L",
+      "raw_text": "Détergent sols, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        182.69,
+        668.32,
+        282.75,
+        680.69
+      ]
+    },
+    {
+      "path": "document.lines[24].quantity_received",
+      "value": "7.5",
+      "raw_text": "7,5",
+      "page": 1,
+      "bbox": [
+        468.71,
+        668.32,
+        481.22,
+        680.69
+      ]
+    },
+    {
+      "path": "document.lines[24].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        489.22,
+        668.32,
+        511.23,
+        680.69
+      ]
+    },
+    {
+      "path": "document.lines[25].reference",
+      "value": "DIS-SSD-1T-26",
+      "raw_text": "DIS-SSD-1T-26",
+      "page": 1,
+      "bbox": [
+        74.35,
+        683.32,
+        137.36,
+        695.69
+      ]
+    },
+    {
+      "path": "document.lines[25].description",
+      "value": "Disque SSD 1 To",
+      "raw_text": "Disque SSD 1 To",
+      "page": 1,
+      "bbox": [
+        182.69,
+        683.32,
+        252.22,
+        695.69
+      ]
+    },
+    {
+      "path": "document.lines[25].quantity_received",
+      "value": "60",
+      "raw_text": "60",
+      "page": 1,
+      "bbox": [
+        471.21,
+        683.32,
+        481.22,
+        695.69
+      ]
+    },
+    {
+      "path": "document.lines[25].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        489.22,
+        683.32,
+        508.73,
+        695.69
+      ]
+    },
+    {
+      "path": "document.lines[26].reference",
+      "value": "CHA-ERG-02-27",
+      "raw_text": "CHA-ERG-02-27",
+      "page": 1,
+      "bbox": [
+        74.35,
+        698.32,
+        141.86,
+        710.69
+      ]
+    },
+    {
+      "path": "document.lines[26].description",
+      "value": "Chaise de bureau ergonomique",
+      "raw_text": "Chaise de bureau ergonomique",
+      "page": 1,
+      "bbox": [
+        182.69,
+        698.32,
+        308.76,
+        710.69
+      ]
+    },
+    {
+      "path": "document.lines[26].quantity_received",
+      "value": "5",
+      "raw_text": "5",
+      "page": 1,
+      "bbox": [
+        476.21,
+        698.32,
+        481.22,
+        710.69
+      ]
+    },
+    {
+      "path": "document.lines[26].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        489.22,
+        698.32,
+        508.73,
+        710.69
+      ]
+    },
+    {
+      "path": "document.lines[27].reference",
+      "value": "SAC-PP-50-28",
+      "raw_text": "SAC-PP-50-28",
+      "page": 1,
+      "bbox": [
+        74.35,
+        713.32,
+        133.87,
+        725.69
+      ]
+    },
+    {
+      "path": "document.lines[27].description",
+      "value": "Sacs polypropylène 50 kg, lot de 100",
+      "raw_text": "Sacs polypropylène 50 kg, lot de 100",
+      "page": 1,
+      "bbox": [
+        182.69,
+        713.32,
+        330.27,
+        725.69
+      ]
+    },
+    {
+      "path": "document.lines[27].quantity_received",
+      "value": "8",
+      "raw_text": "8",
+      "page": 1,
+      "bbox": [
+        476.21,
+        713.32,
+        481.22,
+        725.69
+      ]
+    },
+    {
+      "path": "document.lines[27].unit",
+      "value": "lot",
+      "raw_text": "lot",
+      "page": 1,
+      "bbox": [
+        489.22,
+        713.32,
+        498.72,
+        725.69
+      ]
+    },
+    {
+      "path": "document.lines[28].reference",
+      "value": "HUI-15W40-29",
+      "raw_text": "HUI-15W40-29",
+      "page": 2,
+      "bbox": [
+        74.35,
+        67.32,
+        134.36,
+        79.69
+      ]
+    },
+    {
+      "path": "document.lines[28].description",
+      "value": "Huile moteur 15W40, bidon 5 L",
+      "raw_text": "Huile moteur 15W40, bidon 5 L",
+      "page": 2,
+      "bbox": [
+        182.69,
+        67.32,
+        306.75,
+        79.69
+      ]
+    },
+    {
+      "path": "document.lines[28].quantity_received",
+      "value": "24",
+      "raw_text": "24",
+      "page": 2,
+      "bbox": [
+        471.21,
+        67.32,
+        481.22,
+        79.69
+      ]
+    },
+    {
+      "path": "document.lines[28].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 2,
+      "bbox": [
+        489.22,
+        67.32,
+        511.23,
+        79.69
+      ]
+    },
+    {
+      "path": "document.lines[29].reference",
+      "value": "PAL-1208-30",
+      "raw_text": "PAL-1208-30",
+      "page": 2,
+      "bbox": [
+        74.35,
+        82.32,
+        127.38,
+        94.69
+      ]
+    },
+    {
+      "path": "document.lines[29].description",
+      "value": "Palette bois 1200 x 800",
+      "raw_text": "Palette bois 1200 x 800",
+      "page": 2,
+      "bbox": [
+        182.69,
+        82.32,
+        276.75,
+        94.69
+      ]
+    },
+    {
+      "path": "document.lines[29].quantity_received",
+      "value": "60",
+      "raw_text": "60",
+      "page": 2,
+      "bbox": [
+        471.21,
+        82.32,
+        481.22,
+        94.69
+      ]
+    },
+    {
+      "path": "document.lines[29].unit",
+      "value": "pièce",
+      "raw_text": "pièce",
+      "page": 2,
+      "bbox": [
+        489.22,
+        82.32,
+        510.73,
+        94.69
+      ]
+    },
+    {
+      "path": "document.lines[30].reference",
+      "value": "TON-HP-26X-31",
+      "raw_text": "TON-HP-26X-31",
+      "page": 2,
+      "bbox": [
+        74.35,
+        97.32,
+        140.86,
+        109.69
+      ]
+    },
+    {
+      "path": "document.lines[30].description",
+      "value": "Toner noir HP 26X",
+      "raw_text": "Toner noir HP 26X",
+      "page": 2,
+      "bbox": [
+        182.69,
+        97.32,
+        257.22,
+        109.69
+      ]
+    },
+    {
+      "path": "document.lines[30].quantity_received",
+      "value": "12",
+      "raw_text": "12",
+      "page": 2,
+      "bbox": [
+        471.21,
+        97.32,
+        481.22,
+        109.69
+      ]
+    },
+    {
+      "path": "document.lines[30].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 2,
+      "bbox": [
+        489.22,
+        97.32,
+        508.73,
+        109.69
+      ]
+    },
+    {
+      "path": "document.lines[31].reference",
+      "value": "ENV-C4-250-32",
+      "raw_text": "ENV-C4-250-32",
+      "page": 2,
+      "bbox": [
+        74.35,
+        112.32,
+        138.37,
+        124.69
+      ]
+    },
+    {
+      "path": "document.lines[31].description",
+      "value": "Enveloppes C4 kraft, paquet de 250",
+      "raw_text": "Enveloppes C4 kraft, paquet de 250",
+      "page": 2,
+      "bbox": [
+        182.69,
+        112.32,
+        326.28,
+        124.69
+      ]
+    },
+    {
+      "path": "document.lines[31].quantity_received",
+      "value": "4",
+      "raw_text": "4",
+      "page": 2,
+      "bbox": [
+        476.21,
+        112.32,
+        481.22,
+        124.69
+      ]
+    },
+    {
+      "path": "document.lines[31].unit",
+      "value": "paquet",
+      "raw_text": "paquet",
+      "page": 2,
+      "bbox": [
+        489.22,
+        112.32,
+        516.74,
+        124.69
+      ]
+    },
+    {
+      "path": "document.lines[32].reference",
+      "value": "DIS-SSD-1T-33",
+      "raw_text": "DIS-SSD-1T-33",
+      "page": 2,
+      "bbox": [
+        74.35,
+        127.32,
+        137.36,
+        139.69
+      ]
+    },
+    {
+      "path": "document.lines[32].description",
+      "value": "Disque SSD 1 To",
+      "raw_text": "Disque SSD 1 To",
+      "page": 2,
+      "bbox": [
+        182.69,
+        127.32,
+        252.22,
+        139.69
+      ]
+    },
+    {
+      "path": "document.lines[32].quantity_received",
+      "value": "2",
+      "raw_text": "2",
+      "page": 2,
+      "bbox": [
+        476.21,
+        127.32,
+        481.22,
+        139.69
+      ]
+    },
+    {
+      "path": "document.lines[32].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 2,
+      "bbox": [
+        489.22,
+        127.32,
+        508.73,
+        139.69
+      ]
+    },
+    {
+      "path": "document.lines[33].reference",
+      "value": "ENV-C4-250-34",
+      "raw_text": "ENV-C4-250-34",
+      "page": 2,
+      "bbox": [
+        74.35,
+        142.32,
+        138.37,
+        154.69
+      ]
+    },
+    {
+      "path": "document.lines[33].description",
+      "value": "Enveloppes C4 kraft, paquet de 250",
+      "raw_text": "Enveloppes C4 kraft, paquet de 250",
+      "page": 2,
+      "bbox": [
+        182.69,
+        142.32,
+        326.28,
+        154.69
+      ]
+    },
+    {
+      "path": "document.lines[33].quantity_received",
+      "value": "5",
+      "raw_text": "5",
+      "page": 2,
+      "bbox": [
+        476.21,
+        142.32,
+        481.22,
+        154.69
+      ]
+    },
+    {
+      "path": "document.lines[33].unit",
+      "value": "paquet",
+      "raw_text": "paquet",
+      "page": 2,
+      "bbox": [
+        489.22,
+        142.32,
+        516.74,
+        154.69
+      ]
+    },
+    {
+      "path": "document.lines[34].reference",
+      "value": "TON-HP-26X-35",
+      "raw_text": "TON-HP-26X-35",
+      "page": 2,
+      "bbox": [
+        74.35,
+        157.32,
+        140.86,
+        169.69
+      ]
+    },
+    {
+      "path": "document.lines[34].description",
+      "value": "Toner noir HP 26X",
+      "raw_text": "Toner noir HP 26X",
+      "page": 2,
+      "bbox": [
+        182.69,
+        157.32,
+        257.22,
+        169.69
+      ]
+    },
+    {
+      "path": "document.lines[34].quantity_received",
+      "value": "24",
+      "raw_text": "24",
+      "page": 2,
+      "bbox": [
+        471.21,
+        157.32,
+        481.22,
+        169.69
+      ]
+    },
+    {
+      "path": "document.lines[34].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 2,
+      "bbox": [
+        489.22,
+        157.32,
+        508.73,
+        169.69
+      ]
+    },
+    {
+      "path": "document.lines[35].reference",
+      "value": "DIS-SSD-1T-36",
+      "raw_text": "DIS-SSD-1T-36",
+      "page": 2,
+      "bbox": [
+        74.35,
+        172.32,
+        137.36,
+        184.69
+      ]
+    },
+    {
+      "path": "document.lines[35].description",
+      "value": "Disque SSD 1 To",
+      "raw_text": "Disque SSD 1 To",
+      "page": 2,
+      "bbox": [
+        182.69,
+        172.32,
+        252.22,
+        184.69
+      ]
+    },
+    {
+      "path": "document.lines[35].quantity_received",
+      "value": "4",
+      "raw_text": "4",
+      "page": 2,
+      "bbox": [
+        476.21,
+        172.32,
+        481.22,
+        184.69
+      ]
+    },
+    {
+      "path": "document.lines[35].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 2,
+      "bbox": [
+        489.22,
+        172.32,
+        508.73,
+        184.69
+      ]
+    },
+    {
+      "path": "document.lines[36].reference",
+      "value": "DET-SOL-5L-37",
+      "raw_text": "DET-SOL-5L-37",
+      "page": 2,
+      "bbox": [
+        74.35,
+        187.32,
+        139.37,
+        199.69
+      ]
+    },
+    {
+      "path": "document.lines[36].description",
+      "value": "Détergent sols, bidon 5 L",
+      "raw_text": "Détergent sols, bidon 5 L",
+      "page": 2,
+      "bbox": [
+        182.69,
+        187.32,
+        282.75,
+        199.69
+      ]
+    },
+    {
+      "path": "document.lines[36].quantity_received",
+      "value": "20",
+      "raw_text": "20",
+      "page": 2,
+      "bbox": [
+        471.21,
+        187.32,
+        481.22,
+        199.69
+      ]
+    },
+    {
+      "path": "document.lines[36].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 2,
+      "bbox": [
+        489.22,
+        187.32,
+        511.23,
+        199.69
+      ]
+    },
+    {
+      "path": "document.lines[37].reference",
+      "value": "CAR-DBL-A4-38",
+      "raw_text": "CAR-DBL-A4-38",
+      "page": 2,
+      "bbox": [
+        74.35,
+        202.32,
+        140.86,
+        214.69
+      ]
+    },
+    {
+      "path": "document.lines[37].description",
+      "value": "Cartons double cannelure 40x30x30",
+      "raw_text": "Cartons double cannelure 40x30x30",
+      "page": 2,
+      "bbox": [
+        182.69,
+        202.32,
+        327.27,
+        214.69
+      ]
+    },
+    {
+      "path": "document.lines[37].quantity_received",
+      "value": "5",
+      "raw_text": "5",
+      "page": 2,
+      "bbox": [
+        476.21,
+        202.32,
+        481.22,
+        214.69
+      ]
+    },
+    {
+      "path": "document.lines[37].unit",
+      "value": "lot",
+      "raw_text": "lot",
+      "page": 2,
+      "bbox": [
+        489.22,
+        202.32,
+        498.72,
+        214.69
+      ]
+    }
+  ]
+}

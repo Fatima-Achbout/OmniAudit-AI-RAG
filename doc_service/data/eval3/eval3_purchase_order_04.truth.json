@@ -1,0 +1,714 @@
+{
+  "document_id": "EVAL3-PO-04",
+  "file": "eval3_purchase_order_04.pdf",
+  "document_type": "purchase_order",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.po_number",
+      "value": "BC-2026-6912",
+      "raw_text": "BC-2026-6912",
+      "page": 1,
+      "bbox": [
+        112.84,
+        150.86,
+        168.12,
+        162.54
+      ]
+    },
+    {
+      "path": "document.po_date",
+      "value": "2026-11-22",
+      "raw_text": "22 nov. 2026",
+      "page": 1,
+      "bbox": [
+        77.32,
+        164.36,
+        126.47,
+        176.04
+      ]
+    },
+    {
+      "path": "document.expected_delivery_date",
+      "value": "2026-12-07",
+      "raw_text": "7 déc. 2026",
+      "page": 1,
+      "bbox": [
+        129.29,
+        177.86,
+        173.71,
+        189.54
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Argan Services SARL",
+      "raw_text": "Argan Services SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        231.26,
+        147.95,
+        245.72
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "004796844578587",
+      "raw_text": "004796844578587",
+      "page": 1,
+      "bbox": [
+        83.94,
+        271.86,
+        154.83,
+        283.54
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "3 avenue Moulay Youssef 10000 Rabat",
+      "raw_text": "3 avenue Moulay Youssef 10000 Rabat",
+      "page": 1,
+      "bbox": [
+        40.0,
+        246.86,
+        137.8,
+        271.04
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Minoterie du Gharb SARL",
+      "raw_text": "Minoterie du Gharb SARL",
+      "page": 1,
+      "bbox": [
+        320.0,
+        231.26,
+        447.76,
+        245.72
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "Route de Sidi Kacem km 2 16000 Sidi Slimane",
+      "raw_text": "Route de Sidi Kacem km 2 16000 Sidi Slimane",
+      "page": 1,
+      "bbox": [
+        320.0,
+        246.86,
+        420.62,
+        271.04
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "MAD",
+      "page": 1,
+      "bbox": [
+        73.06,
+        191.36,
+        91.95,
+        203.04
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Prestation de maintenance préventive trimestrielle des équipements de production",
+      "raw_text": "Prestation de maintenance préventive trimestrielle des équipements de production",
+      "page": 1,
+      "bbox": [
+        40.0,
+        318.86,
+        204.4,
+        342.04
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "30",
+      "raw_text": "30",
+      "page": 1,
+      "bbox": [
+        261.0,
+        318.86,
+        270.45,
+        330.54
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "ramette",
+      "raw_text": "ramette",
+      "page": 1,
+      "bbox": [
+        278.45,
+        318.86,
+        307.26,
+        330.54
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "62.40",
+      "raw_text": "62,40",
+      "page": 1,
+      "bbox": [
+        384.11,
+        318.86,
+        405.37,
+        330.54
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        439.51,
+        318.86,
+        458.88,
+        330.54
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "1872.00",
+      "raw_text": "1.872,00",
+      "page": 1,
+      "bbox": [
+        514.2,
+        318.86,
+        547.28,
+        330.54
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Roulement à billes 6205-2RS",
+      "raw_text": "Roulement à billes 6205-2RS",
+      "page": 1,
+      "bbox": [
+        40.0,
+        344.86,
+        150.54,
+        356.54
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "4",
+      "raw_text": "4",
+      "page": 1,
+      "bbox": [
+        265.72,
+        344.86,
+        270.45,
+        356.54
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "pièce",
+      "raw_text": "pièce",
+      "page": 1,
+      "bbox": [
+        278.45,
+        344.86,
+        298.76,
+        356.54
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "31.80",
+      "raw_text": "31,80",
+      "page": 1,
+      "bbox": [
+        384.11,
+        344.86,
+        405.37,
+        356.54
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        439.51,
+        344.86,
+        458.88,
+        356.54
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "127.20",
+      "raw_text": "127,20",
+      "page": 1,
+      "bbox": [
+        521.29,
+        344.86,
+        547.28,
+        356.54
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Détergent sols, bidon 5 L",
+      "raw_text": "Détergent sols, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        40.0,
+        359.36,
+        134.49,
+        371.04
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "2.5",
+      "raw_text": "2,5",
+      "page": 1,
+      "bbox": [
+        258.63,
+        359.36,
+        270.45,
+        371.04
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        278.45,
+        359.36,
+        299.24,
+        371.04
+      ]
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "64.90",
+      "raw_text": "64,90",
+      "page": 1,
+      "bbox": [
+        384.11,
+        359.36,
+        405.37,
+        371.04
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        439.51,
+        359.36,
+        458.88,
+        371.04
+      ]
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "162.25",
+      "raw_text": "162,25",
+      "page": 1,
+      "bbox": [
+        521.29,
+        359.36,
+        547.28,
+        371.04
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Câble réseau RJ45 cat. 6, 5 m",
+      "raw_text": "Câble réseau RJ45 cat. 6, 5 m",
+      "page": 1,
+      "bbox": [
+        40.0,
+        373.86,
+        154.8,
+        385.54
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity",
+      "value": "50",
+      "raw_text": "50",
+      "page": 1,
+      "bbox": [
+        261.0,
+        373.86,
+        270.45,
+        385.54
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        278.45,
+        373.86,
+        296.88,
+        385.54
+      ]
+    },
+    {
+      "path": "document.lines[3].unit_price",
+      "value": "24.75",
+      "raw_text": "24,75",
+      "page": 1,
+      "bbox": [
+        384.11,
+        373.86,
+        405.37,
+        385.54
+      ]
+    },
+    {
+      "path": "document.lines[3].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        439.51,
+        373.86,
+        458.88,
+        385.54
+      ]
+    },
+    {
+      "path": "document.lines[3].line_total_excl_tax",
+      "value": "1237.50",
+      "raw_text": "1.237,50",
+      "page": 1,
+      "bbox": [
+        514.2,
+        373.86,
+        547.28,
+        385.54
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Huile moteur 15W40, bidon 5 L",
+      "raw_text": "Huile moteur 15W40, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        40.0,
+        388.36,
+        157.16,
+        400.04
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity",
+      "value": "12",
+      "raw_text": "12",
+      "page": 1,
+      "bbox": [
+        261.0,
+        388.36,
+        270.45,
+        400.04
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        278.45,
+        388.36,
+        299.24,
+        400.04
+      ]
+    },
+    {
+      "path": "document.lines[4].unit_price",
+      "value": "215.00",
+      "raw_text": "215,00",
+      "page": 1,
+      "bbox": [
+        379.38,
+        388.36,
+        405.37,
+        400.04
+      ]
+    },
+    {
+      "path": "document.lines[4].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        439.51,
+        388.36,
+        458.88,
+        400.04
+      ]
+    },
+    {
+      "path": "document.lines[4].line_total_excl_tax",
+      "value": "2580.00",
+      "raw_text": "2.580,00",
+      "page": 1,
+      "bbox": [
+        514.2,
+        388.36,
+        547.28,
+        400.04
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "Toner noir HP 26X",
+      "raw_text": "Toner noir HP 26X",
+      "page": 1,
+      "bbox": [
+        40.0,
+        402.86,
+        110.39,
+        414.54
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity",
+      "value": "120",
+      "raw_text": "120",
+      "page": 1,
+      "bbox": [
+        256.27,
+        402.86,
+        270.45,
+        414.54
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        278.45,
+        402.86,
+        296.88,
+        414.54
+      ]
+    },
+    {
+      "path": "document.lines[5].unit_price",
+      "value": "1249.00",
+      "raw_text": "1.249,00",
+      "page": 1,
+      "bbox": [
+        372.29,
+        402.86,
+        405.37,
+        414.54
+      ]
+    },
+    {
+      "path": "document.lines[5].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        439.51,
+        402.86,
+        458.88,
+        414.54
+      ]
+    },
+    {
+      "path": "document.lines[5].line_total_excl_tax",
+      "value": "149880.00",
+      "raw_text": "149.880,00",
+      "page": 1,
+      "bbox": [
+        504.75,
+        402.86,
+        547.28,
+        414.54
+      ]
+    },
+    {
+      "path": "document.lines[6].reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[6].description",
+      "value": "Tube LED 18 W, 120 cm",
+      "raw_text": "Tube LED 18 W, 120 cm",
+      "page": 1,
+      "bbox": [
+        40.0,
+        417.36,
+        133.07,
+        429.04
+      ]
+    },
+    {
+      "path": "document.lines[6].quantity",
+      "value": "2",
+      "raw_text": "2",
+      "page": 1,
+      "bbox": [
+        265.72,
+        417.36,
+        270.45,
+        429.04
+      ]
+    },
+    {
+      "path": "document.lines[6].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        278.45,
+        417.36,
+        296.88,
+        429.04
+      ]
+    },
+    {
+      "path": "document.lines[6].unit_price",
+      "value": "36.50",
+      "raw_text": "36,50",
+      "page": 1,
+      "bbox": [
+        384.11,
+        417.36,
+        405.37,
+        429.04
+      ]
+    },
+    {
+      "path": "document.lines[6].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20 %",
+      "page": 1,
+      "bbox": [
+        439.51,
+        417.36,
+        458.88,
+        429.04
+      ]
+    },
+    {
+      "path": "document.lines[6].line_total_excl_tax",
+      "value": "73.00",
+      "raw_text": "73,00",
+      "page": 1,
+      "bbox": [
+        526.01,
+        417.36,
+        547.28,
+        429.04
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "155931.95",
+      "raw_text": "155.931,95 MAD",
+      "page": 1,
+      "bbox": [
+        491.5,
+        445.86,
+        555.28,
+        457.54
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "31186.39",
+      "raw_text": "31.186,39 MAD",
+      "page": 1,
+      "bbox": [
+        496.22,
+        460.36,
+        555.28,
+        472.04
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "187118.34",
+      "raw_text": "187.118,34 MAD",
+      "page": 1,
+      "bbox": [
+        491.03,
+        474.9,
+        555.28,
+        486.61
+      ]
+    }
+  ]
+}

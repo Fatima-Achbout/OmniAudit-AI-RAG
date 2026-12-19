@@ -1,0 +1,489 @@
+{
+  "document_id": "EVAL6-INV-10",
+  "file": "eval6_invoice_10.pdf",
+  "document_type": "invoice",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.invoice_number",
+      "value": "INV-05661",
+      "raw_text": "INV-05661",
+      "page": 1,
+      "bbox": [
+        381.03,
+        80.86,
+        421.66,
+        92.54
+      ]
+    },
+    {
+      "path": "document.invoice_date",
+      "value": "2026-11-02",
+      "raw_text": "02/11/26",
+      "page": 1,
+      "bbox": [
+        395.2,
+        94.36,
+        428.29,
+        106.04
+      ]
+    },
+    {
+      "path": "document.due_date",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.po_reference",
+      "value": "BC-2026-335",
+      "raw_text": "BC-2026-335",
+      "page": 1,
+      "bbox": [
+        415.04,
+        107.86,
+        465.59,
+        119.54
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Atlantique Électricité SARL",
+      "raw_text": "Atlantique Électricité SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        191.26,
+        175.94,
+        205.72
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "006100826118922",
+      "raw_text": "006100826118922",
+      "page": 1,
+      "bbox": [
+        56.53,
+        244.36,
+        127.42,
+        256.04
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Rue de Fès, n° 27 24000 El Jadida",
+      "raw_text": "Rue de Fès, n° 27 24000 El Jadida",
+      "page": 1,
+      "bbox": [
+        40.0,
+        206.86,
+        108.6,
+        231.04
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Hôtel Palmeraie Ouarzazate SA",
+      "raw_text": "Hôtel Palmeraie Ouarzazate SA",
+      "page": 1,
+      "bbox": [
+        320.0,
+        191.26,
+        475.22,
+        205.72
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": "009573362352023",
+      "raw_text": "009573362352023",
+      "page": 1,
+      "bbox": [
+        336.53,
+        231.86,
+        407.42,
+        243.54
+      ]
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "Avenue Moulay Rachid 45000 Ouarzazate",
+      "raw_text": "Avenue Moulay Rachid 45000 Ouarzazate",
+      "page": 1,
+      "bbox": [
+        320.0,
+        206.86,
+        407.4,
+        231.04
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "Dhs",
+      "page": 1,
+      "bbox": [
+        363.06,
+        121.36,
+        378.18,
+        133.04
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "DET-SOL-5L",
+      "raw_text": "DET-SOL-5L",
+      "page": 1,
+      "bbox": [
+        40.0,
+        291.36,
+        89.12,
+        303.04
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Prestation de maintenance préventive trimestrielle des équipements de production",
+      "raw_text": "Prestation de maintenance préventive trimestrielle des équipements de production",
+      "page": 1,
+      "bbox": [
+        128.95,
+        291.36,
+        293.35,
+        314.54
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "2.5",
+      "raw_text": "2,5",
+      "page": 1,
+      "bbox": [
+        331.52,
+        291.36,
+        343.34,
+        303.04
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "64.90",
+      "raw_text": "64,90",
+      "page": 1,
+      "bbox": [
+        393.67,
+        291.36,
+        414.93,
+        303.04
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20%",
+      "page": 1,
+      "bbox": [
+        447.83,
+        291.36,
+        464.84,
+        303.04
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "162.25",
+      "raw_text": "162,25",
+      "page": 1,
+      "bbox": [
+        521.29,
+        291.36,
+        547.28,
+        303.04
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "CLE-USB-64",
+      "raw_text": "CLE-USB-64",
+      "page": 1,
+      "bbox": [
+        40.0,
+        317.36,
+        89.12,
+        329.04
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Clé USB 64 Go",
+      "raw_text": "Clé USB 64 Go",
+      "page": 1,
+      "bbox": [
+        128.95,
+        317.36,
+        187.06,
+        329.04
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "8",
+      "raw_text": "8",
+      "page": 1,
+      "bbox": [
+        338.61,
+        317.36,
+        343.34,
+        329.04
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "79.50",
+      "raw_text": "79,50",
+      "page": 1,
+      "bbox": [
+        393.67,
+        317.36,
+        414.93,
+        329.04
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20%",
+      "page": 1,
+      "bbox": [
+        447.83,
+        317.36,
+        464.84,
+        329.04
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "636.00",
+      "raw_text": "636,00",
+      "page": 1,
+      "bbox": [
+        521.29,
+        317.36,
+        547.28,
+        329.04
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "STY-BL-50",
+      "raw_text": "STY-BL-50",
+      "page": 1,
+      "bbox": [
+        40.0,
+        331.86,
+        82.04,
+        343.54
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Stylos bille bleus, boîte de 50",
+      "raw_text": "Stylos bille bleus, boîte de 50",
+      "page": 1,
+      "bbox": [
+        128.95,
+        331.86,
+        239.51,
+        343.54
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "4",
+      "raw_text": "4",
+      "page": 1,
+      "bbox": [
+        338.61,
+        331.86,
+        343.34,
+        343.54
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "38.90",
+      "raw_text": "38,90",
+      "page": 1,
+      "bbox": [
+        393.67,
+        331.86,
+        414.93,
+        343.54
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20%",
+      "page": 1,
+      "bbox": [
+        447.83,
+        331.86,
+        464.84,
+        343.54
+      ]
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "155.60",
+      "raw_text": "155,60",
+      "page": 1,
+      "bbox": [
+        521.29,
+        331.86,
+        547.28,
+        343.54
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "TON-HP-26X",
+      "raw_text": "TON-HP-26X",
+      "page": 1,
+      "bbox": [
+        40.0,
+        346.36,
+        90.53,
+        358.04
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Toner noir HP 26X",
+      "raw_text": "Toner noir HP 26X",
+      "page": 1,
+      "bbox": [
+        128.95,
+        346.36,
+        199.34,
+        358.04
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity",
+      "value": "15",
+      "raw_text": "15",
+      "page": 1,
+      "bbox": [
+        333.89,
+        346.36,
+        343.34,
+        358.04
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.lines[3].unit_price",
+      "value": "1249.00",
+      "raw_text": "1 249,00",
+      "page": 1,
+      "bbox": [
+        381.85,
+        346.36,
+        414.93,
+        358.04
+      ]
+    },
+    {
+      "path": "document.lines[3].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20%",
+      "page": 1,
+      "bbox": [
+        447.83,
+        346.36,
+        464.84,
+        358.04
+      ]
+    },
+    {
+      "path": "document.lines[3].line_total_excl_tax",
+      "value": "18735.00",
+      "raw_text": "18 735,00",
+      "page": 1,
+      "bbox": [
+        509.47,
+        346.36,
+        547.28,
+        358.04
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "19688.85",
+      "raw_text": "19 688,85",
+      "page": 1,
+      "bbox": [
+        517.47,
+        374.86,
+        555.28,
+        386.54
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "3937.77",
+      "raw_text": "3 937,77",
+      "page": 1,
+      "bbox": [
+        522.2,
+        403.86,
+        555.28,
+        415.54
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "23626.62",
+      "raw_text": "23 626,62",
+      "page": 1,
+      "bbox": [
+        517.47,
+        418.4,
+        555.28,
+        430.11
+      ]
+    }
+  ]
+}

@@ -1,0 +1,408 @@
+{
+  "document_id": "EVAL4-PO-05",
+  "file": "eval4_purchase_order_05.pdf",
+  "document_type": "purchase_order",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.po_number",
+      "value": "BC-2026-7010",
+      "raw_text": "BC-2026-7010",
+      "page": 1,
+      "bbox": [
+        40.0,
+        164.36,
+        95.28,
+        176.04
+      ]
+    },
+    {
+      "path": "document.po_date",
+      "value": "2026-10-17",
+      "raw_text": "17-10-2026",
+      "page": 1,
+      "bbox": [
+        211.76,
+        164.36,
+        255.23,
+        176.04
+      ]
+    },
+    {
+      "path": "document.expected_delivery_date",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Sahara Bureautique SARL",
+      "raw_text": "Sahara Bureautique SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        204.26,
+        170.69,
+        218.72
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "006769501990960",
+      "raw_text": "006769501990960",
+      "page": 1,
+      "bbox": [
+        61.26,
+        244.86,
+        132.15,
+        256.54
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "N° 14, rue Ibn Battouta 90000 Tanger",
+      "raw_text": "N° 14, rue Ibn Battouta 90000 Tanger",
+      "page": 1,
+      "bbox": [
+        40.0,
+        219.86,
+        126.56,
+        244.04
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Groupe Horizon Distribution SA",
+      "raw_text": "Groupe Horizon Distribution SA",
+      "page": 1,
+      "bbox": [
+        40.0,
+        38.62,
+        228.9,
+        55.84
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "Avenue des FAR, immeuble Nour, 20000 Casablanca",
+      "raw_text": "Avenue des FAR, immeuble Nour, 20000 Casablanca",
+      "page": 1,
+      "bbox": [
+        40.0,
+        57.36,
+        242.2,
+        69.04
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "Dhs",
+      "page": 1,
+      "bbox": [
+        383.52,
+        164.36,
+        398.63,
+        176.04
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "CBL-RJ45-3",
+      "raw_text": "CBL-RJ45-3",
+      "page": 1,
+      "bbox": [
+        40.0,
+        291.86,
+        86.76,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Câble réseau RJ45, 3 m",
+      "raw_text": "Câble réseau RJ45, 3 m",
+      "page": 1,
+      "bbox": [
+        120.48,
+        291.86,
+        212.13,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "250",
+      "raw_text": "250",
+      "page": 1,
+      "bbox": [
+        299.51,
+        291.86,
+        313.69,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "pièce",
+      "raw_text": "pièce",
+      "page": 1,
+      "bbox": [
+        321.69,
+        291.86,
+        342.0,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "24.90",
+      "raw_text": "24,90",
+      "page": 1,
+      "bbox": [
+        406.27,
+        291.86,
+        427.54,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "7.00",
+      "raw_text": "7%",
+      "page": 1,
+      "bbox": [
+        460.4,
+        291.86,
+        472.69,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "6225.00",
+      "raw_text": "6.225,00",
+      "page": 1,
+      "bbox": [
+        514.2,
+        291.86,
+        547.28,
+        303.54
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "CLE-USB-64",
+      "raw_text": "CLE-USB-64",
+      "page": 1,
+      "bbox": [
+        40.0,
+        306.36,
+        89.12,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Clé USB 64 Go",
+      "raw_text": "Clé USB 64 Go",
+      "page": 1,
+      "bbox": [
+        120.48,
+        306.36,
+        178.59,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "25",
+      "raw_text": "25",
+      "page": 1,
+      "bbox": [
+        304.23,
+        306.36,
+        313.69,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        321.69,
+        306.36,
+        340.11,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "79.50",
+      "raw_text": "79,50",
+      "page": 1,
+      "bbox": [
+        406.27,
+        306.36,
+        427.54,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20%",
+      "page": 1,
+      "bbox": [
+        455.68,
+        306.36,
+        472.69,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "1987.50",
+      "raw_text": "1.987,50",
+      "page": 1,
+      "bbox": [
+        514.2,
+        306.36,
+        547.28,
+        318.04
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "DET-SOL-5L",
+      "raw_text": "DET-SOL-5L",
+      "page": 1,
+      "bbox": [
+        40.0,
+        320.86,
+        89.12,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Détergent sols, bidon 5 L",
+      "raw_text": "Détergent sols, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        120.48,
+        320.86,
+        214.98,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "250",
+      "raw_text": "250",
+      "page": 1,
+      "bbox": [
+        299.51,
+        320.86,
+        313.69,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        321.69,
+        320.86,
+        342.48,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "64.90",
+      "raw_text": "64,90",
+      "page": 1,
+      "bbox": [
+        406.27,
+        320.86,
+        427.54,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": "7.00",
+      "raw_text": "7%",
+      "page": 1,
+      "bbox": [
+        460.4,
+        320.86,
+        472.69,
+        332.54
+      ]
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "16225.00",
+      "raw_text": "16.225,00",
+      "page": 1,
+      "bbox": [
+        509.47,
+        320.86,
+        547.28,
+        332.54
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "24437.50",
+      "raw_text": "24.437,50",
+      "page": 1,
+      "bbox": [
+        517.47,
+        349.36,
+        555.28,
+        361.04
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "1969.00",
+      "raw_text": "1.969,00",
+      "page": 1,
+      "bbox": [
+        522.2,
+        363.86,
+        555.28,
+        375.54
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "26406.50",
+      "raw_text": "26.406,50",
+      "page": 1,
+      "bbox": [
+        517.47,
+        378.4,
+        555.28,
+        390.11
+      ]
+    }
+  ]
+}

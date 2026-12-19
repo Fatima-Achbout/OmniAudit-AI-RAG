@@ -1,0 +1,274 @@
+{
+  "document_id": "EVAL5-GRN-04",
+  "file": "eval5_goods_received_note_04.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "GRN-8469",
+      "raw_text": "GRN-8469",
+      "page": 1,
+      "bbox": [
+        448.0,
+        79.79,
+        493.4,
+        92.84
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-11-28",
+      "raw_text": "28 novembre 2026",
+      "page": 1,
+      "bbox": [
+        448.0,
+        94.29,
+        527.21,
+        107.34
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "CMD-00451",
+      "raw_text": "CMD-00451",
+      "page": 1,
+      "bbox": [
+        448.0,
+        108.79,
+        499.2,
+        121.84
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Souss Irrigation SA",
+      "raw_text": "Souss Irrigation SA",
+      "page": 1,
+      "bbox": [
+        40.0,
+        191.19,
+        146.72,
+        207.03
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "000016910899450",
+      "raw_text": "000016910899450",
+      "page": 1,
+      "bbox": [
+        83.82,
+        234.79,
+        163.05,
+        247.84
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Avenue Hassan Ier, n° 12 80000 Agadir",
+      "raw_text": "Avenue Hassan Ier, n° 12 80000 Agadir",
+      "page": 1,
+      "bbox": [
+        40.0,
+        207.79,
+        148.36,
+        234.34
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "TUY-PVC-50",
+      "raw_text": "TUY-PVC-50",
+      "page": 1,
+      "bbox": [
+        40.0,
+        283.79,
+        95.42,
+        296.84
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Tube PVC diamètre 50 mm, 4 m",
+      "raw_text": "Tube PVC diamètre 50 mm, 4 m",
+      "page": 1,
+      "bbox": [
+        156.08,
+        283.79,
+        292.29,
+        296.84
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "117",
+      "raw_text": "117",
+      "page": 1,
+      "bbox": [
+        460.65,
+        283.79,
+        476.5,
+        296.84
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "barre",
+      "raw_text": "barre",
+      "page": 1,
+      "bbox": [
+        484.5,
+        283.79,
+        506.67,
+        296.84
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "ROB-LAI-34",
+      "raw_text": "ROB-LAI-34",
+      "page": 1,
+      "bbox": [
+        40.0,
+        299.29,
+        91.74,
+        312.34
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Robinet laiton 3/4 pouce",
+      "raw_text": "Robinet laiton 3/4 pouce",
+      "page": 1,
+      "bbox": [
+        156.08,
+        299.29,
+        258.53,
+        312.34
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "5",
+      "raw_text": "5",
+      "page": 1,
+      "bbox": [
+        471.22,
+        299.29,
+        476.5,
+        312.34
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "pièce",
+      "raw_text": "pièce",
+      "page": 1,
+      "bbox": [
+        484.5,
+        299.29,
+        507.2,
+        312.34
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "STY-BL-50",
+      "raw_text": "STY-BL-50",
+      "page": 1,
+      "bbox": [
+        40.0,
+        314.79,
+        86.99,
+        327.84
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Stylos bille bleus, boîte de 50",
+      "raw_text": "Stylos bille bleus, boîte de 50",
+      "page": 1,
+      "bbox": [
+        156.08,
+        314.79,
+        279.65,
+        327.84
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "20",
+      "raw_text": "20",
+      "page": 1,
+      "bbox": [
+        465.94,
+        314.79,
+        476.5,
+        327.84
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        484.5,
+        314.79,
+        505.63,
+        327.84
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "CAB-RJ45-5",
+      "raw_text": "CAB-RJ45-5",
+      "page": 1,
+      "bbox": [
+        40.0,
+        330.29,
+        93.31,
+        343.34
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Câble réseau RJ45 cat. 6, 5 m",
+      "raw_text": "Câble réseau RJ45 cat. 6, 5 m",
+      "page": 1,
+      "bbox": [
+        156.08,
+        330.29,
+        284.39,
+        343.34
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity_received",
+      "value": "1",
+      "raw_text": "1",
+      "page": 1,
+      "bbox": [
+        471.22,
+        330.29,
+        476.5,
+        343.34
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        484.5,
+        330.29,
+        505.1,
+        343.34
+      ]
+    }
+  ]
+}

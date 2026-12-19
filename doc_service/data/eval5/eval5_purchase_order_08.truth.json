@@ -1,0 +1,492 @@
+{
+  "document_id": "EVAL5-PO-08",
+  "file": "eval5_purchase_order_08.pdf",
+  "document_type": "purchase_order",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.po_number",
+      "value": "CF26-4227",
+      "raw_text": "CF26-4227",
+      "page": 1,
+      "bbox": [
+        448.0,
+        80.86,
+        490.52,
+        92.54
+      ]
+    },
+    {
+      "path": "document.po_date",
+      "value": "2026-09-05",
+      "raw_text": "05/09/26",
+      "page": 1,
+      "bbox": [
+        448.0,
+        94.36,
+        481.08,
+        106.04
+      ]
+    },
+    {
+      "path": "document.expected_delivery_date",
+      "value": "2026-09-12",
+      "raw_text": "12/09/26",
+      "page": 1,
+      "bbox": [
+        448.0,
+        107.86,
+        481.08,
+        119.54
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Argan Services SARL",
+      "raw_text": "Argan Services SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        191.26,
+        147.95,
+        205.72
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "000252406843088",
+      "raw_text": "000252406843088",
+      "page": 1,
+      "bbox": [
+        79.21,
+        231.86,
+        150.1,
+        243.54
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "3 avenue Moulay Youssef 10000 Rabat",
+      "raw_text": "3 avenue Moulay Youssef 10000 Rabat",
+      "page": 1,
+      "bbox": [
+        40.0,
+        206.86,
+        137.8,
+        231.04
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Groupe Horizon Distribution SA",
+      "raw_text": "Groupe Horizon Distribution SA",
+      "page": 1,
+      "bbox": [
+        40.0,
+        38.62,
+        228.9,
+        55.84
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "Avenue des FAR, immeuble Nour, 20000 Casablanca",
+      "raw_text": "Avenue des FAR, immeuble Nour, 20000 Casablanca",
+      "page": 1,
+      "bbox": [
+        40.0,
+        57.36,
+        242.2,
+        69.04
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "MAD",
+      "page": 1,
+      "bbox": [
+        448.0,
+        121.36,
+        466.89,
+        133.04
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "ENV-C4-250",
+      "raw_text": "ENV-C4-250",
+      "page": 1,
+      "bbox": [
+        40.0,
+        278.86,
+        88.18,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Enveloppes C4 kraft, paquet de 250",
+      "raw_text": "Enveloppes C4 kraft, paquet de 250",
+      "page": 1,
+      "bbox": [
+        120.48,
+        278.86,
+        256.09,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "250",
+      "raw_text": "250",
+      "page": 1,
+      "bbox": [
+        299.51,
+        278.86,
+        313.69,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "paquet",
+      "raw_text": "paquet",
+      "page": 1,
+      "bbox": [
+        321.69,
+        278.86,
+        347.68,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "143.20",
+      "raw_text": "143,20",
+      "page": 1,
+      "bbox": [
+        401.55,
+        278.86,
+        427.54,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20%",
+      "page": 1,
+      "bbox": [
+        455.68,
+        278.86,
+        472.69,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "35800.00",
+      "raw_text": "35800,00",
+      "page": 1,
+      "bbox": [
+        511.84,
+        278.86,
+        547.28,
+        290.54
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "FIL-PET-1K",
+      "raw_text": "FIL-PET-1K",
+      "page": 1,
+      "bbox": [
+        40.0,
+        293.36,
+        84.87,
+        305.04
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Film étirable 500 mm, rouleau",
+      "raw_text": "Film étirable 500 mm, rouleau",
+      "page": 1,
+      "bbox": [
+        120.48,
+        293.36,
+        232.9,
+        305.04
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "3",
+      "raw_text": "3",
+      "page": 1,
+      "bbox": [
+        308.96,
+        293.36,
+        313.69,
+        305.04
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "rouleau",
+      "raw_text": "rouleau",
+      "page": 1,
+      "bbox": [
+        321.69,
+        293.36,
+        350.03,
+        305.04
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "88.60",
+      "raw_text": "88,60",
+      "page": 1,
+      "bbox": [
+        406.27,
+        293.36,
+        427.54,
+        305.04
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20%",
+      "page": 1,
+      "bbox": [
+        455.68,
+        293.36,
+        472.69,
+        305.04
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "265.80",
+      "raw_text": "265,80",
+      "page": 1,
+      "bbox": [
+        521.29,
+        293.36,
+        547.28,
+        305.04
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "CAB-RJ45-5",
+      "raw_text": "CAB-RJ45-5",
+      "page": 1,
+      "bbox": [
+        40.0,
+        307.86,
+        87.7,
+        319.54
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Câble réseau RJ45 cat. 6, 5 m",
+      "raw_text": "Câble réseau RJ45 cat. 6, 5 m",
+      "page": 1,
+      "bbox": [
+        120.48,
+        307.86,
+        235.28,
+        319.54
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "60",
+      "raw_text": "60",
+      "page": 1,
+      "bbox": [
+        304.23,
+        307.86,
+        313.69,
+        319.54
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        321.69,
+        307.86,
+        340.11,
+        319.54
+      ]
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "24.75",
+      "raw_text": "24,75",
+      "page": 1,
+      "bbox": [
+        406.27,
+        307.86,
+        427.54,
+        319.54
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20%",
+      "page": 1,
+      "bbox": [
+        455.68,
+        307.86,
+        472.69,
+        319.54
+      ]
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "1485.00",
+      "raw_text": "1485,00",
+      "page": 1,
+      "bbox": [
+        516.56,
+        307.86,
+        547.28,
+        319.54
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "CAR-DBL-A4",
+      "raw_text": "CAR-DBL-A4",
+      "page": 1,
+      "bbox": [
+        40.0,
+        322.36,
+        90.53,
+        334.04
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Cartons double cannelure 40x30x30",
+      "raw_text": "Cartons double cannelure 40x30x30",
+      "page": 1,
+      "bbox": [
+        120.48,
+        322.36,
+        257.03,
+        334.04
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity",
+      "value": "250",
+      "raw_text": "250",
+      "page": 1,
+      "bbox": [
+        299.51,
+        322.36,
+        313.69,
+        334.04
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "lot",
+      "raw_text": "lot",
+      "page": 1,
+      "bbox": [
+        321.69,
+        322.36,
+        330.66,
+        334.04
+      ]
+    },
+    {
+      "path": "document.lines[3].unit_price",
+      "value": "412.00",
+      "raw_text": "412,00",
+      "page": 1,
+      "bbox": [
+        401.55,
+        322.36,
+        427.54,
+        334.04
+      ]
+    },
+    {
+      "path": "document.lines[3].tax_rate_percent",
+      "value": "7.00",
+      "raw_text": "7%",
+      "page": 1,
+      "bbox": [
+        460.4,
+        322.36,
+        472.69,
+        334.04
+      ]
+    },
+    {
+      "path": "document.lines[3].line_total_excl_tax",
+      "value": "103000.00",
+      "raw_text": "103000,00",
+      "page": 1,
+      "bbox": [
+        507.11,
+        322.36,
+        547.28,
+        334.04
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "140550.80",
+      "raw_text": "140550,80",
+      "page": 1,
+      "bbox": [
+        515.11,
+        350.86,
+        555.28,
+        362.54
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "155270.96",
+      "raw_text": "155270,96",
+      "page": 1,
+      "bbox": [
+        515.11,
+        394.4,
+        555.28,
+        406.11
+      ]
+    }
+  ]
+}

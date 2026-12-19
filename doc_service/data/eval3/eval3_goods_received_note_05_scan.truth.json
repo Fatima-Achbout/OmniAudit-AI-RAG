@@ -1,0 +1,178 @@
+{
+  "document_id": "EVAL3-GRN-05-SCAN",
+  "file": "eval3_goods_received_note_05_scan.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "ocr",
+  "page_count": 1,
+  "bbox_tolerance": 3.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "REC-26-5639",
+      "raw_text": "REC-26-5639",
+      "page": 1,
+      "bbox": [
+        50.48,
+        153.8,
+        102.89,
+        167.64
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-11-21",
+      "raw_text": "21/11/2026",
+      "page": 1,
+      "bbox": [
+        222.09,
+        160.99,
+        265.07,
+        174.44
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "CMD-00092",
+      "raw_text": "CMD-00092",
+      "page": 1,
+      "bbox": [
+        393.7,
+        168.18,
+        439.96,
+        181.77
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Nord Équipement SA",
+      "raw_text": "Nord Équipement SA",
+      "page": 1,
+      "bbox": [
+        48.69,
+        193.66,
+        154.22,
+        212.51
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "003680937876774",
+      "raw_text": "003680937876774",
+      "page": 1,
+      "bbox": [
+        65.47,
+        247.51,
+        136.79,
+        262.14
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Zone industrielle Gzenaya, lot 52 90100 Tanger",
+      "raw_text": "Zone industrielle Gzenaya, lot 52 90100 Tanger",
+      "page": 1,
+      "bbox": [
+        47.63,
+        209.25,
+        172.79,
+        238.61
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "TON-HP-26X",
+      "raw_text": "TON-HP-26X",
+      "page": 1,
+      "bbox": [
+        73.59,
+        294.89,
+        124.57,
+        308.67
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "HP 26X black toner",
+      "raw_text": "HP 26X black toner",
+      "page": 1,
+      "bbox": [
+        164.97,
+        298.72,
+        238.62,
+        313.45
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "3",
+      "raw_text": "3",
+      "page": 1,
+      "bbox": [
+        491.02,
+        312.38,
+        496.22,
+        324.25
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "unit",
+      "raw_text": "unit",
+      "page": 1,
+      "bbox": [
+        503.73,
+        312.92,
+        517.91,
+        325.16
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "CAB-RJ45-5",
+      "raw_text": "CAB-RJ45-5",
+      "page": 1,
+      "bbox": [
+        72.99,
+        309.38,
+        121.13,
+        323.04
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "RJ45 cat. 6 network cable, 5 m",
+      "raw_text": "RJ45 cat. 6 network cable, 5 m",
+      "page": 1,
+      "bbox": [
+        164.37,
+        313.21,
+        281.43,
+        329.76
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "21",
+      "raw_text": "21",
+      "page": 1,
+      "bbox": [
+        485.68,
+        326.67,
+        495.61,
+        338.74
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "unit",
+      "raw_text": "unit",
+      "page": 1,
+      "bbox": [
+        503.12,
+        327.4,
+        517.31,
+        339.65
+      ]
+    }
+  ]
+}

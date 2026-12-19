@@ -1,0 +1,1801 @@
+[
+ {
+  "document": "samples/goods_received_note_001",
+  "page": 1,
+  "text": "Atlas Fournitures SARL\nContact: BENNANI Nadia | hamza.tazi@horizon-distribution.com\nBON DE RÉCEPTION\n12 rue des Orangers, 90000 Tanger\nICE : 001234567000089\nBon N°\nBR-2026-0107\nDate de réception\n14/11/2026\nRéf. commande\nPO-2026-0042\nRéf.\nRIB : 230 886 3094427093104993 63 - Crédit du Maroc Fès\nDésignation\nQté reçue\nReceived by: Main Warehouse\nUnité\nPAP-A4-80\nRamette papier A4 80 g\n50\nramette\nENC-NOIR-12\nCartouche d'encre noire\nRéceptionné par : Mr Youssef Chraibi\n10\nunité\nCLS-LEV-75\nClasseur à levier 75 mm\n40\nunité\nRéceptionné par : Magasin central - contrôle quantitatif\nSignature :\nDocument interne de réception - OmniDemo Industries SA.\nPage 1/1",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 32,
+    "end": 45
+   },
+   {
+    "type": "EMAIL",
+    "start": 48,
+    "end": 83
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 244,
+    "end": 271
+   },
+   {
+    "type": "PERSON",
+    "start": 451,
+    "end": 466
+   }
+  ]
+ },
+ {
+  "document": "samples/invoice_001",
+  "page": 1,
+  "text": "Atlas Fournitures SARL\nFACTURE\n12 rue des Orangers, 90000 Tanger\nICE : 001234567000089\nContact: Mehdi Amrani | mehdi.elidrissi@horizon-distribution.com\nFacture N°\nF-2026-0118\nDate\n20/11/2026\nÉchéance\n04/01/2027\nRéf. commande\nPO-2026-0042\nClient\nOmniDemo Industries SA\n45 avenue Mohammed V, 93000 Tétouan\nICE : 009876543000021\nDevise : MAD\nRéf.\nDésignation\nQté\nUnité\nP.U. HT\nTVA\nTotal HT\nPAP-A4-80\nRamette papier A4 80 g\n50\nramette\n45,00\n20 %\n2 250,00\nENC-NOIR-12\nCartouche d'encre noire\n10\nunité\n320,00\n20 %\n3 200,00\nCLS-LEV-75\nClasseur à levier 75 mm\n40\nunité\n18,50\n20 %\n740,00\nTotal HT\n6 190,00\nTVA\n1 238,00\nTotal TTC\n7 428,00\nConditions de paiement : 45 jours à compter de la date de facture.\nPage 1/1",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 96,
+    "end": 108
+   },
+   {
+    "type": "EMAIL",
+    "start": 111,
+    "end": 151
+   }
+  ]
+ },
+ {
+  "document": "samples/invoice_002",
+  "page": 1,
+  "text": "Rif Équipements SARL\nFacture\n8 boulevard Pasteur, 90000 Tanger\nICE :\n002468013000057\nFacture n° : FAC/2026/00731\nDate d'émission : 5 décembre 2026\nDate d'échéance : 19 janvier 2027\nVotre commande : PO-2026-0057\nFacturé à :\nOmniDemo Industries SA\n45 avenue Mohammed V, 93000 Tétouan\nMontants exprimés en MAD\nDésignation\nCode\nQté\nUnité\nPrix unit.\nTVA\nMontant HT\nGants de manutention\nRIF-001\n8\npaire\n34,90\n20 %\n279,20\nCasque de chantier\nRIF-002\n21\nunité\n89,00\n20 %\n1 869,00\nCâble électrique 3G2,5\nRIF-003\n34,5\nm\n11,40\n20 %\n393,30\nRuban adhésif isolant\nRIF-004\n33\nrouleau\n7,25\n20 %\n239,25\nLampe frontale LED\nRIF-005\n42\nunité\n129,00\n20 %\n5 418,00\nEau minérale 1,5 L (pack de 6)\nRIF-006\n56\npack\n21,60\n10 %\n1 209,60\nVis inox 6x40\nRIF-007\n7\nboîte\n56,80\n20 %\n397,60\nChevilles nylon 8 mm\nRIF-008\n57\nboîte\n23,10\n20 %\n1 316,70\nCadenas laiton 40 mm\nRIF-009\n15\nunité\n64,50\n20 %\n967,50\nGilet haute visibilité\nRIF-010\nContact: BENNANI Youssef | youssef.tazi@horizon-distribution.com\n58\nunité\n42,00\n20 %\n2 436,00\nSucre en morceaux 1 kg\nCode fournisseur : 0004512\nRIF-011\n38\nkg\n13,80\n10 %\n524,40\nExtincteur CO2 2 kg\nRIF-012\n27\nunité\n640,00\n20 %\n17 280,00\nTrousse de premiers secours\nRIF-013\n51\nunité\n215,00\n20 %\n10 965,00\nGants de manutention\nRIF-014\n37\npaire\n34,90\n20 %\n1 291,30\nCasque de chantier\nRIF-015\n36\nunité\n89,00\n20 %\n3 204,00\nCâble électrique 3G2,5\nRIF-016\n33,5\nm\n11,40\n20 %\n381,90\nRuban adhésif isolant\nRIF-017\n49\nrouleau\n7,25\n20 %\n355,25\nLampe frontale LED\nRIF-018\n50\nunité\n129,00\n20 %\n6 450,00\nEau minérale 1,5 L (pack de 6)\nRIF-019\n38\npack\n21,60\n10 %\n820,80\nVis inox 6x40\nRIF-020\n29\nboîte\n56,80\n20 %\n1 647,20\nPage 1/2",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 911,
+    "end": 926
+   },
+   {
+    "type": "EMAIL",
+    "start": 929,
+    "end": 966
+   }
+  ]
+ },
+ {
+  "document": "samples/invoice_002",
+  "page": 2,
+  "text": "Facture FAC/2026/00731 (suite)\nDésignation\nCode\nQté\nUnité\nPrix unit.\nTVA\nMontant HT\nChevilles nylon 8 mm\nRIF-021\n16\nboîte\n23,10\n20 %\n369,60\nCadenas laiton 40 mm\nRIF-022\n1\nunité\n64,50\n20 %\n64,50\nGilet haute visibilité\nRIF-023\n40\nunité\n42,00\n20 %\n1 680,00\nSucre en morceaux 1 kg\nRIF-024\nAttn: Hamza Bennani\n7,5\nkg\n13,80\n10 %\n103,50\nExtincteur CO2 2 kg\nRIF-025\n8\nunité\n640,00\n20 %\n5 120,00\nTrousse de premiers secours\nRIF-026\n19\nunité\n215,00\n20 %\n4 085,00\nTotal HT\n68 868,60\nTVA\n13 507,89\nTotal TTC\n82 376,49\nPaiement à 45 jours. Pénalités de retard selon contrat.\nPage 2/2",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 291,
+    "end": 304
+   }
+  ]
+ },
+ {
+  "document": "samples/purchase_order_001",
+  "page": 1,
+  "text": "Atlas Fournitures SARL\nBON DE COMMANDE\n12 rue des Orangers, 90000 Tanger\nICE : 001234567000089\nCommande N°\nPO-2026-0042\nDate\n02/11/2026\nLivraison prévue\n16/11/2026\nAcheteur\nOmniDemo Industries SA\n45 avenue Mohammed V, 93000 Tétouan\nICE : 009876543000021\nLivré par : Hamza Berrada (chauffeur)\nDevise : MAD\nRéceptionné par : Magasin central\nRéf.\nDésignation\nQté\nUnité\nP.U. HT\nTVA\nTotal HT\nPAP-A4-80\nRamette papier A4 80 g\n50\nramette\n45,00\n20 %\n2 250,00\nENC-NOIR-12\nCartouche d'encre noire\n10\nunité\n320,00\n20 %\n3 200,00\nCLS-LEV-75\nClasseur à levier 75 mm\n40\nunité\n18,50\n20 %\n740,00\nTotal HT\n6 190,00\nTVA\n1 238,00\nTotal TTC\n7 428,00\nMerci de rappeler le numéro de commande sur la facture.\nPage 1/1",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 266,
+    "end": 279
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_goods_received_note_01",
+  "page": 1,
+  "text": "Tanja Agro SA\nBORDEREAU DE RÉCEPTION\nZone industrielle Mghogha, lot 120, 90000 Tanger\nN° de réception : GRN-4114\nDate : 6 septembre 2026\nN° commande : PO/26/0457\nÉmetteur\nCèdre Logistique SARL\nParc d'activités Ouled Saleh, lot 9, 27182 Bouskoura\nICE N° 000138560220221\nRéférence\nArticle\nQté cdée\nQté reçue\nUnité\nFIL-PET-1K\nFilm étirable 500 mm, rouleau\n6\n6\nrouleau\nGAN-NIT-M\nGants nitrile taille M, boîte de 100\n15\n15\nboîte\nDET-SOL-5L\nDétergent sols, bidon 5 L\nRéf. client : CL-2026-0412\n100\n98\nbidon\nCAB-RJ45-5\nCâble réseau RJ45 cat. 6, 5 m\n30\n30\nunité\nHUI-15W40\nHuile moteur 15W40, bidon 5 L\n15\n13\nbidon\nCLE-USB-64\nClé USB 64 Go\n50\n50\nunité\nTON-HP-26X\nToner noir HP 26X\n4\n4\nunité\nCAR-DBL-A4\nCartons double cannelure 40x30x30\n60\n60\nlot\nRéceptionné par : M. Karim Alaoui",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 758,
+    "end": 770
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_goods_received_note_02",
+  "page": 1,
+  "text": "Tanja Agro SA\nBON DE RÉCEPTION\nZone industrielle Mghogha, lot 120, 90000 Tanger\nN° de réception : BR-2026-2308\nRIB : FR76 6467 6517 9569 0512 4327 059 - Crédit du Maroc Fès\nDate : 06/11/26\nVendeur\nCèdre Logistique SARL\nParc d'activités Ouled Saleh, lot 9, 27182 Bouskoura\nCode article\nDescription\nAMRANI Youssef\nQté reçue\nU.\nEmail : hamza.lahlou@medina-papeterie.ma\nGAN-NIT-M\nGants nitrile taille M, boîte de 100\n6\nboîte\nCLE-USB-64\nClé USB 64 Go\n40\nunité\nECR-24-FHD\nÉcran 24 pouces Full HD\n12\nunité\nCAF-GR-1K\nCafé en grains, sachet 1 kg\n7\nsachet\nRéceptionné par : M. Karim Alaoui\nRIB : 011 640 0001234567890123 45 - Banque Populaire Tanger",
+  "spans": [
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 117,
+    "end": 150
+   },
+   {
+    "type": "PERSON",
+    "start": 297,
+    "end": 311
+   },
+   {
+    "type": "EMAIL",
+    "start": 333,
+    "end": 365
+   },
+   {
+    "type": "PERSON",
+    "start": 567,
+    "end": 579
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 586,
+    "end": 613
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_goods_received_note_03",
+  "page": 1,
+  "text": "Atlantique Santé SA\nBORDEREAU DE RÉCEPTION\n9 boulevard Mohammed VI, 10000 Rabat\nBon de réception N°\nContact: Nadia Chraibi | s.elidrissi@medina-papeterie.ma\nDate\nRéf. commande\nGRN-9715\n18.11.2026\nPO/26/0797\nÉmetteur\nSahara Bureautique SARL\nN° 14, rue Ibn Battouta\n90000 Tanger\nTél : +212 5 39 34 12 78\nICE 000086355168301\nCode\nDescription\nQté commandée\nQté reçue\nUnité\nCAF-GR-1K-01\nCafé en grains, sachet 1 kg\n250\n250\nsachet\nECR-24-FHD-02\nÉcran 24 pouces Full HD\n5\n3\nunité\nGAN-NIT-M-03\nGants nitrile taille M, boîte de 100\n25\n24\nboîte\nROU-6205-04\nRoulement à billes 6205-2RS\n1\n1\npièce\nDET-SOL-5L-05\nDétergent sols, bidon 5 L\n7,5\n7,5\nbidon\nCAB-RJ45-5-06\nCâble réseau RJ45 cat. 6, 5 m\n30\n26\nunité\nCLE-USB-64-07\nClé USB 64 Go\n50\n50\nunité\nENV-C4-250-08\nEnveloppes C4 kraft, paquet de 250\nRéceptionné par : Mr BERRADA Leila\n24\n24\npaquet\nFIL-PET-1K-09\nFilm étirable 500 mm, rouleau\n2,5\n2,5\nrouleau\nMAS-FFP2-10\nMasques FFP2, boîte de 20\n6\n6\nboîte\nCAR-DBL-A4-11\nCartons double cannelure 40x30x30\n12\n12\nlot\nPAP-A3-90-12\nPapier A3 90 g, ramette de 500\n10\n9\nramette\nTON-HP-26X-13\nToner noir HP 26X\n250\n248\nunité\nSTY-BL-50-14\nStylos bille bleus, boîte de 50\n250\n250\nboîte\nHUI-15W40-15\nHuile moteur 15W40, bidon 5 L\n25\n25\nbidon\nCHA-ERG-02-16\nChaise de bureau ergonomique\n40\n40\nunité\nDET-SOL-5L-17\nDétergent sols, bidon 5 L\n40\n40\nbidon\nCHA-ERG-02-18\nChaise de bureau ergonomique\n40\n40\nunité\nECR-24-FHD-19\nÉcran 24 pouces Full HD\n120\n116\nunité\nCAB-RJ45-5-20\nCâble réseau RJ45 cat. 6, 5 m\n30\n30\nunité\nCLE-USB-64-21\nClé USB 64 Go\n100\n100\nunité\nSTY-BL-50-22\nRéceptionné par : M. Salma Amrani\nStylos bille bleus, boîte de 50\n10\n7\nboîte\nFIL-PET-1K-23\nFilm étirable 500 mm, rouleau\n60\n60\nrouleau\nCHA-ERG-02-24\nChaise de bureau ergonomique\n6\n6\nunité\nTON-HP-26X-25\nToner noir HP 26X\n5\n5\nunité\nCAB-RJ45-5-26\nCâble réseau RJ45 cat. 6, 5 m\n15\n11\nunité\nTON-HP-26X-27\nToner noir HP 26X\n25\n25\nunité\nCAR-DBL-A4-28\nCartons double cannelure 40x30x30\n8\n8\nlot\nMAS-FFP2-29\nMasques FFP2, boîte de 20\n30\n26\nboîte\nCHA-ERG-02-30\nChaise de bureau ergonomique\n25\n23\nunité\nRIB : 011 640 0001234567890123 45 - Banque Populaire Tanger\nPage 1/2",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 109,
+    "end": 122
+   },
+   {
+    "type": "EMAIL",
+    "start": 125,
+    "end": 156
+   },
+   {
+    "type": "PHONE",
+    "start": 283,
+    "end": 301
+   },
+   {
+    "type": "PERSON",
+    "start": 805,
+    "end": 818
+   },
+   {
+    "type": "PERSON",
+    "start": 1561,
+    "end": 1573
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 2037,
+    "end": 2064
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_goods_received_note_03",
+  "page": 2,
+  "text": "Code\nDescription\nQté commandée\nQté reçue\nUnité\nHUI-15W40-31\nHuile moteur 15W40, bidon 5 L\nLivré par : Transports Atlas SARL\n50\n49\nbidon\nHUI-15W40-32\nHuile moteur 15W40, bidon 5 L\n5\n5\nbidon\nCAB-RJ45-5-33\nCâble réseau RJ45 cat. 6, 5 m\n250\n248\nunité\nPAP-A3-90-34\nPapier A3 90 g, ramette de 500\n5\n2\nramette\nCAF-GR-1K-35\nCafé en grains, sachet 1 kg\n6\nEmail : nadia.amrani@medina-papeterie.ma\n6\nsachet\nCAF-GR-1K-36\nCafé en grains, sachet 1 kg\n250\n250\nsachet\nSTY-BL-50-37\nStylos bille bleus, boîte de 50\n25\n25\nboîte\nCLE-USB-64-38\nClé USB 64 Go\n40\n40\nunité\nFIL-PET-1K-39\nFilm étirable 500 mm, rouleau\n60\n60\nrouleau\nFIL-PET-1K-40\nFilm étirable 500 mm, rouleau\n2,5\n2,5\nrouleau\nCAF-GR-1K-41\nCafé en grains, sachet 1 kg\n250\n250\nsachet\nCHA-ERG-02-42\nRéceptionné par : M. Imane Amrani\nChaise de bureau ergonomique\n100\n100\nunité\nCAR-DBL-A4-43\nCartons double cannelure 40x30x30\n20\n20\nlot\nRéceptionné par : Mrs CHRAIBI Leila\nECR-24-FHD-44\nÉcran 24 pouces Full HD\n12\n8\nunité\nRéceptionné par : M. Karim Alaoui\nRIB : 011 640 0001234567890123 45 - Banque Populaire Tanger\nPage 2/2",
+  "spans": [
+   {
+    "type": "EMAIL",
+    "start": 354,
+    "end": 386
+   },
+   {
+    "type": "PERSON",
+    "start": 758,
+    "end": 770
+   },
+   {
+    "type": "PERSON",
+    "start": 894,
+    "end": 907
+   },
+   {
+    "type": "PERSON",
+    "start": 978,
+    "end": 990
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 997,
+    "end": 1024
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_goods_received_note_04",
+  "page": 1,
+  "text": "Atlantique Santé SA\nBON DE RÉCEPTION\n9 boulevard Mohammed VI, 10000 Rabat\nN° de réception\nGSM : +212 6 02 58 47 76\nDate de réception\nREC-26-1720\n11 octobre 2026\nÉmetteur\nSahara Bureautique SARL\nN° 14, rue Ibn Battouta\n90000 Tanger\nTél : +212 5 39 34 12 78\nCode\nAttn: Imane Bennani\nDésignation\nQté cdée\nReçu\nUnité\nRéf. client : CL-2026-0412\nHUI-15W40\nHuile moteur 15W40, bidon 5 L\n12,5\n9,5\nbidon\nGAN-NIT-M\nGants nitrile taille M, boîte de 100\nOmar Amrani\n8\n5\nboîte\nCAR-DBL-A4\nCartons double cannelure 40x30x30\n60\n59\nlot\nCAB-RJ45-5\nCâble réseau RJ45 cat. 6, 5 m\n15\n15\nunité\nRéceptionné par : M. Karim Alaoui\nRIB : 011 640 0001234567890123 45 - Banque Populaire Tanger\nPage 1/1",
+  "spans": [
+   {
+    "type": "PHONE",
+    "start": 96,
+    "end": 114
+   },
+   {
+    "type": "PHONE",
+    "start": 237,
+    "end": 255
+   },
+   {
+    "type": "PERSON",
+    "start": 267,
+    "end": 280
+   },
+   {
+    "type": "PERSON",
+    "start": 442,
+    "end": 453
+   },
+   {
+    "type": "PERSON",
+    "start": 593,
+    "end": 605
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 612,
+    "end": 639
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_goods_received_note_05",
+  "page": 1,
+  "text": "Tanja Agro SA\nBON DE RÉCEPTION\nZone industrielle Mghogha, lot 120, 90000 Tanger\nN° de réception\nDate\nReceived by: Leila Berrada\nBon de commande N°\nREC-26-2832\n21 novembre 2026\nBC-2026-535\nVendeur\nNord Équipement SA\nZone industrielle Gzenaya, lot 52\n90100 Tanger\nICE 009048621907216\nCode article\nLibellé\nQté cdée\nQté reçue\nUM\nFIL-PET-1K\nFilm étirable 500 mm, rouleau\n60\n58\nrouleau\nCAR-DBL-A4\nCartons double cannelure 40x30x30\n6\n6\nlot\nDET-SOL-5L\nDétergent sols, bidon 5 L\n50\n50\nbidon\nHUI-15W40\nHuile moteur 15W40, bidon 5 L\n30\n30\nbidon\nCAF-GR-1K\nCafé en grains, sachet 1 kg\n24\n24\nsachet\nGAN-NIT-M\nGants nitrile taille M, boîte de 100\n4\n1\nboîte\nTON-HP-26X\nToner noir HP 26X\n24\n20\nGSM : +212 6 33 93 89 32\nunité\nENV-C4-250\nEnveloppes C4 kraft, paquet de 250\n2\n2\npaquet\nRéceptionné par : M. Karim Alaoui\nEmail : mehdi.amrani@medina-papeterie.ma\nRIB : 011 640 0001234567890123 45 - Banque Populaire Tanger",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 114,
+    "end": 127
+   },
+   {
+    "type": "PHONE",
+    "start": 683,
+    "end": 701
+   },
+   {
+    "type": "PERSON",
+    "start": 786,
+    "end": 798
+   },
+   {
+    "type": "EMAIL",
+    "start": 807,
+    "end": 839
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 846,
+    "end": 873
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_goods_received_note_06",
+  "page": 1,
+  "text": "Tanja Agro SA\nBon de réception\nZone industrielle Mghogha, lot 120, 90000 Tanger\nRéception N°\nREC-26-0742\nDate de réception\n2026-11-01\nFournisseur\nSahara Bureautique SARL\nN° 14, rue Ibn Battouta, 90000 Tanger\nICE N° 002576201123233\nCode\nDescription\nQté commandée\nQté reçue\nUnité\nCAR-DBL-A4\nRéceptionné par : Mrs Leila Amrani\nCartons double cannelure 40x30x30\n120\n120\nlot\nROU-6205\nReceived by: Nadia Tazi\nRoulement à billes 6205-2RS\n3\n3\npièce\nECR-24-FHD\nÉcran 24 pouces Full HD\n4\n4\nunité\nRéceptionné par : M. Karim Alaoui\nPage 1/1",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 311,
+    "end": 323
+   },
+   {
+    "type": "PERSON",
+    "start": 392,
+    "end": 402
+   },
+   {
+    "type": "PERSON",
+    "start": 507,
+    "end": 519
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_goods_received_note_07",
+  "page": 1,
+  "text": "Atlantique Santé SA\nBon de réception\n9 boulevard Mohammed VI, 10000 Rabat\nBon de réception N°\nReçu le\nRéceptionné par : Mr Hamza Lahlou\nVotre commande\nBR-2026-6208\n26 novembre 2026\nCMD-00518\nVendeur\nMédina Papeterie SARL\n7 place du 9 Avril\n93000 Tétouan\nICE 006680974875681\nRéf.\nArticle\nQté reçue\nUnité\nTON-HP-26X\nToner noir HP 26X\n15\nunité\nGAN-NIT-M\nGants nitrile taille M, boîte de 100\n40\nboîte\nSTY-BL-50\nStylos bille bleus, boîte de 50\n24\nboîte\nROU-6205\nRoulement à billes 6205-2RS\n30\npièce\nFIL-PET-1K\nFilm étirable 500 mm, rouleau\n8\nrouleau\nCLE-USB-64\nClé USB 64 Go\n120\nunité\nRéceptionné par : M. Karim Alaoui\nRIB : 011 640 0001234567890123 45 - Banque Populaire Tanger",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 123,
+    "end": 135
+   },
+   {
+    "type": "PERSON",
+    "start": 601,
+    "end": 613
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 620,
+    "end": 647
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_goods_received_note_08",
+  "page": 1,
+  "text": "Rif Textile SARL\nBON DE RÉCEPTION\n25 rue de Fès, 93000 Tétouan\nBon de réception N° : GRN-7897\nDate : 21/09/2026\nBon de commande N° : PO/26/0836\nFournisseur\nArgan Services SARL\n3 avenue Moulay Youssef\n10000 Rabat\nI.C.E. : 004232867269873\nCode\nLibellé\nQté cdée\nReçu\nUM\nGAN-NIT-M\nGants nitrile taille M, boîte de 100\n6\nImane Amrani\n6\nboîte\nCLE-USB-64\nClé USB 64 Go\n25\n25\nunité\nCHA-ERG-02\nChaise de bureau ergonomique\n8\n8\nunité\nCAF-GR-1K\nCafé en grains, sachet 1 kg\n30\n28\nsachet\nSTY-BL-50\nStylos bille bleus, boîte de 50\n6\n3\nboîte\nRéceptionné par : M. Karim Alaoui\nRIB : 011 640 0001234567890123 45 - Banque Populaire Tanger\nPage 1/1",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 316,
+    "end": 328
+   },
+   {
+    "type": "PERSON",
+    "start": 548,
+    "end": 560
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 567,
+    "end": 594
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_invoice_01",
+  "page": 1,
+  "text": "Kasbah Informatique SA\nFacture\n112 boulevard Zerktouni\nCode fournisseur : 0004512\n20000 Casablanca\nI.C.E. : 001039672366992\nNuméro de facture : 2026-FAC-0680\nDate : 04/09/2026\nDate limite de paiement : 04/10/2026\nRéf. commande : BC-2026-500\nAdressé à\nRif Textile SARL\n25 rue de Fès\n93000 Tétouan\nCode article\nDescription\nQté.\nU.\nPrix U.\nTaux TVA\nTotal HT\nEmail : salma.bennani@medina-papeterie.ma\nFIL-PET-1K\nPrestation de maintenance\n2,5\nrouleau\n88,60\n14,00\n221,50\npréventive trimestrielle des\néquipements de production\nHUI-15W40\nHuile moteur 15W40, bidon 5 L\n6\nbidon\n215,00\n14,00\n1290,00\nOmar Tazi\nTotal hors taxes\n1511,50\nTVA\n211,61\nTotal à payer\nRéceptionné par : Magasin central\n1723,11",
+  "spans": [
+   {
+    "type": "EMAIL",
+    "start": 363,
+    "end": 396
+   },
+   {
+    "type": "PERSON",
+    "start": 589,
+    "end": 598
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_invoice_02",
+  "page": 1,
+  "text": "Médina Papeterie SARL\nFACTURE ORIGINALE\n7 place du 9 Avril, 93000 Tétouan\nTél : +212 5 39 34 12 78\nICE N° 008498020176841\nRéf. facture : FA-2026-7939\nIBAN : 230 062 6022562194538815 66\nDate : 01/11/26\nDate d'échéance : 31/12/26\nVotre commande : CMD-00625\nClient\nRif Textile SARL\n25 rue de Fès, 93000 Tétouan\nICE N° 008285641597047\nCode\nArticle\nQuantité\nAttn: Mehdi Berrada\nU.\nPrix unitaire\nTVA %\nMontant HT\nCLE-USB-64\nClé USB 64 Go\n50\nunité\n79,50\n20,00\n3.975,00\nENV-C4-250\nEnveloppes C4 kraft, paquet de 250\n60\npaquet\n143,20\n20,00\n8.592,00\nSTY-BL-50\nStylos bille bleus, boîte de 50\n12\nboîte\n38,90\n20,00\n466,80\nCHA-ERG-02\nChaise de bureau ergonomique\n50\nunité\n1.890,00\n20,00\n94.500,00\nCAF-GR-1K\nCafé en grains, sachet 1 kg\n3\nsachet\n149,00\n20,00\n447,00\nROU-6205\nRoulement à billes 6205-2RS\n3\npièce\n31,80\n20,00\n95,40\nMAS-FFP2\nMasques FFP2, boîte de 20\n12\nboîte\n45,60\n20,00\n547,20\nSous-total HT\nReceived by: Main Warehouse\n108.623,40\nTVA 20 %\n21.724,68\nTotal TTC\nContact : Imane El Idrissi - Tél : +212 6 98 93 01 22\n130.348,08\nRIB : 011 640 0001234567890123 45 - Banque Populaire Tanger",
+  "spans": [
+   {
+    "type": "PHONE",
+    "start": 80,
+    "end": 98
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 157,
+    "end": 184
+   },
+   {
+    "type": "PERSON",
+    "start": 359,
+    "end": 372
+   },
+   {
+    "type": "PERSON",
+    "start": 969,
+    "end": 985
+   },
+   {
+    "type": "PHONE",
+    "start": 994,
+    "end": 1012
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 1030,
+    "end": 1057
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_invoice_03",
+  "page": 1,
+  "text": "Nord Équipement SA\nFACTURE\nZone industrielle Gzenaya, lot 52, 90100 Tanger\nTél : +212 5 39 34 12 78\nICE : 006877599681895\nFacture N°\n2026-FAC-7483\nDate d'émission\n06/09/2026\nDate limite de paiement\n05/11/2026\nVotre réf.\nBC-2026-380\nDevise\nDhs\nFacturé à\nTanja Agro SA\nZone industrielle Mghogha, lot 120, 90000 Tanger\nICE : 003910921601922\nCode\nLibellé\nQté.\nU.\nP.U. HT\nTaux TVA\nTotal HT\nPAP-A3-90-01\nPrestation de maintenance\n100\nramette\n62,40\n7%\n6.240,00\npréventive trimestrielle des\néquipements de production\nECR-24-FHD-02\nÉcran 24 pouces Full HD\n60\nunité\n1.375,00\n20%\n82.500,00\nENV-C4-250-03\nEnveloppes C4 kraft, paquet de\n15\npaquet\n143,20\n7%\n2.148,00\n250\nCHA-ERG-02-04\nChaise de bureau ergonomique\n6\nunité\n1.890,00\n20%\n11.340,00\nCAF-GR-1K-05\nCafé en grains, sachet 1 kg\n24\nsachet\n149,00\n20%\n3.576,00\nCAR-DBL-A4-06\nCartons double cannelure\n24\nlot\n412,00\n20%\n9.888,00\n40x30x30\nHUI-15W40-07\nHuile moteur 15W40, bidon 5 L\n20\nbidon\n215,00\n7%\n4.300,00\nSTY-BL-50-08\nStylos bille bleus, boîte de 50\n30\nboîte\n38,90\n20%\n1.167,00\nCLE-USB-64-09\nClé USB 64 Go\n8\nunité\n79,50\n20%\n636,00\nGAN-NIT-M-10\nGants nitrile taille M, boîte de 100\n15\nboîte\n56,00\n20%\n840,00\nROU-6205-11\nRoulement à billes 6205-2RS\n250\npièce\n31,80\n20%\n7.950,00\nTON-HP-26X-12\nToner noir HP 26X\n6\nunité\n1.249,00\nIBAN : FR76 1042 5014 9684 6527 1114 742\n7%\n7.494,00\nHamza Tazi\nCAB-RJ45-5-13\nCâble réseau RJ45 cat. 6, 5 m\n20\nunité\n24,75\n7%\n495,00\nMAS-FFP2-14\nMasques FFP2, boîte de 20\n10\nboîte\n45,60\n7%\n456,00\nFIL-PET-1K-15\nFilm étirable 500 mm, rouleau\n6\nrouleau\n88,60\n7%\n531,60\nDET-SOL-5L-16\nDétergent sols, bidon 5 L\n24\nbidon\n64,90\n20%\n1.557,60\nROU-6205-17\nRoulement à billes 6205-2RS\n4\npièce\n31,80\n20%\n127,20\nGAN-NIT-M-18\nGants nitrile taille M, boîte de 100\n12\nboîte\n56,00\n20%\n672,00\nCAR-DBL-A4-19\nCartons double cannelure\n5\nlot\n412,00\n20%\n2.060,00\n40x30x30\nCAR-DBL-A4-20\nCartons double cannelure\n120\nlot\n412,00\n7%\n49.440,00\n40x30x30\nFIL-PET-1K-21\nFilm étirable 500 mm, rouleau\n250\nrouleau\n88,60\n20%\n22.150,00\nRIB : 011 640 0001234567890123 45 - Banque Populaire Tanger\nPage 1/2\nAttn: Leila El Idrissi",
+  "spans": [
+   {
+    "type": "PHONE",
+    "start": 81,
+    "end": 99
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 1275,
+    "end": 1308
+   },
+   {
+    "type": "PERSON",
+    "start": 1321,
+    "end": 1331
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 1975,
+    "end": 2002
+   },
+   {
+    "type": "PERSON",
+    "start": 2044,
+    "end": 2060
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_invoice_03",
+  "page": 2,
+  "text": "ROU-6205-22\nRoulement à billes 6205-2RS\n120\npièce\n31,80\n20%\n3.816,00\nCHA-ERG-02-23\nChaise de bureau ergonomique\n2\nunité\n1.890,00\n20%\n3.780,00\nDET-SOL-5L-24\nDétergent sols, bidon 5 L\n8\nbidon\n64,90\n7%\n519,20\nFIL-PET-1K-25\nFilm étirable 500 mm, rouleau\n8\nrouleau\n88,60\n20%\n708,80\nCAR-DBL-A4-26\nCartons double cannelure\n3\nlot\n412,00\n20%\n1.236,00\n40x30x30\nHUI-15W40-27\nHuile moteur 15W40, bidon 5 L\n60\nbidon\n215,00\n20%\nIBAN : FR76 8699 1610 8800 1240 2683 444\n12.900,00\nCLE-USB-64-28\nClé USB 64 Go\n25\nunité\n79,50\n20%\n1.987,50\nTON-HP-26X-29\nToner noir HP 26X\n5\nunité\n1.249,00\n7%\n6.245,00\nENV-C4-250-30\nEnveloppes C4 kraft, paquet de\n50\npaquet\n143,20\n20%\n7.160,00\n250\nMAS-FFP2-31\nMasques FFP2, boîte de 20\n10\nboîte\n45,60\n20%\n456,00\nReceived by: Main Warehouse\nGAN-NIT-M-32\nGants nitrile taille M, boîte de 100\n1\nboîte\n56,00\n7%\n56,00\nPAP-A3-90-33\nPapier A3 90 g, ramette de 500\n8\nramette\nReceived by: Youssef Bennani\n62,40\n20%\n499,20\nCAB-RJ45-5-34\nCâble réseau RJ45 cat. 6, 5 m\n250\nunité\n24,75\n20%\n6.187,50\nCLE-USB-64-35\nClé USB 64 Go\n5\nunité\n79,50\n7%\n397,50\nCHA-ERG-02-36\nChaise de bureau ergonomique\n250\nunité\n1.890,00\n20%\n472.500,00\nROU-6205-37\nRoulement à billes 6205-2RS\n20\npièce\n31,80\n7%\n636,00\nDET-SOL-5L-38\nDétergent sols, bidon 5 L\n25\nbidon\nAttn: Mehdi Lahlou\n64,90\n7%\n1.622,50\nCAR-DBL-A4-39\nCartons double cannelure\n5\nlot\n412,00\n7%\n2.060,00\n40x30x30\nTotal hors taxes\n738.335,60\nTVA 7 %\n5.784,86\nTVA 20 %\n131.138,96\nTotal TTC\n875.259,42\nRIB : 011 640 0001234567890123 45 - Banque Populaire Tanger\nPage 2/2",
+  "spans": [
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 421,
+    "end": 454
+   },
+   {
+    "type": "PERSON",
+    "start": 893,
+    "end": 908
+   },
+   {
+    "type": "PERSON",
+    "start": 1248,
+    "end": 1260
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 1444,
+    "end": 1471
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_invoice_04",
+  "page": 1,
+  "text": "Médina Papeterie SARL\nInvoice\n7 place du 9 Avril\n93000 Tétouan\nPhone: +212 5 39 34 12 78\nVAT No.: 003492772937792\nInvoice No.: FA-2026-8981\nDate: 21/09/26\nDue: 20/11/26\nCustomer PO: CMD-00198\nCurrency: MAD\nCustomer\nTanja Agro SA\nZone industrielle Mghogha, lot 120\n90000 Tanger\nVAT No.: 003016492190017\nItem code\nDescription\nQuantity\nContact : Leila Lahlou - Tél : 0522-57-83-80\nUnit Price\nAmount\nFIL-PET-1K\nQuarterly preventive maintenance service for\n12.5\n88.60\n1107.50\nthe production equipment\nMAS-FFP2\nFFP2 masks, box of 20\n250\n45.60\n11400.00\nHUI-15W40\nLAHLOU Mehdi\n15W40 engine oil, 5 L can\nReceived by: EL IDRISSI Salma\n1\n215.00\n215.00\nCLE-USB-64\nUSB stick 64 GB\n50\n79.50\n3975.00\nROU-6205\nBall bearing 6205-2RS\n250\n31.80\n7950.00\nSubtotal\n24647.50\nTax\n4929.50\nReceived by: Main Warehouse\nTotal\n29577.00\nRIB : 011 640 0001234567890123 45 - Banque Populaire Tanger",
+  "spans": [
+   {
+    "type": "PHONE",
+    "start": 70,
+    "end": 88
+   },
+   {
+    "type": "PERSON",
+    "start": 343,
+    "end": 355
+   },
+   {
+    "type": "PHONE",
+    "start": 364,
+    "end": 377
+   },
+   {
+    "type": "PERSON",
+    "start": 556,
+    "end": 568
+   },
+   {
+    "type": "PERSON",
+    "start": 608,
+    "end": 624
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 813,
+    "end": 840
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_invoice_05",
+  "page": 1,
+  "text": "Kasbah Informatique SA\nInvoice\n112 boulevard Zerktouni, 20000 Casablanca\nInvoice No.: FA-2026-0011\nDate: 21-11-2026\nDue Date: 05-01-2027\nCustomer PO: CMD-00190\nCurrency: MAD\nBuyer\nRif Textile SARL\n25 rue de Fès, 93000 Tétouan\nRef.\nItem\nQuantity\nUnit\nUnit Price\nVAT\nAmount\nCLE-USB-64\nUSB stick 64 GB\n2\nunit\n79.50\n7 %\n159.00\nTON-HP-26X\nHP 26X black toner\n4\nunit\n1249.00\n7 %\n4996.00\nCAR-DBL-A4\nDouble wall boxes 40x30x30\n100\nlot\n412.00\n20 %\n41200.00\nFIL-PET-1K\nStretch film 500 mm, roll\n12.5\nroll\n88.60\n7 %\n1107.50\nRéceptionné par : Mrs TAZI Leila\nPAP-A3-90\nReceived by: Nadia Bennani\nA3 paper 90 g, ream of 500\n5\nream\n62.40\n7 %\n312.00\nGAN-NIT-M\nNitrile gloves size M, box of 100\n1\nbox\n56.00\n7 %\n56.00\nECR-24-FHD\n24 inch Full HD monitor\n30\nunit\n1375.00\n7 %\n41250.00\nCHA-ERG-02\nErgonomic office chair\n12\nunit\n1890.00\n20 %\n22680.00\nSubtotal\n111760.50\nTotal VAT\n16127.64\nGrand total\n127888.14\nRIB : 011 640 0001234567890123 45 - Banque Populaire Tanger\nRéf. client : CL-2026-0412\nPage 1/1",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 534,
+    "end": 544
+   },
+   {
+    "type": "PERSON",
+    "start": 568,
+    "end": 581
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 893,
+    "end": 920
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_invoice_06",
+  "page": 1,
+  "text": "FACTURE ORIGINALE\nN° de facture\nDate facture\nDate d'échéance\nVotre commande\nDevise\n2026-FAC-1393\n27-09-2026\n26-11-2026\nBC-2026-820\nRIB : FR76 9892 1075 2403 0781 3058 687 - BMCE Bank Casablanca\nMAD\nFournisseur\nDestinataire\nNord Équipement SA\nRif Textile SARL\nZone industrielle Gzenaya, lot 52\n25 rue de Fès\n90100 Tanger\n93000 Tétouan\nICE 000899260526324\nRéférence\nDésignation\nQuantité\nU.\nPrix U.\nTVA %\nTotal HT\nGAN-NIT-M\nGants nitrile taille M, boîte de 100\n250\nboîte\n56,00\n20,00\n14 000,00\nENV-C4-250\nEnveloppes C4 kraft, paquet de 250\n120\npaquet\n143,20\n20,00\n17 184,00\nPAP-A3-90\nPapier A3 90 g, ramette de 500\n24\nramette\n62,40\n20,00\n1 497,60\nTotal HT\n32 681,60\nTVA 20 %\n6 536,32\nTotal TTC\n39 217,92\nRIB : 011 640 0001234567890123 45 - Banque Populaire Tanger",
+  "spans": [
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 137,
+    "end": 170
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 706,
+    "end": 733
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_invoice_07",
+  "page": 1,
+  "text": "Argan Services SARL\nFacture\n3 avenue Moulay Youssef, 10000 Rabat\nICE : 002238782197820\nRéf. facture\nDate de facture\nN° commande\nMonnaie\nFA-2026-5459\n17-10-2026\nCMD-00571\nMAD\nAdressé à\nAtlantique Santé SA\n9 boulevard Mohammed VI, 10000 Rabat\nCode article\nDésignation\nQuantité\nContact: TAZI Salma | o.berrada@atlas-bureau.ma\nP.U. HT\nTotal HT\nGAN-NIT-M\nGSM : 06 26 73 73 43\nGants nitrile taille M, boîte de 100\n24\n56,00\n1 344,00\nFIL-PET-1K\nFilm étirable 500 mm, rouleau\n5\n88,60\n443,00\nCLE-USB-64\nClé USB 64 Go\n12\n79,50\n954,00\nSTY-BL-50\nStylos bille bleus, boîte de 50\n6\n38,90\n233,40\nCAF-GR-1K\nCafé en grains, sachet 1 kg\n15\n149,00\nReceived by: Nadia El Idrissi\n2 235,00\nPAP-A3-90\nPapier A3 90 g, ramette de 500\n2\n62,40\n124,80\nHUI-15W40\nHuile moteur 15W40, bidon 5 L\n7,5\nLivré par : TAZI Hamza (chauffeur)\n215,00\n1 612,50\nTotal hors taxes\n6 946,70\nTVA\n1 389,34\nTotal à payer\n8 336,04",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 284,
+    "end": 294
+   },
+   {
+    "type": "EMAIL",
+    "start": 297,
+    "end": 322
+   },
+   {
+    "type": "PHONE",
+    "start": 356,
+    "end": 370
+   },
+   {
+    "type": "PERSON",
+    "start": 641,
+    "end": 657
+   },
+   {
+    "type": "PERSON",
+    "start": 779,
+    "end": 789
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_invoice_08",
+  "page": 1,
+  "text": "Argan Services SARL\nFacture\n3 avenue Moulay Youssef\n10000 Rabat\nTél : +212 5 39 34 12 78\nNuméro de facture\nINV-09568\nI.C.E. : 008785608746652\nDate facture\n2026-09-27\nDate d'échéance\nGSM : 06 78 09 56 62\n2026-11-26\nBon de commande N°\nCMD-00899\nAcheteur\nGroupe Horizon Distribution SA\nAvenue des FAR, immeuble Nour\nRéf. client : CL-2026-0412\n20000 Casablanca\nI.C.E. : 002532166662736\nDescription\nQté\nPU HT\nTVA %\nMontant\nPrestation de maintenance préventive trimestrielle\n24\n79,50\n20 %\n1 908,00\ndes équipements de production\nCafé en grains, sachet 1 kg\n60\n149,00\n20 %\n8 940,00\nTotal HT\nContact : TAZI Imane - Tél : +212 6 40 84 74 15\n10 848,00\nTVA 20 %\n2 169,60\nTotal TVA\n2 169,60\nTotal TTC\n13 017,60",
+  "spans": [
+   {
+    "type": "PHONE",
+    "start": 70,
+    "end": 88
+   },
+   {
+    "type": "PHONE",
+    "start": 188,
+    "end": 202
+   },
+   {
+    "type": "PERSON",
+    "start": 593,
+    "end": 603
+   },
+   {
+    "type": "PHONE",
+    "start": 612,
+    "end": 630
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_invoice_09",
+  "page": 1,
+  "text": "Sahara Bureautique SARL\nFacture\nN° 14, rue Ibn Battouta, 90000 Tanger\nFacture N°\nDate de facture\nDate d'échéance\nDevise\nFA-2026-8446\n27 novembre 2026\n11 janvier 2027\nDhs\nAcheteur\nTanja Agro SA\nZone industrielle Mghogha, lot 120, 90000 Tanger\nI.C.E. : 000471264476857\nCode\nLibellé\nQté.\nU.\nPU HT\nTotal HT\nDET-SOL-5L-01\nDétergent sols, bidon 5 L\n15\nbidon\n64,90\n973,50\nHUI-15W40-02\nHuile moteur 15W40, bidon 5 L\n24\nbidon\n215,00\n5160,00\nECR-24-FHD-03\nÉcran 24 pouces Full HD\n8\nunité\n1375,00\n11000,00\nPAP-A3-90-04\nPapier A3 90 g, ramette de 500\n12\nEmail : h.berrada@medina-papeterie.ma\nramette\n62,40\n748,80\nTON-HP-26X-05\nContact: Omar Lahlou | h.amrani@atlas-bureau.ma\nToner noir HP 26X\n24\nunité\n1249,00\n29976,00\nENV-C4-250-06\nEnveloppes C4 kraft, paquet de 250\n250\npaquet\n143,20\n35800,00\nROU-6205-07\nRoulement à billes 6205-2RS\n250\npièce\n31,80\n7950,00\nGAN-NIT-M-08\nGants nitrile taille M, boîte de 100\n50\nboîte\n56,00\n2800,00\nMAS-FFP2-09\nMasques FFP2, boîte de 20\n30\nboîte\n45,60\n1368,00\nCHA-ERG-02-10\nChaise de bureau ergonomique\n2\nunité\n1890,00\n3780,00\nFIL-PET-1K-11\nFilm étirable 500 mm, rouleau\n250\nrouleau\n88,60\n22150,00\nSTY-BL-50-12\nStylos bille bleus, boîte de 50\n24\nboîte\n38,90\n933,60\nCAF-GR-1K-13\nCafé en grains, sachet 1 kg\n250\nsachet\n149,00\n37250,00\nCAR-DBL-A4-14\nCartons double cannelure 40x30x30\n4\nlot\n412,00\n1648,00\nCAB-RJ45-5-15\nCâble réseau RJ45 cat. 6, 5 m\n4\nunité\n24,75\n99,00\nCLE-USB-64-16\nClé USB 64 Go\n4\nunité\n79,50\n318,00\nGAN-NIT-M-17\nGants nitrile taille M, boîte de 100\n40\nboîte\n56,00\n2240,00\nReceived by: Main Warehouse\nSTY-BL-50-18\nStylos bille bleus, boîte de 50\n4\nboîte\n38,90\n155,60\nHUI-15W40-19\nHuile moteur 15W40, bidon 5 L\n24\nbidon\n215,00\n5160,00\nHUI-15W40-20\nHuile moteur 15W40, bidon 5 L\n12\nbidon\n215,00\n2580,00\nDET-SOL-5L-21\nDétergent sols, bidon 5 L\n12,5\nbidon\n64,90\n811,25\nCAB-RJ45-5-22\nCâble réseau RJ45 cat. 6, 5 m\n2\nunité\n24,75\n49,50\nROU-6205-23\nRoulement à billes 6205-2RS\n3\npièce\n31,80\n95,40\nHUI-15W40-24\nHuile moteur 15W40, bidon 5 L\n2,5\nbidon\n215,00\n537,50\nHUI-15W40-25\nHuile moteur 15W40, bidon 5 L\n3\nbidon\n215,00\n645,00\nCAB-RJ45-5-26\nCâble réseau RJ45 cat. 6, 5 m\n1\nunité\nContact : EL IDRISSI Imane - Tél : 05 22 23 09 00\n24,75\n24,75\nGAN-NIT-M-27\nGants nitrile taille M, boîte de 100\n8\nboîte\n56,00\n448,00\nCAF-GR-1K-28\nCafé en grains, sachet 1 kg\n40\nsachet\n149,00\n5960,00\nPAP-A3-90-29\nPapier A3 90 g, ramette de 500\n40\nramette\n62,40\n2496,00\nGAN-NIT-M-30\nGants nitrile taille M, boîte de 100\n4\nboîte\n56,00\n224,00\nPage 1/3",
+  "spans": [
+   {
+    "type": "EMAIL",
+    "start": 550,
+    "end": 579
+   },
+   {
+    "type": "PERSON",
+    "start": 624,
+    "end": 635
+   },
+   {
+    "type": "EMAIL",
+    "start": 638,
+    "end": 662
+   },
+   {
+    "type": "PERSON",
+    "start": 2119,
+    "end": 2135
+   },
+   {
+    "type": "PHONE",
+    "start": 2144,
+    "end": 2158
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_invoice_09",
+  "page": 2,
+  "text": "GAN-NIT-M-31\nGants nitrile taille M, boîte de 100\n30\nboîte\n56,00\n1680,00\nCAB-RJ45-5-32\nCâble réseau RJ45 cat. 6, 5 m\n50\nunité\n24,75\n1237,50\nENV-C4-250-33\nEnveloppes C4 kraft, paquet de 250\n12\npaquet\n143,20\n1718,40\nRéceptionné par : Magasin central\nPAP-A3-90-34\nPapier A3 90 g, ramette de 500\n4\nramette\n62,40\n249,60\nHUI-15W40-35\nHuile moteur 15W40, bidon 5 L\n15\nbidon\n215,00\n3225,00\nReceived by: Hamza Bennani\nCAB-RJ45-5-36\nCâble réseau RJ45 cat. 6, 5 m\n120\nunité\n24,75\n2970,00\nGAN-NIT-M-37\nGants nitrile taille M, boîte de 100\n12\nboîte\n56,00\n672,00\nTotal HT\n195134,40\nTVA 20 %\n39026,88\nTotal TVA\n39026,88\nNet à payer\n234161,28\nPage 2/3",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 395,
+    "end": 408
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_invoice_09",
+  "page": 3,
+  "text": "\nReceived by: Main Warehouse",
+  "spans": []
+ },
+ {
+  "document": "eval/eval_invoice_10",
+  "page": 1,
+  "text": "Cèdre Logistique SARL\nFacture\nParc d'activités Ouled Saleh, lot 9\n27182 Bouskoura\nNuméro de facture : FA-2026-7710\nICE : 008888124518099\nReceived by: Salma Berrada\nDate facture : 17 novembre 2026\nÉchéance : 17 décembre 2026\nVotre réf. : PO/26/0891\nDevise : Euro\nAdressé à\nGroupe Horizon Distribution SA\nAvenue des FAR, immeuble Nour\n20000 Casablanca\nICE : 000818917944310\nCode article\nDescription\nUnité\nQuantité\nPU HT\nTVA %\nMontant HT\nHUI-15W40\nHuile moteur 15W40, bidon 5 L\nbidon\n12\n215,00\n14%\n2.580,00\nDET-SOL-5L\nDétergent sols, bidon 5 L\nbidon\n12,5\n64,90\n7%\n811,25\nFIL-PET-1K\nFilm étirable 500 mm, rouleau\nrouleau\n100\n88,60\n7%\nRIB : 050 250 2924994028700637 34 - BMCE Bank Casablanca\n8.860,00\nMAS-FFP2\nMasques FFP2, boîte de 20\nboîte\n60\n45,60\n14%\n2.736,00\nCAR-DBL-A4\nCartons double cannelure\nlot\n25\n412,00\n7%\n10.300,00\nIBAN : 050 870 3151102555400722 15\n40x30x30\nGAN-NIT-M\nGants nitrile taille M, boîte de 100\nboîte\n120\n56,00\n14%\n6.720,00\nENV-C4-250\nEnveloppes C4 kraft, paquet de\npaquet\n20\n143,20\n14%\n2.864,00\n250\nRIB : FR76 4107 1276 2526 6054 5905 138 - Attijariwafa Bank Rabat\nSous-total HT\n34.871,25\nTVA\n3.483,99\nNet à payer\n38.355,24\nRIB : 011 640 0001234567890123 45 - Banque Populaire Tanger",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 150,
+    "end": 163
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 636,
+    "end": 663
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 829,
+    "end": 856
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 1024,
+    "end": 1057
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 1149,
+    "end": 1176
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_invoice_11",
+  "page": 1,
+  "text": "FACTURE\nN° de facture\nINV-05329\nDate facture\n12/11/26\nRéf. commande\nPO/26/0648\nMonnaie\nMAD\nVendeur\nAdressé à\nKasbah Informatique SA\nGroupe Horizon Distribution SA\n112 boulevard Zerktouni\nAvenue des FAR, immeuble Nour\n20000 Casablanca\n20000 Casablanca\nTél : +212 5 39 34 12 78\nICE N° 009873239377517\nICE N° 000187419360019\nCode\nArticle\nU.\nQté\nP.U. HT\nTaux TVA\nTotal HT\nMAS-FFP2\nPrestation de maintenance préventive\nboîte\n120\n45,60\n20 %\n5 472,00\ntrimestrielle des équipements de\nproduction\nFIL-PET-1K\nFilm étirable 500 mm, rouleau\nrouleau\n6\n88,60\n7 %\n531,60\nENV-C4-250\nEnveloppes C4 kraft, paquet de 250\npaquet\n5\n143,20\n7 %\n716,00\nDET-SOL-5L\nDétergent sols, bidon 5 L\nbidon\n60\nContact : Imane Tazi - Tél : +212 6 87 59 86 24\n64,90\n7 %\n3 894,00\nHUI-15W40\nHuile moteur 15W40, bidon 5 L\nbidon\n7,5\n215,00\n20 %\n1 612,50\nTotal hors taxes\n12 226,10\nTVA 7 %\n359,91\nTVA 20 %\n1 416,90\nNet à payer\n14 002,91",
+  "spans": [
+   {
+    "type": "PHONE",
+    "start": 257,
+    "end": 275
+   },
+   {
+    "type": "PERSON",
+    "start": 685,
+    "end": 695
+   },
+   {
+    "type": "PHONE",
+    "start": 704,
+    "end": 722
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_invoice_12",
+  "page": 1,
+  "text": "Invoice\nInvoice No.\nInvoice Date\nDue\nYour order\nCurrency\nINV-09578\n25/11/2026\n25/12/2026\nCMD-00277\nMAD\nVendor\nSold To\nNord Équipement SA\nLivré par : Leila Berrada (chauffeur)\nRif Textile SARL\nZone industrielle Gzenaya, lot 52\n25 rue de Fès\n90100 Tanger\n93000 Tétouan\nVAT No.: 002236690040534\nVAT No.: 004954159444272\nDescription\nQuantity\nUnit Price\nVAT %\nNet\nQuarterly preventive maintenance service for the\n60\n45.60\n20.00\n2,736.00\nproduction equipment\nNitrile gloves size M, box of 100\n20\n56.00\n20.00\n1,120.00\nUSB stick 64 GB\n1\n79.50\n20.00\n79.50\nDouble wall boxes 40x30x30\n20\n412.00\n20.00\n8,240.00\nBall bearing 6205-2RS\n5\n31.80\n20.00\n159.00\nTotal excl. VAT\n12,334.50\nVAT\n2,466.90\nContact: Omar Lahlou | l.tazi@medina-papeterie.ma\nGrand total\n14,801.40\nPage 1/1",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 149,
+    "end": 162
+   },
+   {
+    "type": "PERSON",
+    "start": 690,
+    "end": 701
+   },
+   {
+    "type": "EMAIL",
+    "start": 704,
+    "end": 730
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_invoice_13",
+  "page": 1,
+  "text": "FACTURE\nRéf. facture\nF2026/05807\nDate de facture\n23.11.2026\nDate d'échéance\n23.12.2026\nBon de commande N°\nCMD-00745\nMonnaie\nDH\nVendeur\nClient\nSahara Bureautique SARL\nTanja Agro SA\nN° 14, rue Ibn Battouta\nZone industrielle Mghogha, lot 120\n90000 Tanger\n90000 Tanger\nICE N° 009173410563867\nICE N° 002471515067524\nCode article\nDescription\nQté.\nUnité\nP.U. HT\nTVA %\nMontant\nCAB-RJ45-5\nCâble réseau RJ45 cat. 6, 5 m\n3\nunité\n24,75\n20 %\n74,25\nECR-24-FHD\nÉcran 24 pouces Full HD\n8\nunité\n1 375,00\n20 %\n11 000,00\nMontant HT\n11 074,25\nTotal TVA\n2 214,85\nNet à payer\nContact: LAHLOU Omar | imane.chraibi@atlas-bureau.ma\n13 289,10\nRIB : 011 640 0001234567890123 45 - Banque Populaire Tanger",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 563,
+    "end": 574
+   },
+   {
+    "type": "EMAIL",
+    "start": 577,
+    "end": 606
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 623,
+    "end": 650
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_invoice_14",
+  "page": 1,
+  "text": "FACTURE ORIGINALE\nFacture n°\nF2026/04979\nDate d'émission\n2026-11-07\nDate limite de paiement\n2026-12-22\nVotre réf.\nPO/26/0010\nDevise\nDH\nÉmetteur\nAcheteur\nNadia Lahlou\nDelta Pièces Techniques SA\nGroupe Horizon Distribution SA\nZone franche, îlot 4\nAvenue des FAR, immeuble Nour\n90000 Tanger\n20000 Casablanca\nI.C.E. : 001394363196766\nI.C.E. : 009840581401854\nRéférence\nDescription\nUnité\nQuantité\nPrix U.\nTaux TVA\nTotal HT\nCAF-GR-1K\nPrestation de maintenance\nsachet\n120\n149,00\n10,00 %\n17 880,00\npréventive trimestrielle des\néquipements de production\nTON-HP-26X\nToner noir HP 26X\nunité\n60\n1 249,00\n10,00 %\n74 940,00\nReceived by: Leila Lahlou\nENV-C4-250\nEnveloppes C4 kraft, paquet de 250\npaquet\n3\n143,20\n10,00 %\n429,60\nPAP-A3-90\nPapier A3 90 g, ramette de 500\nramette\n60\n62,40\n14,00 %\n3 744,00\nMAS-FFP2\nMasques FFP2, boîte de 20\nboîte\n3\n45,60\n10,00 %\nRéceptionné par : Magasin central\nIBAN : 050 395 3508450906716599 84\n136,80\nCAR-DBL-A4\nCartons double cannelure 40x30x30\nlot\n10\n412,00\n10,00 %\n4 120,00\nMontant HT\n101 250,40\nTVA 10 %\n9 750,64\nTVA 14 %\n524,16\nTotal TVA\n10 274,80\nTotal TTC\n111 525,20\nRIB : 011 640 0001234567890123 45 - Banque Populaire Tanger\nPage 1/1",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 153,
+    "end": 165
+   },
+   {
+    "type": "PERSON",
+    "start": 623,
+    "end": 635
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 886,
+    "end": 913
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 1100,
+    "end": 1127
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_purchase_order_01",
+  "page": 1,
+  "text": "Rif Textile SARL\nPURCHASE ORDER\nContact: BERRADA Imane | h.bennani@medina-papeterie.ma\n25 rue de Fès, 93000 Tétouan\nPO Number\nOrder Date\nCurrency\nCMD-02649\n18-11-2026\nMAD\nSupplier\nKasbah Informatique SA\n112 boulevard Zerktouni, 20000 Casablanca\nTax ID: 000928326065088\nSKU\nDescription\nIBAN : 011 592 6567204576985157 53\nUnit\nQuantity\nUnit Price\nVAT\nGSM : 0522-89-41-69\nNet\nGAN-NIT-M\nNitrile gloves size M, box of 100\nbox\n8\n56.00\n10 %\n448.00\nCHA-ERG-02\nErgonomic office chair\nunit\n4\n1890.00\n10 %\n7560.00\nCLE-USB-64\nUSB stick 64 GB\nunit\n12\n79.50\n7 %\n954.00\nSTY-BL-50\nBlue ballpoint pens, box of 50\nbox\n15\n38.90\n10 %\n583.50\nENV-C4-250\nC4 kraft envelopes, pack of 250\npack\n15\n143.20\n7 %\n2148.00\nCAR-DBL-A4\nDouble wall boxes 40x30x30\nlot\n12\n412.00\n7 %\n4944.00\nNet total\n16637.50\nVAT 7 %\n563.22\nVAT 10 %\n859.15\nTotal VAT\n1422.37\nGrand total\n18059.87\nRIB : 011 640 0001234567890123 45 - Banque Populaire Tanger\nPage 1/1",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 41,
+    "end": 54
+   },
+   {
+    "type": "EMAIL",
+    "start": 57,
+    "end": 86
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 292,
+    "end": 319
+   },
+   {
+    "type": "PHONE",
+    "start": 355,
+    "end": 368
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 850,
+    "end": 877
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_purchase_order_02",
+  "page": 1,
+  "text": "Groupe Horizon Distribution SA\nCOMMANDE FOURNISSEUR\nAvenue des FAR, immeuble Nour, 20000 Casablanca\nCommande N°\nÉmis le\nRIB : FR76 1981 0952 1793 1814 8516 451 - Crédit du Maroc Fès\nMonnaie\nBC-2026-6356\n18/10/2026\nMAD\nVendeur\nCèdre Logistique SARL\nParc d'activités Ouled Saleh, lot 9\nLivré par : Transports Atlas SARL\n27182 Bouskoura\nTél : +212 5 39 34 12 78\nI.C.E. : 003567287265473\nDescription\nQuantité\nUnité\nPrix U.\nTotal HT\nEmail : omar.elidrissi@horizon-distribution.com\nStylos bille bleus, boîte de 50\n4\nboîte\n38,90\n155,60\nHuile moteur 15W40, bidon 5 L\n7,5\nbidon\n215,00\n1612,50\nCâble réseau RJ45 cat. 6, 5 m\n8\nunité\n24,75\n198,00\nDétergent sols, bidon 5 L\n25\nbidon\n64,90\n1622,50\nClé USB 64 Go\n50\nunité\n79,50\n3975,00\nToner noir HP 26X\n30\nunité\n1249,00\n37470,00\nÉcran 24 pouces Full HD\n20\nunité\n1375,00\n27500,00\nTotal HT\n72533,60\nTVA 20 %\n14506,72\nTotal TVA\n14506,72\nRéceptionné par : Mr Hamza El Idrissi\nTotal à payer\n87040,32\nPage 1/1",
+  "spans": [
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 126,
+    "end": 159
+   },
+   {
+    "type": "PHONE",
+    "start": 340,
+    "end": 358
+   },
+   {
+    "type": "EMAIL",
+    "start": 436,
+    "end": 475
+   },
+   {
+    "type": "PERSON",
+    "start": 891,
+    "end": 907
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_purchase_order_03",
+  "page": 1,
+  "text": "Groupe Horizon Distribution SA\nBON DE COMMANDE\nAvenue des FAR, immeuble Nour, 20000 Casablanca\nCommande N°\nPO/26/6486\nDate de commande\n2026-09-28\nMonnaie\nMAD\nFournisseur\nNord Équipement SA\nZone industrielle Gzenaya, lot 52, 90100 Tanger\nTél : +212 5 39 34 12 78\nICE N° 007571936290330\nCode article\nDescription\nQté\nUM\nPU HT\nTVA %\nMontant HT\nENV-C4-250-01\nEnveloppes C4 kraft, paquet de\n24\npaquet\n143,20\n20,00 %\n3436,80\n250\nGAN-NIT-M-02\nGants nitrile taille M, boîte de 100\n60\nboîte\n56,00\n20,00 %\n3360,00\nSTY-BL-50-03\nStylos bille bleus, boîte de 50\n24\nboîte\n38,90\n20,00 %\n933,60\nROU-6205-04\nRoulement à billes 6205-2RS\n8\npièce\n31,80\n20,00 %\n254,40\nECR-24-FHD-05\nÉcran 24 pouces Full HD\n25\nunité\n1375,00\n20,00 %\n34375,00\nCAR-DBL-A4-06\nCartons double cannelure\n60\nlot\n412,00\n20,00 %\n24720,00\n40x30x30\nHUI-15W40-07\nHuile moteur 15W40, bidon 5 L\n30\nbidon\n215,00\n20,00 %\n6450,00\nCLE-USB-64-08\nClé USB 64 Go\n20\nunité\n79,50\n20,00 %\n1590,00\nDET-SOL-5L-09\nDétergent sols, bidon 5 L\n15\nbidon\n64,90\n20,00 %\n973,50\nCHA-ERG-02-10\nChaise de bureau ergonomique\n30\nunité\n1890,00\n20,00 %\n56700,00\nCAB-RJ45-5-11\nCâble réseau RJ45 cat. 6, 5 m\n30\nunité\n24,75\n20,00 %\n742,50\nFIL-PET-1K-12\nFilm étirable 500 mm, rouleau\n12\nrouleau\n88,60\n20,00 %\n1063,20\nTON-HP-26X-13\nToner noir HP 26X\n5\nunité\n1249,00\n20,00 %\n6245,00\nCAF-GR-1K-14\nCafé en grains, sachet 1 kg\n3\nsachet\n149,00\n20,00 %\n447,00\nPAP-A3-90-15\nPapier A3 90 g, ramette de 500\n3\nramette\n62,40\n20,00 %\n187,20\nMAS-FFP2-16\nMasques FFP2, boîte de 20\n12\nboîte\n45,60\nTAZI Imane\n20,00 %\n547,20\nMAS-FFP2-17\nMasques FFP2, boîte de 20\n30\nboîte\n45,60\n20,00 %\n1368,00\nCAF-GR-1K-18\nCafé en grains, sachet 1 kg\n30\nRéf. client : CL-2026-0412\nsachet\n149,00\n20,00 %\n4470,00\nHUI-15W40-19\nHuile moteur 15W40, bidon 5 L\n3\nbidon\n215,00\n20,00 %\n645,00\nTON-HP-26X-20\nToner noir HP 26X\n12\nunité\n1249,00\n20,00 %\n14988,00\nHUI-15W40-21\nHuile moteur 15W40, bidon 5 L\n30\nbidon\n215,00\n20,00 %\n6450,00\nENV-C4-250-22\nEnveloppes C4 kraft, paquet de\n30\npaquet\n143,20\n20,00 %\n4296,00\n250\nCHA-ERG-02-23\nChaise de bureau ergonomique\n15\nunité\n1890,00\n20,00 %\n28350,00\nSTY-BL-50-24\nStylos bille bleus, boîte de 50\n24\nboîte\nGSM : 0522-13-02-35\n38,90\n20,00 %\n933,60\nROU-6205-25\nRoulement à billes 6205-2RS\n60\npièce\n31,80\n20,00 %\n1908,00\nCLE-USB-64-26\nClé USB 64 Go\n2\nunité\n79,50\n20,00 %\n159,00\nGAN-NIT-M-27\nGants nitrile taille M, boîte de 100\n1\nboîte\n56,00\n20,00 %\n56,00\nPage 1/2",
+  "spans": [
+   {
+    "type": "PHONE",
+    "start": 243,
+    "end": 261
+   },
+   {
+    "type": "PERSON",
+    "start": 1494,
+    "end": 1504
+   },
+   {
+    "type": "PHONE",
+    "start": 2123,
+    "end": 2136
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_purchase_order_03",
+  "page": 2,
+  "text": "CAF-GR-1K-28\nCode fournisseur : 0004512\nCafé en grains, sachet 1 kg\n24\nsachet\n149,00\n20,00 %\n3576,00\nENV-C4-250-29\nEnveloppes C4 kraft, paquet de\n5\npaquet\n143,20\n20,00 %\n716,00\n250\nENV-C4-250-30\nEnveloppes C4 kraft, paquet de\n100\npaquet\n143,20\n20,00 %\n14320,00\n250\nGAN-NIT-M-31\nGants nitrile taille M, boîte de 100\n10\nboîte\n56,00\n20,00 %\n560,00\nCAF-GR-1K-32\nCafé en grains, sachet 1 kg\n60\nsachet\n149,00\n20,00 %\n8940,00\nPAP-A3-90-33\nPapier A3 90 g, ramette de 500\n12\nramette\n62,40\n20,00 %\n748,80\nPAP-A3-90-34\nPapier A3 90 g, ramette de 500\n20\nramette\n62,40\n20,00 %\n1248,00\nSTY-BL-50-35\nStylos bille bleus, boîte de 50\n25\nboîte\n38,90\n20,00 %\n972,50\nCLE-USB-64-36\nClé USB 64 Go\nRIB : FR76 6671 0734 2628 5976 2333 883 - Attijariwafa Bank Rabat\n100\nunité\n79,50\n20,00 %\n7950,00\nCHA-ERG-02-37\nChaise de bureau ergonomique\n60\nunité\n1890,00\n20,00 %\n113400,00\nENV-C4-250-38\nEnveloppes C4 kraft, paquet de\n3\npaquet\n143,20\n20,00 %\n429,60\n250\nHUI-15W40-39\nHuile moteur 15W40, bidon 5 L\n3\nbidon\n215,00\n20,00 %\n645,00\nCAR-DBL-A4-40\nCartons double cannelure\n3\nlot\n412,00\n20,00 %\n1236,00\n40x30x30\nECR-24-FHD-41\nÉcran 24 pouces Full HD\n2\nunité\n1375,00\n20,00 %\n2750,00\nCAB-RJ45-5-42\nCâble réseau RJ45 cat. 6, 5 m\n15\nunité\n24,75\n20,00 %\n371,25\nCAF-GR-1K-43\nCafé en grains, sachet 1 kg\n250\nsachet\n149,00\n20,00 %\n37250,00\nTON-HP-26X-44\nToner noir HP 26X\n5\nunité\n1249,00\n20,00 %\n6245,00\nECR-24-FHD-45\nÉcran 24 pouces Full HD\n60\nunité\n1375,00\n20,00 %\n82500,00\nTotal hors taxes\n489507,15\nTVA\n97901,43\nMontant TTC\n587408,58\nPage 2/2",
+  "spans": [
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 681,
+    "end": 714
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_purchase_order_04",
+  "page": 1,
+  "text": "PURCHASE ORDER\nOrder No.\nBC-2026-6627\nPO Date\n10/11/2026\nRequired by\n17/11/2026\nCurrency\nMAD\nFrom\nIBAN : 007 379 0784996089801582 85\nBill To\nMédina Papeterie SARL\nGroupe Horizon Distribution SA\n7 place du 9 Avril\nAvenue des FAR, immeuble Nour\n93000 Tétouan\n20000 Casablanca\nTax ID: 000540804513433\nTax ID: 008287481326340\nSKU\nDescription\nQty\nUnit\nUnit Price\nNet\nCAR-DBL-A4\nDouble wall boxes 40x30x30\n2\nlot\n412.00\n824.00\nPAP-A3-90\nA3 paper 90 g, ream of 500\n250\nream\n62.40\n15600.00\nNet total\n16424.00\nVAT 20 %\n3284.80\nTotal VAT\n3284.80\nGrand total\n19708.80\nContact : Hamza Tazi - Tél : 06 84 83 22 43",
+  "spans": [
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 105,
+    "end": 132
+   },
+   {
+    "type": "PERSON",
+    "start": 566,
+    "end": 576
+   },
+   {
+    "type": "PHONE",
+    "start": 585,
+    "end": 599
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_purchase_order_05",
+  "page": 1,
+  "text": "Tanja Agro SA\nBON DE COMMANDE\nZone industrielle Mghogha, lot 120, 90000 Tanger\nN° de commande : PO/26/7809\nDate commande : 08.11.2026\nLivraison souhaitée le : 23.11.2026\nMonnaie : MAD\nÉmetteur\nKasbah Informatique SA\n112 boulevard Zerktouni\n20000 Casablanca\nTél : +212 5 39 34 12 78\nI.C.E. : 000579841213102\nCode\nLibellé\nQté\nUM\nPrix U.\nTVA\nMontant HT\nECR-24-FHD\nPrestation de maintenance préventive\n3\nunité\n1.375,00\nLivré par : Transports Atlas SARL\n10%\n4.125,00\ntrimestrielle des équipements de\nproduction\nHUI-15W40\nHuile moteur 15W40, bidon 5 L\n40\nbidon\n215,00\n7%\n8.600,00\nENV-C4-250\nEnveloppes C4 kraft, paquet de 250\n2\npaquet\n143,20\n7%\n286,40\nGAN-NIT-M\nGants nitrile taille M, boîte de 100\n4\nboîte\n56,00\n10%\n224,00\nCAF-GR-1K\nCafé en grains, sachet 1 kg\n2\nsachet\n149,00\nNadia Berrada\n7%\n298,00\nPAP-A3-90\nPapier A3 90 g, ramette de 500\n5\nramette\n62,40\n7%\n312,00\nSous-total HT\n13.845,40\nTotal TVA\n1.099,65\nTotal TTC\n14.945,05",
+  "spans": [
+   {
+    "type": "PHONE",
+    "start": 263,
+    "end": 281
+   },
+   {
+    "type": "PERSON",
+    "start": 772,
+    "end": 785
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_purchase_order_06",
+  "page": 1,
+  "text": "Bon de commande\nRéf. commande : CMD-06735\nContact : Service comptabilité\nDate : 05/09/26\nLivraison souhaitée le : 20/09/26\nÉmetteur\nClient\nSahara Bureautique SARL\nAtlantique Santé SA\nN° 14, rue Ibn Battouta, 90000 Tanger\n9 boulevard Mohammed VI, 10000 Rabat\nI.C.E. : 000384890261256\nCode article\nDescription\nQuantité\nUnité\nPU HT\nMontant HT\nCHA-ERG-02\nPrestation de maintenance préventive\n5\nunité\n1 890,00\n9 450,00\ntrimestrielle des équipements de\nGSM : 0522-96-71-43\nproduction\nENV-C4-250\nEnveloppes C4 kraft, paquet de 250\n120\npaquet\n143,20\n17 184,00\nTON-HP-26X\nToner noir HP 26X\n8\nunité\n1 249,00\n9 992,00\nMAS-FFP2\nMasques FFP2, boîte de 20\n4\nboîte\n45,60\n182,40\nFIL-PET-1K\nFilm étirable 500 mm, rouleau\n7,5\nrouleau\n88,60\n664,50\nTotal hors taxes\n37 472,90\nGSM : +212 6 06 16 63 74\nMontant TVA\n3 211,84\nMontant TTC\n40 684,74",
+  "spans": [
+   {
+    "type": "PHONE",
+    "start": 453,
+    "end": 466
+   },
+   {
+    "type": "PHONE",
+    "start": 762,
+    "end": 780
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_purchase_order_07",
+  "page": 1,
+  "text": "Bon de commande\nCommande N°\nBC-2026-2253\nDate de commande\n2026-11-12\nLivraison souhaitée le\n2026-12-03\nDevise\nDH\nVendeur\nCommandé par\nMédina Papeterie SARL\nRéceptionné par : Magasin central\nAtlantique Santé SA\n7 place du 9 Avril\n9 boulevard Mohammed VI\n93000 Tétouan\n10000 Rabat\nI.C.E. : 003080671768815\nDescription\nQté.\nU.\nPrix unitaire\nTVA %\nTotal HT\nHuile moteur 15W40, bidon 5 L\n7,5\nbidon\n215,00\n14%\n1.612,50\nDétergent sols, bidon 5 L\n7,5\nbidon\n64,90\n14%\n486,75\nChaise de bureau ergonomique\n25\nunité\n1.890,00\n7%\n47.250,00\nFilm étirable 500 mm, rouleau\n7,5\nrouleau\n88,60\n14%\n664,50\nTotal hors taxes\n50.013,75\nTVA\n3.694,43\nMontant TTC\nContact: Mehdi Chraibi | mehdi.berrada@atlas-bureau.ma\n53.708,18\nRIB : 011 640 0001234567890123 45 - Banque Populaire Tanger",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 646,
+    "end": 659
+   },
+   {
+    "type": "EMAIL",
+    "start": 662,
+    "end": 691
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 708,
+    "end": 735
+   }
+  ]
+ },
+ {
+  "document": "eval/eval_purchase_order_08",
+  "page": 1,
+  "text": "Groupe Horizon Distribution SA\nPurchase Order\nAvenue des FAR, immeuble Nour, 20000 Casablanca\nPO #\nOrder Date\nCurrency\nPO/26/4241\n11/11/2026\nEuro\nFrom\nKasbah Informatique SA\n112 boulevard Zerktouni, 20000 Casablanca\nTax ID: 009912529004178\nDescription\nQuantity\nUoM\nUnit Price\nTax\nLine Total\n24 inch Full HD monitor\n40\nunit\n1375.00\n20.00\n55000.00\nHP 26X black toner\n50\nunit\n1249.00\n20.00\n62450.00\nRéceptionné par : Mme CHRAIBI Nadia\nTotal excl. VAT\nRéf. client : CL-2026-0412\n117450.00\nVAT 20 %\n23490.00\nTotal VAT\n23490.00\nTotal\n140940.00",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 418,
+    "end": 431
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_goods_received_note_01",
+  "page": 1,
+  "text": "Imperial Hôtels Maroc SA\nRÉCEPTION DE MARCHANDISES\nBoulevard de la Corniche, 20180 Casablanca\nBR N° : RM07274\nRéceptionné le : 2026-11-12\nVotre commande : CMD-00187\nÉmetteur\nFès Électro Distribution SA\n45 avenue des Almohades, 30000 Fès\nTél : +212 5 39 34 12 78\nICE N° 006210737110257 - RC : 48213\nRéf. article\nDescription\nQté BC\nQté réceptionnée\nU.M.\nCAF-GR-1K\nLivré par : TAZI Hamza (chauffeur)\nCafé en grains, sachet 1 kg\n8\n5\nsachet\nFIL-PET-1K\nFilm étirable 500 mm, rouleau\n15\n15\nrouleau\nMAS-FFP2\nMasques FFP2, boîte de 20\n4\n1\nboîte\nENV-C4-250\nEnveloppes C4 kraft, paquet de 250\n8\n5\nAttn: Omar Amrani\nContact: LAHLOU Nadia | mehdi.elidrissi@medina-papeterie.ma\npaquet\nCAB-RJ45-5\nCâble réseau RJ45 cat. 6, 5 m\n15\n15\nunité\nCLE-USB-64\nContact: Mehdi Lahlou | h.lahlou@atlas-bureau.ma\nClé USB 64 Go\n100\n100\nunité\nTON-HP-26X\nToner noir HP 26X\n30\n28\nunité\nRéceptionné par : M. Karim Alaoui\nPage 1/1",
+  "spans": [
+   {
+    "type": "PHONE",
+    "start": 243,
+    "end": 261
+   },
+   {
+    "type": "PERSON",
+    "start": 374,
+    "end": 384
+   },
+   {
+    "type": "PERSON",
+    "start": 592,
+    "end": 603
+   },
+   {
+    "type": "PERSON",
+    "start": 613,
+    "end": 625
+   },
+   {
+    "type": "EMAIL",
+    "start": 628,
+    "end": 663
+   },
+   {
+    "type": "PERSON",
+    "start": 744,
+    "end": 756
+   },
+   {
+    "type": "EMAIL",
+    "start": 759,
+    "end": 783
+   },
+   {
+    "type": "PERSON",
+    "start": 874,
+    "end": 886
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_goods_received_note_02",
+  "page": 1,
+  "text": "Groupe Horizon Distribution SA\nRÉCEPTION DE MARCHANDISES\nAvenue des FAR, immeuble Nour, 20000 Casablanca\nBon N°\nRéceptionné par : M. Salma Chraibi\nReçu le\nRéf. BC\nRM00059\n25-09-2026\nOA-26-0095\nPrestataire\nCèdre Logistique SARL\nParc d'activités Ouled Saleh, lot 9\n27182 Bouskoura\nRéceptionné par : Magasin central\nICE : 001550177855467 - RC : 48213\nRéférence\nDescription\nQté livrée\nU.M.\nCAF-GR-1K\nCafé en grains, sachet 1 kg\n25\nsachet\nCAB-RJ45-5\nCâble réseau RJ45 cat. 6, 5 m\n25\nunité\nSAC-PP-50\nSacs polypropylène 50 kg, lot de 100\n12\nlot\nFIL-PET-1K\nFilm étirable 500 mm, rouleau\n4,5\nrouleau\nROU-6205\nRoulement à billes 6205-2RS\n30\npièce\nVIS-M8-40\nVis inox M8 x 40, boîte de 200\n100\nboîte\nRéceptionné par : M. Karim Alaoui\nPage 1/1",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 133,
+    "end": 146
+   },
+   {
+    "type": "PERSON",
+    "start": 709,
+    "end": 721
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_goods_received_note_03",
+  "page": 1,
+  "text": "Tanja Agro SA\nBON DE RÉCEPTION\nZone industrielle Mghogha, lot 120, 90000 Tanger\nBon de réception N°\nDate\nVotre commande\nRM07347\n3 oct. 2026\nCMD-00275\nFournisseur\nNord Équipement SA\nZone industrielle Gzenaya, lot 52\nLivré par : Transports Atlas SARL\n90100 Tanger\nTél : +212 5 39 34 12 78\nN° ICE : 009971115420516\nN°\nRéférence\nDescription\nLivré\nU.M.\n1\nCAB-RJ45-5-01\nCâble réseau RJ45 cat. 6, 5 m\n4\nunité\n2\nECR-24-FHD-02\nÉcran 24 pouces Full HD\n60\nunité\n3\nTON-HP-26X-03\nToner noir HP 26X\n250\nunité\n4\nHUI-15W40-04\nHuile moteur 15W40, bidon 5 L\n5\nbidon\n5\nROU-6205-05\nRoulement à billes 6205-2RS\n250\npièce\n6\nSTY-BL-50-06\nStylos bille bleus, boîte de 50\n19\nboîte\n7\nDET-SOL-5L-07\nDétergent sols, bidon 5 L\n12\nbidon\n8\nVIS-M8-40-08\nVis inox M8 x 40, boîte de 200\n96\nboîte\n9\nSAC-PP-50-09\nSacs polypropylène 50 kg, lot de 100\n50\nlot\n10\nFIL-PET-1K-10\nFilm étirable 500 mm, rouleau\n12,5\nrouleau\n11\nPAL-1208-11\nPalette bois 1200 x 800\n1\npièce\n12\nCHA-ERG-02-12\nChaise de bureau ergonomique\n8\nunité\n13\nCLE-USB-64-13\nClé USB 64 Go\n20\nunité\n14\nPAP-A3-90-14\nPapier A3 90 g, ramette de 500\n6\nramette\n15\nGAN-NIT-M-15\nGants nitrile taille M, boîte de 100\n2\nboîte\n16\nDIS-SSD-1T-16\nDisque SSD 1 To\n40\nunité\n17\nENV-C4-250-17\nEnveloppes C4 kraft, paquet de 250\n40\npaquet\n18\nMAS-FFP2-18\nMasques FFP2, boîte de 20\n8\nboîte\n19\nCAR-DBL-A4-19\nCartons double cannelure 40x30x30\n4\nlot\n20\nCAF-GR-1K-20\nCafé en grains, sachet 1 kg\n8\nsachet\n21\nECR-24-FHD-21\nÉcran 24 pouces Full HD\n60\nunité\n22\nENV-C4-250-22\nEnveloppes C4 kraft, paquet de 250\n250\npaquet\n23\nDET-SOL-5L-23\nDétergent sols, bidon 5 L\n1,5\nbidon\n24\nCAF-GR-1K-24\nCafé en grains, sachet 1 kg\n23\nsachet\n25\nDET-SOL-5L-25\nDétergent sols, bidon 5 L\n7,5\nbidon\n26\nDIS-SSD-1T-26\nDisque SSD 1 To\n60\nunité\n27\nCHA-ERG-02-27\nChaise de bureau ergonomique\n5\nunité\n28\nSAC-PP-50-28\nSacs polypropylène 50 kg, lot de 100\n8\nlot\nRIB : 011 640 0001234567890123 45 - Banque Populaire Tanger\nPage 1/2",
+  "spans": [
+   {
+    "type": "PHONE",
+    "start": 268,
+    "end": 286
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 1837,
+    "end": 1864
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_goods_received_note_03",
+  "page": 2,
+  "text": "N°\nRéférence\nDescription\nLivré\nU.M.\n29\nHUI-15W40-29\nHuile moteur 15W40, bidon 5 L\n24\nbidon\n30\nPAL-1208-30\nPalette bois 1200 x 800\n60\npièce\n31\nTON-HP-26X-31\nToner noir HP 26X\n12\nunité\n32\nENV-C4-250-32\nEnveloppes C4 kraft, paquet de 250\n4\npaquet\n33\nDIS-SSD-1T-33\nDisque SSD 1 To\n2\nunité\n34\nENV-C4-250-34\nEnveloppes C4 kraft, paquet de 250\nAttn: CHRAIBI Nadia\n5\npaquet\n35\nTON-HP-26X-35\nToner noir HP 26X\n24\nunité\n36\nDIS-SSD-1T-36\nDisque SSD 1 To\nNadia El Idrissi\n4\nunité\n37\nDET-SOL-5L-37\nDétergent sols, bidon 5 L\n20\nbidon\n38\nCAR-DBL-A4-38\nCartons double cannelure 40x30x30\n5\nlot\nRéceptionné par : M. Karim Alaoui\nRIB : 011 640 0001234567890123 45 - Banque Populaire Tanger\nPage 2/2",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 343,
+    "end": 356
+   },
+   {
+    "type": "PERSON",
+    "start": 443,
+    "end": 459
+   },
+   {
+    "type": "PERSON",
+    "start": 598,
+    "end": 610
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 617,
+    "end": 644
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_goods_received_note_04",
+  "page": 1,
+  "text": "Rif Textile SARL\nBORDEREAU DE RÉCEPTION\n25 rue de Fès, 93000 Tétouan\nBon N°\nGRN-4553\nDate de réception\nRéf. client : CL-2026-0412\n03/10/26\nRéf. commande\nCMD-00835\nFournisseur\nCèdre Logistique SARL\nParc d'activités Ouled Saleh, lot 9\n27182 Bouskoura\nN° ICE : 009188914118474\nRéférence\nLibellé article\nLivré\nU.M.\nPAP-A3-90\nPapier A3 90 g, ramette de 500\n1\nramette\nCAB-RJ45-5\nCâble réseau RJ45 cat. 6, 5 m\nContact: BERRADA Nadia | i.amrani@medina-papeterie.ma\n3\nunité\nContact : Imane El Idrissi - Tél : 06 43 30 05 44\nTON-HP-26X\nToner noir HP 26X\n19\nLivré par : AMRANI Hamza (chauffeur)\nunité\nDET-SOL-5L\nDétergent sols, bidon 5 L\n46\nbidon\nGAN-NIT-M\nGants nitrile taille M, boîte de 100\n37\nboîte\nDIS-SSD-1T\nDisque SSD 1 To\n8\nunité\nECR-24-FHD\nÉcran 24 pouces Full HD\n50\nunité\nRéceptionné par : M. Karim Alaoui\nRIB : 011 640 0001234567890123 45 - Banque Populaire Tanger",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 412,
+    "end": 425
+   },
+   {
+    "type": "EMAIL",
+    "start": 428,
+    "end": 456
+   },
+   {
+    "type": "PERSON",
+    "start": 475,
+    "end": 491
+   },
+   {
+    "type": "PHONE",
+    "start": 500,
+    "end": 514
+   },
+   {
+    "type": "PERSON",
+    "start": 559,
+    "end": 571
+   },
+   {
+    "type": "PERSON",
+    "start": 792,
+    "end": 804
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 811,
+    "end": 838
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_goods_received_note_05",
+  "page": 1,
+  "text": "Tanja Agro SA\nGOODS RECEIVED NOTE\nZone industrielle Mghogha, lot 120, 90000 Tanger\nReceiving No.\nGRN-3629\nDate received\n10-11-2026\nYour order\nCMD-00156\nSupplier\nKasbah Informatique SA\n112 boulevard Zerktouni\n20000 Casablanca\nVAT No.: 002734568315820 - Reg. No. 48213\nLine\nRef.\nDescription\nPO qty\nReceived\nUoM\n1\nFIL-PET-1K\nStretch film 500 mm, roll\n7.5\n6.5\nroll\n2\nDET-SOL-5L\nFloor detergent, 5 L can\n100\n100\ncan\n3\nPAP-A3-90\nA3 paper 90 g, ream of 500\n250\n250\nream\n4\nVIS-M8-40\nStainless screws M8 x 40, box of 200\n6\n5\nbox\n5\nSAC-PP-50\nLivré par : Transports Atlas SARL\n50 kg PP bags, lot of 100\n120\n120\nlot\n6\nDIS-SSD-1T\n1 TB SSD drive\n5\n5\nunit\nReceived by: Karim Alaoui",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 654,
+    "end": 666
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_goods_received_note_06",
+  "page": 1,
+  "text": "Coopérative Laitière Saïss\nGSM : +212 6 16 29 25 36\nGoods Receipt\nRoute d'Imouzzer km 6, 30000 Fès\nReceipt No.\nReceived on\nREC-26-2911\n04.09.2026\nVendor\nEmail : h.chraibi@horizon-distribution.com\nOasis Industrie SARL\nRoute de Rabat km 8, 90000 Tanger\nICE: 000250685278078 - Reg. No. 48213\nCode\nProduct\nQty received\nUoM\nPAP-A3-90\nA3 paper 90 g, ream of 500\n12\nream\nECR-24-FHD\n24 inch Full HD monitor\n60\nunit\nVIS-M8-40\nStainless screws M8 x 40, box of 200\n15\nbox\nROU-6205\nBall bearing 6205-2RS\n1\npiece\nCAF-GR-1K\nEL IDRISSI Mehdi\nCoffee beans, 1 kg bag\n50\nbag\nReceived by: Karim Alaoui",
+  "spans": [
+   {
+    "type": "PHONE",
+    "start": 33,
+    "end": 51
+   },
+   {
+    "type": "EMAIL",
+    "start": 161,
+    "end": 195
+   },
+   {
+    "type": "PERSON",
+    "start": 510,
+    "end": 526
+   },
+   {
+    "type": "PERSON",
+    "start": 570,
+    "end": 582
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_goods_received_note_07",
+  "page": 1,
+  "text": "Groupe Horizon Distribution SA\nReceiving Report\nAvenue des FAR, immeuble Nour, 20000 Casablanca\nGRN No.: BR-2026-8018\nDate: November 12, 2026\nPO Number: OA-26-0910\nVendor\nOriental Matériaux SARL\nRoute de Taourirt km 4, 60000 Oujda\nTax ID: 004746902596999 - Reg. No. 48213\nPart No.\nDescription\nQty ordered\nQty received\nUOM\nFIL-PET-1K\nStretch film 500 mm, roll\n20\n20\nroll\nMAS-FFP2\nFFP2 masks, box of 20\n250\n250\nbox\nDET-SOL-5L\nAttn: Leila Berrada\nFloor detergent, 5 L can\n1\n1\ncan\nEmail : nadia.elidrissi@atlas-bureau.ma\nReceived by: Karim Alaoui",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 430,
+    "end": 443
+   },
+   {
+    "type": "EMAIL",
+    "start": 485,
+    "end": 516
+   },
+   {
+    "type": "PERSON",
+    "start": 530,
+    "end": 542
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_goods_received_note_08",
+  "page": 1,
+  "text": "Coopérative Laitière Saïss\nBORDEREAU DE RÉCEPTION\nRoute d'Imouzzer km 6, 30000 Fès\nBon de réception N°\nDate\nN° BC\nBR-2026-3757\n19/10/2026\nPO/26/0978\nVendeur\nSahara Bureautique SARL\nN° 14, rue Ibn Battouta\n90000 Tanger\nTél : +212 5 39 34 12 78\nI.C.E. : 002899438223578\nRéférence\nDésignation\nLivré\nU.V.\nFIL-PET-1K\nFilm étirable 500 mm, rouleau\n12,5\nrouleau\nMAS-FFP2\nMasques FFP2, boîte de 20\n119\nboîte\nENV-C4-250\nEnveloppes C4 kraft, paquet de 250\n30\nRIB : FR76 8458 6062 0571 7560 7004 241 - Crédit du Maroc Fès\npaquet\nGAN-NIT-M\nGants nitrile taille M, boîte de 100\n98\nboîte\nHUI-15W40\nHuile moteur 15W40, bidon 5 L\n97\nbidon\nRéf. client : CL-2026-0412\nRéceptionné par : M. Karim Alaoui",
+  "spans": [
+   {
+    "type": "PHONE",
+    "start": 224,
+    "end": 242
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 455,
+    "end": 488
+   },
+   {
+    "type": "PERSON",
+    "start": 671,
+    "end": 683
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_invoice_01",
+  "page": 1,
+  "text": "Oriental Matériaux SARL\nFacture\nRoute de Taourirt km 4, 60000 Oujda\nTél : +212 5 39 34 12 78\nIdentifiant ICE : 005285231091592\nFacture n°\nFCT007975\nDate de facture\n05/09/2026\nÉchéance\n05/10/2026\nBon de commande N°\nBC-2026-948\nLivré par : Transports Atlas SARL\nMonnaie\nEuro\nAcheteur\nRif Textile SARL\n25 rue de Fès, 93000 Tétouan\nIdentifiant ICE : 007498983043364\nRéf. article\nLibellé\nQuantité\nU.M.\nPrix unit. HT\nTotal HT\nDIS-SSD-1T\nDisque SSD 1 To\n10\nContact : Service comptabilité\nunité\nHamza Berrada\n689,00\n6 890,00\nPAL-1208\nPalette bois 1200 x 800\n12\npièce\n95,00\n1 140,00\nTotal hors taxes\n8 030,00\nT.V.A.\n1 606,00\nTotal T.T.C.\n9 636,00\nRIB : 011 640 0001234567890123 45 - Banque Populaire Tanger",
+  "spans": [
+   {
+    "type": "PHONE",
+    "start": 74,
+    "end": 92
+   },
+   {
+    "type": "PERSON",
+    "start": 487,
+    "end": 500
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 644,
+    "end": 671
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_invoice_02",
+  "page": 1,
+  "text": "Commercial Invoice\nInvoice No.\nFA-2026-6390\nBilling date\n2026-09-17\nPay by\n2026-11-01\nOrder ref.\nPO/26/0564\nCurrency code\nMAD\nSupplier\nSold To\nArgan Services SARL\nRif Textile SARL\n3 avenue Moulay Youssef, 10000 Rabat\n25 rue de Fès, 93000 Tétouan\nICE: 000365790818013\nICE: 000467774019410\nPart No.\nDescription\nQty\nPack\nUnit cost\nTax\nTotal\nTON-HP-26X\nHP 26X black toner\n20\nunit\n1249.00\n20 %\n24980.00\nHUI-15W40\n15W40 engine oil, 5 L can\n5\ncan\n215.00\n20 %\n1075.00\nENV-C4-250\nC4 kraft envelopes, pack of 250\n120\npack\n143.20\nReceived by: CHRAIBI Omar\n20 %\n17184.00\nNet total\n43239.00 MAD\nTotal tax\n8647.80 MAD\nAmount due\n51886.80 MAD\nRIB : 011 640 0001234567890123 45 - Banque Populaire Tanger",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 532,
+    "end": 544
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 634,
+    "end": 661
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_invoice_03",
+  "page": 1,
+  "text": "Facture commerciale\nPièce N°\nDate facture\nÉchéance\nFCT003423\n26 septembre 2026\n10 novembre 2026\nÉmetteur\nAttn: BENNANI Omar\nClient\nRéceptionné par : Mrs CHRAIBI Mehdi\nOasis Industrie SARL\nTanja Agro SA\nRoute de Rabat km 8, 90000 Tanger\nZone industrielle Mghogha, lot 120, 90000 Tanger\nTél : +212 5 39 34 12 78\nI.C.E. : 006111405370424\nI.C.E. : 009322551240450\nDésignation des articles\nUM\nQté\nP.U. HT\nMontant HT\nCafé en grains, sachet 1 kg\nsachet\n40\n149,00\n5 960,00\nCartons double cannelure 40x30x30\nlot\n20\n412,00\n8 240,00\nFilm étirable 500 mm, rouleau\nrouleau\n15\n88,60\n1 329,00\nRoulement à billes 6205-2RS\npièce\n100\n31,80\n3 180,00\nDétergent sols, bidon 5 L\nbidon\n100\n64,90\n6 490,00\nPapier A3 90 g, ramette de 500\nramette\n2\n62,40\n124,80\nStylos bille bleus, boîte de 50\nboîte\n5\n38,90\n194,50\nSacs polypropylène 50 kg, lot de 100\nlot\n1\n310,00\n310,00\nChaise de bureau ergonomique\nunité\n5\n1 890,00\n9 450,00\nDisque SSD 1 To\nunité\n25\n689,00\n17 225,00\nClé USB 64 Go\nunité\n3\n79,50\n238,50\nCâble réseau RJ45 cat. 6, 5 m\nunité\n24\n24,75\n594,00\nHuile moteur 15W40, bidon 5 L\nbidon\n100\n215,00\n21 500,00\nToner noir HP 26X\nunité\n30\n1 249,00\n37 470,00\nPalette bois 1200 x 800\npièce\n15\n95,00\n1 425,00\nEnveloppes C4 kraft, paquet de 250\npaquet\n24\n143,20\n3 436,80\nÉcran 24 pouces Full HD\nunité\n100\n1 375,00\n137 500,00\nGants nitrile taille M, boîte de 100\nboîte\n20\n56,00\n1 120,00\nMasques FFP2, boîte de 20\nboîte\n20\n45,60\n912,00\nVis inox M8 x 40, boîte de 200\nboîte\n120\n37,50\n4 500,00\nEnveloppes C4 kraft, paquet de 250\npaquet\n8\n143,20\n1 145,60\nCartons double cannelure 40x30x30\nlot\n30\n412,00\n12 360,00\nPalette bois 1200 x 800\npièce\n50\n95,00\n4 750,00\nMasques FFP2, boîte de 20\nboîte\n4\n45,60\n182,40\nChaise de bureau ergonomique\nunité\n12\n1 890,00\n22 680,00\nHuile moteur 15W40, bidon 5 L\nbidon\n7,5\n215,00\n1 612,50\nChaise de bureau ergonomique\nunité\n100\n1 890,00\n189 000,00\nCâble réseau RJ45 cat. 6, 5 m\nunité\n25\n24,75\n618,75\nVis inox M8 x 40, boîte de 200\nboîte\n5\n37,50\n187,50\nPage 1/2",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 111,
+    "end": 123
+   },
+   {
+    "type": "PERSON",
+    "start": 153,
+    "end": 166
+   },
+   {
+    "type": "PHONE",
+    "start": 291,
+    "end": 309
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_invoice_03",
+  "page": 2,
+  "text": "Toner noir HP 26X\nunité\n4\n1 249,00\n4 996,00\nSacs polypropylène 50 kg, lot de 100\nlot\n4\n310,00\n1 240,00\nVis inox M8 x 40, boîte de 200\nboîte\n40\n37,50\n1 500,00\nSacs polypropylène 50 kg, lot de 100\nlot\n40\n310,00\n12 400,00\nGants nitrile taille M, boîte de 100\nboîte\nReceived by: Main Warehouse\n250\n56,00\n14 000,00\nPapier A3 90 g, ramette de 500\nramette\n4\n62,40\n249,60\nToner noir HP 26X\nunité\n20\n1 249,00\n24 980,00\nCâble réseau RJ45 cat. 6, 5 m\nunité\n4\n24,75\n99,00\nCâble réseau RJ45 cat. 6, 5 m\nunité\n4\n24,75\n99,00\nClé USB 64 Go\nunité\n12\n79,50\n954,00\nSacs polypropylène 50 kg, lot de 100\nReceived by: Main Warehouse\nlot\n6\n310,00\n1 860,00\nMasques FFP2, boîte de 20\nIBAN : 230 312 5913081327840732 84\nboîte\n24\nContact : Nadia Lahlou - Tél : +212 6 18 49 42 77\n45,60\n1 094,40\nPalette bois 1200 x 800\npièce\n30\n95,00\n2 850,00\nSacs polypropylène 50 kg, lot de 100\nlot\n120\n310,00\n37 200,00\nMontant HT\n597 258,35\nT.V.A.\n119 451,67\nMontant TTC\n716 710,02\nPage 2/2",
+  "spans": [
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 666,
+    "end": 693
+   },
+   {
+    "type": "PERSON",
+    "start": 713,
+    "end": 725
+   },
+   {
+    "type": "PHONE",
+    "start": 734,
+    "end": 752
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_invoice_04",
+  "page": 1,
+  "text": "Facture\nFacture N° : FA-2026-6871\nDate : 12/11/26\nÉchéance : 12/12/26\nPrestataire\nAdressé à\nCèdre Logistique SARL\nImperial Hôtels Maroc SA\nParc d'activités Ouled Saleh, lot 9, 27182 Bouskoura\nBoulevard de la Corniche, 20180 Casablanca\nICE N° 001246498921075\nICE N° 000307813058677\nLigne\nN° article\nDescription\nQté.\nPrix U.\n% TVA\nMontant total HT\n1\nROU-6205\nRoulement à billes 6205-2RS\n12\n31,80\nAttn: Salma Bennani\n20%\n381,60\n2\nHUI-15W40\nHuile moteur 15W40, bidon 5 L\n6\nGSM : 06 72 92 37 20\n215,00\n20%\n1 290,00\nTotal H.T.\n1 671,60\nTVA 20 %\n334,32\nTotal TVA\n334,32\nTotal TTC\n2 005,92\nRIB : 011 640 0001234567890123 45 - Banque Populaire Tanger\nRéceptionné par : Magasin central\nReceived by: Main Warehouse",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 400,
+    "end": 413
+   },
+   {
+    "type": "PHONE",
+    "start": 475,
+    "end": 489
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 588,
+    "end": 615
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_invoice_05",
+  "page": 1,
+  "text": "Delta Pièces Techniques SA\nFacture commerciale\nZone franche, îlot 4\n90000 Tanger\nTél : +212 5 39 34 12 78\nN° Facture\nDate\nBon de commande N°\nMonnaie\nRéf. client : CL-2026-0412\nFA-2026-9512\n15/10/2026\nOA-26-0399\nMAD\nGSM : +212 6 90 80 94 04\nFacturé à\nImperial Hôtels Maroc SA\nBoulevard de la Corniche\n20180 Casablanca\nN° ICE : 009677325356387\nRéférence\nDésignation\nQuantité\nU.V.\nPU\nTotal HT\nPAP-A3-90\nPapier A3 90 g, ramette de 500\n25\nramette\n62,40\n1 560,00\nCAB-RJ45-5\nCâble réseau RJ45 cat. 6, 5 m\n25\nunité\n24,75\n618,75\nPAL-1208\nPalette bois 1200 x 800\n12\npièce\n95,00\n1 140,00\nDET-SOL-5L\nDétergent sols, bidon 5 L\n60\nbidon\n64,90\n3 894,00\nENV-C4-250\nEnveloppes C4 kraft, paquet de 250\n6\npaquet\n143,20\n859,20\nMontant HT\n8 071,95\nT.V.A.\n748,29\nMontant TTC\n8 820,24\nRIB : 011 640 0001234567890123 45 - Banque Populaire Tanger",
+  "spans": [
+   {
+    "type": "PHONE",
+    "start": 87,
+    "end": 105
+   },
+   {
+    "type": "PHONE",
+    "start": 221,
+    "end": 239
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 768,
+    "end": 795
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_invoice_06",
+  "page": 1,
+  "text": "Souss Emballages SARL\nINVOICE\nParc industriel Aït Melloul, lot 18, 80150 Agadir\nPhone: +212 5 39 34 12 78\nTax No.: 005110255540072 - Reg. No. 48213\nInvoice Number\nInvoice Date\nPayment due\nYour PO\nCurrency\nFCT007482\n01/11/26\n01/12/26\nBC-2026-855\nMAD\nBill To\nCoopérative Laitière Saïss\nRoute d'Imouzzer km 6, 30000 Fès\nTax No.: 001555463825029 - Reg. No. 48213\nDescription\nQuantity\nUnit\nUnit cost\nAmount\nQuarterly preventive maintenance service for\n60\nunit\n1890.00\n113400.00\nthe production equipment\n15W40 engine oil, 5 L can\n2\ncan\n215.00\n430.00\nStretch film 500 mm, roll\n25\nroll\n88.60\nRéceptionné par : Magasin central\n2215.00\nA3 paper 90 g, ream of 500\n8\nream\n62.40\n499.20\n50 kg PP bags, lot of 100\n24\nlot\n310.00\n7440.00\n24 inch Full HD monitor\n30\nunit\n1375.00\n41250.00\nNet total\n165234.20\nVAT 7 %\n550.90\nVAT 20 %\n31472.84\nTotal VAT\n32023.74\nTotal\n197257.94\nRIB : 011 640 0001234567890123 45 - Banque Populaire Tanger\nPage 1/1",
+  "spans": [
+   {
+    "type": "PHONE",
+    "start": 87,
+    "end": 105
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 864,
+    "end": 891
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_invoice_07",
+  "page": 1,
+  "text": "Commercial Invoice\nInvoice No.\nBilling date\nPay by\nOrder ref.\nINV-03187\nOctober 15, 2026\nDecember 14, 2026\nPO/26/0592\nSupplier\nCustomer\nMédina Papeterie SARL\nImperial Hôtels Maroc SA\n7 place du 9 Avril\nBoulevard de la Corniche\n93000 Tétouan\n20180 Casablanca\nPhone: +212 5 39 34 12 78\nLeila Tazi\nVAT No.: 009984126404234 - Reg. No. 48213\nVAT No.: 003508450906716 - Reg. No. 48213\nItem code\nItem description\nQty.\nPack\nRate\nVAT rate\nNet\nECR-24-FHD\nQuarterly preventive maintenance\n30\nunit\n1,375.00\n10%\n41,250.00\nservice for the production\nequipment\nGAN-NIT-M\nNitrile gloves size M, box of 100\nContact : Hamza El Idrissi - Tél : 05 22 04 48 26\n25\nbox\n56.00\n10%\n1,400.00\nTON-HP-26X\nHP 26X black toner\n4\nunit\n1,249.00\n10%\n4,996.00\nSAC-PP-50\n50 kg PP bags, lot of 100\n120\nlot\n310.00\n14%\n37,200.00\nMAS-FFP2\nFFP2 masks, box of 20\n20\nbox\n45.60\n10%\n912.00\nCAF-GR-1K\nCoffee beans, 1 kg bag\n120\nbag\n149.00\nContact : Youssef Amrani - Tél : 05 22 21 68 89\n14%\n17,880.00\nDIS-SSD-1T\n1 TB SSD drive\n3\nunit\nNadia Lahlou\n689.00\n10%\n2,067.00\nTotal before tax\n105,705.00\nTotal VAT\n12,773.70\nTotal amount\n118,478.70",
+  "spans": [
+   {
+    "type": "PHONE",
+    "start": 265,
+    "end": 283
+   },
+   {
+    "type": "PERSON",
+    "start": 284,
+    "end": 294
+   },
+   {
+    "type": "PERSON",
+    "start": 600,
+    "end": 616
+   },
+   {
+    "type": "PHONE",
+    "start": 625,
+    "end": 639
+   },
+   {
+    "type": "PERSON",
+    "start": 903,
+    "end": 917
+   },
+   {
+    "type": "PHONE",
+    "start": 926,
+    "end": 940
+   },
+   {
+    "type": "PERSON",
+    "start": 988,
+    "end": 1000
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_invoice_08",
+  "page": 1,
+  "text": "FACTURE\nSalma Chraibi\nFacture No\nFCT005414\nDate d'émission\n20/10/2026\nDate d'échéance\n19/12/2026\nVotre commande\nOA-26-0907\nPrestataire\nAcheteur\nNord Équipement SA\nRif Textile SARL\nZone industrielle Gzenaya, lot 52\n25 rue de Fès\n90100 Tanger\n93000 Tétouan\nTél : +212 5 39 34 12 78\nCode article\nArticle\nQté.\nU.\nPrix U.\nTVA %\nMontant\nMAS-FFP2\nMasques FFP2, boîte de 20\n120\nboîte\n45,60\n20%\n5.472,00\nCAR-DBL-A4\nCartons double cannelure\n25\nlot\n412,00\n10%\n10.300,00\n40x30x30\nSTY-BL-50\nStylos bille bleus, boîte de 50\n10\nboîte\n38,90\n10%\n389,00\nHUI-15W40\nHuile moteur 15W40, bidon 5 L\n15\nbidon\n215,00\n10%\n3.225,00\nENV-C4-250\nEnveloppes C4 kraft, paquet de\n12\npaquet\n143,20\n10%\n1.718,40\n250\nTON-HP-26X\nToner noir HP 26X\n4\nunité\n1.249,00\n20%\n4.996,00\nSAC-PP-50\nSacs polypropylène 50 kg, lot de\n1\nlot\n310,00\n20%\n310,00\n100\nCAB-RJ45-5\nCâble réseau RJ45 cat. 6, 5 m\nLivré par : BERRADA Nadia (chauffeur)\n8\nunité\n24,75\n10%\n198,00\nBase HT\n26.608,40\nTVA 10 %\n1.583,04\nTVA 20 %\nLivré par : AMRANI Youssef (chauffeur)\n2.155,60\nMontant TTC\n30.347,04\nPage 1/1",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 8,
+    "end": 21
+   },
+   {
+    "type": "PHONE",
+    "start": 261,
+    "end": 279
+   },
+   {
+    "type": "PERSON",
+    "start": 864,
+    "end": 877
+   },
+   {
+    "type": "PERSON",
+    "start": 972,
+    "end": 986
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_invoice_09",
+  "page": 1,
+  "text": "Tax Invoice\nInvoice #\nDate\nPay by\nOrder ref.\nCurrency code\n2026-FAC-9127\n14 Sep 2026\n13 Nov 2026\nOA-26-0053\nMAD\nVendor\nCustomer\nIBAN : 145 019 2303557515362350 00\nFès Électro Distribution SA\nGroupe Horizon Distribution SA\n45 avenue des Almohades\nAvenue des FAR, immeuble Nour\n30000 Fès\n20000 Casablanca\nPhone: +212 5 39 34 12 78\nVAT No.: 006922724020084\nVAT No.: 009801582859230\nItem\nNo. of units\nUoM\nRate\nVAT rate\nTotal\nQuarterly preventive maintenance service\n50\nunit\n79.50\n20 %\n3975.00\nfor the production equipment\nBlue ballpoint pens, box of 50\n250\nbox\n38.90\n20 %\n9725.00\n24 inch Full HD monitor\n2\nunit\n1375.00\n20 %\n2750.00\nHP 26X black toner\n6\nunit\n1249.00\n20 %\n7494.00\nDouble wall boxes 40x30x30\n3\nlot\n412.00\n20 %\n1236.00\nBall bearing 6205-2RS\n40\npiece\n31.80\n20 %\n1272.00\nCoffee beans, 1 kg bag\n8\nbag\n149.00\n20 %\n1192.00\nNitrile gloves size M, box of 100\n10\nbox\n56.00\n20 %\n560.00\n50 kg PP bags, lot of 100\nContact: Salma Berrada | omar.lahlou@atlas-bureau.ma\n250\nlot\n310.00\n20 %\n77500.00\nC4 kraft envelopes, pack of 250\n10\npack\n143.20\n20 %\n1432.00\nErgonomic office chair\n24\nunit\n1890.00\n20 %\n45360.00\nFFP2 masks, box of 20\n15\nbox\n45.60\n20 %\n684.00\nStretch film 500 mm, roll\n10\nroll\n88.60\n20 %\n886.00\nFloor detergent, 5 L can\n7.5\ncan\n64.90\n20 %\n486.75\n1 TB SSD drive\n2\nunit\n689.00\n20 %\n1378.00\n15W40 engine oil, 5 L can\n12.5\ncan\n215.00\n20 %\n2687.50\nRJ45 cat. 6 network cable, 5 m\n1\nunit\n24.75\n20 %\n24.75\nA3 paper 90 g, ream of 500\n8\nream\n62.40\n20 %\n499.20\nWooden pallet 1200 x 800\n10\npiece\n95.00\n20 %\n950.00\nStainless screws M8 x 40, box of 200\n2\nbox\n37.50\n20 %\n75.00\nErgonomic office chair\n4\nunit\n1890.00\n20 %\n7560.00\nRJ45 cat. 6 network cable, 5 m\n60\nunit\n24.75\n20 %\n1485.00\nRJ45 cat. 6 network cable, 5 m\n2\nunit\n24.75\n20 %\n49.50\nNitrile gloves size M, box of 100\n6\nbox\n56.00\n20 %\n336.00\nC4 kraft envelopes, pack of 250\n60\npack\nRéceptionné par : Mrs Leila Lahlou\n143.20\n20 %\n8592.00\nFFP2 masks, box of 20\n60\nbox\n45.60\n20 %\n2736.00\nRIB : 011 640 0001234567890123 45 - Banque Populaire Tanger\nPage 1/3",
+  "spans": [
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 135,
+    "end": 162
+   },
+   {
+    "type": "PHONE",
+    "start": 310,
+    "end": 328
+   },
+   {
+    "type": "PERSON",
+    "start": 921,
+    "end": 934
+   },
+   {
+    "type": "EMAIL",
+    "start": 937,
+    "end": 964
+   },
+   {
+    "type": "PERSON",
+    "start": 1857,
+    "end": 1869
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 1944,
+    "end": 1971
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_invoice_09",
+  "page": 2,
+  "text": "Item\nNo. of units\nUoM\nRate\nVAT rate\nTotal\nWooden pallet 1200 x 800\nIBAN : FR76 5565 0366 8222 5875 3210 505\n24\npiece\n95.00\n20 %\n2280.00\nBall bearing 6205-2RS\n8\npiece\n31.80\n20 %\n254.40\nFFP2 masks, box of 20\n50\nbox\n45.60\n20 %\n2280.00\nCoffee beans, 1 kg bag\n40\nbag\n149.00\n20 %\n5960.00\nBlue ballpoint pens, box of 50\n3\nbox\n38.90\n20 %\n116.70\nHP 26X black toner\n8\nunit\n1249.00\n20 %\n9992.00\nNitrile gloves size M, box of 100\n30\nbox\n56.00\n20 %\n1680.00\nFFP2 masks, box of 20\n15\nbox\n45.60\n20 %\n684.00\nRéceptionné par : M. Nadia Chraibi\nNitrile gloves size M, box of 100\n40\nbox\n56.00\n20 %\n2240.00\nHP 26X black toner\nGSM : 06 00 15 01 18\n15\nunit\n1249.00\n20 %\n18735.00\nTotal before tax\n225147.80\nTotal VAT\n45029.56\nTotal due\n270177.36\nRIB : 011 640 0001234567890123 45 - Banque Populaire Tanger\nPage 2/3\nCHRAIBI Omar",
+  "spans": [
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 74,
+    "end": 107
+   },
+   {
+    "type": "PERSON",
+    "start": 512,
+    "end": 525
+   },
+   {
+    "type": "PHONE",
+    "start": 611,
+    "end": 625
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 728,
+    "end": 755
+   },
+   {
+    "type": "PERSON",
+    "start": 791,
+    "end": 803
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_invoice_09",
+  "page": 3,
+  "text": "\nReceived by: Youssef El Idrissi\nAttn: Salma Chraibi\nIBAN : 007 525 7217884442288839 58",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 14,
+    "end": 32
+   },
+   {
+    "type": "PERSON",
+    "start": 39,
+    "end": 52
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 60,
+    "end": 87
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_invoice_10",
+  "page": 1,
+  "text": "Argan Services SARL\nFacture\n3 avenue Moulay Youssef, 10000 Rabat\nN° ICE : 009067967845860\nN° Facture\nFCT007102\nDate facture\n2026-09-16\nCommande client\nPO/26/0846\nDevise de facturation\nEuro\nClient facturé\nAtlantique Santé SA\n9 boulevard Mohammed VI, 10000 Rabat\nN° ICE : 002057175607004\nN° article\nDescription\nQté.\nUM\nP.U.\nTVA\nMontant\nCHA-ERG-02\nPrestation de maintenance\n10\nunité\n1890,00\n20%\n18900,00\npréventive trimestrielle des\néquipements de production\nROU-6205\nRoulement à billes 6205-2RS\n15\npièce\n31,80\n20%\n477,00\nCAF-GR-1K\nCafé en grains, sachet 1 kg\n6\nsachet\n149,00\n20%\n894,00\nVIS-M8-40\nVis inox M8 x 40, boîte de 200\n40\nboîte\n37,50\n20%\n1500,00\nDET-SOL-5L\nDétergent sols, bidon 5 L\nLivré par : LAHLOU Leila (chauffeur)\n3\nbidon\n64,90\n20%\nLivré par : Transports Atlas SARL\n194,70\nMAS-FFP2\nMasques FFP2, boîte de 20\n24\nboîte\n45,60\n20%\n1094,40\nPAL-1208\nPalette bois 1200 x 800\n3\npièce\n95,00\n20%\n285,00\nTotal HT\n23345,10\nTVA\n4669,02\nTotal à payer\n28014,12",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 701,
+    "end": 713
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_invoice_11",
+  "page": 1,
+  "text": "FACTURE ORIGINALE\nN° de facture\nF2026/08735\nDate\n18/11/26\nDate d'échéance de paiement\n18/12/26\nN° BC\nPO/26/0099\nDevise de facturation\nMAD\nVendeur\nClient\nDelta Pièces Techniques SA\nTanja Agro SA\nZone franche, îlot 4\nZone industrielle Mghogha, lot 120\n90000 Tanger\n90000 Tanger\nTél : +212 5 39 34 12 78\nIdentifiant ICE : 009613599010174 - RC : 48213\nDésignation\nNombre\nU.M.\nPrix U.\nTotal ligne\nPrestation de maintenance préventive trimestrielle\nContact: BERRADA Hamza | s.elidrissi@medina-papeterie.ma\n250\npaquet\n143,20\n35800,00\ndes équipements de production\nCafé en grains, sachet 1 kg\n10\nsachet\n149,00\n1490,00\nChaise de bureau ergonomique\n6\nLivré par : Mehdi Chraibi (chauffeur)\nunité\n1890,00\n11340,00\nSous-total HT\n48630,00 MAD\nTVA 20 %\n9726,00 MAD\nCode fournisseur : 0004512\nTotal TVA\n9726,00 MAD\nTotal TTC\n58356,00 MAD\nPage 1/1",
+  "spans": [
+   {
+    "type": "PHONE",
+    "start": 282,
+    "end": 300
+   },
+   {
+    "type": "PERSON",
+    "start": 452,
+    "end": 465
+   },
+   {
+    "type": "EMAIL",
+    "start": 468,
+    "end": 499
+   },
+   {
+    "type": "PERSON",
+    "start": 653,
+    "end": 666
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_invoice_12",
+  "page": 1,
+  "text": "Facture\nRéf. facture\nDate\nDate d'échéance de paiement\nDevise de facturation\n2026-FAC-8479\n18/10/2026\n17/11/2026\nEuro\nIBAN : 230 923 3572062673951639 41\nÉmetteur\nFacturer à\nMédina Papeterie SARL\nGroupe Horizon Distribution SA\n7 place du 9 Avril, 93000 Tétouan\nAvenue des FAR, immeuble Nour, 20000 Casablanca\nN° ICE : 009400938919482 - RC : 48213\nN° ICE : 005430745030370 - RC : 48213\nDésignation\nUM\nQuantité\nP.U.\nMontant HT\nFilm étirable 500 mm, rouleau\nrouleau\n24\n88,60\n2 126,40\nPapier A3 90 g, ramette de 500\nramette\n24\n62,40\n1 497,60\nClé USB 64 Go\nunité\n20\n79,50\n1 590,00\nChaise de bureau ergonomique\nunité\n25\nContact: CHRAIBI Hamza | nadia.lahlou@medina-papeterie.ma\n1 890,00\n47 250,00\nGants nitrile taille M, boîte de 100\nboîte\n8\n56,00\n448,00\nPalette bois 1200 x 800\npièce\n1\n95,00\n95,00\nDisque SSD 1 To\nunité\n1\n689,00\n689,00\nCâble réseau RJ45 cat. 6, 5 m\nunité\n6\n24,75\n148,50\nTotal hors taxes\n53 844,50\nTVA 20 %\n10 768,90\nTotal TVA\n10 768,90\nNet à payer\n64 613,40\nReceived by: CHRAIBI Youssef",
+  "spans": [
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 124,
+    "end": 151
+   },
+   {
+    "type": "PERSON",
+    "start": 621,
+    "end": 634
+   },
+   {
+    "type": "EMAIL",
+    "start": 637,
+    "end": 669
+   },
+   {
+    "type": "PERSON",
+    "start": 981,
+    "end": 996
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_invoice_13",
+  "page": 1,
+  "text": "Oriental Matériaux SARL\nFACTURE\nRoute de Taourirt km 4\n60000 Oujda\nTél : +212 5 39 34 12 78\nICE : 003210545771252\nNuméro de facture\nÉmise le\nINV-08996\n14 nov. 2026\nFacturer à\nTanja Agro SA\nZone industrielle Mghogha, lot 120\n90000 Tanger\nICE : 002178844422888\nCode\nLibellé\nQuantité\nP.U.\nTVA\nTotal HT\nGAN-NIT-M\nGants nitrile taille M, boîte de 100\n120\n56,00\n20,00 %\nAttn: Nadia Amrani\n6720,00\nReceived by: Main Warehouse\nDET-SOL-5L\nDétergent sols, bidon 5 L\n60\n64,90\n20,00 %\n3894,00\nVIS-M8-40\nVis inox M8 x 40, boîte de 200\n4\n37,50\n20,00 %\n150,00\nSTY-BL-50\nStylos bille bleus, boîte de 50\n15\n38,90\n20,00 %\n583,50\nPAL-1208\nPalette bois 1200 x 800\n40\n95,00\n20,00 %\n3800,00\nFIL-PET-1K\nFilm étirable 500 mm, rouleau\n20\n88,60\n20,00 %\n1772,00\nHUI-15W40\nHuile moteur 15W40, bidon 5 L\n60\n215,00\n20,00 %\n12900,00\nTotal HT\n29819,50\nMontant TVA\n5963,90\nTotal TTC\n35783,40\nPage 1/1",
+  "spans": [
+   {
+    "type": "PHONE",
+    "start": 73,
+    "end": 91
+   },
+   {
+    "type": "PERSON",
+    "start": 370,
+    "end": 382
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_invoice_14",
+  "page": 1,
+  "text": "Facture\nFacture n° : FCT005159\nDate d'émission : 3 oct. 2026\nDate d'échéance de paiement : 2 déc. 2026\nVotre commande : PO/26/0603\nDevise : MAD\nPrestataire\nFacturer à\nSouss Emballages SARL\nCoopérative Laitière Saïss\nParc industriel Aït Melloul, lot 18, 80150 Agadir\nRoute d'Imouzzer km 6, 30000 Fès\nTél : +212 5 39 34 12 78\nIdentifiant ICE : 001304822502668 - RC : 48213\nIdentifiant ICE : 009299888252382 - RC : 48213\nLibellé article\nQté fact.\nU.V.\nPU HT\nEmail : salma.amrani@medina-papeterie.ma\n% TVA\nMontant\nHuile moteur 15W40, bidon 5 L\n100\nbidon\n215,00\n20%\n21500,00\nCâble réseau RJ45 cat. 6, 5 m\n20\nunité\n24,75\n20%\n495,00\nChaise de bureau ergonomique\n2\nunité\n1890,00\n20%\n3780,00\nVis inox M8 x 40, boîte de 200\n30\nboîte\n37,50\n20%\n1125,00\nStylos bille bleus, boîte de 50\n60\nboîte\n38,90\nContact : Nadia Chraibi - Tél : 0522-93-54-06\n20%\n2334,00\nFilm étirable 500 mm, rouleau\n50\nrouleau\n88,60\n20%\n4430,00\nTotal HT\n33664,00\nMontant TVA\n6732,80\nTotal TTC\n40396,80\nRIB : 011 640 0001234567890123 45 - Banque Populaire Tanger",
+  "spans": [
+   {
+    "type": "PHONE",
+    "start": 305,
+    "end": 323
+   },
+   {
+    "type": "EMAIL",
+    "start": 463,
+    "end": 495
+   },
+   {
+    "type": "PERSON",
+    "start": 798,
+    "end": 811
+   },
+   {
+    "type": "PHONE",
+    "start": 820,
+    "end": 833
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 968,
+    "end": 995
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_purchase_order_01",
+  "page": 1,
+  "text": "Coopérative Laitière Saïss\nBON DE COMMANDE\nRoute d'Imouzzer km 6, 30000 Fès\nRéf. commande\nOA-26-5646\nDate de commande\n24 oct. 2026\nLivraison souhaitée le\n14 nov. 2026\nDevise\nMAD\nÉmetteur\nOriental Matériaux SARL\nRoute de Taourirt km 4\n60000 Oujda\nLibellé article\nQté fact.\nGSM : 05 22 73 66 96\nU.\nP.U. HT\nTaux\nTotal ligne\nIBAN : 007 151 6350995234696316 95\nÉcran 24 pouces Full HD\n8\nunité\n1.375,00\n20%\n11.000,00\nCafé en grains, sachet 1 kg\n10\nsachet\n149,00\n20%\n1.490,00\nMasques FFP2, boîte de 20\n8\nReceived by: Nadia Lahlou\nboîte\n45,60\n20%\n364,80\nToner noir HP 26X\n30\nunité\n1.249,00\n20%\n37.470,00\nGants nitrile taille M, boîte de 100\n10\nboîte\n56,00\n20%\n560,00\nPalette bois 1200 x 800\n1\npièce\n95,00\n20%\nCode fournisseur : 0004512\n95,00\nPapier A3 90 g, ramette de 500\n25\nramette\n62,40\n20%\n1.560,00\nMontant HT\n52.539,80\nMontant TVA\n10.507,96\nMontant TTC\n63.047,76\nPage 1/1",
+  "spans": [
+   {
+    "type": "PHONE",
+    "start": 278,
+    "end": 292
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 328,
+    "end": 355
+   },
+   {
+    "type": "PERSON",
+    "start": 510,
+    "end": 522
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_purchase_order_02",
+  "page": 1,
+  "text": "Tanja Agro SA\nCOMMANDE FOURNISSEUR\nZone industrielle Mghogha, lot 120, 90000 Tanger\nOrdre d'achat N° : BC-2026-9199\nDate BC : 04/09/2026\nLivraison prévue : 11/09/2026\nÉmetteur\nNord Équipement SA\nZone industrielle Gzenaya, lot 52, 90100 Tanger\nTél : +212 5 39 34 12 78\nICE : 005291315864394 - RC : 48213\n#\nN° article\nLivré par : Mehdi Berrada (chauffeur)\nArticle\nQté fact.\nUM\nP.U. HT\nTVA %\nTotal ligne\n1\nCLE-USB-64\nClé USB 64 Go\n50\nunité\n79,50\n20,00 %\n3975,00\n2\nDET-SOL-5L\nDétergent sols, bidon 5 L\n7,5\nbidon\n64,90\n20,00 %\n486,75\n3\nFIL-PET-1K\nFilm étirable 500 mm, rouleau\n12,5\nReceived by: Main Warehouse\nrouleau\n88,60\n20,00 %\n1107,50\n4\nCAF-GR-1K\nCafé en grains, sachet 1 kg\n40\nsachet\n149,00\n20,00 %\n5960,00\n5\nDIS-SSD-1T\nDisque SSD 1 To\n3\nunité\n689,00\n20,00 %\nRIB : FR76 9502 0217 4550 5677 1303 441 - Attijariwafa Bank Rabat\n2067,00\n6\nCAR-DBL-A4\nCartons double cannelure\n15\nlot\n412,00\n20,00 %\n6180,00\n40x30x30\nMontant HT\n19776,25\nTVA\n3955,25\nTotal T.T.C.\n23731,50",
+  "spans": [
+   {
+    "type": "PHONE",
+    "start": 249,
+    "end": 267
+   },
+   {
+    "type": "PERSON",
+    "start": 328,
+    "end": 341
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 766,
+    "end": 799
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_purchase_order_03",
+  "page": 1,
+  "text": "Groupe Horizon Distribution SA\nCOMMANDE FOURNISSEUR\nAvenue des FAR, immeuble Nour, 20000 Casablanca\nCommande N° : PO/26/7663\nDate d'émission : 05-11-2026\nLivraison souhaitée le : 20-11-2026\nDevise : MAD\nÉmetteur\nOriental Matériaux SARL\nRoute de Taourirt km 4\n60000 Oujda\nICE 004722530016844\n#\nArticle\nQuantité\nU.V.\nPU\n% TVA\nTotal ligne\n1\nHuile moteur 15W40, bidon 5 L\n2,5\nbidon\n215,00\n7%\n537,50\n2\nDétergent sols, bidon 5 L\n1\nbidon\n64,90\n10%\n64,90\n3\nRoulement à billes 6205-2RS\n15\npièce\n31,80\n10%\n477,00\n4\nMasques FFP2, boîte de 20\n30\nboîte\n45,60\n7%\n1368,00\n5\nPapier A3 90 g, ramette de 500\nContact: Hamza Berrada | s.berrada@horizon-distribution.com\n25\nramette\n62,40\n10%\n1560,00\n6\nDisque SSD 1 To\n120\nunité\n689,00\n7%\n82680,00\n7\nCâble réseau RJ45 cat. 6, 5 m\n40\nunité\n24,75\n7%\n990,00\n8\nVis inox M8 x 40, boîte de 200\n3\nboîte\n37,50\n10%\n112,50\n9\nÉcran 24 pouces Full HD\n60\nunité\n1375,00\n7%\n82500,00\n10\nCafé en grains, sachet 1 kg\n1\nsachet\n149,00\n7%\n149,00\n11\nSacs polypropylène 50 kg, lot de 100\n25\nlot\n310,00\n10%\n7750,00\n12\nPalette bois 1200 x 800\n2\npièce\n95,00\n7%\n190,00\n13\nChaise de bureau ergonomique\n10\nunité\n1890,00\n10%\n18900,00\n14\nFilm étirable 500 mm, rouleau\n100\nrouleau\n88,60\n7%\n8860,00\n15\nAttn: Leila Berrada\nClé USB 64 Go\n15\nunité\n79,50\n7%\n1192,50\n16\nStylos bille bleus, boîte de 50\n10\nboîte\n38,90\n7%\n389,00\n17\nEnveloppes C4 kraft, paquet de 250\n3\npaquet\n143,20\n10%\n429,60\n18\nCartons double cannelure 40x30x30\n5\nlot\n412,00\n10%\n2060,00\n19\nToner noir HP 26X\nReceived by: Main Warehouse\n12\nunité\n1249,00\n7%\nRéf. client : CL-2026-0412\n14988,00\n20\nGants nitrile taille M, boîte de 100\n40\nboîte\n56,00\n10%\n2240,00\n21\nClé USB 64 Go\n50\nunité\n79,50\n10%\n3975,00\n22\nCâble réseau RJ45 cat. 6, 5 m\n25\nunité\n24,75\n10%\n618,75\n23\nFilm étirable 500 mm, rouleau\n15\nrouleau\n88,60\n7%\n1329,00\n24\nGants nitrile taille M, boîte de 100\n30\nboîte\n56,00\n7%\n1680,00\n25\nÉcran 24 pouces Full HD\n10\nunité\n1375,00\n10%\n13750,00\n26\nHuile moteur 15W40, bidon 5 L\n120\nbidon\n215,00\n10%\n25800,00\nPage 1/2",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 599,
+    "end": 612
+   },
+   {
+    "type": "EMAIL",
+    "start": 615,
+    "end": 649
+   },
+   {
+    "type": "PERSON",
+    "start": 1203,
+    "end": 1216
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_purchase_order_03",
+  "page": 2,
+  "text": "#\nArticle\nQuantité\nU.V.\nPU\n% TVA\nTotal ligne\n27\nDisque SSD 1 To\n10\nunité\n689,00\n7%\n6890,00\n28\nHuile moteur 15W40, bidon 5 L\n7,5\nbidon\n215,00\n7%\n1612,50\n29\nEnveloppes C4 kraft, paquet de 250\n30\npaquet\n143,20\n10%\n4296,00\n30\nCafé en grains, sachet 1 kg\n20\nsachet\n149,00\n7%\n2980,00\n31\nMasques FFP2, boîte de 20\n60\nboîte\n45,60\n10%\n2736,00\n32\nCafé en grains, sachet 1 kg\n8\nsachet\n149,00\n7%\n1192,00\n33\nClé USB 64 Go\n60\nunité\n79,50\nRéceptionné par : Mr Omar Bennani\n7%\n4770,00\n34\nCafé en grains, sachet 1 kg\n100\nsachet\n149,00\n10%\n14900,00\n35\nÉcran 24 pouces Full HD\n6\nunité\n1375,00\n10%\n8250,00\n36\nCartons double cannelure 40x30x30\n20\nlot\n412,00\n7%\n8240,00\n37\nHuile moteur 15W40, bidon 5 L\n12,5\nbidon\n215,00\n7%\n2687,50\n38\nClé USB 64 Go\n5\nunité\n79,50\n10%\n397,50\n39\nChaise de bureau ergonomique\n250\nunité\n1890,00\n10%\n472500,00\n40\nFilm étirable 500 mm, rouleau\n7,5\nrouleau\n88,60\n10%\n664,50\n41\nCafé en grains, sachet 1 kg\n10\nsachet\n149,00\n7%\n1490,00\n42\nCartons double cannelure 40x30x30\n6\nlot\n412,00\n7%\n2472,00\n43\nPapier A3 90 g, ramette de 500\n1\nramette\n62,40\n10%\n62,40\nBase HT\n810731,15\nTotal TVA\n74197,51\nMontant à payer\n884928,66\nPage 2/2",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 445,
+    "end": 457
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_purchase_order_04",
+  "page": 1,
+  "text": "ORDRE D'ACHAT\nN° BC\nPO/26/8760\nDate BC\n12-10-2026\nDélai de livraison\n19-10-2026\nDevise\nDhs\nÉmetteur\nSociété acheteuse\nMédina Papeterie SARL\nTanja Agro SA\n7 place du 9 Avril\nZone industrielle Mghogha, lot 120\n93000 Tétouan\n90000 Tanger\nICE : 009566940205857\nCode\nLibellé article\nQuantité\nUM\nRIB : FR76 4001 7890 0213 0876 5291 365 - Attijariwafa Bank Rabat\nPU\n% TVA\nMontant total HT\nDET-SOL-5L\nDétergent sols, bidon 5 L\n40\nbidon\n64,90\n7%\n2 596,00\nCAB-RJ45-5\nGSM : 0522-10-19-05\nCâble réseau RJ45 cat. 6, 5 m\n50\nunité\n24,75\n20%\n1 237,50\nSAC-PP-50\nSacs polypropylène 50 kg, lot de 100\n1\nlot\n310,00\n20%\n310,00\nROU-6205\nRoulement à billes 6205-2RS\n40\npièce\n31,80\n7%\n1 272,00\nSous-total HT\n5 415,50\nTVA\n580,26\nTotal TTC\n5 995,76",
+  "spans": [
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 296,
+    "end": 329
+   },
+   {
+    "type": "PHONE",
+    "start": 463,
+    "end": 476
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_purchase_order_05",
+  "page": 1,
+  "text": "Bon de commande\nOrdre d'achat N°\nDate d'émission\nHamza Bennani\nBC-2026-4814\n2026-11-01\nPrestataire\nDonneur d'ordre\nSouss Emballages SARL\nImperial Hôtels Maroc SA\nParc industriel Aït Melloul, lot 18, 80150 Agadir\nBoulevard de la Corniche, 20180 Casablanca\nEmail : i.berrada@medina-papeterie.ma\nTél : +212 5 39 34 12 78\nN° ICE : 006240043193824 - RC : 48213\nN° ICE : 002755886239145 - RC : 48213\nRéf.\nDescription\nQuantité\nP.U. HT\nTVA\nTotal HT\nCAR-DBL-A4\nCartons double cannelure 40x30x30\n3\n412,00\n20%\n1 236,00\nTON-HP-26X\nToner noir HP 26X\n24\n1 249,00\n20%\n29 976,00\nSous-total HT\n31 212,00\nContact: Imane Amrani | hamza.tazi@atlas-bureau.ma\nMontant de la TVA\n6 242,40\nMontant TTC\n37 454,40\nRIB : 011 640 0001234567890123 45 - Banque Populaire Tanger",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 49,
+    "end": 62
+   },
+   {
+    "type": "EMAIL",
+    "start": 263,
+    "end": 292
+   },
+   {
+    "type": "PHONE",
+    "start": 299,
+    "end": 317
+   },
+   {
+    "type": "PERSON",
+    "start": 596,
+    "end": 608
+   },
+   {
+    "type": "EMAIL",
+    "start": 611,
+    "end": 637
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 693,
+    "end": 720
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_purchase_order_06",
+  "page": 1,
+  "text": "Coopérative Laitière Saïss\nBon de commande\nRoute d'Imouzzer km 6, 30000 Fès\nRéf. commande : PO/26/9461\nDate d'émission : 06/11/2026\nDevise de facturation : MAD\nVendeur\nNord Équipement SA\nZone industrielle Gzenaya, lot 52\n90100 Tanger\nN°\nContact : CHRAIBI Imane - Tél : 06 09 60 95 64\nCode\nDésignation\nNombre\nU.V.\nPU HT\nTVA\nTotal HT\n1\nENV-C4-250\nEnveloppes C4 kraft, paquet de\n1\npaquet\n143,20\n20,00 %\n143,20\n250\n2\nCAB-RJ45-5\nCâble réseau RJ45 cat. 6, 5 m\n50\nRIB : 230 162 7310479030141792 21 - Attijariwafa Bank Rabat\nunité\n24,75\n20,00 %\n1 237,50\nBase HT\n1 380,70\nTVA 20 %\n276,14\nTotal TVA\nContact: AMRANI Hamza | leila.tazi@horizon-distribution.com\n276,14\nNet à payer\n1 656,84\nPage 1/1",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 247,
+    "end": 260
+   },
+   {
+    "type": "PHONE",
+    "start": 269,
+    "end": 283
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 463,
+    "end": 490
+   },
+   {
+    "type": "PERSON",
+    "start": 598,
+    "end": 610
+   },
+   {
+    "type": "EMAIL",
+    "start": 613,
+    "end": 648
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_purchase_order_07",
+  "page": 1,
+  "text": "Tanja Agro SA\nCOMMANDE FOURNISSEUR\nZone industrielle Mghogha, lot 120, 90000 Tanger\nN° BC : OA-26-6960\nDate d'émission : 18/10/2026\nLivraison prévue : 08/11/2026\nMonnaie : DH\nPrestataire\nMédina Papeterie SARL\n7 place du 9 Avril\n93000 Tétouan\nICE N° 003729554613552\nIBAN : FR76 7560 0376 5472 2530 0168 420\nN°\nRéf. article\nDésignation\nNombre\nRéceptionné par : Magasin central\nGSM : 05 22 57 05 05\nP.U.\nTotal HT\n1\nTON-HP-26X\nToner noir HP 26X\n1\n1.249,00\n1.249,00\n2\nPAL-1208\nPalette bois 1200 x 800\n100\n95,00\n9.500,00\n3\nCHA-ERG-02\nChaise de bureau ergonomique\n8\n1.890,00\n15.120,00\n4\nROU-6205\nRoulement à billes 6205-2RS\n2\n31,80\nEmail : i.amrani@atlas-bureau.ma\n63,60\n5\nDIS-SSD-1T\nDisque SSD 1 To\n12\n689,00\n8.268,00\n6\nCLE-USB-64\nClé USB 64 Go\n20\n79,50\n1.590,00\nTotal HT\n35.790,60\nTVA 20 %\n7.158,12\nTotal TTC\n42.948,72\nPage 1/1",
+  "spans": [
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 272,
+    "end": 305
+   },
+   {
+    "type": "PHONE",
+    "start": 381,
+    "end": 395
+   },
+   {
+    "type": "EMAIL",
+    "start": 633,
+    "end": 657
+   }
+  ]
+ },
+ {
+  "document": "eval2/eval2_purchase_order_08",
+  "page": 1,
+  "text": "BON DE COMMANDE\nOrdre d'achat N°\nPO/26/3750\nDate de commande\n4 oct. 2026\nLivraison souhaitée le\n19 oct. 2026\nDevise de facturation\nDhs\nÉmetteur\nCommandé par\nContact: TAZI Leila | i.elidrissi@medina-papeterie.ma\nOriental Matériaux SARL\nImperial Hôtels Maroc SA\nRoute de Taourirt km 4\nBoulevard de la Corniche\n60000 Oujda\n20180 Casablanca\nICE : 003321286486439 - RC : 48213\nLigne\nDésignation des articles\nUM\nQté.\nP.U. HT\nTVA %\nMontant total HT\n1\nEnveloppes C4 kraft, paquet de 250\npaquet\n24\n143,20\n20,00\n3436,80\n2\nÉcran 24 pouces Full HD\nunité\n1\n1375,00\n20,00\n1375,00\nTotal H.T.\n4811,80\nTVA 20 %\n962,36\nNet à payer\n5774,16\nRIB : 011 640 0001234567890123 45 - Banque Populaire Tanger",
+  "spans": [
+   {
+    "type": "PERSON",
+    "start": 166,
+    "end": 176
+   },
+   {
+    "type": "EMAIL",
+    "start": 179,
+    "end": 210
+   },
+   {
+    "type": "BANK_ACCOUNT",
+    "start": 627,
+    "end": 654
+   }
+  ]
+ }
+]

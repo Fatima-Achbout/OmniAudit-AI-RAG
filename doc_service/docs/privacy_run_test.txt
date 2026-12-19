@@ -1,0 +1,34 @@
+set pii_test: 35 pages, 162 values
+type           values  masked  partly  missed  typed   recall  over
+PERSON             66      44       1      21     44   66.7 %     1
+PHONE              53      52       0       1     52   98.1 %     0
+EMAIL              15      15       0       0     15  100.0 %     0
+BANK_ACCOUNT       28      28       0       0     28  100.0 %     0
+masking recall: 139/162 = 85.8 %
+precision: 140/141 = 99.3 % (1 over-masked span(s))
+time: load 3.5 s, 74 ms per page
+details:
+  missed PERSON       'T. Benjelloun'  in 'Prepared by T. Benjelloun, Accounts Payable'
+  missed PERSON       'Khadija Smith'  in 'Pour toute question, contactez Khadija Smith au 06.98.82.26.64 ou par e-mail à jameskettani@outlook.fr.'
+  missed PERSON       'K. Benjelloun'  in 'Prepared by K. Benjelloun, Accounts Payable'
+  partly PERSON       'M. Sqalli'  in 'Visa du responsable : M. Sqalli'
+  missed PERSON       'C. Benjelloun'  in 'Prepared by C. Benjelloun, Accounts Payable'
+  missed PERSON       'SMITH Meryem'  in 'Pour toute question, contactez SMITH Meryem au +33 1 28 45 34 50 ou par e-mail à clairebelkadi@sqalli-conseil.ma.'
+  missed PERSON       'Sanae SQALLI'  in 'Pour toute question, contactez Sanae SQALLI au 0537 70 98 79 ou par e-mail à aitlahcen.sarah@menara.ma.'
+  missed PERSON       'R. Ouazzani'  in 'Visa du responsable : R. Ouazzani'
+  missed PERSON       'J. Benjelloun'  in 'Magasinier : J. Benjelloun'
+  missed PERSON       'Meryem MOREAU'  in 'Meryem MOREAU — sanaebelkadi@sqalli-conseil.ma'
+  missed PERSON       'S. Dupont'  in 'Visa du responsable : S. Dupont'
+  missed PERSON       'Hicham Martin'  in 'Hicham Martin — ouazzani.khadija@sqalli-conseil.ma'
+  missed PERSON       'J. Sqalli'  in 'Pour toute question, contactez J. Sqalli au +212671645809 ou par e-mail à claire_smith26@gmail.com.'
+  over   PERSON       'Sidi Ghanem'  in 'Zone industrielle Sidi Ghanem, lot 77'
+  missed PERSON       'OUAZZANI Thomas'  in 'Pour toute question, contactez OUAZZANI Thomas au +33 1 06 87 89 00 ou par e-mail à sarahaitlahcen@gmail.com.'
+  missed PHONE        '+212686069178'  in 'Tél. direct +212686069178 / Fax 0537 92 92 08'
+  missed PERSON       'A. Martin'  in 'Signé par Mme A. Martin, responsable achats'
+  missed PERSON       'C. Benjelloun'  in 'Magasinier : C. Benjelloun'
+  missed PERSON       'K. Martin'  in 'Signé par Ms K. Martin, responsable achats'
+  missed PERSON       'K. Kettani'  in 'Magasinier : K. Kettani'
+  missed PERSON       'A. Martin'  in 'Prepared by A. Martin, Accounts Payable'
+  missed PERSON       'R. Smith'  in 'Visa du responsable : R. Smith'
+  missed PERSON       'R. Ait Lahcen'  in 'Visa du responsable : R. Ait Lahcen'
+  missed PERSON       'DUPONT James'  in 'Pour toute question, contactez DUPONT James au +212 (0)5 37 54 12 13 ou par e-mail à adil_benjelloun26@sqalli-conseil.ma.'

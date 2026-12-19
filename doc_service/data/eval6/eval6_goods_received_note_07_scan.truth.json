@@ -1,0 +1,226 @@
+{
+  "document_id": "EVAL6-GRN-07-SCAN",
+  "file": "eval6_goods_received_note_07_scan.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "ocr",
+  "page_count": 1,
+  "bbox_tolerance": 3.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "EM-26-6905",
+      "raw_text": "EM-26-6905",
+      "page": 1,
+      "bbox": [
+        88.35,
+        153.55,
+        140.92,
+        167.87
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-10-16",
+      "raw_text": "October 16, 2026",
+      "page": 1,
+      "bbox": [
+        91.87,
+        167.45,
+        165.58,
+        182.29
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "BC-2026-087",
+      "raw_text": "BC-2026-087",
+      "page": 1,
+      "bbox": [
+        80.08,
+        182.65,
+        136.88,
+        197.08
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Delta Pièces Techniques SA",
+      "raw_text": "Delta Pièces Techniques SA",
+      "page": 1,
+      "bbox": [
+        35.18,
+        223.28,
+        189.56,
+        242.88
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "000029035217862",
+      "raw_text": "000029035217862",
+      "page": 1,
+      "bbox": [
+        69.5,
+        267.88,
+        149.02,
+        282.86
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Zone franche, îlot 4 90000 Tanger",
+      "raw_text": "Zone franche, îlot 4 90000 Tanger",
+      "page": 1,
+      "bbox": [
+        35.59,
+        241.64,
+        118.06,
+        270.18
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "PRS-DBL-16",
+      "raw_text": "PRS-DBL-16",
+      "page": 1,
+      "bbox": [
+        66.44,
+        317.57,
+        121.64,
+        331.95
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Double wall socket 16 A",
+      "raw_text": "Double wall socket 16 A",
+      "page": 1,
+      "bbox": [
+        157.87,
+        314.2,
+        259.53,
+        329.72
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "20",
+      "raw_text": "20",
+      "page": 1,
+      "bbox": [
+        478.27,
+        308.59,
+        489.14,
+        321.89
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "piece",
+      "raw_text": "piece",
+      "page": 1,
+      "bbox": [
+        496.82,
+        307.84,
+        519.84,
+        321.44
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "PAP-A3-90",
+      "raw_text": "PAP-A3-90",
+      "page": 1,
+      "bbox": [
+        66.82,
+        333.24,
+        114.64,
+        347.45
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "A3 paper 90 g, ream of 500",
+      "raw_text": "A3 paper 90 g, ream of 500",
+      "page": 1,
+      "bbox": [
+        158.25,
+        329.34,
+        274.18,
+        345.22
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "8",
+      "raw_text": "8",
+      "page": 1,
+      "bbox": [
+        483.92,
+        324.08,
+        489.52,
+        337.26
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "ream",
+      "raw_text": "ream",
+      "page": 1,
+      "bbox": [
+        497.2,
+        323.36,
+        519.15,
+        336.93
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "CHA-ERG-02",
+      "raw_text": "CHA-ERG-02",
+      "page": 1,
+      "bbox": [
+        67.2,
+        348.49,
+        125.03,
+        362.95
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Ergonomic office chair",
+      "raw_text": "Ergonomic office chair",
+      "page": 1,
+      "bbox": [
+        158.63,
+        345.37,
+        252.89,
+        360.71
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "2",
+      "raw_text": "2",
+      "page": 1,
+      "bbox": [
+        484.3,
+        339.58,
+        489.9,
+        352.75
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "unit",
+      "raw_text": "unit",
+      "page": 1,
+      "bbox": [
+        497.58,
+        339.01,
+        513.21,
+        352.43
+      ]
+    }
+  ]
+}

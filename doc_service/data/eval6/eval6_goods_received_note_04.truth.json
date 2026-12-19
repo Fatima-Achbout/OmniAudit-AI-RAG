@@ -1,0 +1,365 @@
+{
+  "document_id": "EVAL6-GRN-04",
+  "file": "eval6_goods_received_note_04.pdf",
+  "document_type": "goods_received_note",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.grn_number",
+      "value": "REC-26-9782",
+      "raw_text": "REC-26-9782",
+      "page": 1,
+      "bbox": [
+        395.76,
+        80.86,
+        447.72,
+        92.54
+      ]
+    },
+    {
+      "path": "document.receipt_date",
+      "value": "2026-09-05",
+      "raw_text": "5 septembre 2026",
+      "page": 1,
+      "bbox": [
+        412.68,
+        94.36,
+        481.19,
+        106.04
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": null,
+      "raw_text": null,
+      "page": null,
+      "bbox": null
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Atlantique Électricité SARL",
+      "raw_text": "Atlantique Électricité SARL",
+      "page": 1,
+      "bbox": [
+        40.0,
+        191.26,
+        175.94,
+        205.72
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "006890703028696",
+      "raw_text": "006890703028696",
+      "page": 1,
+      "bbox": [
+        68.35,
+        244.36,
+        139.24,
+        256.04
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Rue de Fès, n° 27 24000 El Jadida",
+      "raw_text": "Rue de Fès, n° 27 24000 El Jadida",
+      "page": 1,
+      "bbox": [
+        40.0,
+        206.86,
+        108.6,
+        231.04
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "HUI-15W40",
+      "raw_text": "HUI-15W40",
+      "page": 1,
+      "bbox": [
+        40.0,
+        291.36,
+        84.4,
+        303.04
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Huile moteur 15W40, bidon 5 L",
+      "raw_text": "Huile moteur 15W40, bidon 5 L",
+      "page": 1,
+      "bbox": [
+        136.91,
+        291.36,
+        254.07,
+        303.04
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity_received",
+      "value": "25",
+      "raw_text": "25",
+      "page": 1,
+      "bbox": [
+        478.74,
+        291.36,
+        488.19,
+        303.04
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "bidon",
+      "raw_text": "bidon",
+      "page": 1,
+      "bbox": [
+        496.19,
+        291.36,
+        516.98,
+        303.04
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "PRS-DBL-16",
+      "raw_text": "PRS-DBL-16",
+      "page": 1,
+      "bbox": [
+        40.0,
+        305.86,
+        89.12,
+        317.54
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Prise murale double 16 A",
+      "raw_text": "Prise murale double 16 A",
+      "page": 1,
+      "bbox": [
+        136.91,
+        305.86,
+        232.34,
+        317.54
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity_received",
+      "value": "46",
+      "raw_text": "46",
+      "page": 1,
+      "bbox": [
+        478.74,
+        305.86,
+        488.19,
+        317.54
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "pièce",
+      "raw_text": "pièce",
+      "page": 1,
+      "bbox": [
+        496.19,
+        305.86,
+        516.5,
+        317.54
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "TON-HP-26X",
+      "raw_text": "TON-HP-26X",
+      "page": 1,
+      "bbox": [
+        40.0,
+        320.36,
+        90.53,
+        332.04
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Toner noir HP 26X",
+      "raw_text": "Toner noir HP 26X",
+      "page": 1,
+      "bbox": [
+        136.91,
+        320.36,
+        207.3,
+        332.04
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity_received",
+      "value": "50",
+      "raw_text": "50",
+      "page": 1,
+      "bbox": [
+        478.74,
+        320.36,
+        488.19,
+        332.04
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        496.19,
+        320.36,
+        514.62,
+        332.04
+      ]
+    },
+    {
+      "path": "document.lines[3].reference",
+      "value": "STY-BL-50",
+      "raw_text": "STY-BL-50",
+      "page": 1,
+      "bbox": [
+        40.0,
+        334.86,
+        82.04,
+        346.54
+      ]
+    },
+    {
+      "path": "document.lines[3].description",
+      "value": "Stylos bille bleus, boîte de 50",
+      "raw_text": "Stylos bille bleus, boîte de 50",
+      "page": 1,
+      "bbox": [
+        136.91,
+        334.86,
+        247.47,
+        346.54
+      ]
+    },
+    {
+      "path": "document.lines[3].quantity_received",
+      "value": "40",
+      "raw_text": "40",
+      "page": 1,
+      "bbox": [
+        478.74,
+        334.86,
+        488.19,
+        346.54
+      ]
+    },
+    {
+      "path": "document.lines[3].unit",
+      "value": "boîte",
+      "raw_text": "boîte",
+      "page": 1,
+      "bbox": [
+        496.19,
+        334.86,
+        515.09,
+        346.54
+      ]
+    },
+    {
+      "path": "document.lines[4].reference",
+      "value": "GAN-CR-10",
+      "raw_text": "GAN-CR-10",
+      "page": 1,
+      "bbox": [
+        40.0,
+        349.36,
+        85.81,
+        361.04
+      ]
+    },
+    {
+      "path": "document.lines[4].description",
+      "value": "Gants de manutention cuir, taille 10",
+      "raw_text": "Gants de manutention cuir, taille 10",
+      "page": 1,
+      "bbox": [
+        136.91,
+        349.36,
+        270.62,
+        361.04
+      ]
+    },
+    {
+      "path": "document.lines[4].quantity_received",
+      "value": "12",
+      "raw_text": "12",
+      "page": 1,
+      "bbox": [
+        478.74,
+        349.36,
+        488.19,
+        361.04
+      ]
+    },
+    {
+      "path": "document.lines[4].unit",
+      "value": "paire",
+      "raw_text": "paire",
+      "page": 1,
+      "bbox": [
+        496.19,
+        349.36,
+        515.08,
+        361.04
+      ]
+    },
+    {
+      "path": "document.lines[5].reference",
+      "value": "ECR-24-FHD",
+      "raw_text": "ECR-24-FHD",
+      "page": 1,
+      "bbox": [
+        40.0,
+        363.86,
+        90.52,
+        375.54
+      ]
+    },
+    {
+      "path": "document.lines[5].description",
+      "value": "Écran 24 pouces Full HD",
+      "raw_text": "Écran 24 pouces Full HD",
+      "page": 1,
+      "bbox": [
+        136.91,
+        363.86,
+        231.39,
+        375.54
+      ]
+    },
+    {
+      "path": "document.lines[5].quantity_received",
+      "value": "8",
+      "raw_text": "8",
+      "page": 1,
+      "bbox": [
+        483.46,
+        363.86,
+        488.19,
+        375.54
+      ]
+    },
+    {
+      "path": "document.lines[5].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        496.19,
+        363.86,
+        514.62,
+        375.54
+      ]
+    }
+  ]
+}

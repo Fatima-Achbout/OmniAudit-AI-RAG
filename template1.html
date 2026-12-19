@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OmniAudit AI — Sovereign AP &amp; Contract Intelligence</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(45, 212, 191, 0.28), transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(20, 184, 166, 0.22), transparent 40%),
+        linear-gradient(160deg, #dcf4ef 0%, #eaf8f5 48%, #f3fbf9 100%);
+      color: #0f172a;
+      min-height: 100vh;
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 8px 28px rgba(15, 118, 110, 0.06);
+      border-radius: 1.5rem;
+    }
+    .glass-soft {
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 1.1rem;
+    }
+    .teal-btn {
+      background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+      color: #ffffff;
+    }
+    .teal-btn:hover {
+      filter: brightness(1.06);
+    }
+    .hatch-teal {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        #ccfbf1,
+        #ccfbf1 4px,
+        #f0fdfa 4px,
+        #f0fdfa 8px
+      );
+    }
+  </style>
+</head>
+<body class="antialiased m-0 p-3 md:p-5">
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-full teal-btn text-xs font-medium shadow-xl"></div>
+
+  <div class="max-w-[1400px] mx-auto flex flex-col lg:flex-row gap-4 min-h-[calc(100vh-2.5rem)]">
+    <!-- Floating Frosted Left Sidebar -->
+    <aside class="glass w-full lg:w-64 shrink-0 p-4 flex flex-col justify-between gap-5">
+      <div class="space-y-4">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between px-1.5 pt-1">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl teal-btn flex items-center justify-center font-bold text-sm shadow-sm">OA</div>
+            <div class="leading-tight">
+              <div class="text-sm font-semibold text-[#0f172a]">OmniAudit AI</div>
+              <div class="text-[11px] text-[#64748b]">Sovereign · Offline</div>
+            </div>
+          </div>
+          <span class="text-xs text-[#64748b]">◧</span>
+        </div>
+
+        <!-- RBAC Role Switcher -->
+        <div class="p-1 rounded-full bg-[#e6f5f2] grid grid-cols-3 gap-1">
+          <button id="r-analyst" onclick="switchRole('analyst')" class="py-1.5 rounded-full text-[11px] font-medium transition cursor-pointer">Analyst</button>
+          <button id="r-approver" onclick="switchRole('approver')" class="py-1.5 rounded-full text-[11px] font-medium transition cursor-pointer">Finance</button>
+          <button id="r-admin" onclick="switchRole('admin')" class="py-1.5 rounded-full text-[11px] font-medium transition cursor-pointer">Admin</button>
+        </div>
+
+        <!-- Grouped Sidebar Navigation -->
+        <nav id="sidebarNav" class="flex lg:flex-col gap-1 overflow-x-auto whitespace-nowrap"></nav>
+      </div>
+
+      <!-- Bottom User Profile -->
+      <div class="pt-3 border-t border-[#d8efe9] flex items-center gap-2.5 px-1.5">
+        <div id="sideAvatar" class="relative w-9 h-9 rounded-full bg-[#d6c2a5] text-[#422006] font-semibold text-xs flex items-center justify-center shrink-0">
+          SB
+          <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#10b981] border-2 border-white"></span>
+        </div>
+        <div class="min-w-0 leading-tight">
+          <div id="sideName" class="text-xs font-semibold truncate">Sara Benali</div>
+          <div id="sideRole" class="text-[11px] text-[#64748b] truncate">analyst · Comptable AP</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Right Column -->
+    <div class="flex-1 min-w-0 flex flex-col gap-4">
+      <!-- Floating Frosted Top Bar -->
+      <header class="glass px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 flex-1 min-w-[200px]">
+          <div class="text-xs text-[#64748b] whitespace-nowrap">
+            <span>OmniAudit AI</span> <span class="mx-1">›</span> <strong id="breadcrumb" class="text-[#0f172a]">Home</strong>
+          </div>
+          <div class="hidden sm:flex items-center gap-2 bg-[#f0f9f7] border border-[#d1ede6] rounded-full px-3.5 py-1.5 text-xs flex-1 max-w-xs">
+            <span class="text-[#64748b]">⌕</span>
+            <input type="text" placeholder="Search dossiers, suppliers, clauses..." class="bg-transparent outline-none w-full text-xs text-[#0f172a] placeholder:text-[#64748b]" />
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="role==='admin'?switchView('users'):switchView('upload')" class="w-8 h-8 rounded-full teal-btn flex items-center justify-center text-sm font-bold shadow-sm cursor-pointer" title="Create">+</button>
+          <span id="rulesPill" class="hidden md:inline-block text-[11px] font-mono px-2.5 py-1 rounded-full bg-[#e6f5f2] text-[#0f766e]">v0.2.0 · PII ON</span>
+          <button onclick="switchView(role==='admin'?'jobs':'dossiers')" class="relative w-8 h-8 rounded-full bg-white border border-[#d8efe9] flex items-center justify-center text-xs cursor-pointer">
+            🔔
+            <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full teal-btn text-[10px] font-bold flex items-center justify-center">3</span>
+          </button>
+          <div id="topAvatar" class="w-8 h-8 rounded-full bg-[#d6c2a5] text-[#422006] font-semibold text-xs flex items-center justify-center">SB</div>
+        </div>
+      </header>
+
+      <!-- Main Dynamic Content -->
+      <main id="mainContent" class="space-y-4 flex-1"></main>
+    </div>
+  </div>
+
+  <script>
+    let role = "analyst";
+    let view = "overview";
+
+    const profiles = {
+      analyst:  { initials: "SB", name: "Sara Benali",      label: "analyst · Comptable AP",         email: "analyst@omniaudit.local" },
+      approver: { initials: "KE", name: "Karim El Idrissi", label: "approver · Responsable Finance", email: "finance@omniaudit.local" },
+      admin:    { initials: "YT", name: "Youssef Tazi",     label: "admin · Administrateur IT",      email: "admin@omniaudit.local" }
+    };
+
+    const navByRole = {
+      analyst: [
+        { sec: "OVERVIEW" },
+        { id: "overview",  icon: "⌂", label: "Home" },
+        { id: "dossiers",  icon: "◫", label: "Dossiers", badge: "3" },
+        { sec: "AUDIT & RAG" },
+        { id: "upload",    icon: "↑", label: "New Dossier" },
+        { id: "workbench", icon: "▤", label: "PDF Workbench" },
+        { id: "contracts", icon: "✦", label: "Contract RAG" },
+        { id: "disputes",  icon: "✉", label: "Dispute Draft (RO)" },
+        { sec: "COMPLIANCE" },
+        { id: "auditlog",  icon: "✓", label: "My Audit Log" }
+      ],
+      approver: [
+        { sec: "OVERVIEW" },
+        { id: "overview",     icon: "⌂", label: "Home" },
+        { id: "dossiers",     icon: "⚑", label: "High-Risk Queue", badge: "1" },
+        { sec: "FINANCE GOVERNANCE" },
+        { id: "workbench",    icon: "▤", label: "PDF Proof" },
+        { id: "contracts",    icon: "✦", label: "Contract RAG" },
+        { id: "disputes",     icon: "✉", label: "Approve Disputes" },
+        { id: "rules",        icon: "⚙", label: "Tolerance Rules" },
+        { sec: "AUDIT" },
+        { id: "auditlog",     icon: "✓", label: "Full Audit Trail" }
+      ],
+      admin: [
+        { sec: "SYSTEM" },
+        { id: "overview",     icon: "⌂", label: "Home" },
+        { id: "users",        icon: "☺", label: "Users & Roles" },
+        { id: "referentials", icon: "⊞", label: "Suppliers & Contracts" },
+        { id: "jobs",         icon: "↻", label: "Failed Jobs", badge: "1" },
+        { sec: "SECURITY" },
+        { id: "auditlog",     icon: "✓", label: "Security Audit Log" },
+        { id: "dossiers",     icon: "◫", label: "Dossiers (Read-Only)" }
+      ]
+    };
+
+    const state = {
+      rulesVersion: "0.2.0",
+      tolerances: { pricePct: "0.00", qtyPct: "0.00", epsilon: "0.02", graceDays: "0" },
+      roulPrice: "12.50",
+      aiAnswer: "",
+      dossiers: [
+        { id: "DOS-2026-0001", supplier: "Atlas Composants SA", inv: "FA-2026-0342", po: "PO-2026-0081", grn: "BR-2026-0215", total: "€3,562", status: "Écart non justifié détecté", risk: "HIGH", escalated: true, disputeApproved: false },
+        { id: "DOS-2026-0002", supplier: "Atlas Composants SA", inv: "FA-2026-1001", po: "PO-2026-1001", grn: "BR-2026-1001", total: "€1,428", status: "Conforme — à approuver", risk: "LOW", escalated: false, disputeApproved: false },
+        { id: "DOS-2026-0003", supplier: "Nordic Logistics SARL", inv: "FA-2026-1006", po: "PO-2026-1006", grn: null, total: "€1,142", status: "À vérifier", risk: "MEDIUM", escalated: false, disputeApproved: false },
+        { id: "DOS-2026-0004", supplier: "Atlas Composants SA", inv: "FA-2026-0999", po: "PO-2026-0999", grn: "BR-2026-0999", total: "€980", status: "Erreur de traitement", risk: "HIGH", escalated: false, disputeApproved: false }
+      ],
+      users: [
+        { name: "Sara Benali", email: "analyst@omniaudit.local", role: "analyst", active: true },
+        { name: "Karim El Idrissi", email: "finance@omniaudit.local", role: "approver", active: true },
+        { name: "Youssef Tazi", email: "admin@omniaudit.local", role: "admin", active: true }
+      ],
+      suppliers: [
+        { name: "Atlas Composants SA", ice: "001234567000089", supId: "SUP-001", contractId: "CTR-FR-001", pages: 4 },
+        { name: "Nordic Logistics SARL", ice: "004455667000012", supId: "SUP-002", contractId: "CTR-EN-001", pages: 6 }
+      ],
+      ragQA: [
+        { q: "What is the price revision cap in CTR-FR-001?", a: "Clause 4.2 (Page 2): Annual price revision capped at 3 %. Quote: 'La hausse annuelle résultant de la révision des prix est plafonnée à 3 %.'" }
+      ],
+      auditLog: [
+        { ts: "14:10:02", actor: "SYSTEM", role: "system", dossier: "DOS-2026-0001", msg: "Audited DOS-2026-0001 (v0.2.0 + phi3.5-q4) -> 3 findings (HIGH risk)" },
+        { ts: "14:05:11", actor: "Sara Benali", role: "analyst", dossier: "DOS-2026-0001", msg: "Uploaded FA-2026-0342, PO-2026-0081, BR-2026-0215 (PII masked)" }
+      ]
+    };
+
+    function toast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window._t);
+      window._t = setTimeout(() => t.classList.add("hidden"), 2800);
+    }
+
+    function logEvent(msg, dossier = "SYSTEM") {
+      const ts = new Date().toTimeString().slice(0, 8);
+      state.auditLog.unshift({ ts, actor: profiles[role].name, role, dossier, msg });
+    }
+
+    function downloadFile(filename, content, mime = "text/plain") {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+      a.download = filename;
+      a.click();
+    }
+
+    function switchRole(r) {
+      role = r;
+      view = "overview";
+      const p = profiles[role];
+      document.getElementById("sideAvatar").childNodes[0].textContent = p.initials;
+      document.getElementById("topAvatar").textContent = p.initials;
+      document.getElementById("sideName").textContent = p.name;
+      document.getElementById("sideRole").textContent = p.label;
+      renderChrome();
+      renderView();
+    }
+
+    function switchView(v) {
+      view = v;
+      renderChrome();
+      renderView();
+    }
+
+    function renderChrome() {
+      ["analyst", "approver", "admin"].forEach(r => {
+        document.getElementById("r-" + r).className = r === role
+          ? "py-1.5 rounded-full text-[11px] font-semibold teal-btn shadow-sm cursor-pointer"
+          : "py-1.5 rounded-full text-[11px] font-medium text-[#475569] hover:text-[#0f172a] cursor-pointer";
+      });
+
+      document.getElementById("sidebarNav").innerHTML = navByRole[role].map(item => {
+        if (item.sec) {
+          return `<div class="hidden lg:block text-[10px] font-semibold tracking-wider text-[#64748b] px-3 pt-3 pb-1">${item.sec}</div>`;
+        }
+        const active = view === item.id;
+        return `
+          <button onclick="switchView('${item.id}')" class="flex items-center justify-between gap-2 px-3.5 py-2 rounded-full text-xs font-medium transition cursor-pointer ${
+            active ? "teal-btn shadow-sm" : "text-[#334155] hover:bg-white/70"
+          }">
+            <span class="flex items-center gap-2.5"><span>${item.icon}</span><span>${item.label}</span></span>
+            ${item.badge ? `<span class="w-5 h-5 rounded-full text-[10px] font-bold flex items-center justify-center ${active ? "bg-white/25 text-white" : "teal-btn"}">${item.badge}</span>` : ""}
+          </button>
+        `;
+      }).join("");
+
+      const activeItem = navByRole[role].find(x => x.id === view);
+      document.getElementById("breadcrumb").textContent = activeItem ? activeItem.label : "Home";
+      document.getElementById("rulesPill").textContent = `v${state.rulesVersion} · PII ON`;
+    }
+
+    function runQuickAi(promptText) {
+      const input = document.getElementById("homeAiInput");
+      const q = promptText || (input ? input.value.trim() : "");
+      if (!q) return;
+      if (q.toLowerCase().includes("penalty") || q.toLowerCase().includes("clause")) {
+        state.aiAnswer = "CTR-FR-001 Clause 8.1 (p.4): Late delivery penalty is 0.5 %/day capped at 10 % (5 days = 2.50 % Decimal). Clause 4.2 (p.2): Price cap 3 %.";
+      } else if (q.toLowerCase().includes("grn")) {
+        state.aiAnswer = "1 dossier missing GRN: DOS-2026-0003 (Nordic Logistics SARL · PO-2026-1006) — status À vérifier.";
+      } else {
+        state.aiAnswer = "1 high-risk dossier waiting for Finance approval: DOS-2026-0001 (Atlas Composants SA, +5.04% over 3% cap + 10 units over GRN).";
+      }
+      logEvent(`AI Assistant query: "${q}"`);
+      renderView();
+    }
+
+    function renderView() {
+      const el = document.getElementById("mainContent");
+      const p = profiles[role];
+
+      if (view === "overview") {
+        const calDays = Array.from({ length: 30 }, (_, i) => i + 1);
+        const activeDays = new Set([3, 4, 5, 6, 10, 11, 12, 13, 16, 17]);
+
+        el.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3 px-1">
+            <div>
+              <h1 class="text-2xl font-bold tracking-tight text-[#0f172a]">${p.name.split(" ")[0]}, December is ahead of pace</h1>
+              <p class="text-xs text-[#475569] mt-0.5">3 decisions are waiting for human validation · 100% local offline stack (${role}).</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="switchView('auditlog')" class="w-9 h-9 rounded-full glass-soft flex items-center justify-center text-xs cursor-pointer" title="Audit Journal">≡</button>
+              <button onclick="exportProof()" class="w-9 h-9 rounded-full glass-soft flex items-center justify-center text-xs cursor-pointer" title="Export Proof JSON">↓</button>
+            </div>
+          </div>
+
+          <div class="glass p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-sm font-semibold">Audit Pipeline</h2>
+                <p class="text-[11px] text-[#64748b]">This month's supplier dossiers by verification stage</p>
+              </div>
+              <button onclick="role==='admin'?switchView('jobs'):switchView('upload')" class="px-3.5 py-1.5 rounded-full bg-white border border-[#d8efe9] text-xs font-medium hover:bg-[#f0fdfa] cursor-pointer">+ New dossier</button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+              <div><div class="text-[#64748b]">Imported</div><div class="text-xl font-bold tabular-nums mt-0.5">148</div><div class="text-[11px] text-[#64748b]">€412K</div></div>
+              <div><div class="text-[#64748b]">Extracted</div><div class="text-xl font-bold tabular-nums mt-0.5">145</div><div class="text-[11px] text-[#0d9488]">98% OCR ok</div></div>
+              <div><div class="text-[#64748b]">3-Way Match</div><div class="text-xl font-bold tabular-nums mt-0.5">130</div><div class="text-[11px] text-[#0d9488]">100% Decimal</div></div>
+              <div><div class="text-[#64748b]">RAG Checked</div><div class="text-xl font-bold tabular-nums mt-0.5">122</div><div class="text-[11px] text-[#0d9488]">Cited clauses</div></div>
+              <div><div class="text-[#64748b]">Approved</div><div class="text-xl font-bold tabular-nums mt-0.5">119</div><div class="text-[11px] text-[#0d9488]">HITL signed</div></div>
+            </div>
+
+            <svg class="w-full h-20" viewBox="0 0 800 80" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="funnelGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#99f6e4" />
+                  <stop offset="40%" stop-color="#2dd4bf" />
+                  <stop offset="100%" stop-color="#0d9488" />
+                </linearGradient>
+              </defs>
+              <path d="M0,4 L150,4 C200,4 220,16 280,16 L430,16 C480,16 500,26 560,26 L700,26 L800,32 L800,48 L700,54 L560,54 C500,54 480,64 430,64 L280,64 C220,64 200,76 150,76 L0,76 Z" fill="url(#funnelGrad)" opacity="0.85" />
+            </svg>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="glass px-3 py-2 flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full teal-btn flex items-center justify-center text-xs shrink-0">✦</div>
+              <input id="homeAiInput" type="text" placeholder='Ask the AI: "summarize high-risk dossiers" or "check late delivery penalty"' class="flex-1 bg-transparent outline-none text-xs text-[#0f172a] placeholder:text-[#64748b]" />
+              <button onclick="runQuickAi()" class="px-4 py-1.5 rounded-full teal-btn text-xs font-medium cursor-pointer shrink-0">➤ Send</button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="runQuickAi('Summarize high-risk dossiers')" class="px-3 py-1 rounded-full glass-soft text-[11px] text-[#334155] hover:bg-white cursor-pointer">Summarize high-risk dossiers</button>
+              <button onclick="runQuickAi('Check late delivery penalty clause')" class="px-3 py-1 rounded-full glass-soft text-[11px] text-[#334155] hover:bg-white cursor-pointer">Check late delivery penalty</button>
+              <button onclick="runQuickAi('Show missing GRNs')" class="px-3 py-1 rounded-full glass-soft text-[11px] text-[#334155] hover:bg-white cursor-pointer">Show missing GRNs</button>
+            </div>
+            ${state.aiAnswer ? `<div class="glass-soft px-4 py-3 text-xs text-[#0f766e] font-medium">✦ ${state.aiAnswer}</div>` : ""}
+          </div>
+
+          <div class="glass p-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+            <div class="md:col-span-7 space-y-3">
+              <div>
+                <div class="text-xs font-semibold text-[#0f172a]">December audit volume</div>
+                <div class="text-[11px] text-[#64748b]">Verified through the 18th · Zero LLM math</div>
+              </div>
+              <div class="text-3xl font-bold tabular-nums tracking-tight">€317,480</div>
+              <div class="text-xs text-[#475569]">80.4% clean 3-way match · €4,820 overbilling blocked</div>
+              <div class="h-3.5 rounded-full hatch-teal overflow-hidden relative">
+                <div class="h-full rounded-full teal-btn" style="width: 68%"></div>
+              </div>
+              <div class="flex justify-between text-[11px] text-[#64748b] pt-1">
+                <span>100% Evidence Traceability</span>
+                <span class="font-semibold text-[#0f172a]">55 / 55 tests passing</span>
+              </div>
+            </div>
+
+            <div class="md:col-span-5">
+              <div class="grid grid-cols-7 gap-1 text-center text-[10px] text-[#64748b] mb-1.5">
+                <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+              </div>
+              <div class="grid grid-cols-7 gap-1 text-center text-[11px]">
+                ${calDays.map(d => {
+                  const isToday = d === 18;
+                  const isActive = activeDays.has(d);
+                  return `<div class="py-1 rounded-lg font-medium ${
+                    isToday ? "border-2 border-[#0f172a] bg-white font-bold" : isActive ? "bg-[#99f6e4] text-[#0f766e]" : "text-[#64748b]"
+                  }">${d}</div>`;
+                }).join("")}
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="text-xs font-semibold text-[#334155] px-1">Waiting for your decision</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <button onclick="switchView('dossiers')" class="glass-soft p-3.5 flex items-center justify-between gap-3 hover:bg-white transition cursor-pointer text-left">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-9 h-9 rounded-full bg-[#fee2e2] text-[#b91c1c] flex items-center justify-center text-xs shrink-0">⚠</div>
+                  <div class="min-w-0">
+                    <div class="text-xs font-semibold truncate">Atlas Composants SA · DOS-0001</div>
+                    <div class="text-[11px] text-[#64748b] truncate">Price +5.04% exceeds 3% cap (Clause 4.2)</div>
+                  </div>
+                </div>
+                <span class="text-xs font-bold shrink-0">€3.5k ›</span>
+              </button>
+
+              <button onclick="switchView('dossiers')" class="glass-soft p-3.5 flex items-center justify-between gap-3 hover:bg-white transition cursor-pointer text-left">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-9 h-9 rounded-full bg-[#fef3c7] text-[#b45309] flex items-center justify-center text-xs shrink-0">⚠</div>
+                  <div class="min-w-0">
+                    <div class="text-xs font-semibold truncate">Nordic Logistics · DOS-0003</div>
+                    <div class="text-[11px] text-[#64748b] truncate">Missing GRN — routed to À vérifier</div>
+                  </div>
+                </div>
+                <span class="text-xs font-bold shrink-0">€1.1k ›</span>
+              </button>
+
+              <button onclick="switchView(role==='admin'?'jobs':'dossiers')" class="glass-soft p-3.5 flex items-center justify-between gap-3 hover:bg-white transition cursor-pointer text-left">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-9 h-9 rounded-full bg-[#e2e8f0] text-[#334155] flex items-center justify-center text-xs shrink-0">↻</div>
+                  <div class="min-w-0">
+                    <div class="text-xs font-semibold truncate">DOS-2026-0004 · OCR Timeout</div>
+                    <div class="text-[11px] text-[#64748b] truncate">Erreur de traitement — Admin retry</div>
+                  </div>
+                </div>
+                <span class="text-xs font-bold shrink-0">€980 ›</span>
+              </button>
+
+              <button onclick="switchView('dossiers')" class="glass-soft p-3.5 flex items-center justify-between gap-3 hover:bg-white transition cursor-pointer text-left">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-9 h-9 rounded-full bg-[#ccfbf1] text-[#0f766e] flex items-center justify-center text-xs shrink-0">✓</div>
+                  <div class="min-w-0">
+                    <div class="text-xs font-semibold truncate">Atlas Composants · DOS-0002</div>
+                    <div class="text-[11px] text-[#64748b] truncate">Conforme — ready for AP approval</div>
+                  </div>
+                </div>
+                <span class="text-xs font-bold shrink-0">€1.4k ›</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="glass p-5 space-y-3 text-xs">
+            <div class="flex items-center justify-between">
+              <div><div class="font-semibold text-sm">Audit workflow activity</div><div class="text-[11px] text-[#64748b]">100% local · Presidio PII masked</div></div>
+              <span class="px-2.5 py-1 rounded-full bg-[#ccfbf1] text-[#0f766e] text-[11px] font-semibold">✦ AI on</span>
+            </div>
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between px-2 py-1">
+                <div class="flex items-center gap-3"><span class="w-5 h-5 rounded-md teal-btn flex items-center justify-center text-[10px]">✓</span><div><div class="text-[10px] text-[#64748b]">14:05</div><div class="font-medium line-through text-[#64748b]">Extracted FA-2026-0342 + PO + GRN (doc_service)</div></div></div>
+                <span class="text-[#64748b]">Done</span>
+              </div>
+              <div class="rounded-2xl bg-[#ccfbf1]/70 px-3.5 py-2.5 flex items-center justify-between">
+                <div class="flex items-center gap-3"><span class="w-5 h-5 rounded-md bg-white border border-[#0d9488]"></span><div><div class="text-[10px] text-[#0f766e] font-semibold">Up next</div><div class="font-semibold">Finance review of DOS-2026-0001 (Clause 4.2 &amp; 8.1)</div></div></div>
+                <button onclick="switchView('dossiers')" class="text-[#0f766e] font-semibold cursor-pointer">Open ›</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      else if (view === "dossiers") {
+        const deltaPct = (((Number(state.roulPrice) - 11.90) / 11.90) * 100).toFixed(2);
+        el.innerHTML = `
+          <div class="px-1">
+            <h1 class="text-xl font-bold">${role === "admin" ? "Dossiers (Read-Only · Segregation of Duties)" : "Dossiers & RBAC Decisions"}</h1>
+            <p class="text-xs text-[#475569]">Live RBAC: Analyst blocked (403) on HIGH risk; Finance approves/rejects all; Admin read-only.</p>
+          </div>
+          ${state.dossiers.map(d => {
+            const isHigh = d.risk === "HIGH" || d.risk === "CRITICAL";
+            return `
+              <div class="glass p-5 space-y-3 text-xs">
+                <div class="flex flex-wrap justify-between items-start gap-3">
+                  <div>
+                    <div class="font-mono text-[#64748b]">${d.id} · ${d.inv} / ${d.po} · GRN: ${d.grn || "MISSING"}</div>
+                    <div class="text-base font-bold mt-0.5">${d.supplier} — ${d.total}</div>
+                    <div class="flex flex-wrap gap-1.5 mt-1.5">
+                      <span class="px-2.5 py-0.5 rounded-full bg-[#e6f5f2] text-[#0f766e] font-medium">${d.status}</span>
+                      <span class="px-2.5 py-0.5 rounded-full font-semibold ${isHigh ? "bg-[#fee2e2] text-[#b91c1c]" : "bg-[#ccfbf1] text-[#0f766e]"}">${d.risk}</span>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap gap-2">
+                    ${role === "admin" ? `
+                      <span class="px-3 py-1.5 rounded-full bg-white/70 text-[#64748b]">Read-Only (Admin)</span>
+                    ` : d.status === "Erreur de traitement" ? `
+                      <span class="px-3 py-1.5 rounded-full bg-[#fee2e2] text-[#b91c1c]">Admin Retry Required</span>
+                    ` : role === "analyst" && isHigh ? `
+                      <button disabled class="px-3 py-1.5 rounded-full bg-white/60 text-[#94a3b8] cursor-not-allowed">✕ Approve (403)</button>
+                      <button onclick="escalate('${d.id}')" class="px-4 py-1.5 rounded-full teal-btn font-medium cursor-pointer">Escalate to Finance</button>
+                      <button onclick="decide('${d.id}','À vérifier')" class="px-3 py-1.5 rounded-full bg-white border border-[#d8efe9] cursor-pointer">À vérifier</button>
+                    ` : role === "approver" && isHigh ? `
+                      <button onclick="approveException('${d.id}')" class="px-4 py-1.5 rounded-full teal-btn font-medium cursor-pointer">✓ Approve (Exception)</button>
+                      <button onclick="decide('${d.id}','Rejected — Dispute Approved')" class="px-4 py-1.5 rounded-full bg-[#ef4444] text-white font-medium cursor-pointer">✕ Reject &amp; Dispute</button>
+                    ` : `
+                      ${!d.grn ? `<button onclick="uploadMissingGrn('${d.id}')" class="px-4 py-1.5 rounded-full teal-btn font-medium cursor-pointer">↑ Upload Missing GRN</button>` : ""}
+                      <button onclick="decide('${d.id}','Approved')" class="px-4 py-1.5 rounded-full teal-btn font-medium cursor-pointer">✓ Approve</button>
+                      <button onclick="decide('${d.id}','Rejected')" class="px-3 py-1.5 rounded-full bg-white border border-[#d8efe9] cursor-pointer">✕ Reject</button>
+                    `}
+                  </div>
+                </div>
+                ${d.id === "DOS-2026-0001" ? `
+                  <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-2 border-t border-[#d8efe9]">
+                    <div class="p-3 rounded-2xl bg-[#fee2e2]/60 text-[#991b1b]"><strong>D-001:</strong> ROUL-6204 ${state.roulPrice} vs 11.90 (${deltaPct}% vs 3% cap, Clause 4.2 p.2)</div>
+                    <div class="p-3 rounded-2xl bg-[#ccfbf1]/70 text-[#0f766e]"><strong>D-002:</strong> 5 days late → Decimal penalty 2.50% (Clause 8.1 p.4)</div>
+                    <div class="p-3 rounded-2xl bg-[#fef3c7]/70 text-[#92400e]"><strong>D-003:</strong> JOINT-T40 110 vs 100 GRN (contradicted_by_clause)</div>
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          }).join("")}
+        `;
+      }
+
+      else if (view === "upload") {
+        el.innerHTML = `
+          <div class="glass p-6 space-y-4 text-xs">
+            <h1 class="text-lg font-bold">New Dossier &amp; PDF Upload</h1>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label class="space-y-1"><span class="text-[#64748b]">Supplier</span>
+                <select id="newSup" class="w-full bg-white border border-[#d8efe9] rounded-full px-3.5 py-2">${state.suppliers.map(s => `<option value="${s.name}">${s.name} (${s.supId})</option>`).join("")}</select>
+              </label>
+              <label class="space-y-1"><span class="text-[#64748b]">Invoice Number</span><input id="newInv" value="FA-2026-2050" class="w-full font-mono bg-white border border-[#d8efe9] rounded-full px-3.5 py-2" /></label>
+              <label class="space-y-1"><span class="text-[#64748b]">Total TTC</span><input id="newTot" value="€2,400" class="w-full font-mono bg-white border border-[#d8efe9] rounded-full px-3.5 py-2" /></label>
+            </div>
+            <button onclick="createDossier()" class="px-5 py-2 rounded-full teal-btn font-semibold cursor-pointer">+ Create Dossier &amp; Run Pipeline</button>
+          </div>
+        `;
+      }
+
+      else if (view === "workbench") {
+        el.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs">
+            <div class="glass lg:col-span-7 p-5 space-y-3">
+              <div class="flex justify-between"><span class="font-semibold">PDF.js Proof — demo_invoice.pdf (Page 1)</span><span class="font-mono text-[#0d9488]">PII Masked: &lt;PERSON_1&gt;</span></div>
+              <div class="p-5 rounded-2xl bg-white border border-[#d8efe9] font-mono space-y-2">
+                <div class="flex justify-between font-bold"><span>Atlas Composants SA (ICE 001234567000089)</span><span>FA-2026-0342</span></div>
+                <div class="p-2.5 rounded-xl border-2 border-[#0d9488] bg-[#f0fdfa] flex justify-between"><span>ROUL-6204 · Qty 200</span><span class="font-bold text-[#0f766e]">PU HT: ${state.roulPrice} EUR (bbox p.1)</span></div>
+                <div class="p-2 flex justify-between text-[#64748b]"><span>JOINT-T40 · Qty 110</span><span>PU HT: 2.10 EUR</span></div>
+              </div>
+            </div>
+            <div class="glass lg:col-span-5 p-5 space-y-3">
+              <div class="font-semibold">Correct Uncertain OCR Field</div>
+              <input id="ocrVal" value="${state.roulPrice}" class="w-full font-mono bg-white border border-[#d8efe9] rounded-full px-4 py-2" />
+              <button onclick="saveOcr()" class="px-4 py-2 rounded-full teal-btn font-semibold cursor-pointer">Save &amp; Re-run A2</button>
+            </div>
+          </div>
+        `;
+      }
+
+      else if (view === "contracts") {
+        el.innerHTML = `
+          <div class="glass p-6 space-y-4 text-xs">
+            <h1 class="text-lg font-bold">Contract Hybrid RAG (/ask)</h1>
+            <div class="flex gap-2">
+              <input id="qIn" placeholder="Ask CTR-FR-001 (e.g., What is the late delivery penalty?)" class="flex-1 bg-white border border-[#d8efe9] rounded-full px-4 py-2" />
+              <button onclick="askRag()" class="px-4 py-2 rounded-full teal-btn font-semibold cursor-pointer">➤ Send</button>
+            </div>
+            <div class="space-y-2">${state.ragQA.map(x => `<div class="p-4 rounded-2xl bg-white/80 border border-[#d8efe9]"><div class="font-semibold">${x.q}</div><div class="text-[#475569] mt-1">${x.a}</div></div>`).join("")}</div>
+          </div>
+        `;
+      }
+
+      else if (view === "disputes") {
+        const canApprove = role === "approver";
+        el.innerHTML = `
+          <div class="glass p-6 space-y-4 text-xs">
+            <div class="flex justify-between items-center">
+              <h1 class="text-lg font-bold">${canApprove ? "Approve & Export Dispute Letter" : "Draft Dispute Letter (Read-Only)"}</h1>
+              <span class="px-3 py-1 rounded-full bg-[#ccfbf1] text-[#0f766e] font-semibold">${state.dossiers[0].disputeApproved ? "Approved ✓" : "Draft"}</span>
+            </div>
+            <textarea id="disputeBox" rows="6" ${canApprove ? "" : "readonly"} class="w-full font-mono bg-white border border-[#d8efe9] rounded-2xl p-4">Objet : Réserve sur facture FA-2026-0342 (Commande PO-2026-0081)
+
+Bonjour Atlas Composants SA,
+- ROUL-6204 : ${state.roulPrice} EUR vs 11.90 EUR (Clause 4.2, p.2 — plafond 3 %).
+- JOINT-T40 : 110 facturées vs 100 réceptionnées (BR-2026-0215).
+- Retard de livraison 5 jours : pénalité 2.50 % (Clause 8.1, p.4).
+
+[BROUILLON — VALIDATION HUMAINE OBLIGATOIRE]</textarea>
+            ${canApprove
+              ? `<button onclick="approveExportDispute()" class="px-5 py-2 rounded-full teal-btn font-semibold cursor-pointer">✓ Approve &amp; Download (.txt)</button>`
+              : `<div class="text-[#64748b]">Read-only for Analyst. Switch to <strong>Finance</strong> to approve &amp; export.</div>`
+            }
+          </div>
+        `;
+      }
+
+      else if (view === "rules") {
+        el.innerHTML = `
+          <div class="glass p-6 space-y-4 text-xs">
+            <h1 class="text-lg font-bold">Tolerance Rules (Approver)</h1>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+              <label class="space-y-1"><span class="text-[#64748b]">price_tolerance_percent</span><input id="tP" value="${state.tolerances.pricePct}" class="w-full font-mono bg-white border border-[#d8efe9] rounded-full px-3.5 py-2" /></label>
+              <label class="space-y-1"><span class="text-[#64748b]">qty_tolerance_percent</span><input id="tQ" value="${state.tolerances.qtyPct}" class="w-full font-mono bg-white border border-[#d8efe9] rounded-full px-3.5 py-2" /></label>
+              <label class="space-y-1"><span class="text-[#64748b]">rounding_epsilon</span><input id="tE" value="${state.tolerances.epsilon}" class="w-full font-mono bg-white border border-[#d8efe9] rounded-full px-3.5 py-2" /></label>
+              <label class="space-y-1"><span class="text-[#64748b]">delivery_grace_days</span><input id="tG" value="${state.tolerances.graceDays}" class="w-full font-mono bg-white border border-[#d8efe9] rounded-full px-3.5 py-2" /></label>
+            </div>
+            <button onclick="saveRules()" class="px-5 py-2 rounded-full teal-btn font-semibold cursor-pointer">Save &amp; Bump rules_version</button>
+          </div>
+        `;
+      }
+
+      else if (view === "users") {
+        el.innerHTML = `
+          <div class="glass p-6 space-y-4 text-xs">
+            <h1 class="text-lg font-bold">Users &amp; Roles (Admin)</h1>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+              <input id="uName" placeholder="Full Name" class="bg-white border border-[#d8efe9] rounded-full px-3.5 py-2" />
+              <input id="uEmail" placeholder="user@omniaudit.local" class="bg-white border border-[#d8efe9] rounded-full px-3.5 py-2" />
+              <select id="uRole" class="bg-white border border-[#d8efe9] rounded-full px-3.5 py-2"><option value="analyst">analyst</option><option value="approver">approver</option><option value="admin">admin</option></select>
+              <button onclick="addUser()" class="px-4 py-2 rounded-full teal-btn font-semibold cursor-pointer">+ Add User</button>
+            </div>
+            <div class="space-y-2">${state.users.map((u,i) => `<div class="p-3.5 rounded-2xl bg-white/80 border border-[#d8efe9] flex flex-wrap justify-between items-center gap-2"><div><div class="font-semibold">${u.name}</div><div class="font-mono text-[#64748b]">${u.email}</div></div><div class="flex items-center gap-2"><select onchange="changeUserRole(${i},this.value)" class="font-mono bg-[#f0fdfa] border border-[#99f6e4] rounded-full px-3 py-1">${["analyst","approver","admin"].map(r=>`<option value="${r}" ${u.role===r?"selected":""}>${r}</option>`).join("")}</select><button onclick="toggleUser(${i})" class="px-3 py-1 rounded-full bg-white border border-[#d8efe9] cursor-pointer">${u.active?"Active ✓":"Disabled"}</button></div></div>`).join("")}</div>
+          </div>
+        `;
+      }
+
+      else if (view === "referentials") {
+        el.innerHTML = `
+          <div class="glass p-6 space-y-4 text-xs">
+            <h1 class="text-lg font-bold">Suppliers &amp; Contract Referentials</h1>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+              <input id="sName" placeholder="Supplier Name" class="bg-white border border-[#d8efe9] rounded-full px-3.5 py-2" />
+              <input id="sIce" placeholder="ICE" class="font-mono bg-white border border-[#d8efe9] rounded-full px-3.5 py-2" />
+              <input id="sCtr" placeholder="CTR-FR-002" class="font-mono bg-white border border-[#d8efe9] rounded-full px-3.5 py-2" />
+              <button onclick="addSupplier()" class="px-4 py-2 rounded-full teal-btn font-semibold cursor-pointer">+ Register</button>
+            </div>
+            <div class="space-y-2">${state.suppliers.map(s => `<div class="p-3.5 rounded-2xl bg-white/80 border border-[#d8efe9] flex justify-between items-center"><div><div class="font-semibold">${s.name}</div><div class="font-mono text-[#64748b]">ICE ${s.ice} → ${s.supId} → ${s.contractId}</div></div><button onclick="logEvent('Re-indexed ${s.contractId}'); toast('Re-indexed ${s.contractId}')" class="px-3 py-1 rounded-full bg-white border border-[#d8efe9] cursor-pointer">↻ Re-index</button></div>`).join("")}</div>
+          </div>
+        `;
+      }
+
+      else if (view === "jobs") {
+        const d4 = state.dossiers.find(x => x.id === "DOS-2026-0004");
+        el.innerHTML = `
+          <div class="glass p-6 space-y-3 text-xs">
+            <div class="flex justify-between items-center">
+              <div><h1 class="text-lg font-bold">Failed Jobs (Admin)</h1><p class="text-[#64748b]">${d4.id} · ${d4.inv} · Status: <strong>${d4.status}</strong></p></div>
+              ${d4.status === "Erreur de traitement"
+                ? `<button onclick="retryJob()" class="px-4 py-2 rounded-full teal-btn font-semibold cursor-pointer">↻ Retry Job</button>`
+                : `<span class="px-3 py-1 rounded-full bg-[#ccfbf1] text-[#0f766e] font-semibold">Recovered ✓</span>`
+              }
+            </div>
+            <pre class="p-3.5 rounded-2xl bg-white border border-[#d8efe9] font-mono text-[11px]">error_code: OCR_TIMEOUT | worker: celery@local | Page 2 exceeded 120s</pre>
+          </div>
+        `;
+      }
+
+      else if (view === "auditlog") {
+        const logs = role === "analyst" ? state.auditLog.filter(l => l.role === "analyst" || l.dossier === "DOS-2026-0001") : state.auditLog;
+        el.innerHTML = `
+          <div class="glass p-6 space-y-4 text-xs">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <h1 class="text-lg font-bold">${role === "analyst" ? "My Audit Log" : "Immutable Audit Trail (F09)"}</h1>
+              ${role !== "analyst" ? `<button onclick="exportProof()" class="px-4 py-2 rounded-full teal-btn font-semibold cursor-pointer">↓ Export Proof (.json)</button>` : ""}
+            </div>
+            <ul class="space-y-2 font-mono text-[11px]">${logs.map(l => `<li class="p-3 rounded-2xl bg-white/80 border border-[#d8efe9]">[${l.ts}] <strong>${l.role}</strong> (${l.actor}) · [${l.dossier}] ${l.msg}</li>`).join("")}</ul>
+          </div>
+        `;
+      }
+    }
+
+    function escalate(id) {
+      const note = prompt("Escalation note:", "Price +5.04% exceeds 3% cap (Clause 4.2).");
+      if (note === null) return;
+      state.dossiers.find(x => x.id === id).escalated = true;
+      logEvent(`Escalated ${id} -> "${note}"`, id);
+      toast(`Escalated ${id}`);
+      renderView();
+    }
+    function approveException(id) {
+      const j = prompt("Mandatory justification for HIGH-risk exception:");
+      if (!j || !j.trim()) { toast("Justification required!"); return; }
+      state.dossiers.find(x => x.id === id).status = "Approved (Exception)";
+      logEvent(`Approved HIGH-risk ${id} — "${j}"`, id);
+      toast(`Approved ${id}`);
+      renderView();
+    }
+    function decide(id, st) {
+      state.dossiers.find(x => x.id === id).status = st;
+      logEvent(`Decided ${id} -> ${st}`, id);
+      toast(`${id} -> ${st}`);
+      renderView();
+    }
+    function uploadMissingGrn(id) {
+      const d = state.dossiers.find(x => x.id === id);
+      d.grn = "BR-2026-1006"; d.status = "Conforme — à approuver"; d.risk = "LOW";
+      logEvent(`Uploaded missing GRN on ${id}`, id);
+      toast(`GRN uploaded on ${id}!`);
+      renderView();
+    }
+    function createDossier() {
+      const sup = document.getElementById("newSup").value;
+      const inv = document.getElementById("newInv").value.trim() || "FA-2026-NEW";
+      const tot = document.getElementById("newTot").value.trim() || "€1,000";
+      const id = `DOS-2026-000${state.dossiers.length + 1}`;
+      state.dossiers.unshift({ id, supplier: sup, inv, po: "PO-2026-NEW", grn: "BR-2026-NEW", total: tot, status: "Conforme — à approuver", risk: "LOW", escalated: false, disputeApproved: false });
+      logEvent(`Created ${id}`, id);
+      toast(`Created ${id}`);
+      switchView("dossiers");
+    }
+    function saveOcr() {
+      const v = document.getElementById("ocrVal").value.trim();
+      if (!v) return;
+      state.roulPrice = v;
+      logEvent(`Updated ROUL-6204 unit_price -> ${v}`, "DOS-2026-0001");
+      toast(`Updated ROUL-6204 to ${v} EUR`);
+      renderView();
+    }
+    function askRag() {
+      const q = document.getElementById("qIn").value.trim();
+      if (!q) return;
+      state.ragQA.unshift({ q, a: "Clause 8.1 (Page 4): Late delivery penalty is 0.5 %/day, capped at 10 %." });
+      logEvent(`Asked CTR-FR-001: "${q}"`, "CTR-FR-001");
+      renderView();
+    }
+    function approveExportDispute() {
+      state.dossiers[0].disputeApproved = true;
+      logEvent("Approved & downloaded dispute letter", "DOS-2026-0001");
+      downloadFile("dispute_FA-2026-0342.txt", document.getElementById("disputeBox").value);
+      toast("Downloaded dispute_FA-2026-0342.txt!");
+      renderView();
+    }
+    function saveRules() {
+      state.tolerances = { pricePct: document.getElementById("tP").value, qtyPct: document.getElementById("tQ").value, epsilon: document.getElementById("tE").value, graceDays: document.getElementById("tG").value };
+      const p = state.rulesVersion.split(".");
+      state.rulesVersion = `${p[0]}.${p[1]}.${Number(p[2]) + 1}`;
+      logEvent(`Updated tolerances -> v${state.rulesVersion}`);
+      renderChrome();
+      toast(`Saved rules v${state.rulesVersion}`);
+    }
+    function addUser() {
+      const name = document.getElementById("uName").value.trim();
+      const email = document.getElementById("uEmail").value.trim();
+      const r = document.getElementById("uRole").value;
+      if (!name || !email) { toast("Enter name & email"); return; }
+      state.users.push({ name, email, role: r, active: true });
+      logEvent(`Added user ${email} (${r})`);
+      toast(`Added ${email}`);
+      renderView();
+    }
+    function changeUserRole(i, r) { state.users[i].role = r; logEvent(`Changed role ${state.users[i].email} -> ${r}`); toast(`Role -> ${r}`); }
+    function toggleUser(i) { state.users[i].active = !state.users[i].active; logEvent(`Toggled ${state.users[i].email}`); renderView(); }
+    function addSupplier() {
+      const name = document.getElementById("sName").value.trim();
+      const ice = document.getElementById("sIce").value.trim();
+      const ctr = document.getElementById("sCtr").value.trim();
+      if (!name || !ice || !ctr) { toast("Fill all fields"); return; }
+      state.suppliers.push({ name, ice, supId: `SUP-00${state.suppliers.length + 1}`, contractId: ctr, pages: 4 });
+      logEvent(`Registered supplier ${name}`);
+      toast(`Registered ${name}`);
+      renderView();
+    }
+    function retryJob() {
+      state.dossiers.find(x => x.id === "DOS-2026-0004").status = "À vérifier";
+      logEvent("Retried DOS-2026-0004", "DOS-2026-0004");
+      toast("Retried DOS-2026-0004!");
+      renderView();
+    }
+    function exportProof() {
+      downloadFile("omniaudit_proof_package.json", JSON.stringify({ rules_version: state.rulesVersion, tolerances: state.tolerances, dossiers: state.dossiers, audit_log: state.auditLog }, null, 2), "application/json");
+      logEvent("Exported Audit Proof Package (.json)");
+      toast("Downloaded omniaudit_proof_package.json!");
+    }
+
+    switchRole("analyst");
+  </script>
+</body>
+</html>

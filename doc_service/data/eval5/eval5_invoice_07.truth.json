@@ -1,0 +1,430 @@
+{
+  "document_id": "EVAL5-INV-07",
+  "file": "eval5_invoice_07.pdf",
+  "document_type": "invoice",
+  "text_source": "native_text",
+  "page_count": 1,
+  "bbox_tolerance": 0.0,
+  "values": [
+    {
+      "path": "document.invoice_number",
+      "value": "2026-FAC-5629",
+      "raw_text": "2026-FAC-5629",
+      "page": 1,
+      "bbox": [
+        158.0,
+        150.86,
+        218.47,
+        162.54
+      ]
+    },
+    {
+      "path": "document.invoice_date",
+      "value": "2026-11-06",
+      "raw_text": "2026-11-06",
+      "page": 1,
+      "bbox": [
+        158.0,
+        164.36,
+        201.47,
+        176.04
+      ]
+    },
+    {
+      "path": "document.due_date",
+      "value": "2026-12-06",
+      "raw_text": "2026-12-06",
+      "page": 1,
+      "bbox": [
+        158.0,
+        177.86,
+        201.47,
+        189.54
+      ]
+    },
+    {
+      "path": "document.po_reference",
+      "value": "BC-2026-827",
+      "raw_text": "BC-2026-827",
+      "page": 1,
+      "bbox": [
+        158.0,
+        191.36,
+        208.55,
+        203.04
+      ]
+    },
+    {
+      "path": "document.supplier.name",
+      "value": "Delta Pièces Techniques SA",
+      "raw_text": "Delta Pièces Techniques SA",
+      "page": 1,
+      "bbox": [
+        40.0,
+        40.76,
+        180.64,
+        55.22
+      ]
+    },
+    {
+      "path": "document.supplier.tax_id",
+      "value": "008179118325130",
+      "raw_text": "008179118325130",
+      "page": 1,
+      "bbox": [
+        77.8,
+        81.36,
+        148.69,
+        93.04
+      ]
+    },
+    {
+      "path": "document.supplier.address",
+      "value": "Zone franche, îlot 4, 90000 Tanger",
+      "raw_text": "Zone franche, îlot 4, 90000 Tanger",
+      "page": 1,
+      "bbox": [
+        40.0,
+        56.36,
+        170.88,
+        68.04
+      ]
+    },
+    {
+      "path": "document.buyer.name",
+      "value": "Atlantique Santé SA",
+      "raw_text": "Atlantique Santé SA",
+      "page": 1,
+      "bbox": [
+        320.0,
+        244.76,
+        420.35,
+        259.22
+      ]
+    },
+    {
+      "path": "document.buyer.tax_id",
+      "value": "003832876584337",
+      "raw_text": "003832876584337",
+      "page": 1,
+      "bbox": [
+        357.8,
+        272.86,
+        428.69,
+        284.54
+      ]
+    },
+    {
+      "path": "document.buyer.address",
+      "value": "9 boulevard Mohammed VI, 10000 Rabat",
+      "raw_text": "9 boulevard Mohammed VI, 10000 Rabat",
+      "page": 1,
+      "bbox": [
+        320.0,
+        260.36,
+        475.44,
+        272.04
+      ]
+    },
+    {
+      "path": "document.currency",
+      "value": "MAD",
+      "raw_text": "Dhs",
+      "page": 1,
+      "bbox": [
+        158.0,
+        204.86,
+        173.11,
+        216.54
+      ]
+    },
+    {
+      "path": "document.lines[0].reference",
+      "value": "ECR-24-FHD",
+      "raw_text": "ECR-24-FHD",
+      "page": 1,
+      "bbox": [
+        40.0,
+        319.86,
+        90.52,
+        331.54
+      ]
+    },
+    {
+      "path": "document.lines[0].description",
+      "value": "Écran 24 pouces Full HD",
+      "raw_text": "Écran 24 pouces Full HD",
+      "page": 1,
+      "bbox": [
+        120.48,
+        319.86,
+        214.96,
+        331.54
+      ]
+    },
+    {
+      "path": "document.lines[0].quantity",
+      "value": "100",
+      "raw_text": "100",
+      "page": 1,
+      "bbox": [
+        348.58,
+        319.86,
+        362.76,
+        331.54
+      ]
+    },
+    {
+      "path": "document.lines[0].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        277.52,
+        319.86,
+        295.95,
+        331.54
+      ]
+    },
+    {
+      "path": "document.lines[0].unit_price",
+      "value": "1375.00",
+      "raw_text": "1 375,00",
+      "page": 1,
+      "bbox": [
+        394.46,
+        319.86,
+        427.54,
+        331.54
+      ]
+    },
+    {
+      "path": "document.lines[0].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20%",
+      "page": 1,
+      "bbox": [
+        455.68,
+        319.86,
+        472.69,
+        331.54
+      ]
+    },
+    {
+      "path": "document.lines[0].line_total_excl_tax",
+      "value": "137500.00",
+      "raw_text": "137 500,00",
+      "page": 1,
+      "bbox": [
+        504.75,
+        319.86,
+        547.28,
+        331.54
+      ]
+    },
+    {
+      "path": "document.lines[1].reference",
+      "value": "CAB-RJ45-5",
+      "raw_text": "CAB-RJ45-5",
+      "page": 1,
+      "bbox": [
+        40.0,
+        334.36,
+        87.7,
+        346.04
+      ]
+    },
+    {
+      "path": "document.lines[1].description",
+      "value": "Câble réseau RJ45 cat. 6, 5 m",
+      "raw_text": "Câble réseau RJ45 cat. 6, 5 m",
+      "page": 1,
+      "bbox": [
+        120.48,
+        334.36,
+        235.28,
+        346.04
+      ]
+    },
+    {
+      "path": "document.lines[1].quantity",
+      "value": "20",
+      "raw_text": "20",
+      "page": 1,
+      "bbox": [
+        353.31,
+        334.36,
+        362.76,
+        346.04
+      ]
+    },
+    {
+      "path": "document.lines[1].unit",
+      "value": "unité",
+      "raw_text": "unité",
+      "page": 1,
+      "bbox": [
+        277.52,
+        334.36,
+        295.95,
+        346.04
+      ]
+    },
+    {
+      "path": "document.lines[1].unit_price",
+      "value": "24.75",
+      "raw_text": "24,75",
+      "page": 1,
+      "bbox": [
+        406.27,
+        334.36,
+        427.54,
+        346.04
+      ]
+    },
+    {
+      "path": "document.lines[1].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20%",
+      "page": 1,
+      "bbox": [
+        455.68,
+        334.36,
+        472.69,
+        346.04
+      ]
+    },
+    {
+      "path": "document.lines[1].line_total_excl_tax",
+      "value": "495.00",
+      "raw_text": "495,00",
+      "page": 1,
+      "bbox": [
+        521.29,
+        334.36,
+        547.28,
+        346.04
+      ]
+    },
+    {
+      "path": "document.lines[2].reference",
+      "value": "ENV-C4-250",
+      "raw_text": "ENV-C4-250",
+      "page": 1,
+      "bbox": [
+        40.0,
+        348.86,
+        88.18,
+        360.54
+      ]
+    },
+    {
+      "path": "document.lines[2].description",
+      "value": "Enveloppes C4 kraft, paquet de 250",
+      "raw_text": "Enveloppes C4 kraft, paquet de 250",
+      "page": 1,
+      "bbox": [
+        120.48,
+        348.86,
+        256.09,
+        360.54
+      ]
+    },
+    {
+      "path": "document.lines[2].quantity",
+      "value": "30",
+      "raw_text": "30",
+      "page": 1,
+      "bbox": [
+        353.31,
+        348.86,
+        362.76,
+        360.54
+      ]
+    },
+    {
+      "path": "document.lines[2].unit",
+      "value": "paquet",
+      "raw_text": "paquet",
+      "page": 1,
+      "bbox": [
+        277.52,
+        348.86,
+        303.51,
+        360.54
+      ]
+    },
+    {
+      "path": "document.lines[2].unit_price",
+      "value": "143.20",
+      "raw_text": "143,20",
+      "page": 1,
+      "bbox": [
+        401.55,
+        348.86,
+        427.54,
+        360.54
+      ]
+    },
+    {
+      "path": "document.lines[2].tax_rate_percent",
+      "value": "20.00",
+      "raw_text": "20%",
+      "page": 1,
+      "bbox": [
+        455.68,
+        348.86,
+        472.69,
+        360.54
+      ]
+    },
+    {
+      "path": "document.lines[2].line_total_excl_tax",
+      "value": "4296.00",
+      "raw_text": "4 296,00",
+      "page": 1,
+      "bbox": [
+        514.2,
+        348.86,
+        547.28,
+        360.54
+      ]
+    },
+    {
+      "path": "document.totals.total_excl_tax",
+      "value": "142291.00",
+      "raw_text": "142 291,00",
+      "page": 1,
+      "bbox": [
+        512.75,
+        377.36,
+        555.28,
+        389.04
+      ]
+    },
+    {
+      "path": "document.totals.total_tax",
+      "value": "28458.20",
+      "raw_text": "28 458,20",
+      "page": 1,
+      "bbox": [
+        517.47,
+        391.86,
+        555.28,
+        403.54
+      ]
+    },
+    {
+      "path": "document.totals.total_incl_tax",
+      "value": "170749.20",
+      "raw_text": "170 749,20",
+      "page": 1,
+      "bbox": [
+        512.75,
+        406.4,
+        555.28,
+        418.11
+      ]
+    }
+  ]
+}
