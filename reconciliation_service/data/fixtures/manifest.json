@@ -1,0 +1,65 @@
+{
+  "cases": [
+    {
+      "case_id": "case_01_compliant",
+      "file": "case_01_compliant.json",
+      "description": "Exact 3-way match: Invoice, PO, and GRN match on supplier, lines, prices, quantities, and delivery date.",
+      "expected_status": "Conforme — à approuver",
+      "expected_discrepancies": []
+    },
+    {
+      "case_id": "case_02_price_higher",
+      "file": "case_02_price_higher.json",
+      "description": "Invoiced unit price 12.50 EUR vs PO 11.90 EUR (+5.04 %).",
+      "expected_status": "Écart non justifié détecté",
+      "expected_discrepancies": [
+        "price_variance"
+      ]
+    },
+    {
+      "case_id": "case_03_qty_over_grn",
+      "file": "case_03_qty_over_grn.json",
+      "description": "Invoiced 110 units vs 100 ordered and 100 received.",
+      "expected_status": "Écart non justifié détecté",
+      "expected_discrepancies": [
+        "quantity_over_po"
+      ]
+    },
+    {
+      "case_id": "case_04_partial_delivery",
+      "file": "case_04_partial_delivery.json",
+      "description": "Two partial GRNs (60 + 40 = 100 received), but invoice bills 120 units.",
+      "expected_status": "Écart non justifié détecté",
+      "expected_discrepancies": [
+        "quantity_over_po"
+      ]
+    },
+    {
+      "case_id": "case_05_duplicate_invoice",
+      "file": "case_05_duplicate_invoice.json",
+      "description": "Same invoice number FA-2026-1005 submitted twice for the same supplier.",
+      "expected_status": "Écart non justifié détecté",
+      "expected_discrepancies": [
+        "duplicate_invoice"
+      ]
+    },
+    {
+      "case_id": "case_06_missing_grn",
+      "file": "case_06_missing_grn.json",
+      "description": "Invoice and PO exist, but no GRN has been received yet -> must route to À vérifier.",
+      "expected_status": "À vérifier",
+      "expected_discrepancies": [
+        "missing_document"
+      ]
+    },
+    {
+      "case_id": "case_07_arithmetic_error",
+      "file": "case_07_arithmetic_error.json",
+      "description": "Invoice total_incl_tax is 1528.00 instead of 1428.00 (1190.00 HT + 238.00 TVA).",
+      "expected_status": "Écart non justifié détecté",
+      "expected_discrepancies": [
+        "arithmetic_error"
+      ]
+    }
+  ]
+}

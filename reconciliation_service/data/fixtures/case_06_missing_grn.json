@@ -1,0 +1,766 @@
+{
+  "case_id": "case_06_missing_grn",
+  "description": "Invoice and PO exist, but no GRN has been received yet -> must route to À vérifier.",
+  "expected_status": "À vérifier",
+  "expected_discrepancies": [
+    "missing_document"
+  ],
+  "purchase_order": {
+    "schema_version": "0.1",
+    "document_id": "SYN-PO-06",
+    "document_type": "purchase_order",
+    "type_confidence": 0.95,
+    "pages": [
+      {
+        "number": 1,
+        "width": 595.28,
+        "height": 841.89,
+        "text_source": "native_text"
+      }
+    ],
+    "document": {
+      "document_type": "purchase_order",
+      "po_number": {
+        "value": "PO-2026-1006",
+        "raw_text": "PO-2026-1006",
+        "confidence": 1.0,
+        "status": "ok",
+        "evidence": {
+          "document_id": "SYN-PO-06",
+          "page": 1,
+          "bbox": [
+            40.0,
+            100.0,
+            140.0,
+            112.0
+          ],
+          "source": "native_text"
+        }
+      },
+      "po_date": {
+        "value": "2026-11-06",
+        "raw_text": "2026-11-06",
+        "confidence": 1.0,
+        "status": "ok",
+        "evidence": {
+          "document_id": "SYN-PO-06",
+          "page": 1,
+          "bbox": [
+            40.0,
+            100.0,
+            140.0,
+            112.0
+          ],
+          "source": "native_text"
+        }
+      },
+      "expected_delivery_date": {
+        "value": "2026-11-25",
+        "raw_text": "2026-11-25",
+        "confidence": 1.0,
+        "status": "ok",
+        "evidence": {
+          "document_id": "SYN-PO-06",
+          "page": 1,
+          "bbox": [
+            40.0,
+            100.0,
+            140.0,
+            112.0
+          ],
+          "source": "native_text"
+        }
+      },
+      "supplier": {
+        "name": {
+          "value": "Atlas Composants SA",
+          "raw_text": "Atlas Composants SA",
+          "confidence": 0.95,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-PO-06",
+            "page": 1,
+            "bbox": [
+              40.0,
+              100.0,
+              140.0,
+              112.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "tax_id": {
+          "value": "001234567000089",
+          "raw_text": "001234567000089",
+          "confidence": 0.95,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-PO-06",
+            "page": 1,
+            "bbox": [
+              40.0,
+              100.0,
+              140.0,
+              112.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "address": {
+          "value": "14 rue Ibn Batouta, Casablanca",
+          "raw_text": "14 rue Ibn Batouta, Casablanca",
+          "confidence": 0.9,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-PO-06",
+            "page": 1,
+            "bbox": [
+              40.0,
+              100.0,
+              140.0,
+              112.0
+            ],
+            "source": "native_text"
+          }
+        }
+      },
+      "buyer": {
+        "name": {
+          "value": "Nordia Industrie SARL",
+          "raw_text": "Nordia Industrie SARL",
+          "confidence": 0.95,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-PO-06",
+            "page": 1,
+            "bbox": [
+              40.0,
+              100.0,
+              140.0,
+              112.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "tax_id": {
+          "value": "009988776000043",
+          "raw_text": "009988776000043",
+          "confidence": 0.95,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-PO-06",
+            "page": 1,
+            "bbox": [
+              40.0,
+              100.0,
+              140.0,
+              112.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "address": {
+          "value": "3 avenue Hassan II, Tanger",
+          "raw_text": "3 avenue Hassan II, Tanger",
+          "confidence": 0.9,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-PO-06",
+            "page": 1,
+            "bbox": [
+              40.0,
+              100.0,
+              140.0,
+              112.0
+            ],
+            "source": "native_text"
+          }
+        }
+      },
+      "currency": {
+        "value": "EUR",
+        "raw_text": "EUR",
+        "confidence": 1.0,
+        "status": "ok",
+        "evidence": {
+          "document_id": "SYN-PO-06",
+          "page": 1,
+          "bbox": [
+            40.0,
+            100.0,
+            140.0,
+            112.0
+          ],
+          "source": "native_text"
+        }
+      },
+      "lines": [
+        {
+          "line_number": 1,
+          "reference": {
+            "value": "ROUL-6204",
+            "raw_text": "ROUL-6204",
+            "confidence": 1.0,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-PO-06",
+              "page": 1,
+              "bbox": [
+                40.0,
+                280.0,
+                90.0,
+                292.0
+              ],
+              "source": "native_text"
+            }
+          },
+          "description": {
+            "value": "Roulement 6204",
+            "raw_text": "Roulement 6204",
+            "confidence": 1.0,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-PO-06",
+              "page": 1,
+              "bbox": [
+                110.0,
+                280.0,
+                210.0,
+                292.0
+              ],
+              "source": "native_text"
+            }
+          },
+          "quantity": {
+            "value": "80",
+            "raw_text": "80",
+            "confidence": 1.0,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-PO-06",
+              "page": 1,
+              "bbox": [
+                310.0,
+                280.0,
+                340.0,
+                292.0
+              ],
+              "source": "native_text"
+            }
+          },
+          "unit": {
+            "value": "unité",
+            "raw_text": "unité",
+            "confidence": 1.0,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-PO-06",
+              "page": 1,
+              "bbox": [
+                350.0,
+                280.0,
+                390.0,
+                292.0
+              ],
+              "source": "native_text"
+            }
+          },
+          "unit_price": {
+            "value": "11.90",
+            "raw_text": "11.90",
+            "confidence": 1.0,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-PO-06",
+              "page": 1,
+              "bbox": [
+                420.0,
+                280.0,
+                455.0,
+                292.0
+              ],
+              "source": "native_text"
+            }
+          },
+          "tax_rate_percent": {
+            "value": "20.00",
+            "raw_text": "20.00",
+            "confidence": 1.0,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-PO-06",
+              "page": 1,
+              "bbox": [
+                470.0,
+                280.0,
+                500.0,
+                292.0
+              ],
+              "source": "native_text"
+            }
+          },
+          "line_total_excl_tax": {
+            "value": "952.00",
+            "raw_text": "952.00",
+            "confidence": 1.0,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-PO-06",
+              "page": 1,
+              "bbox": [
+                515.0,
+                280.0,
+                555.0,
+                292.0
+              ],
+              "source": "native_text"
+            }
+          }
+        }
+      ],
+      "totals": {
+        "total_excl_tax": {
+          "value": "952.00",
+          "raw_text": "952.00",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-PO-06",
+            "page": 1,
+            "bbox": [
+              515.0,
+              360.0,
+              555.0,
+              372.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "total_tax": {
+          "value": "190.40",
+          "raw_text": "190.40",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-PO-06",
+            "page": 1,
+            "bbox": [
+              515.0,
+              375.0,
+              555.0,
+              387.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "total_incl_tax": {
+          "value": "1142.40",
+          "raw_text": "1142.40",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-PO-06",
+            "page": 1,
+            "bbox": [
+              515.0,
+              390.0,
+              555.0,
+              402.0
+            ],
+            "source": "native_text"
+          }
+        }
+      }
+    },
+    "issues": []
+  },
+  "goods_received_notes": [],
+  "invoices": [
+    {
+      "schema_version": "0.1",
+      "document_id": "SYN-INV-06",
+      "document_type": "invoice",
+      "type_confidence": 0.95,
+      "pages": [
+        {
+          "number": 1,
+          "width": 595.28,
+          "height": 841.89,
+          "text_source": "native_text"
+        }
+      ],
+      "document": {
+        "document_type": "invoice",
+        "invoice_number": {
+          "value": "FA-2026-1006",
+          "raw_text": "FA-2026-1006",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-INV-06",
+            "page": 1,
+            "bbox": [
+              40.0,
+              100.0,
+              140.0,
+              112.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "invoice_date": {
+          "value": "2026-11-26",
+          "raw_text": "2026-11-26",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-INV-06",
+            "page": 1,
+            "bbox": [
+              40.0,
+              100.0,
+              140.0,
+              112.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "due_date": {
+          "value": "2027-01-10",
+          "raw_text": "2027-01-10",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-INV-06",
+            "page": 1,
+            "bbox": [
+              40.0,
+              100.0,
+              140.0,
+              112.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "po_reference": {
+          "value": "PO-2026-1006",
+          "raw_text": "PO-2026-1006",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-INV-06",
+            "page": 1,
+            "bbox": [
+              40.0,
+              100.0,
+              140.0,
+              112.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "supplier": {
+          "name": {
+            "value": "Atlas Composants SA",
+            "raw_text": "Atlas Composants SA",
+            "confidence": 0.95,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-INV-06",
+              "page": 1,
+              "bbox": [
+                40.0,
+                100.0,
+                140.0,
+                112.0
+              ],
+              "source": "native_text"
+            }
+          },
+          "tax_id": {
+            "value": "001234567000089",
+            "raw_text": "001234567000089",
+            "confidence": 0.95,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-INV-06",
+              "page": 1,
+              "bbox": [
+                40.0,
+                100.0,
+                140.0,
+                112.0
+              ],
+              "source": "native_text"
+            }
+          },
+          "address": {
+            "value": "14 rue Ibn Batouta, Casablanca",
+            "raw_text": "14 rue Ibn Batouta, Casablanca",
+            "confidence": 0.9,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-INV-06",
+              "page": 1,
+              "bbox": [
+                40.0,
+                100.0,
+                140.0,
+                112.0
+              ],
+              "source": "native_text"
+            }
+          }
+        },
+        "buyer": {
+          "name": {
+            "value": "Nordia Industrie SARL",
+            "raw_text": "Nordia Industrie SARL",
+            "confidence": 0.95,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-INV-06",
+              "page": 1,
+              "bbox": [
+                40.0,
+                100.0,
+                140.0,
+                112.0
+              ],
+              "source": "native_text"
+            }
+          },
+          "tax_id": {
+            "value": "009988776000043",
+            "raw_text": "009988776000043",
+            "confidence": 0.95,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-INV-06",
+              "page": 1,
+              "bbox": [
+                40.0,
+                100.0,
+                140.0,
+                112.0
+              ],
+              "source": "native_text"
+            }
+          },
+          "address": {
+            "value": "3 avenue Hassan II, Tanger",
+            "raw_text": "3 avenue Hassan II, Tanger",
+            "confidence": 0.9,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-INV-06",
+              "page": 1,
+              "bbox": [
+                40.0,
+                100.0,
+                140.0,
+                112.0
+              ],
+              "source": "native_text"
+            }
+          }
+        },
+        "currency": {
+          "value": "EUR",
+          "raw_text": "EUR",
+          "confidence": 1.0,
+          "status": "ok",
+          "evidence": {
+            "document_id": "SYN-INV-06",
+            "page": 1,
+            "bbox": [
+              40.0,
+              100.0,
+              140.0,
+              112.0
+            ],
+            "source": "native_text"
+          }
+        },
+        "lines": [
+          {
+            "line_number": 1,
+            "reference": {
+              "value": "ROUL-6204",
+              "raw_text": "ROUL-6204",
+              "confidence": 1.0,
+              "status": "ok",
+              "evidence": {
+                "document_id": "SYN-INV-06",
+                "page": 1,
+                "bbox": [
+                  40.0,
+                  280.0,
+                  90.0,
+                  292.0
+                ],
+                "source": "native_text"
+              }
+            },
+            "description": {
+              "value": "Roulement 6204",
+              "raw_text": "Roulement 6204",
+              "confidence": 1.0,
+              "status": "ok",
+              "evidence": {
+                "document_id": "SYN-INV-06",
+                "page": 1,
+                "bbox": [
+                  110.0,
+                  280.0,
+                  210.0,
+                  292.0
+                ],
+                "source": "native_text"
+              }
+            },
+            "quantity": {
+              "value": "80",
+              "raw_text": "80",
+              "confidence": 1.0,
+              "status": "ok",
+              "evidence": {
+                "document_id": "SYN-INV-06",
+                "page": 1,
+                "bbox": [
+                  310.0,
+                  280.0,
+                  340.0,
+                  292.0
+                ],
+                "source": "native_text"
+              }
+            },
+            "unit": {
+              "value": "unité",
+              "raw_text": "unité",
+              "confidence": 1.0,
+              "status": "ok",
+              "evidence": {
+                "document_id": "SYN-INV-06",
+                "page": 1,
+                "bbox": [
+                  350.0,
+                  280.0,
+                  390.0,
+                  292.0
+                ],
+                "source": "native_text"
+              }
+            },
+            "unit_price": {
+              "value": "11.90",
+              "raw_text": "11.90",
+              "confidence": 1.0,
+              "status": "ok",
+              "evidence": {
+                "document_id": "SYN-INV-06",
+                "page": 1,
+                "bbox": [
+                  420.0,
+                  280.0,
+                  455.0,
+                  292.0
+                ],
+                "source": "native_text"
+              }
+            },
+            "tax_rate_percent": {
+              "value": "20.00",
+              "raw_text": "20.00",
+              "confidence": 1.0,
+              "status": "ok",
+              "evidence": {
+                "document_id": "SYN-INV-06",
+                "page": 1,
+                "bbox": [
+                  470.0,
+                  280.0,
+                  500.0,
+                  292.0
+                ],
+                "source": "native_text"
+              }
+            },
+            "line_total_excl_tax": {
+              "value": "952.00",
+              "raw_text": "952.00",
+              "confidence": 1.0,
+              "status": "ok",
+              "evidence": {
+                "document_id": "SYN-INV-06",
+                "page": 1,
+                "bbox": [
+                  515.0,
+                  280.0,
+                  555.0,
+                  292.0
+                ],
+                "source": "native_text"
+              }
+            }
+          }
+        ],
+        "totals": {
+          "total_excl_tax": {
+            "value": "952.00",
+            "raw_text": "952.00",
+            "confidence": 1.0,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-INV-06",
+              "page": 1,
+              "bbox": [
+                515.0,
+                360.0,
+                555.0,
+                372.0
+              ],
+              "source": "native_text"
+            }
+          },
+          "total_tax": {
+            "value": "190.40",
+            "raw_text": "190.40",
+            "confidence": 1.0,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-INV-06",
+              "page": 1,
+              "bbox": [
+                515.0,
+                375.0,
+                555.0,
+                387.0
+              ],
+              "source": "native_text"
+            }
+          },
+          "total_incl_tax": {
+            "value": "1142.40",
+            "raw_text": "1142.40",
+            "confidence": 1.0,
+            "status": "ok",
+            "evidence": {
+              "document_id": "SYN-INV-06",
+              "page": 1,
+              "bbox": [
+                515.0,
+                390.0,
+                555.0,
+                402.0
+              ],
+              "source": "native_text"
+            }
+          }
+        }
+      },
+      "issues": []
+    }
+  ]
+}

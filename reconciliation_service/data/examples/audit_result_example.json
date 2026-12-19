@@ -1,0 +1,146 @@
+{
+  "schema_version": "0.1",
+  "dossier_id": "DOS-2026-0001",
+  "supplier_id": "SUP-001",
+  "supplier_name": "Atlas Composants SA",
+  "contract_id": "CTR-FR-001",
+  "functional_status": "Écart non justifié détecté",
+  "risk_level": "high",
+  "human_validation_required": true,
+  "documents": {
+    "invoice_id": "DEMO-INV-0342",
+    "purchase_order_id": "DEMO-PO-0081",
+    "goods_received_note_id": "DEMO-GRN-0215"
+  },
+  "findings": [
+    {
+      "discrepancy_id": "D-001",
+      "type": "price_variance",
+      "severity": "medium",
+      "line_reference": "ROUL-6204",
+      "deltas": {
+        "invoiced_unit_price": "12.50",
+        "ordered_unit_price": "11.90",
+        "delta_unit_price": "0.60",
+        "delta_percent": "5.04",
+        "currency": "EUR"
+      },
+      "rule_applied": "three_way_match.unit_price_check",
+      "document_evidence": [
+        {
+          "document_id": "DEMO-INV-0342",
+          "page": 1,
+          "bbox": [350.0, 310.0, 405.0, 322.0]
+        },
+        {
+          "document_id": "DEMO-PO-0081",
+          "page": 1,
+          "bbox": [350.0, 310.0, 405.0, 322.0]
+        }
+      ],
+      "contract_analysis": {
+        "status": "contradicted_by_clause",
+        "extracted_parameters": {
+          "price_revision_cap_percent": "3"
+        },
+        "citations": [
+          {
+            "clause_number": "4.2",
+            "page": 2,
+            "quote": "Toute révision tarifaire annuelle est plafonnée à 3 %.",
+            "chunk_id": "CTR-FR-001-c0008",
+            "final_score": 0.92
+          }
+        ],
+        "missing_evidence": []
+      },
+      "explanation": "Invoiced price 12.50 EUR exceeds PO price 11.90 EUR by +5.04 %, which exceeds the 3 % annual revision cap in clause 4.2."
+    },
+    {
+      "discrepancy_id": "D-002",
+      "type": "late_delivery",
+      "severity": "medium",
+      "line_reference": null,
+      "deltas": {
+        "expected_delivery_date": "2026-11-23",
+        "actual_delivery_date": "2026-11-28",
+        "delay_days": "5"
+      },
+      "rule_applied": "three_way_match.delivery_date_check",
+      "document_evidence": [
+        {
+          "document_id": "DEMO-GRN-0215",
+          "page": 1,
+          "bbox": [440.0, 94.32, 485.04, 106.69]
+        }
+      ],
+      "contract_analysis": {
+        "status": "supported_by_clause",
+        "extracted_parameters": {
+          "penalty_rate_percent": "0.5",
+          "penalty_rate_period": "day",
+          "penalty_cap_percent": "10"
+        },
+        "citations": [
+          {
+            "clause_number": "8.1",
+            "page": 4,
+            "quote": "En cas de retard de livraison, une pénalité de 0,5 % par jour de retard s'applique, plafonnée à 10 %.",
+            "chunk_id": "CTR-FR-001-c0019",
+            "final_score": 0.97
+          }
+        ],
+        "missing_evidence": []
+      },
+      "explanation": "Delivery was 5 days late (28 Nov vs 23 Nov). Clause 8.1 specifies 0.5 % per day capped at 10 % (computed penalty rate: 2.5 %)."
+    },
+    {
+      "discrepancy_id": "D-003",
+      "type": "quantity_over_po",
+      "severity": "high",
+      "line_reference": "JOINT-T40",
+      "deltas": {
+        "invoiced_quantity": "110",
+        "ordered_quantity": "100",
+        "received_quantity": "100",
+        "delta_quantity": "10"
+      },
+      "rule_applied": "three_way_match.quantity_check",
+      "document_evidence": [
+        {
+          "document_id": "DEMO-INV-0342",
+          "page": 1,
+          "bbox": [290.0, 340.0, 320.0, 352.0]
+        }
+      ],
+      "contract_analysis": {
+        "status": "no_relevant_clause",
+        "extracted_parameters": {},
+        "citations": [],
+        "missing_evidence": [
+          "No contract clause found authorizing a +10 % quantity overbilling above PO/GRN."
+        ]
+      },
+      "explanation": "110 units invoiced vs 100 ordered and 100 received (+10 units); no supporting contract clause found."
+    }
+  ],
+  "limitations": [
+    "No contract clause found authorizing quantity overbilling for JOINT-T40."
+  ],
+  "draft_dispute": {
+    "requires_human_approval": true,
+    "subject": "Réserve sur facture FA-2026-0342 (Commande PO-2026-0081)",
+    "body_summary": "Draft dispute covering ROUL-6204 (+5.04 % price variance vs 3 % cap), JOINT-T40 (+10 units over GRN), and 5-day late delivery penalty (clause 8.1)."
+  },
+  "metadata": {
+    "rules_version": "0.1.0",
+    "tolerance_config": {
+      "rounding_epsilon": "0.02",
+      "price_tolerance_percent": "0.00",
+      "qty_tolerance_percent": "0.00",
+      "delivery_grace_days": 0
+    },
+    "model_info": "deterministic-engine-v0.1 + phi3.5:3.8b-q4",
+    "generated_at": "2026-12-07T13:38:00Z"
+  }
+}
