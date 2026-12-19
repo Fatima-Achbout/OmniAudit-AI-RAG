@@ -70,12 +70,10 @@ def _parse_bool(value: str) -> bool:
 
 @dataclass(frozen=True)
 class Settings:
-    # Chunking
     CHUNK_MAX_TOKENS: int = 350
     CHUNK_MIN_TOKENS: int = 50
     CHUNK_OVERLAP_RATIO: float = 0.12
     CHUNK_PREPEND_TITLE: bool = True
-    # Retrieval
     TOP_K: int = 5
     FUSION_METHOD: str = "rrf"
     RRF_K: int = 60
@@ -92,7 +90,6 @@ class Settings:
     EMBEDDING_DIM: int = 384
     EMBEDDING_CACHE_DIR: str = ""
     EMBEDDING_LOCAL_FILES_ONLY: bool = True
-    # LLM
     LLM_OLLAMA_TAG: str = "phi3.5"
     LLM_LABEL: str = "phi-3.5-mini-q4"
     LLM_TEMPERATURE: float = 0.1
@@ -101,7 +98,6 @@ class Settings:
     LLM_TIMEOUT_S: int = 120
     OLLAMA_BASE_URL: str = "http://localhost:11434"
     OLLAMA_ALLOWED_HOSTS: str = "localhost,127.0.0.1,::1,ollama"
-    # PostgreSQL
     PG_DSN: str = "postgresql://localhost/omniaudit"
     FTS_CONFIG_FR: str = "french"
     FTS_CONFIG_EN: str = "english"
@@ -112,11 +108,9 @@ class Settings:
     MINIO_SECURE: bool = False
     MINIO_ACCESS_KEY: str = field(default="", repr=False)
     MINIO_SECRET_KEY: str = field(default="", repr=False)
-    # Celery
     CELERY_BROKER_URL: str = "redis://localhost:6379/0"
     CELERY_RESULT_BACKEND: str = "redis://localhost:6379/1"
     CELERY_TASK_ALWAYS_EAGER: bool = False
-    # Misc
     SAMPLES_DIR: str = _DEFAULT_SAMPLES_DIR
     RAG_PROFILE: str = "local"
     RETRIEVAL_CONFIG_VERSION: str = "v1"
