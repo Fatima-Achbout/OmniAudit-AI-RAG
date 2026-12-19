@@ -14,7 +14,7 @@ def test_published_schema_sends_amounts_as_strings_and_lists_every_key():
     schema = json.loads(build_schema())
 
     amount_value = schema["$defs"]["AmountField"]["properties"]["value"]
-    assert {"type": "string"} in amount_value["anyOf"]
-    assert {"type": "number"} not in amount_value["anyOf"]
+    assert any(item.get("type") == "string" for item in amount_value["anyOf"])
+    assert not any(item.get("type") == "number" for item in amount_value["anyOf"])
     assert set(schema["required"]) == set(schema["properties"])
     assert set(schema["$defs"]["Evidence"]["required"]) == {"document_id", "page", "bbox", "source"}
