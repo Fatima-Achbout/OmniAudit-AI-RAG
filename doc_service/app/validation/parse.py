@@ -29,7 +29,6 @@ class Parsed(Generic[T]):
     """Explanation of the flag, for the issue message."""
 
 
-# --------------------------------------------------------------------------- amounts
 
 _THOUSANDS = " '’  "
 _CURRENCY_MARKS = re.compile(
@@ -120,7 +119,6 @@ def _amount(text: str, percent: bool) -> Parsed[Decimal]:
     return Parsed(value, flag, note)
 
 
-# --------------------------------------------------------------------------- dates
 
 _MONTHS = {
     1: ("janvier", "janv", "jan", "january"),
@@ -199,7 +197,6 @@ def _safe_date(year: int, month: int, day: int) -> date | None:
         return None
 
 
-# --------------------------------------------------------------------------- currency
 
 ISO_4217 = frozenset(
     """
