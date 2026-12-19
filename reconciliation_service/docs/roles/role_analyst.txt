@@ -1,0 +1,23 @@
+ROLE: analyst (Comptable / Analyste AP)
+Goal: Process incoming supplier invoices, verify extracted data, and handle routine dossiers.
+
+WHAT THEY CAN DO:
+- Create new audit dossiers (F01) and link a supplier and contract.
+- Upload Invoice PDF, Purchase Order (PO), Goods Received Note (GRN), and Supplier Contract PDF (F02).
+- Trigger the automated verification pipeline (doc_service extraction, A2 3-way match, rag_service contract audit).
+- Open the PDF Workbench to inspect extracted fields and verify bounding-box (bbox) highlights on the original PDF.
+- Edit/correct uncertain or missing OCR fields (status "À vérifier") and re-run the deterministic Decimal reconciliation.
+- Upload missing PO or GRN documents to an existing dossier and re-run the audit.
+- Inspect itemized discrepancies, Decimal deltas, and cited contract clauses (with exact page numbers).
+- Ask follow-up questions on indexed contracts using the Contract RAG search (/ask).
+- Approve or reject LOW and MEDIUM risk dossiers (e.g., "Conforme — à approuver" or contractually justified low/medium variances).
+- Request verification ("À vérifier") when information is incomplete or unclear.
+- Escalate HIGH and CRITICAL risk dossiers to the Finance Manager (approver) with a written comment.
+- View AI-generated draft supplier-dispute letters (read-only) and view the audit log for their own dossiers.
+
+WHAT THEY CANNOT DO (FORBIDDEN):
+- Cannot approve or override HIGH or CRITICAL risk dossiers (blocked with HTTP 403; Finance Manager required).
+- Cannot officially approve or export supplier dispute letters for high-risk rejections.
+- Cannot modify company tolerance thresholds or business rules (price %, quantity %, grace days).
+- Cannot manage user accounts, assign roles, or access system/infrastructure admin settings.
+- Cannot retry system/worker crash jobs ("Erreur de traitement").

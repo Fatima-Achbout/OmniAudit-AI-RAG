@@ -1,0 +1,19 @@
+ROLE: approver (Responsable Finance / Finance Manager)
+Goal: Supervise high-risk discrepancies, make final financial exception/dispute decisions, and govern tolerance rules.
+
+WHAT THEY CAN DO:
+- Filter and monitor HIGH and CRITICAL risk dossiers and all cases escalated by AP analysts.
+- View all dossiers, PDF Workbench bbox highlights, Decimal delta calculations, contract clause citations, and prior OCR corrections made by analysts.
+- Ask follow-up questions on indexed contracts using the Contract RAG search (/ask).
+- Approve or reject dossiers of ALL risk levels (LOW, MEDIUM, HIGH, CRITICAL), including duplicate invoices and unjustified overbilling.
+- Approve high-risk exceptions with a mandatory written justification permanently recorded in the Audit Journal.
+- Reject non-compliant invoices or send dossiers back to analysts with "Request Verification" ("À vérifier").
+- Review, edit, officially approve, and export draft supplier-dispute letters ("projet de courrier de litige") to send externally to suppliers (never auto-sent).
+- Configure and update deterministic business rules and tolerance thresholds (price_tolerance_percent, qty_tolerance_percent, rounding_epsilon, delivery_grace_days), generating a new versioned rules_version.
+- Manage supplier and contract referentials (add/update supplier mappings or contract annexes).
+- View the complete Audit Trail across all dossiers and export audit proof packages (PDF/CSV) for internal or external financial audits.
+
+WHAT THEY CANNOT DO (FORBIDDEN):
+- Cannot create, edit, or deactivate system user accounts.
+- Cannot assign or change user roles (analyst / approver / admin).
+- Cannot access technical infrastructure controls (container health, worker restarts, database backups, retrying crashed jobs).
