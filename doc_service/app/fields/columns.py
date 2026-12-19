@@ -106,7 +106,6 @@ class _Table:
         self.cells = [[row[i] for row in body if i in row] for i in range(len(columns))]
         self.numbers = [[_number(text) for text in cells] for cells in self.cells]
 
-    # ---------------------------------------------------------------- state
 
     def name(self, index: int) -> str | None:
         if self.columns[index].name is not None:
@@ -137,7 +136,6 @@ class _Table:
             for i, column in enumerate(self.columns)
         ]
 
-    # ---------------------------------------------------------------- rules
 
     def line_numbers(self) -> None:
         if not self.columns or not self.free(0) or not self.numeric(0):

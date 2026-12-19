@@ -206,6 +206,15 @@ def after_colon(segment: Segment) -> Value | None:
     return None
 
 
+def after_last_colon(segment: Segment) -> Value | None:
+    """Text after the last ``:`` of the segment (``TAX:VAT (9.74%): 27.78`` gives ``27.78``)."""
+    for index in range(len(segment.words) - 1, -1, -1):
+        offset = segment.words[index].text.rfind(":")
+        if offset >= 0:
+            return _remainder(segment, index, offset + 1)
+    return None
+
+
 def whole(segment: Segment) -> Value:
     """The full segment as a value (with its box on the page as displayed)."""
     return Value(segment.text, segment.page_bbox, segment.page, segment.source, segment.confidence)
