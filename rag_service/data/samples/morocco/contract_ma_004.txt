@@ -1,0 +1,79 @@
+<<<PAGE 1>>>
+Supplier Contract CTR-MA-004 - Kasbah Informatique SA
+SUPPLIER CONTRACT (CTR-MA-004)
+This Supplier Contract ("Agreement") is entered into as of 01/01/2026 ("Effective Date"), for a term of twenty-four (24) months, by and between:
+Company (Buyer): Tanja Agro SA — Zone Franche Logistique, Lot 18, 90000 Tangier, Morocco — ICE: 002145890000042 — RC: 71420 Tangier — Represented by Mr. Karim Benjelloun, Procurement Director.
+Supplier: Kasbah Informatique SA — 112 boulevard Zerktouni, 20000 Casablanca, Morocco — ICE: 000187419360019 — RC: 88412 Casablanca — Represented by Ms. Salma Berrada, Chief Sales Officer.
+Company and Supplier may be referred to individually as a "Party" and collectively as the "Parties."
+
+1. Purpose
+The purpose of this Agreement is to establish the terms and conditions under which Supplier provides IT hardware, peripherals, printing consumables, and related technical supplies to Company.
+
+2. Scope of Supply
+Supplier agrees to supply the goods listed in Annex 1 (Contracted Price Schedule) in accordance with manufacturer specifications and Moroccan compliance standards, delivered to Company's Tangier logistics hub or any location specified on the Purchase Order.
+
+3. Term
+This Agreement shall commence on the Effective Date (01/01/2026) and shall continue for a period of twenty-four (24) months (until 31/12/2027), unless terminated earlier in accordance with Section 12.
+Page 1 of 4
+<<<PAGE 2>>>
+Supplier Contract CTR-MA-004 - Kasbah Informatique SA
+4. Pricing, Taxes, Price Revision and Payment Terms
+4.1 Unit prices and currency
+Unit prices are stated in Moroccan Dirhams (MAD) excluding tax and are listed in Annex 1 (Contracted Price Schedule). Prices are fixed for the first twelve (12) months of this Agreement.
+4.2 Value Added Tax (VAT / TVA)
+Prices exclude taxes. Moroccan Value Added Tax (TVA) applies at the statutory standard rate of 20 %, unless a specific legal exemption applies to an item.
+4.3 Annual price revision cap (2.5 %)
+After the first twelve (12) months, unit prices may be revised once per year on the anniversary date upon thirty (30) days' prior written notice. Any annual price increase is strictly capped at 2.5 % of the unit price in force.
+4.4 Billing based strictly on Goods Received Note (GRN) and Credit Notes
+Invoicing shall be strictly based on the quantities actually received and validated on the Goods Received Note (GRN). Any billing variance against the Purchase Order or GRN shall be rectified by Supplier issuing a credit note within ten (10) business days.
+4.5 Payment terms (60 days)
+Valid invoices referencing this Agreement and the corresponding Purchase Order shall be paid within sixty (60) calendar days from receipt of a valid invoice, by bank transfer.
+
+5. Delivery, Quantity Tolerance and Late Penalties
+5.1 Delivery lead time and freight
+Supplier shall deliver goods within fourteen (14) calendar days from Purchase Order acknowledgment. Freight is borne by Supplier for orders above 12,000 MAD excluding tax; below that threshold, a flat freight fee of 250 MAD excluding tax applies.
+5.2 Quantity tolerance (±8 %)
+Delivered quantities may differ from ordered quantities within a tolerance of plus or minus 8 % (±8 %) for bulk consumables only. Quantities exceeding this tolerance may be rejected by Company, and invoicing remains strictly aligned with accepted GRN quantities.
+5.3 Late delivery penalties and deduction
+If delivery is delayed beyond the agreed date, Supplier owes a late delivery penalty of 0.25 % per calendar day of delay on the value excluding tax of the delayed goods, capped at 8 % of the affected Purchase Order value excluding tax. Late delivery penalties may be deducted as of right from payable invoices or settled via a dedicated credit note upon written notice from Company.
+Page 2 of 4
+<<<PAGE 3>>>
+Supplier Contract CTR-MA-004 - Kasbah Informatique SA
+6. Quality and Compliance
+Supplier represents that all IT equipment and consumables are brand new, free from defects, covered by manufacturer warranty, and compliant with Moroccan regulations. Company reserves the right to inspect and reject non-conforming goods.
+
+7. Acceptance
+Goods shall be subject to acceptance by Company within five (5) business days of delivery. Defective or non-conforming items shall be replaced by Supplier at no additional cost within ten (10) business days.
+
+8. Confidentiality
+Each Party shall keep confidential any non-public commercial or technical information received from the other Party during the term of this Agreement and for three (3) years following termination.
+
+9. Intellectual Property
+All pre-existing intellectual property rights remain the exclusive property of their respective owner.
+
+10. Liability and Indemnification
+Each Party is liable for direct damages arising from breach of this Agreement, up to the value of the affected Purchase Orders, except in cases of gross negligence or wilful misconduct.
+
+11. Force Majeure
+Neither Party is liable for delay or failure caused by force majeure events promptly notified in writing within forty-eight (48) hours.
+
+12. Termination, Governing Law and Dispute Resolution
+Either Party may terminate this Agreement for material breach not remedied within thirty (30) days after written notice, or without cause upon sixty (60) days' prior written notice. This Agreement is governed by the laws of the Kingdom of Morocco. Unresolved disputes shall be submitted to the Commercial Court of Tangier.
+Page 3 of 4
+<<<PAGE 4>>>
+Supplier Contract CTR-MA-004 - Kasbah Informatique SA
+Annex 1 — Contracted Price Schedule (MAD Excl. Tax — TVA 20 %)
+Item Code | Description | Unit | Unit Price Excl. Tax (MAD)
+DIS-SSD-1T | Internal NVMe SSD 1 TB Enterprise | unit | 980.00
+FIL-PET-1K | Stretch film 500 mm, roll | roll | 88.60
+PAP-A3-90 | A3 paper 90 g, ream of 500 | ream | 62.40
+TON-HP-26X | HP 26X black toner | unit | 1249.00
+ECR-24-FHD | 24 inch Full HD monitor | unit | 1375.00
+CLE-USB-64 | USB stick 64 GB | unit | 79.50
+CAR-DBL-A4 | Double wall boxes 40x30x30 | lot | 412.00
+GAN-NIT-M | Nitrile gloves size M, box of 100 | box | 56.00
+
+Signatures:
+Company (Tanja Agro SA): Mr. Karim Benjelloun — Date: 01/01/2026
+Supplier (Kasbah Informatique SA): Ms. Salma Berrada — Date: 01/01/2026
+Page 4 of 4

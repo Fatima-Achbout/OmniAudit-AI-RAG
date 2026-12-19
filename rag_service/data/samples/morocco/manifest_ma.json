@@ -1,0 +1,49 @@
+{
+  "contracts": [
+    {
+      "contract_id": "CTR-MA-001",
+      "file": "contract_ma_001.txt",
+      "supplier_id": "SUP-MA-001",
+      "supplier_name": "Argan Services SARL",
+      "ice": "000252406843088",
+      "currency": "MAD",
+      "language": "fr"
+    },
+    {
+      "contract_id": "CTR-MA-002",
+      "file": "contract_ma_002.txt",
+      "supplier_id": "SUP-MA-002",
+      "supplier_name": "Nord Équipement SA",
+      "ice": "000899260526324",
+      "currency": "MAD",
+      "language": "fr"
+    },
+    {
+      "contract_id": "CTR-MA-003",
+      "file": "contract_ma_003.txt",
+      "supplier_id": "SUP-MA-003",
+      "supplier_name": "Médina Papeterie SARL",
+      "ice": "000540804513433",
+      "currency": "MAD",
+      "language": "fr"
+    },
+    {
+      "contract_id": "CTR-MA-004",
+      "file": "contract_ma_004.txt",
+      "supplier_id": "SUP-MA-004",
+      "supplier_name": "Kasbah Informatique SA",
+      "ice": "000187419360019",
+      "currency": "MAD",
+      "language": "en"
+    },
+    {
+      "contract_id": "CTR-MA-005",
+      "file": "contract_ma_005.txt",
+      "supplier_id": "SUP-MA-005",
+      "supplier_name": "Cèdre Logistique SARL",
+      "ice": "000113343459516",
+      "currency": "MAD",
+      "language": "fr"
+    }
+  ]
+}
