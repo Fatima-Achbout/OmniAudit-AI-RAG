@@ -14,15 +14,33 @@ header .role {margin-left:8px}
 .palette li:hover {background:var(--soft)}
 .palette li[aria-selected=true] {background:var(--selected);color:var(--link);font-weight:600}
 .explore .vision-link {color:#ffc68c}
-:root[data-theme=light] .landing {--pale:#455d79;background:radial-gradient(ellipse at 77% 42%,#cadff5,transparent 54%),var(--paper);color:var(--ink)}
-:root[data-theme=light] .landing :is(.pitch em,.findings strong) {color:#984804}
-:root[data-theme=light] .landing :is(.mast,.findings,.findings button) {border-color:#bac9d9}
-:root[data-theme=light] .landing :is(.brand span,.mast svg,.assurance svg) {color:var(--link)}
-:root[data-theme=light] .landing .findings button:hover {background:#dde9f8}
-:root[data-theme=light] .landing .stage {background-image:radial-gradient(#4b709744 1px,transparent 1px)}
-:root[data-theme=light] .diagram>text {fill:var(--ink)}
-:root[data-theme=light] .landing .stage .plate-label.seal-label {color:var(--ink)}
-:root[data-theme=dark] {--blue:#6daff2;--orange:#f5a355}
+:root[data-theme=light] .landing {--pale:#445a73;--hair:rgba(13,29,51,.15);background:var(--paper);color:var(--ink)}
+:root[data-theme=light] .landing-bg {
+  background:
+    radial-gradient(ellipse 56% 52% at 75% 38%,rgba(164,202,242,.48),transparent 68%),
+    radial-gradient(ellipse 40% 36% at 15% 84%,rgba(255,180,104,.16),transparent 70%),
+    var(--paper);
+}
+:root[data-theme=light] .landing-bg::after {background-image:radial-gradient(rgba(27,94,159,.18) 1px,transparent 1px)}
+:root[data-theme=light] .landing :is(.pitch em,.findings strong,.pf-result strong,.pf-chip code) {color:#9a4400}
+:root[data-theme=light] .landing :is(.mast,.findings,.findings button,.paperflow) {border-color:rgba(13,29,51,.14)}
+:root[data-theme=light] .landing :is(.brand span,.mast svg,.assurance svg,.pf-more) {color:var(--link)}
+:root[data-theme=light] .landing .mast-links a {color:#1f3b5c}
+:root[data-theme=light] .landing .module-sig {color:#164a7e;background:rgba(255,255,255,.78);border-color:rgba(27,94,159,.28)}
+:root[data-theme=light] .landing .ghost-scroll {color:#1d4776;border-color:rgba(13,29,51,.22)}
+:root[data-theme=light] .landing .twin h2 {color:#132a47}
+:root[data-theme=light] .landing .twin .line button,:root[data-theme=light] .landing .pieces button {background:#ffffff;color:#132a47;border-color:rgba(13,29,51,.22)}
+:root[data-theme=light] .landing .twin button:hover,:root[data-theme=light] .landing .pieces button:hover,:root[data-theme=light] .landing .findings button:hover {background:#e2ecf8}
+:root[data-theme=light] .landing .stage {background:radial-gradient(ellipse 68% 60% at 50% 48%,rgba(190,218,248,.48),rgba(255,255,255,.32) 75%);border-color:rgba(27,94,159,.2)}
+:root[data-theme=light] .landing .pf-head h2,:root[data-theme=light] .landing .pf-chip-doc,:root[data-theme=light] .landing .pf-result {color:var(--ink)}
+:root[data-theme=light] .landing .pf-more {color:var(--link)}
+:root[data-theme=light] .landing .pf-phase-label,:root[data-theme=light] .landing .pf-mono {color:#1d4e80}
+:root[data-theme=light] .landing .pf-sheet,:root[data-theme=light] .landing .pf-chip,:root[data-theme=light] .landing .pf-result {background:#ffffff;border-color:rgba(13,29,51,.18);box-shadow:0 14px 36px rgba(13,29,51,.09)}
+:root[data-theme=light] .landing .pf-result small,:root[data-theme=light] .landing .pf-chip-src {color:#4e6075}
+:root[data-theme=light] .landing .findings code {color:#1b5e9f}
+:root[data-theme=light] .diagram>text,:root[data-theme=light] .diagram g>text {fill:var(--ink)}
+:root[data-theme=light] .landing .stage .plate-label.seal-label {color:var(--ink);text-shadow:none}
+:root[data-theme=dark] {--blue:#5bb8ff;--orange:#ff9e44}
 :root[data-theme=dark] :is(input,select,textarea,button:not(.primary,.statuses button,.months button)) {border-color:#8299b3}
 :root[data-theme=dark] .pipeline li {border-color:var(--line)}
 :root[data-theme=dark] .bar div div {background:var(--blue)}
@@ -95,7 +113,7 @@ header .role {margin-left:8px}
   .fields {max-height:none}
   .vision .fields input {font-size:16px}
   .mast {display:grid;grid-template-columns:1fr auto}
-  .mast>a:last-child {justify-self:end}
+  .mast-links {grid-column:1/-1;justify-content:space-between;width:100%}
   .tools kbd,header .role>svg:first-child {display:none}
   header {gap:5px}
   header .role {gap:3px;margin:0;font-size:11px}
