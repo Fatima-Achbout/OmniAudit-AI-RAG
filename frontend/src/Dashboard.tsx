@@ -53,7 +53,7 @@ export default function Dashboard({data,title,path,log,charts}:Props) {
         : 'Aucune période antérieure comparable.'} Seules les dates disponibles sont représentées.
     </p>}
     {overview && rows.length>0 && <>
-      <section className="panel stats" aria-label="Indicateurs">
+      <section className="panel stats indicators" aria-label="Indicateurs">
         <div><span>Dossiers</span><strong><Count value={rows.length}/></strong><small>{rows.filter(r=>r.simulated).length} simulés</small></div>
         <div><span>Écarts HT</span><strong><Count value={k.amount} format={money}/></strong><small>Prix et quantités</small></div>
         <div><span>Montant à risque</span><strong className="danger"><Count value={k.risk} format={money}/></strong><small>Risque élevé ou critique</small></div>
@@ -70,7 +70,7 @@ export default function Dashboard({data,title,path,log,charts}:Props) {
       <div className="scroll"><table><caption className="sr-only">Dossiers filtrés et montants hors taxes</caption>
         <thead><tr>{['Dossier','Fournisseur','Date','Statut','Risque','Écart HT','Accès'].map(x=><th key={x}>{x}</th>)}</tr></thead>
         <tbody>{rows.map(r=><tr key={r.id}><th scope="row"><Link to={'/atelier/'+r.id}>{r.id}</Link>
-          <small>{r.simulated?'Données simulées':'Démo'}</small></th>
+          <small>{r.simulated?'Données simulées · sans pièces':'Démo'}</small></th>
           <td>{r.supplier}</td><td>{date(r.date)}</td><td><Status row={r}/><small>{log.find(l=>l.dossier===r.id)?.action}</small></td>
           <td><span className={r.risk}>{risks[r.risk]}</span></td><td>{money(r.amount)}</td>
           <td><Link aria-label={'Voir '+r.id} to={'/atelier/'+r.id}><ChevronRight size={18}/></Link></td></tr>)}</tbody>

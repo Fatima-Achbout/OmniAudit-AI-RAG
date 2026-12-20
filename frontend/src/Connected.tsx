@@ -4,6 +4,7 @@ import { FolderPlus, LayoutDashboard, Logs, ShieldCheck } from 'lucide-react'
 import { HttpApi, type Account } from './api/http'
 import { date, risks } from './model'
 import { amount, missing, Remote, timestamp, useAction } from './remote'
+import { ThemeButton } from './Tools'
 import Case from './Case'
 import './connected.css'
 
@@ -33,6 +34,7 @@ export default function Connected() {
     {!account ? <Login api={api} message={message} enter={setAccount} /> : <>
       <aside>
         <div className="brand"><ShieldCheck/>OmniAudit <span>AI</span></div>
+        <div className="cockpit-signature">Innovation &amp; Digitalisation</div>
         <small>Espace {account.role}</small>
         <nav>
           <NavLink to="/" end><LayoutDashboard size={18}/>Vue d’ensemble</NavLink>
@@ -42,7 +44,7 @@ export default function Connected() {
         <div className="local"><ShieldCheck/>Connecté à la plateforme locale</div>
       </aside>
       <div className="workspace">
-        <header><b>{account.email}</b><button onClick={() => { api.logout(); exit('') }}>Déconnexion</button></header>
+        <header><b>{account.email}</b><ThemeButton/><button onClick={() => { api.logout(); exit('') }}>Déconnexion</button></header>
         <main><Routes>
           <Route path="/" element={<Dashboard api={api} create={!!create}/>}/>
           {create && <Route path="/nouveau" element={<NewCase api={api}/>}/>}
@@ -103,7 +105,7 @@ function Dashboard({ api, create }: { api: HttpApi; create: boolean }) {
     <div className="heading"><h1>Vue d’ensemble</h1>{create && <Link className="primary" to="/nouveau">Nouveau dossier</Link>}</div>
     <Filters/>
     <Remote load={load}>{rows => <>
-      <div className="tiles">
+      <div className="tiles indicators">
         {['Dossiers', ...statuses].map((label,i) => <div className="sheet" key={label}>
           <strong>{i ? rows.filter(r => r.status === label).length : rows.length}</strong>{label}
         </div>)}
@@ -114,7 +116,7 @@ function Dashboard({ api, create }: { api: HttpApi; create: boolean }) {
             <th key={t}>{t}</th>)}</tr></thead><tbody>
             {rows.map(row => <tr key={row.id}><td><Link to={'/dossiers/' + row.id}>{row.supplier}<br/><small>{row.id}</small></Link></td>
               <td>{date(row.date)}</td><td>{row.status}</td><td>{row.risk ? risks[row.risk] : missing}</td>
-              <td>{amount(row)}</td><td>{row.penalty == null ? missing : (row.penalty / 100).toLocaleString('fr-FR') + ' %'}</td></tr>)}
+              <td>{amount(row, 'symbol')}</td><td>{row.penalty == null ? missing : (row.penalty / 100).toLocaleString('fr-FR') + ' %'}</td></tr>)}
           </tbody></table>}
       </div>
     </>}</Remote>

@@ -5,6 +5,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import type { Portfolio } from './api'
+import { displayAmount } from './amount'
 import { useSmoothScroll } from './smooth'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
@@ -33,7 +34,7 @@ export default function Story({ data }: { data: Portfolio }) {
     {
       step: 'Après · Rapprochement',
       title: 'Comparer les quantités en Decimal',
-      body: `Le moteur compare les ${q.invoiced_quantity} joints facturés aux ${q.received_quantity} reçus et aux ${q.ordered_quantity} commandés. La différence de ${q.delta_quantity} unités représente ${q.line_amount_impact.replace('.', ',')} € HT. Le dossier présente aussi un écart de prix et un retard.`,
+      body: `Le moteur compare les ${q.invoiced_quantity} joints facturés aux ${q.received_quantity} reçus et aux ${q.ordered_quantity} commandés. La différence de ${q.delta_quantity} unités représente ${displayAmount(q.line_amount_impact)} HT. Le dossier présente aussi un écart de prix et un retard.`,
       detail: 'Mesuré · 3 écarts attendus sur 3 retrouvés le 20/12/2026 sur les JSON de démonstration.',
       icon: Scale,
       tone: 'amber',
@@ -136,7 +137,7 @@ export default function Story({ data }: { data: Portfolio }) {
       </div>
 
       <section className="panel story-foot">
-        <h2>0 € de licence · estimé</h2>
+        <h2>{displayAmount('0')} de licence · estimé</h2>
         <p>
           Le modèle proposé prévoit une utilisation locale sans redevance logicielle, sous réserve de vérifier les licences de distribution. Le matériel, l’installation et le support restent à financer. Coût total et gain de temps non mesurés.
         </p>

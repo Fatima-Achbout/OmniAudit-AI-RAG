@@ -4,6 +4,7 @@ import { ArrowRight, Camera, LockKeyhole, RotateCcw } from 'lucide-react'
 import type { Portfolio } from './api'
 import { date, money } from './model'
 import { normalize } from './commands'
+import { displayAmount } from './amount'
 import { estimate } from './estimate'
 
 type Props={data:Portfolio}
@@ -79,7 +80,7 @@ export function ExportPreview({data}:Props){
     ['Facture',ubl?'ID':'ExchangedDocument / ID',inv.invoice_number.value],
     ['Date',ubl?'IssueDate':'IssueDateTime',inv.invoice_date.value],
     ['Commande',ubl?'OrderReference / ID':'BuyerOrderReferencedDocument / ID',inv.po_reference.value],
-    ['TTC',ubl?'TaxInclusiveAmount':'GrandTotalAmount',inv.totals.total_incl_tax.value+' '+inv.currency.value]
+    ['TTC',ubl?'TaxInclusiveAmount':'GrandTotalAmount',displayAmount(inv.totals.total_incl_tax.value!, inv.currency.value)]
   ]
   return <div className="scenario">
     <section className="panel"><h2>Préparer le transfert</h2><p>Correspondances indicatives des champs de la facture de démo. Aucun XML produit, aucun ERP connecté.</p>
