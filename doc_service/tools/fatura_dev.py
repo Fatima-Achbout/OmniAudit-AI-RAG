@@ -22,6 +22,7 @@ import statistics
 import time
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from datetime import UTC
 from pathlib import Path
 
 from doc_service.tools.fatura import (
@@ -33,13 +34,6 @@ from doc_service.tools.fatura import (
     truth_from_annotation,
 )
 
-# REVISE: Override via DOC_SERVICE_FATURA_ROOT when moving the FATURA dataset to another machine or Docker volume.
-DEFAULT_FATURA_ROOT = Path(
-    os.environ.get(
-        "DOC_SERVICE_FATURA_ROOT",
-        r"C:\Users\Moaad\Desktop\Projects\FATURA\invoices_dataset_final",
-    )
-)
 DEFAULT_EXPORT_DIR = Path(__file__).resolve().parents[1] / "data" / "fatura_dev"
 DEFAULT_LATEST_MD = Path(__file__).resolve().parents[1] / "docs" / "fatura_dev_latest.md"
 
@@ -65,9 +59,14 @@ class FaturaRecord:
     annotation_path: Path
 
 
-def resolve_fatura_root(root: Path | None = None) -> Path:
-    """Resolve the ``invoices_dataset_final`` folder from an explicit path or parent folder."""
-    candidate = root or DEFAULT_FATURA_ROOT
+def resolve_fatura_root() -> Path:
+    """Accepte le dossier FATURA ou son parent via la variable d’environnement."""
+    raw = os.environ.get("DOC_SERVICE_FATURA_ROOT", "").strip()
+    if not raw:
+        raise SystemExit(
+            "Définissez DOC_SERVICE_FATURA_ROOT vers invoices_dataset_final ou son parent."
+        )
+    candidate = Path(raw)
     if (candidate / DATASET_DIR).is_dir():
         return candidate / DATASET_DIR
     return candidate
@@ -81,12 +80,11 @@ def load_split(
     limit: int | None = None,
     seed: int = 42,
 ) -> list[FaturaRecord]:
-    """Load FATURA records from ``strat1_{train,dev,test}.csv`` with optional filtering and sampling."""
-    resolved = resolve_fatura_root(root)
+    """Charger les données FATURA avec filtrage et échantillonnage facultatifs."""
     if split not in SPLIT_FILES:
         raise ValueError(f"Unknown split {split!r}; expected one of {tuple(SPLIT_FILES)}")
 
-    csv_path = resolved / SPLIT_FILES[split]
+    csv_path = root / SPLIT_FILES[split]
     if not csv_path.is_file():
         raise FileNotFoundError(f"FATURA split file not found: {csv_path}")
 
@@ -106,8 +104,8 @@ def load_split(
             instance_num = int(match.group(2))
             if templates is not None and template_num not in templates:
                 continue
-            img_path = resolved / IMAGES / img_name
-            ann_path = resolved / ANNOTATIONS / ann_name
+            img_path = root / IMAGES / img_name
+            ann_path = root / ANNOTATIONS / ann_name
             if not img_path.is_file() or not ann_path.is_file():
                 continue
             records.append(
@@ -145,21 +143,21 @@ def parse_templates_arg(raw: str | None) -> set[int] | None:
 
 
 def cmd_info(root: Path) -> None:
-    resolved = resolve_fatura_root(root)
-    print(f"FATURA root: {resolved}")
-    if not resolved.is_dir():
-        raise SystemExit(f"FATURA folder does not exist: {resolved}")
+    if not root.is_dir():
+        raise SystemExit(f"FATURA folder does not exist: {root}")
 
-    images_count = len(list((resolved / IMAGES).glob("*.jpg")))
-    ann_count = len(list((resolved / ANNOTATIONS).glob("*.json")))
+    images_count = len(list((root / IMAGES).glob("*.jpg")))
+    ann_count = len(list((root / ANNOTATIONS).glob("*.json")))
     print(f"Total images: {images_count} | Total annotations: {ann_count}")
     for split_name in ("train", "dev", "test"):
-        recs = load_split(resolved, split_name)
+        recs = load_split(root, split_name)
         tpls = len({r.template for r in recs})
         print(f"  split={split_name:<5}  documents={len(recs):<5}  templates={tpls}")
 
 
-def cmd_export_pdfs(root: Path, split: str, limit: int, seed: int, templates: set[int] | None, out_dir: Path) -> None:
+def cmd_export_pdfs(
+    root: Path, split: str, limit: int, seed: int, templates: set[int] | None, out_dir: Path
+) -> None:
     records = load_split(root, split, templates=templates, limit=limit, seed=seed)
     out_dir.mkdir(parents=True, exist_ok=True)
     manifest_entries = []
@@ -183,12 +181,19 @@ def cmd_export_pdfs(root: Path, split: str, limit: int, seed: int, templates: se
             "expected": dict(sorted(truth.expected.items())),
             "excluded": dict(sorted(truth.excluded.items())),
         }
-        truth_out.write_text(json.dumps(truth_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        truth_out.write_text(
+            json.dumps(truth_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
         manifest_entries.append(truth_payload)
 
     manifest_path = out_dir / f"fatura_{split}_manifest.json"
     manifest_path.write_text(
-        json.dumps({"split": split, "count": len(manifest_entries), "documents": manifest_entries}, indent=2, ensure_ascii=False) + "\n",
+        json.dumps(
+            {"split": split, "count": len(manifest_entries), "documents": manifest_entries},
+            indent=2,
+            ensure_ascii=False,
+        )
+        + "\n",
         encoding="utf-8",
     )
     print(f"Exported {len(records)} FATURA ({split}) PDFs + truth JSONs to {out_dir}")
@@ -213,7 +218,7 @@ def cmd_run(
     report_out: Path | None,
     md_out: Path = DEFAULT_LATEST_MD,
 ) -> None:
-    from datetime import datetime, timezone
+    from datetime import datetime
 
     from doc_service.app.evaluation.value_accuracy import flatten
     from doc_service.app.pipeline import run_pipeline
@@ -249,11 +254,20 @@ def cmd_run(
             per_field[path][res_name] += 1
             if res_name not in CORRECT:
                 doc_errors.append(
-                    {"document_id": rec.document_id, "field": path, "outcome": res_name, "expected": expected, "found": value}
+                    {
+                        "document_id": rec.document_id,
+                        "field": path,
+                        "outcome": res_name,
+                        "expected": expected,
+                        "found": value,
+                    }
                 )
         failures.extend(doc_errors)
         right = len(truth.expected) - len(doc_errors)
-        line = f"{rec.document_id:<18} type={result.document_type:<18} scored {right}/{len(truth.expected)}  {elapsed:.2f}s"
+        line = (
+            f"{rec.document_id:<18} type={result.document_type:<18} "
+            f"scored {right}/{len(truth.expected)}  {elapsed:.2f}s"
+        )
         doc_lines.append(line)
         print(line)
 
@@ -280,7 +294,7 @@ def cmd_run(
         total=total,
         doc_lines=doc_lines,
         failures=failures,
-        timestamp=datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC"),
+        timestamp=datetime.now(UTC).strftime("%Y-%m-%d %H:%M:%S UTC"),
     )
     print(f"Updated latest report (overwritten): {md_out}")
 
@@ -295,7 +309,9 @@ def cmd_run(
             "total": dict(total),
             "failures": failures,
         }
-        report_out.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        report_out.write_text(
+            json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
         print(f"Saved JSON report to {report_out}")
 
 
@@ -318,16 +334,20 @@ def _write_latest_markdown(
     acc_all = f"{100 * right_all / scored_all:.1f}%" if scored_all else "-"
 
     lines = [
-        f"# FATURA Development Latest Run (`{split}` split, {doc_count} invoices)",
+        f"# FATURA — données de développement (`{split}`, {doc_count} factures)",
+        "",
+        "> Ce score de développement ne mesure pas la performance sur un test indépendant.",
         "",
         f"- **Updated:** `{timestamp}` *(overwritten automatically on every run)*",
         f"- **Documents:** `{doc_count}` (`types={types}`)",
         f"- **Overall Accuracy:** **`{acc_all}`** (`{right_all} / {scored_all}`)",
-        f"- **Latency:** median **`{statistics.median(seconds):.2f} s`**, max **`{max(seconds):.2f} s`**",
+        f"- **Latency:** median **`{statistics.median(seconds):.2f} s`**, "
+        f"max **`{max(seconds):.2f} s`**",
         "",
         "## Per-Field Accuracy",
         "",
-        "| Field | Scored | Accuracy | Correct | Correct (Flagged) | Wrong (Silent) | Wrong (Flagged) | Invalid | Missed |",
+        "| Field | Scored | Accuracy | Correct | Correct (Flagged) | "
+        "Wrong (Silent) | Wrong (Flagged) | Invalid | Missed |",
         "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
     ]
     for path in sorted(per_field):
@@ -341,25 +361,29 @@ def _write_latest_markdown(
         )
     lines.append(
         f"| **ALL SCORED FIELDS** | **{scored_all}** | **{acc_all}** | **{total['correct']}** | "
-        f"**{total['correct_flagged']}** | **{total['wrong_silent']}** | **{total['wrong_flagged']}** | "
+        f"**{total['correct_flagged']}** | **{total['wrong_silent']}** | "
+        f"**{total['wrong_flagged']}** | "
         f"**{total['invalid']}** | **{total['missed']}** |"
     )
     lines.extend(["", "## Per-Document Results", "", "```text", *doc_lines, "```"])
 
     if failures:
-        lines.extend([
-            "",
-            f"## Failure Details ({len(failures)} fields)",
-            "",
-            "| Document | Field | Outcome | Expected | Found |",
-            "| :--- | :--- | :--- | :--- | :--- |",
-        ])
+        lines.extend(
+            [
+                "",
+                f"## Failure Details ({len(failures)} fields)",
+                "",
+                "| Document | Field | Outcome | Expected | Found |",
+                "| :--- | :--- | :--- | :--- | :--- |",
+            ]
+        )
         for f in failures:
             lines.append(
-                f"| `{f['document_id']}` | `{f['field']}` | `{f['outcome']}` | `{f['expected']}` | `{f['found']}` |"
+                f"| `{f['document_id']}` | `{f['field']}` | `{f['outcome']}` | "
+                f"`{f['expected']}` | `{f['found']}` |"
             )
 
-    md_out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    md_out.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
 def _format_row(name: str, counts: Counter) -> str:
@@ -372,7 +396,6 @@ def _format_row(name: str, counts: Counter) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="FATURA development dataset loader and runner.")
-    parser.add_argument("--root", type=Path, default=DEFAULT_FATURA_ROOT, help="Path to FATURA or invoices_dataset_final")
     sub = parser.add_subparsers(dest="command", required=True)
 
     sub.add_parser("info", help="Show FATURA split counts and verify dataset paths")
@@ -384,7 +407,9 @@ def main() -> None:
     exp.add_argument("--templates", type=str, default=None, help="Optional filter e.g. '1-10,15'")
     exp.add_argument("--out", type=Path, default=DEFAULT_EXPORT_DIR)
 
-    run = sub.add_parser("run", help="Run doc_service extraction pipeline on a FATURA dev/train sample")
+    run = sub.add_parser(
+        "run", help="Run doc_service extraction pipeline on a FATURA dev/train sample"
+    )
     run.add_argument("--split", choices=tuple(SPLIT_FILES), default="dev")
     run.add_argument("--limit", type=int, default=25)
     run.add_argument("--seed", type=int, default=42)
@@ -392,12 +417,22 @@ def main() -> None:
     run.add_argument("--report", type=Path, default=None, help="Optional JSON report output path")
 
     args = parser.parse_args()
+    root = resolve_fatura_root()
     if args.command == "info":
-        cmd_info(args.root)
+        cmd_info(root)
     elif args.command == "export-pdfs":
-        cmd_export_pdfs(args.root, args.split, args.limit, args.seed, parse_templates_arg(args.templates), args.out)
+        cmd_export_pdfs(
+            root, args.split, args.limit, args.seed, parse_templates_arg(args.templates), args.out
+        )
     elif args.command == "run":
-        cmd_run(args.root, args.split, args.limit, args.seed, parse_templates_arg(args.templates), args.report)
+        cmd_run(
+            root,
+            args.split,
+            args.limit,
+            args.seed,
+            parse_templates_arg(args.templates),
+            args.report,
+        )
 
 
 if __name__ == "__main__":

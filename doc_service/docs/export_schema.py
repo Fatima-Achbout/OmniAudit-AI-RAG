@@ -19,7 +19,7 @@ def build_schema() -> str:
 
 
 def main() -> None:
-    SCHEMA_PATH.write_text(build_schema(), encoding="utf-8")
+    SCHEMA_PATH.write_text(build_schema(), encoding="utf-8", newline="\n")
     print(f"wrote {SCHEMA_PATH}")
 
 

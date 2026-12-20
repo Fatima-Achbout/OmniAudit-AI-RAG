@@ -18,10 +18,10 @@ import statistics
 import threading
 import time
 from collections import Counter
+from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Callable
 
 import numpy as np
 
@@ -30,7 +30,7 @@ from doc_service.app.extraction.engines import _bounds, _line_words, split_line
 from doc_service.app.extraction.ocr import OcrWord
 from doc_service.app.pipeline import run_pipeline
 from doc_service.tools.fatura import image_to_pdf, same_value, truth_from_annotation
-from doc_service.tools.fatura_dev import DEFAULT_FATURA_ROOT, load_split
+from doc_service.tools.fatura_dev import load_split, resolve_fatura_root
 
 DEFAULT_BENCHMARK_MD = Path(__file__).resolve().parents[1] / "docs" / "ocr_benchmark_latest.md"
 SCANNED_EVAL_ROOT = Path(__file__).resolve().parents[1] / "data"
@@ -98,7 +98,12 @@ class TesseractCpuEngine:
                 continue
             conf_raw = float(data["conf"][i])
             conf = max(0.0, min(1.0, conf_raw / 100.0)) if conf_raw >= 0 else 0.5
-            x, y, w, h = float(data["left"][i]), float(data["top"][i]), float(data["width"][i]), float(data["height"][i])
+            x, y, w, h = (
+                float(data["left"][i]),
+                float(data["top"][i]),
+                float(data["width"][i]),
+                float(data["height"][i]),
+            )
             key = (int(data["block_num"][i]), int(data["par_num"][i]), int(data["line_num"][i]))
             grouped.setdefault(key, []).append(OcrWord(txt, (x, y, x + w, y + h), conf))
         return list(grouped.values())
@@ -215,7 +220,9 @@ CANDIDATES: tuple[ModelSpec, ...] = (
         "RapidOCR (ONNX CPU)",
         "PP-OCRv4 mobile Latin/French accents",
         "included in rapidocr",
-        lambda: ConfigurableRapidOcrEngine("rapidocr_v4_mobile_latin", "PP-OCRv4", "mobile", "latin"),
+        lambda: ConfigurableRapidOcrEngine(
+            "rapidocr_v4_mobile_latin", "PP-OCRv4", "mobile", "latin"
+        ),
     ),
     ModelSpec(
         "tesseract_eng_fra",
@@ -366,14 +373,16 @@ def evaluate_model(spec: ModelSpec, docs: list[EvalDoc]) -> dict:
     }
 
 
-def write_leaderboard(results: list[dict], *, dataset_label: str, doc_count: int, out_path: Path) -> None:
+def write_leaderboard(
+    results: list[dict], *, dataset_label: str, doc_count: int, out_path: Path
+) -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     ok_rows = sorted(
         [r for r in results if r["status"] == "ok"],
         key=lambda r: (-r["accuracy"], r["wrong_silent"], r["median_s"]),
     )
     skipped = [r for r in results if r["status"] != "ok"]
-    ts = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+    ts = datetime.now(UTC).strftime("%Y-%m-%d %H:%M:%S UTC")
 
     lines = [
         "# CPU OCR Model Comparison Leaderboard",
@@ -384,39 +393,50 @@ def write_leaderboard(results: list[dict], *, dataset_label: str, doc_count: int
         "",
         "## Leaderboard (Ranked by Accuracy -> Lowest Silent Errors -> Fastest)",
         "",
-        "| Rank | Model ID | Family | Field Acc | Type Acc | Silent Err | Flagged Err | Invalid | Missed | Median s/doc | Load s |",
+        "| Rank | Model ID | Family | Field Acc | Type Acc | Silent Err | "
+        "Flagged Err | Invalid | Missed | Median s/doc | Load s |",
         "| :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
     ]
     for rank, r in enumerate(ok_rows, start=1):
         lines.append(
-            f"| {rank} | `{r['model_id']}` | {r['family']} | **{r['accuracy']:.1f}%** ({r['right']}/{r['scored']}) | "
-            f"{r['type_acc']:.1f}% | {r['wrong_silent']} | {r['wrong_flagged']} | {r['invalid']} | {r['missed']} | "
+            f"| {rank} | `{r['model_id']}` | {r['family']} | "
+            f"**{r['accuracy']:.1f}%** ({r['right']}/{r['scored']}) | "
+            f"{r['type_acc']:.1f}% | {r['wrong_silent']} | {r['wrong_flagged']} | "
+            f"{r['invalid']} | {r['missed']} | "
             f"{r['median_s']:.2f}s | {r['load_s']:.2f}s |"
         )
 
     if skipped:
-        lines.extend([
-            "",
-            "## Skipped Optional Models (Not Installed / Unavailable)",
-            "",
-            "| Model ID | Family | Reason | How to Enable |",
-            "| :--- | :--- | :--- | :--- |",
-        ])
+        lines.extend(
+            [
+                "",
+                "## Skipped Optional Models (Not Installed / Unavailable)",
+                "",
+                "| Model ID | Family | Reason | How to Enable |",
+                "| :--- | :--- | :--- | :--- |",
+            ]
+        )
         for r in skipped:
-            lines.append(f"| `{r['model_id']}` | {r['family']} | `{r['reason'][:90]}` | `{r['install_hint']}` |")
+            lines.append(
+                f"| `{r['model_id']}` | {r['family']} | `{r['reason'][:90]}` | "
+                f"`{r['install_hint']}` |"
+            )
 
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Benchmark 5-10 CPU OCR models on invoices.")
-    parser.add_argument("--list", action="store_true", help="List all configured CPU OCR model candidates")
+    parser.add_argument(
+        "--list", action="store_true", help="List all configured CPU OCR model candidates"
+    )
     parser.add_argument("--dataset", choices=("fatura", "scanned"), default="fatura")
-    parser.add_argument("--root", type=Path, default=DEFAULT_FATURA_ROOT, help="FATURA dataset root")
     parser.add_argument("--split", choices=("train", "dev", "test"), default="dev")
     parser.add_argument("--limit", type=int, default=20, help="Number of invoices per model")
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--models", type=str, default="all", help="Comma-separated model IDs or 'all'")
+    parser.add_argument(
+        "--models", type=str, default="all", help="Comma-separated model IDs or 'all'"
+    )
     parser.add_argument("--out", type=Path, default=DEFAULT_BENCHMARK_MD)
     args = parser.parse_args()
 
@@ -425,19 +445,23 @@ def main() -> None:
             print(f"{idx:>2}. {spec.model_id:<26} | {spec.family:<25} | {spec.description}")
         return
 
-    wanted = None if args.models == "all" else {m.strip() for m in args.models.split(",") if m.strip()}
+    wanted = (
+        None if args.models == "all" else {m.strip() for m in args.models.split(",") if m.strip()}
+    )
     specs = [s for s in CANDIDATES if wanted is None or s.model_id in wanted]
     if not specs:
         raise SystemExit("No matching model IDs. Run with --list to see available models.")
 
     if args.dataset == "fatura":
-        docs = _load_fatura_docs(args.root, args.split, args.limit, args.seed)
+        docs = _load_fatura_docs(resolve_fatura_root(), args.split, args.limit, args.seed)
         dataset_label = f"FATURA ({args.split})"
     else:
         docs = _load_scanned_docs(args.limit)
         dataset_label = "doc_service/data (scanned Moroccan/FR/EN)"
 
-    print(f"Benchmarking {len(specs)} CPU OCR model(s) on {len(docs)} invoices [{dataset_label}]...\n")
+    print(
+        f"Benchmarking {len(specs)} CPU OCR model(s) on {len(docs)} invoices [{dataset_label}]...\n"
+    )
     results = []
     for spec in specs:
         print(f"==> Testing {spec.model_id} ({spec.description}) ...")
@@ -446,7 +470,8 @@ def main() -> None:
         if res["status"] == "ok":
             print(
                 f"    acc={res['accuracy']:.1f}% ({res['right']}/{res['scored']})  "
-                f"silent={res['wrong_silent']}  median={res['median_s']:.2f}s  load={res['load_s']:.2f}s"
+                f"silent={res['wrong_silent']}  median={res['median_s']:.2f}s  "
+                f"load={res['load_s']:.2f}s"
             )
         else:
             print(f"    SKIPPED: {res['reason']}")

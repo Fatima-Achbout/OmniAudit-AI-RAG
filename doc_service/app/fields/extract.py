@@ -390,7 +390,10 @@ class _Builder:
                     continue
                 if match_label(segment, L.CONTACT_LABELS) is not None:
                     continue
-                if sum(ch.isalpha() for ch in segment.text) < 3 or _POSTAL_CITY_LINE.search(segment.text):
+                if (
+                    sum(ch.isalpha() for ch in segment.text) < 3
+                    or _POSTAL_CITY_LINE.search(segment.text)
+                ):
                     continue
                 if _reads_as_pair(segment):
                     continue  # "Invoice ID: 0042": an unknown label and its value
@@ -669,12 +672,16 @@ class _Builder:
         self._currency_from_totals()
 
     def _currency_from_totals(self) -> None:
-        """Infer ISO currency code from extracted totals when no explicit currency label was found."""
+        """Déduire la devise des totaux en l’absence de libellé explicite."""
         if self.has("currency"):
             return
         iso_hits: list[tuple[str, FieldCandidate]] = []
         all_marks: set[str] = set()
-        for key in ("document.totals.total_incl_tax", "document.totals.total_excl_tax", "document.totals.total_tax"):
+        for key in (
+            "document.totals.total_incl_tax",
+            "document.totals.total_excl_tax",
+            "document.totals.total_tax",
+        ):
             cand = self.fields.get(key)
             if cand is None:
                 continue

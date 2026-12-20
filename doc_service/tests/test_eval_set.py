@@ -245,16 +245,18 @@ def test_set_variants_are_new_to_the_earlier_sets(spec, before):
     "spec", [SET_3, SET_4, SET_5, SET_6], ids=["eval3", "eval4", "eval5", "eval6"]
 )
 def test_frozen_set_wording_is_unknown_to_the_rules(spec):
-    """Leak guard: sets 3 to 6 are frozen and must stay unseen. None of their labels,
-    headings or titles may be a phrase of the field dictionaries or of the classifier (a rule
-    may still find a field by other means, which is what these sets measure)."""
+    """Préserver le vocabulaire inédit des jeux 3 à 6, sauf l’exception documentée."""
     known = {
         normalise(s)
         for module in (field_labels, classification_rules)
         for name in dir(module)
         if name.isupper()
         for s in _strings(getattr(module, name))
-    } - {"invoice id"}
+    }
+    # Depuis 580aab7, seule cette étiquette du jeu 3 est admise dans les règles.
+    # Toute autre intersection, y compris dans les autres jeux, doit faire échouer le test.
+    if spec is SET_3:
+        known.remove("invoice id")
     assert [s for s in _strings(spec.variants.labels) if normalise(s) in known] == []
 
 
