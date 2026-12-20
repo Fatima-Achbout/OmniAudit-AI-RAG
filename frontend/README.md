@@ -1,6 +1,8 @@
 # OmniAudit AI · Interface React
 
-Le mode démo fonctionne localement sans serveur métier et présente huit maquettes prospectives. Le mode connecté utilise les comptes, pièces et rapports de la [plateforme locale](../platform_api/README.md). Les deux parcours utilisent des données synthétiques.
+Par défaut, l’interface utilise le mode connecté et les dossiers enregistrés dans la [plateforme locale](../platform_api/README.md). Ce sont les analystes qui créent les dossiers et importent les pièces ; l’extraction, l’indexation du contrat et le rapprochement appellent les services locaux. Pour explorer les huit maquettes sans serveur métier, démarrer explicitement en mode démo avec `VITE_API_MODE=mock`. Les données de démonstration sont synthétiques.
+
+À la racine du dépôt, copier `.env.example` en `.env` si nécessaire et remplir les valeurs locales requises. Docker Compose lit automatiquement ce fichier. Dans chaque terminal PowerShell qui lance un service Python, une migration ou le seed, charger les variables avec `. .\scripts\load-env.ps1`. Le fichier `.env` est ignoré par Git.
 
 ## Lancement
 
@@ -16,7 +18,7 @@ Ouvrir le serveur local sur le port 5173. Après arrêt du serveur avec Ctrl+C, 
 
 ## Mode connecté
 
-Prévoir Docker avec PostgreSQL démarré sur `127.0.0.1:5433`, la base `omniaudit`, les deux environnements Python existants et les dépendances npm déjà installées. Lancer les commandes PowerShell depuis la racine du dépôt. Le compte de migration doit pouvoir créer le schéma `platform`. Injecter `PLATFORM_DATABASE_URL` au format PostgreSQL et un `PLATFORM_JWT_SECRET` indépendant d’au moins 32 octets dans l’environnement du serveur. Ne jamais les préfixer par `VITE_`.
+Prévoir Docker avec PostgreSQL démarré sur `127.0.0.1:5433`, la base `omniaudit`, les environnements Python existants et les dépendances npm déjà installées. Lancer les commandes PowerShell depuis la racine du dépôt. Le compte de migration doit pouvoir créer le schéma `platform`. Le script `load-env.ps1` construit `PLATFORM_DATABASE_URL` depuis les valeurs PostgreSQL du `.env` et génère un `PLATFORM_JWT_SECRET` local si aucun n’est configuré. Ne jamais préfixer de secret par `VITE_`.
 
 ### Initialisation
 
@@ -24,6 +26,7 @@ Appliquer les migrations si nécessaire. Pour une première initialisation, choi
 
 ```powershell
 $env:PYTHONIOENCODING = "utf-8"
+. .\scripts\load-env.ps1
 $python = "platform_api\.venv\Scripts\python.exe"
 & $python -B -m alembic -c platform_api\alembic.ini upgrade head
 if ($LASTEXITCODE) { throw "Migration impossible" }
@@ -37,6 +40,7 @@ Ouvrir quatre terminaux à la racine, un par service. Utiliser le profil RAG loc
 
 ```powershell
 # 1 · RAG
+. .\scripts\load-env.ps1
 $env:RAG_PROFILE = "local"
 $env:CELERY_TASK_ALWAYS_EAGER = "true"
 $env:CELERY_BROKER_URL = "memory://"
@@ -44,12 +48,15 @@ $env:CELERY_RESULT_BACKEND = "cache+memory://"
 doc_service\.venv\Scripts\python.exe -B -m uvicorn rag_service.app.main:app --host 127.0.0.1 --port 8000 --no-access-log
 
 # 2 · Extraction
+. .\scripts\load-env.ps1
 doc_service\.venv\Scripts\python.exe -B -m uvicorn doc_service.app.main:app --host 127.0.0.1 --port 8001 --no-access-log
 
 # 3 · Rapprochement
+. .\scripts\load-env.ps1
 doc_service\.venv\Scripts\python.exe -B -m uvicorn platform_api.scripts.local:reconciliation --factory --host 127.0.0.1 --port 8002 --no-access-log
 
 # 4 · Plateforme
+. .\scripts\load-env.ps1
 platform_api\.venv\Scripts\python.exe -B -m uvicorn platform_api.main:create_app --factory --host 127.0.0.1 --port 8003 --no-access-log
 ```
 
@@ -60,7 +67,7 @@ $env:VITE_API_MODE = "http"
 npm.cmd --prefix frontend run dev -- --host 127.0.0.1
 ```
 
-Le proxy de développement transmet `/api` et `/auth` au port 8003. En déploiement, prévoir le même routage sur l’origine du site. Le JWT reste en mémoire. Un rechargement, une déconnexion, une réponse 401 ou l’expiration de la session après 15 minutes impose une nouvelle connexion. Pour revenir à la démo, relancer Vite avec `$env:VITE_API_MODE = "mock"`.
+Le proxy de développement transmet `/api` et `/auth` au port 8003. En déploiement, prévoir le même routage sur l’origine du site. Le JWT reste en mémoire. Un rechargement, une déconnexion, une réponse 401 ou l’expiration de la session après 15 minutes impose une nouvelle connexion. Le tableau de bord affiche les dossiers présents dans la base de la plateforme ; il ne crée pas de dossiers de démonstration automatiquement. Pour ouvrir les maquettes, relancer Vite avec `$env:VITE_API_MODE = "mock"`.
 
 ### Parcours et limites
 
@@ -74,6 +81,7 @@ Le proxy de développement transmet `/api` et `/auth` au port 8003. En déploiem
 Après initialisation, fournir dans le même processus `PLATFORM_DATABASE_URL` et `PLATFORM_SEED_PASSWORD` correspondant aux comptes existants, puis lancer la commande suivante. Si besoin, réutiliser l’invite masquée ci-dessus sans relancer le seed.
 
 ```powershell
+. .\scripts\load-env.ps1
 platform_api\.venv\Scripts\python.exe -B -m frontend.scripts.run_http
 ```
 
@@ -137,7 +145,7 @@ Le rendu à la demande limite le ratio de pixels à 1,5. La minuterie du mouveme
 
 `src/App.tsx` porte le routage et les menus. `Dashboard.tsx` partage les filtres avec `model.ts` et charge `Charts.tsx` à la demande. `Audit.tsx` présente les pièces, le rapport et la revue humaine. Les polices Inter, Bricolage Grotesque et JetBrains Mono sont embarquées via Fontsource.
 
-Seule la couche `src/api/` lit le JSON de démonstration. `MockApi` est sélectionnée par défaut (`VITE_API_MODE=mock`). En mode `http`, `Connected.tsx` utilise `src/api/http.ts` pour adapter les routes réelles à la place de [l’interface proposée](docs/api_attendue.md). Les types des réponses complètes sont générés depuis le schéma publié de doc_service et le modèle de sérialisation AuditReport.
+Seule la couche de démonstration `src/api/` lit le JSON statique. `Connected.tsx` utilise `src/api/http.ts` pour charger et modifier les dossiers via les routes réelles de la plateforme. Le mode connecté est sélectionné par défaut ; `VITE_API_MODE=mock` active les maquettes. Les types des réponses complètes sont générés depuis le schéma publié de doc_service et le modèle de sérialisation AuditReport.
 
 ## Régénération facultative
 

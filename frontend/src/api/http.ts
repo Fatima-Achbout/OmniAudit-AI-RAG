@@ -45,8 +45,18 @@ const expired = 'Session expirée ou invalide. Reconnectez-vous.'
 
 export class HttpApi {
   private token = ''
+  private role: Account['role'] = 'analyste'
   private timer?: number
   constructor(private onExpire: (message: string) => void = () => {}) {}
+
+  setRole(role: Account['role']) {
+    this.role = role
+  }
+
+  async switchRole(role: Account['role']) {
+    this.role = role
+    return await this.read<Account>(root + '/utilisateurs/me')
+  }
 
   logout() {
     window.clearTimeout(this.timer)
@@ -61,18 +71,18 @@ export class HttpApi {
   private async request(path: string, init: RequestInit = {}) {
     const login = path === '/auth/login'
     const token = this.token
-    if (!login && !token) throw Error('Session indisponible. Connectez-vous.')
     const headers = new Headers(init.headers)
-    if (!login) headers.set('Authorization', 'Bearer ' + token)
+    if (!login && token) headers.set('Authorization', 'Bearer ' + token)
+    else if (!login) headers.set('X-Demo-Role', this.role)
     let response: Response
     try {
       response = await fetch(path, { ...init, headers, credentials: 'omit', cache: 'no-store', redirect: 'error' })
     } catch {
       throw Error(unavailable)
     }
-    if (!login && token !== this.token) throw Error(expired)
+    if (!login && token && token !== this.token) throw Error(expired)
     if (response.status === 401) {
-      if (!login) this.expire()
+      if (!login && token) this.expire()
       throw Error(login ? 'E-mail ou mot de passe incorrect.' : expired)
     }
     if (!response.ok) {
@@ -157,5 +167,18 @@ export class HttpApi {
 
   async export(id: string, version: number, format: 'json' | 'csv') {
     return (await this.request(dossier(id) + '/export?format=' + format + '&version=' + version)).blob()
+  }
+
+  users(page = 1, pageSize = 50) {
+    return this.read<Page<Account & { active: boolean }>>(
+      root + `/utilisateurs?page=${page}&page_size=${pageSize}`,
+    )
+  }
+
+  updateUserRole(userId: string, role: Account['role']) {
+    return this.read<Account & { active: boolean }>(
+      root + `/utilisateurs/${encodeURIComponent(userId)}/roles`,
+      { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ role }) },
+    )
   }
 }

@@ -34,6 +34,12 @@ from doc_service.tools.fatura import (
     truth_from_annotation,
 )
 
+DEFAULT_FATURA_ROOT = Path(
+    os.environ.get(
+        "DOC_SERVICE_FATURA_ROOT",
+        str(Path(__file__).resolve().parents[3] / "FATURA" / "invoices_dataset_final"),
+    )
+)
 DEFAULT_EXPORT_DIR = Path(__file__).resolve().parents[1] / "data" / "fatura_dev"
 DEFAULT_LATEST_MD = Path(__file__).resolve().parents[1] / "docs" / "fatura_dev_latest.md"
 
@@ -118,7 +124,7 @@ def load_split(
                 )
             )
 
-    if limit is not None and limit < len(records):
+    if limit is not None and limit > 0 and limit < len(records):
         rng = random.Random(seed)
         records = rng.sample(records, limit)
         records.sort(key=lambda r: (r.template, r.instance))
@@ -216,9 +222,11 @@ def cmd_run(
     seed: int,
     templates: set[int] | None,
     report_out: Path | None,
-    md_out: Path = DEFAULT_LATEST_MD,
+    md_out: Path | None = None,
 ) -> None:
-    from datetime import datetime
+    if md_out is None:
+        md_out = Path(__file__).resolve().parents[1] / "docs" / f"fatura_{split}_latest.md"
+    from datetime import datetime, timezone
 
     from doc_service.app.evaluation.value_accuracy import flatten
     from doc_service.app.pipeline import run_pipeline
@@ -233,43 +241,37 @@ def cmd_run(
     failures: list[dict] = []
     doc_lines: list[str] = []
 
-    for rec in records:
-        annotation = json.loads(rec.annotation_path.read_text(encoding="utf-8"))
-        truth = truth_from_annotation(annotation)
-        pdf_bytes = image_to_pdf(rec.image_path.read_bytes())
+    try:
+        for rec in records:
+            annotation = json.loads(rec.annotation_path.read_text(encoding="utf-8"))
+            truth = truth_from_annotation(annotation)
+            pdf_bytes = image_to_pdf(rec.image_path.read_bytes())
 
-        started = time.perf_counter()
-        result = run_pipeline(pdf_bytes, rec.document_id).result
-        elapsed = time.perf_counter() - started
-        seconds.append(elapsed)
-        types[result.document_type] += 1
+            started = time.perf_counter()
+            result = run_pipeline(pdf_bytes, rec.document_id).result
+            elapsed = time.perf_counter() - started
+            seconds.append(elapsed)
+            types[result.document_type] += 1
 
-        found = dict(flatten(result.document)) if result.document is not None else {}
-        doc_errors = []
-        for path, expected in truth.expected.items():
-            field = found.get(path)
-            value = field.model_dump(mode="json")["value"] if field is not None else None
-            status = field.status if field is not None else None
-            res_name = _outcome(path, expected, value, status)
-            per_field[path][res_name] += 1
-            if res_name not in CORRECT:
-                doc_errors.append(
-                    {
-                        "document_id": rec.document_id,
-                        "field": path,
-                        "outcome": res_name,
-                        "expected": expected,
-                        "found": value,
-                    }
-                )
-        failures.extend(doc_errors)
-        right = len(truth.expected) - len(doc_errors)
-        line = (
-            f"{rec.document_id:<18} type={result.document_type:<18} "
-            f"scored {right}/{len(truth.expected)}  {elapsed:.2f}s"
-        )
-        doc_lines.append(line)
-        print(line)
+            found = dict(flatten(result.document)) if result.document is not None else {}
+            doc_errors = []
+            for path, expected in truth.expected.items():
+                field = found.get(path)
+                value = field.model_dump(mode="json")["value"] if field is not None else None
+                status = field.status if field is not None else None
+                res_name = _outcome(path, expected, value, status)
+                per_field[path][res_name] += 1
+                if res_name not in CORRECT:
+                    doc_errors.append(
+                        {"document_id": rec.document_id, "field": path, "outcome": res_name, "expected": expected, "found": value}
+                    )
+            failures.extend(doc_errors)
+            right = len(truth.expected) - len(doc_errors)
+            line = f"{rec.document_id:<18} type={result.document_type:<18} scored {right}/{len(truth.expected)}  {elapsed:.2f}s"
+            doc_lines.append(line)
+            print(line)
+    except KeyboardInterrupt:
+        print("\n[Interrupted by user — writing partial results to report...]")
 
     print()
     header = "".join(f"{name:>15}" for name in OUTCOMES)
@@ -411,7 +413,7 @@ def main() -> None:
         "run", help="Run doc_service extraction pipeline on a FATURA dev/train sample"
     )
     run.add_argument("--split", choices=tuple(SPLIT_FILES), default="dev")
-    run.add_argument("--limit", type=int, default=25)
+    run.add_argument("--limit", type=int, default=0)
     run.add_argument("--seed", type=int, default=42)
     run.add_argument("--templates", type=str, default=None, help="Optional filter e.g. '1-10,15'")
     run.add_argument("--report", type=Path, default=None, help="Optional JSON report output path")

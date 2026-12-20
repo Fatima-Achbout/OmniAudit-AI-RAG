@@ -10,6 +10,7 @@ param([switch]$Model)
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 Set-Location $root
+. (Join-Path $root 'scripts\load-env.ps1')
 
 $celery = Join-Path $root 'doc_service\.venv\Scripts\celery.exe'
 if (-not (Test-Path $celery)) { $celery = 'celery' }
@@ -17,8 +18,10 @@ if (-not (Test-Path $celery)) { $celery = 'celery' }
 $env:DOC_SERVICE_QUEUE = 'celery'
 if (-not $env:DOC_SERVICE_STORAGE) { $env:DOC_SERVICE_STORAGE = 'minio' }
 if (-not $env:DOC_SERVICE_MINIO_ENDPOINT) { $env:DOC_SERVICE_MINIO_ENDPOINT = '127.0.0.1:9000' }
+if (-not $env:DOC_SERVICE_MINIO_ACCESS_KEY) { $env:DOC_SERVICE_MINIO_ACCESS_KEY = $env:MINIO_ROOT_USER }
+if (-not $env:DOC_SERVICE_MINIO_SECRET_KEY) { $env:DOC_SERVICE_MINIO_SECRET_KEY = $env:MINIO_ROOT_PASSWORD }
 if (-not $env:DOC_SERVICE_MINIO_ACCESS_KEY -or -not $env:DOC_SERVICE_MINIO_SECRET_KEY) {
-    Write-Error 'Set DOC_SERVICE_MINIO_ACCESS_KEY and DOC_SERVICE_MINIO_SECRET_KEY first (local credentials: docker-compose.yml).'
+    Write-Error 'Set DOC_SERVICE_MINIO_ACCESS_KEY and DOC_SERVICE_MINIO_SECRET_KEY in .env first.'
 }
 if ($Model -and -not $env:DOC_SERVICE_LLM_FALLBACK) { $env:DOC_SERVICE_LLM_FALLBACK = 'true' }
 if ($env:DOC_SERVICE_LLM_FALLBACK -eq 'true' -and -not $env:DOC_SERVICE_OLLAMA_URL) {

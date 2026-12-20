@@ -1,0 +1,55 @@
+{
+  "candidates": [
+    {
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "status": "measured",
+      "reason": "",
+      "recall@1": 0.95,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "precision@1": 0.95,
+      "precision@3": 0.3333333333333333,
+      "precision@5": 0.2,
+      "mrr": 0.975,
+      "index_latency_s": 3.5715599000104703,
+      "query_latency_ms_mean": 5.492410633683284,
+      "query_latency_ms_max": 7.7052999986335635,
+      "rss_delta_mb": 713.125
+    },
+    {
+      "model": "intfloat/multilingual-e5-small",
+      "status": "not_measured",
+      "reason": "model not in local cache; download during setup",
+      "recall@1": "not_measured",
+      "recall@3": "not_measured",
+      "recall@5": "not_measured",
+      "precision@1": "not_measured",
+      "precision@3": "not_measured",
+      "precision@5": "not_measured",
+      "mrr": "not_measured",
+      "index_latency_s": "not_measured",
+      "query_latency_ms_mean": "not_measured",
+      "query_latency_ms_max": "not_measured",
+      "rss_delta_mb": "not_measured"
+    },
+    {
+      "model": "BAAI/bge-small-en-v1.5",
+      "status": "not_measured",
+      "reason": "model not in local cache; download during setup",
+      "recall@1": "not_measured",
+      "recall@3": "not_measured",
+      "recall@5": "not_measured",
+      "precision@1": "not_measured",
+      "precision@3": "not_measured",
+      "precision@5": "not_measured",
+      "mrr": "not_measured",
+      "index_latency_s": "not_measured",
+      "query_latency_ms_mean": "not_measured",
+      "query_latency_ms_max": "not_measured",
+      "rss_delta_mb": "not_measured"
+    }
+  ],
+  "config": {
+    "retrieval_config": "v1"
+  }
+}
