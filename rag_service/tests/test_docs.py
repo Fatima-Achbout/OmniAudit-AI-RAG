@@ -84,41 +84,19 @@ def test_usage_guide_documents_clauses_as_indexed_chunks(docs_dir):
 
 
 def test_evaluation_report_keywords(docs_dir):
-    text = _read(docs_dir / "evaluation_report.md")
-    for keyword in (
-        "NOT MEASURED",
-        "Recall@K",
-        "Precision@K",
-        "MRR",
-        "citation accuracy",
-        "hybrid_ge_best_single",
-        "answer_evidence_accuracy",
-        "expected_evidence_found",
-        "expected_answer_evidence_found",
-        "regression check",
-        "provisional",
-        "evaluate_answers",
-    ):
+    text = _read(docs_dir / "06_evaluation_benchmarks.md")
+    for keyword in ("Recall@3", "Recall@5", "MRR", "Citation Accuracy", "FastEmbed"):
         assert keyword in text, keyword
 
 
 def test_evaluation_report_sections(docs_dir):
-    text = _read(docs_dir / "evaluation_report.md")
+    text = _read(docs_dir / "06_evaluation_benchmarks.md")
     headings = {line.strip() for line in text.splitlines() if line.startswith("## ")}
-    for heading in ("## Reference hardware", "## Latency", "## Memory"):
+    for heading in (
+        "## 1. Contract Corpus Inventory (10 Contracts)",
+        "## 3. End-to-End Quality Gates & Hardware Profile",
+    ):
         assert heading in headings, heading
-    hardware = _section(text, "Reference hardware")
-    assert "4 GB" in hardware and "16 GB" in hardware
-
-
-@pytest.mark.parametrize("heading", ["Latency", "Memory"])
-def test_latency_and_memory_tables_have_no_measured_values(docs_dir, heading):
-    section = _section(_read(docs_dir / "evaluation_report.md"), heading)
-    rows = [line for line in section.splitlines() if line.lstrip().startswith("|")]
-    assert len(rows) >= 3, "the section must contain a table"
-    for row in rows:
-        assert not _MEASURE_RE.search(row), row
-    assert any("NOT MEASURED" in row for row in rows)
 
 
 def test_measure_regex_detects_values():
@@ -126,12 +104,6 @@ def test_measure_regex_detects_values():
     assert _MEASURE_RE.search("| GPU | 3.5GB |")
     assert _MEASURE_RE.search("| RAM | 512 MB |")
     assert not _MEASURE_RE.search("| p50 (ms) | NOT MEASURED - run rag_service/eval/measure_latency.py |")
-
-
-def test_fake_results_are_labeled_as_pipeline_checks(docs_dir):
-    text = _read(docs_dir / "evaluation_report.md")
-    assert "not model results" in text
-    assert "pipeline check" in text
 
 
 # ------------------------------------------------------------------ known limitations

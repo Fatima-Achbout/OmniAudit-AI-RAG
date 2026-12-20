@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
@@ -81,12 +81,21 @@ class ExtractedDocument(BaseModel):
     totals: TotalsBlock | None = None
 
 
+class ExtractionIssue(BaseModel):
+    """Structured issue emitted by doc_service."""
+
+    code: str = ""
+    message: str = ""
+    field_path: str | None = None
+    severity: str | None = None
+
+
 class ExtractionResult(BaseModel):
     """Top-level response returned by doc_service."""
 
     schema_version: str = "0.1"
     document_id: str
-    document_type: DocumentType
+    document_type: DocumentType | str
     type_confidence: float = 0.0
-    document: ExtractedDocument
-    issues: list[str] = Field(default_factory=list)
+    document: ExtractedDocument | None = None
+    issues: list[str | ExtractionIssue | dict[str, Any]] = Field(default_factory=list)
