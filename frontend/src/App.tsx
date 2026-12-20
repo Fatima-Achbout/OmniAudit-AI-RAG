@@ -53,6 +53,11 @@ export default function App() {
     const saved = sessionStorage.getItem('role')
     return saved === 'Admin' || saved === 'Approbateur' ? saved : 'Analyste'
   })
+  function selectRole(next: Role) {
+    sessionStorage.setItem('role', next)
+    setRole(next)
+    setOpen(false)
+  }
   const [open,setOpen] = useState(false)
   const [data,setData] = useState<Portfolio>()
   const [log,setLog] = useState<Decision[]>([])
@@ -99,6 +104,7 @@ export default function App() {
     <a className="skip" href="#contenu">Aller au contenu</a>
     <aside id="navigation">
       <Brand close={()=>setOpen(false)}/>
+      <div className="cockpit-signature">Innovation &amp; Digitalisation</div>
       <small>Espace {role.toLowerCase()}</small>
       <Navigation role={role} close={()=>setOpen(false)}/>
       <div className="explore" onClick={()=>setOpen(false)}><Link to="/">Jumeau numérique</Link><Link to="/digitalisation">Digitalisation · avant / après</Link>
@@ -112,8 +118,7 @@ export default function App() {
         <label className="role"><Monitor size={16}/> Mode démo
           <select value={role} onChange={e=>{
             const next = e.target.value as Role
-            sessionStorage.setItem('role',next)
-            setRole(next);setOpen(false)
+            selectRole(next)
             if(!pathname.startsWith('/vision/'))navigate(menus[next][0][0])
           }}>{Object.keys(menus).map(r=><option key={r}>{r}</option>)}</select><ChevronDown size={15}/>
         </label>
@@ -133,7 +138,8 @@ export default function App() {
             <Dashboard key={path} data={data} title={name} path={path} log={log}
               charts={props=><Suspense fallback={<p>Chargement des graphiques…</p>}><Charts {...props}/></Suspense>}/>
           }/>)}
-          {role!=='Admin' && <Route path="/atelier/:id/:view?/:finding?" element={<Audit data={data} role={role} log={log} setLog={setLog}/>}/>}
+          {role!=='Admin' && <Route path="/atelier/:id/:view?/:finding?" element={<Audit data={data} role={role} log={log} setLog={setLog}
+            switchRole={import.meta.env.VITE_API_MODE === 'mock' ? () => selectRole('Approbateur') : undefined}/>}/>}
           <Route path="*" element={<Navigate to={home} replace/>}/>
         </Routes>}
       </main>

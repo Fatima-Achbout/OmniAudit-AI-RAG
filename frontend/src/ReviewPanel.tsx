@@ -46,7 +46,7 @@ export default function ReviewPanel({ api, item, history, allowed, refresh }: Pr
   const [corrections, update] = useState<Correction[]>([])
   const attempt = useRef({ payload: '', key: '' })
   return <>
-    {allowed && <form className="sheet stack" onSubmit={e => {
+    {allowed && <form className="sheet stack review-decision" onSubmit={e => {
       e.preventDefault()
       const fields = new FormData(e.currentTarget)
       const review: Review = {

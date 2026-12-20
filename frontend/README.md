@@ -129,9 +129,13 @@ Le simulateur valorise le temps annuel libéré au coût horaire indiqué. Il ut
 
 `Landing.tsx` affiche le schéma SVG en attendant le chargement de `Scene.tsx`, ou si WebGL 2 manque. Les plaques, le sceau et les faisceaux sont des géométries locales. Les libellés utilisent Html et les polices embarquées. `twin.ts` relie chaque pièce et chaque écart au rapport via les données transmises par la couche API.
 
-Le rendu à la demande limite le ratio de pixels à 1,5. L’animation demande au maximum une trentaine de rafraîchissements par seconde via sa minuterie et s’arrête après huit secondes, sur pause ou hors écran. La préférence de mouvement réduit fige le jumeau et désactive les transitions du récit. `Story.tsx` charge GSAP et ScrollTrigger uniquement à l’ouverture du récit. Vite signale la taille du module 3D différé. La fluidité sur un portable sans carte dédiée reste à mesurer.
+Sur ordinateur avec WebGL 2, un pointeur précis et une fenêtre d’au moins 881 × 620 px, l’accueil occupe trois hauteurs d’écran, dont deux à parcourir. « Passer » rejoint directement le jumeau. Le bouton du cockpit reste accessible dès l’ouverture. La pause commande le mouvement ambiant. Le défilement reste piloté par l’utilisateur.
 
-`src/App.tsx` porte le routage et les menus. `Dashboard.tsx` partage les filtres avec `model.ts` et charge `Charts.tsx` à la demande. `Audit.tsx` présente les pièces, le rapport et la revue humaine. Les polices Inter et Space Grotesk sont embarquées via Fontsource.
+`PaperFlow.tsx` synchronise ScrollTrigger, la caméra et les libellés. `Paper.tsx` utilise les images locales des trois pièces. Le cadrage de présentation conserve les 51 % supérieurs de la page et projette la zone de preuve dans ce repère. La pièce complète reste consultable par clic ou au clavier. Sur petit écran, avec un pointeur tactile principal, en mouvement réduit ou sans WebGL, les documents sont présentés sans voyage de caméra ni épinglage.
+
+Le rendu à la demande limite le ratio de pixels à 1,5. La minuterie du mouvement ambiant s’arrête après huit secondes, sur pause ou hors écran. En mouvement réduit, le jumeau reste fixe et les transitions du récit sont désactivées. Vite signale la taille du module 3D différé. Débit réel en images par seconde — NON MESURÉ.
+
+`src/App.tsx` porte le routage et les menus. `Dashboard.tsx` partage les filtres avec `model.ts` et charge `Charts.tsx` à la demande. `Audit.tsx` présente les pièces, le rapport et la revue humaine. Les polices Inter, Bricolage Grotesque et JetBrains Mono sont embarquées via Fontsource.
 
 Seule la couche `src/api/` lit le JSON de démonstration. `MockApi` est sélectionnée par défaut (`VITE_API_MODE=mock`). En mode `http`, `Connected.tsx` utilise `src/api/http.ts` pour adapter les routes réelles à la place de [l’interface proposée](docs/api_attendue.md). Les types des réponses complètes sont générés depuis le schéma publié de doc_service et le modèle de sérialisation AuditReport.
 

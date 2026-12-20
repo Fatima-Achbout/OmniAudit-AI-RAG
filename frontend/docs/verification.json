@@ -103,12 +103,12 @@
     [
       "Analyste",
       "/",
-      "Aucune alerte\nsans preuve."
+      "Aucune\nalerte\nsans preuve."
     ],
     [
       "Analyste",
       "/",
-      "Aucune alerte\nsans preuve."
+      "Aucune\nalerte\nsans preuve."
     ],
     [
       "Analyste",
@@ -375,392 +375,392 @@
     {
       "path": "/vision/import",
       "theme": "light",
-      "count": 47,
+      "count": 35,
       "min": 5.764883397414113,
       "failures": []
     },
     {
       "path": "/vision/revue",
       "theme": "light",
-      "count": 47,
+      "count": 37,
       "min": 5.716920603105677,
       "failures": []
     },
     {
       "path": "/vision/contrat",
       "theme": "light",
-      "count": 35,
+      "count": 23,
       "min": 5.764883397414113,
       "failures": []
     },
     {
       "path": "/vision/confidentialite",
       "theme": "light",
-      "count": 53,
+      "count": 41,
       "min": 5.764883397414113,
       "failures": []
     },
     {
       "path": "/vision/apprentissage",
       "theme": "light",
-      "count": 38,
+      "count": 26,
       "min": 5.764883397414113,
       "failures": []
     },
     {
       "path": "/vision/mobile",
       "theme": "light",
-      "count": 34,
+      "count": 22,
       "min": 5.764883397414113,
       "failures": []
     },
     {
       "path": "/vision/erp",
-      "theme": "light",
-      "count": 48,
-      "min": 5.764883397414113,
-      "failures": []
-    },
-    {
-      "path": "/vision/roi",
-      "theme": "light",
-      "count": 41,
-      "min": 5.764883397414113,
-      "failures": []
-    },
-    {
-      "path": "/ensemble",
-      "theme": "dark",
-      "count": 159,
-      "min": 6.810250074423625,
-      "failures": []
-    },
-    {
-      "path": "/vision/import",
-      "theme": "dark",
-      "count": 47,
-      "min": 6.885879385714538,
-      "failures": []
-    },
-    {
-      "path": "/vision/revue",
-      "theme": "dark",
-      "count": 47,
-      "min": 6.044719298988934,
-      "failures": []
-    },
-    {
-      "path": "/vision/contrat",
-      "theme": "dark",
-      "count": 35,
-      "min": 6.885879385714538,
-      "failures": []
-    },
-    {
-      "path": "/vision/confidentialite",
-      "theme": "dark",
-      "count": 53,
-      "min": 8.542839996237532,
-      "failures": []
-    },
-    {
-      "path": "/vision/apprentissage",
-      "theme": "dark",
-      "count": 38,
-      "min": 6.885879385714538,
-      "failures": []
-    },
-    {
-      "path": "/vision/mobile",
-      "theme": "dark",
-      "count": 34,
-      "min": 6.885879385714538,
-      "failures": []
-    },
-    {
-      "path": "/vision/erp",
-      "theme": "dark",
-      "count": 48,
-      "min": 6.885879385714538,
-      "failures": []
-    },
-    {
-      "path": "/vision/roi",
-      "theme": "dark",
-      "count": 41,
-      "min": 8.542839996237532,
-      "failures": []
-    },
-    {
-      "path": "/atelier/PO-2026-0081/preuve/1",
-      "theme": "dark",
-      "count": 42,
-      "min": 6.044719298988934,
-      "failures": []
-    },
-    {
-      "path": "/sante",
-      "theme": "dark",
-      "count": 44,
-      "min": 6.810250074423625,
-      "failures": []
-    },
-    {
-      "path": "/digitalisation",
-      "theme": "dark",
-      "count": 49,
-      "min": 8.546822471599146,
-      "failures": []
-    },
-    {
-      "path": "/",
-      "theme": "light",
-      "count": 54,
-      "min": 5.860529266549323,
-      "failures": []
-    },
-    {
-      "path": "/",
-      "theme": "dark",
-      "count": 24,
-      "min": 10.26508068198764,
-      "failures": []
-    },
-    {
-      "path": "/digitalisation",
-      "theme": "light",
-      "count": 49,
-      "min": 5.764883397414113,
-      "failures": []
-    },
-    {
-      "path": "/ensemble",
-      "theme": "light",
-      "count": 159,
-      "min": 5.729892173654663,
-      "failures": []
-    },
-    {
-      "path": "/dossiers",
-      "theme": "light",
-      "count": 112,
-      "min": 5.729892173654663,
-      "failures": []
-    },
-    {
-      "path": "/atelier/PO-2026-0081",
-      "theme": "light",
-      "count": 60,
-      "min": 5.729892173654663,
-      "failures": []
-    },
-    {
-      "path": "/contrats",
-      "theme": "light",
-      "count": 32,
-      "min": 6.453675806607119,
-      "failures": []
-    },
-    {
-      "path": "/atelier/PO-2026-0081",
-      "theme": "light",
-      "count": 60,
-      "min": 5.729892173654663,
-      "failures": []
-    },
-    {
-      "path": "/atelier/PO-2026-0081/preuve",
-      "theme": "light",
-      "count": 41,
-      "min": 5.716920603105677,
-      "failures": []
-    },
-    {
-      "path": "/atelier/PO-2026-0081/preuve/0",
-      "theme": "light",
-      "count": 41,
-      "min": 5.716920603105677,
-      "failures": []
-    },
-    {
-      "path": "/atelier/PO-2026-0081/preuve/1",
-      "theme": "light",
-      "count": 42,
-      "min": 5.716920603105677,
-      "failures": []
-    },
-    {
-      "path": "/atelier/PO-2026-0081/preuve/2",
-      "theme": "light",
-      "count": 43,
-      "min": 5.716920603105677,
-      "failures": []
-    },
-    {
-      "path": "/atelier/PO-2026-0081/rapport",
-      "theme": "light",
-      "count": 48,
-      "min": 5.764883397414113,
-      "failures": []
-    },
-    {
-      "path": "/atelier/PO-2026-0081/decision",
-      "theme": "light",
-      "count": 28,
-      "min": 5.764883397414113,
-      "failures": []
-    },
-    {
-      "path": "/atelier/SIM-0080",
-      "theme": "light",
-      "count": 27,
-      "min": 5.764883397414113,
-      "failures": []
-    },
-    {
-      "path": "/atelier/SIM-0079",
-      "theme": "light",
-      "count": 27,
-      "min": 5.764883397414113,
-      "failures": []
-    },
-    {
-      "path": "/atelier/SIM-0078",
-      "theme": "light",
-      "count": 27,
-      "min": 5.764883397414113,
-      "failures": []
-    },
-    {
-      "path": "/atelier/SIM-0077",
-      "theme": "light",
-      "count": 27,
-      "min": 5.764883397414113,
-      "failures": []
-    },
-    {
-      "path": "/atelier/SIM-0076",
-      "theme": "light",
-      "count": 27,
-      "min": 5.764883397414113,
-      "failures": []
-    },
-    {
-      "path": "/atelier/SIM-0075",
-      "theme": "light",
-      "count": 27,
-      "min": 5.764883397414113,
-      "failures": []
-    },
-    {
-      "path": "/atelier/SIM-0074",
-      "theme": "light",
-      "count": 27,
-      "min": 5.764883397414113,
-      "failures": []
-    },
-    {
-      "path": "/atelier/SIM-0073",
-      "theme": "light",
-      "count": 27,
-      "min": 5.764883397414113,
-      "failures": []
-    },
-    {
-      "path": "/atelier/SIM-0072",
-      "theme": "light",
-      "count": 27,
-      "min": 5.764883397414113,
-      "failures": []
-    },
-    {
-      "path": "/atelier/SIM-0071",
-      "theme": "light",
-      "count": 27,
-      "min": 5.764883397414113,
-      "failures": []
-    },
-    {
-      "path": "/atelier/SIM-0070",
-      "theme": "light",
-      "count": 27,
-      "min": 5.764883397414113,
-      "failures": []
-    },
-    {
-      "path": "/atelier/SIM-0069",
-      "theme": "light",
-      "count": 27,
-      "min": 5.764883397414113,
-      "failures": []
-    },
-    {
-      "path": "/finance",
-      "theme": "light",
-      "count": 137,
-      "min": 5.729892173654663,
-      "failures": []
-    },
-    {
-      "path": "/approbations",
-      "theme": "light",
-      "count": 41,
-      "min": 5.729892173654663,
-      "failures": []
-    },
-    {
-      "path": "/atelier/PO-2026-0081",
-      "theme": "light",
-      "count": 61,
-      "min": 5.729892173654663,
-      "failures": []
-    },
-    {
-      "path": "/regles",
-      "theme": "light",
-      "count": 33,
-      "min": 6.453675806607119,
-      "failures": []
-    },
-    {
-      "path": "/atelier/PO-2026-0081/decision",
       "theme": "light",
       "count": 36,
       "min": 5.764883397414113,
       "failures": []
     },
     {
+      "path": "/vision/roi",
+      "theme": "light",
+      "count": 29,
+      "min": 5.764883397414113,
+      "failures": []
+    },
+    {
+      "path": "/ensemble",
+      "theme": "dark",
+      "count": 148,
+      "min": 6.885879385714538,
+      "failures": []
+    },
+    {
+      "path": "/vision/import",
+      "theme": "dark",
+      "count": 35,
+      "min": 6.885879385714538,
+      "failures": []
+    },
+    {
+      "path": "/vision/revue",
+      "theme": "dark",
+      "count": 37,
+      "min": 6.044719298988934,
+      "failures": []
+    },
+    {
+      "path": "/vision/contrat",
+      "theme": "dark",
+      "count": 23,
+      "min": 6.885879385714538,
+      "failures": []
+    },
+    {
+      "path": "/vision/confidentialite",
+      "theme": "dark",
+      "count": 41,
+      "min": 8.542839996237532,
+      "failures": []
+    },
+    {
+      "path": "/vision/apprentissage",
+      "theme": "dark",
+      "count": 26,
+      "min": 6.885879385714538,
+      "failures": []
+    },
+    {
+      "path": "/vision/mobile",
+      "theme": "dark",
+      "count": 22,
+      "min": 6.885879385714538,
+      "failures": []
+    },
+    {
+      "path": "/vision/erp",
+      "theme": "dark",
+      "count": 36,
+      "min": 6.885879385714538,
+      "failures": []
+    },
+    {
+      "path": "/vision/roi",
+      "theme": "dark",
+      "count": 29,
+      "min": 8.542839996237532,
+      "failures": []
+    },
+    {
+      "path": "/atelier/PO-2026-0081/preuve/1",
+      "theme": "dark",
+      "count": 39,
+      "min": 6.044719298988934,
+      "failures": []
+    },
+    {
+      "path": "/sante",
+      "theme": "dark",
+      "count": 33,
+      "min": 8.546822471599146,
+      "failures": []
+    },
+    {
+      "path": "/digitalisation",
+      "theme": "dark",
+      "count": 37,
+      "min": 8.546822471599146,
+      "failures": []
+    },
+    {
+      "path": "/",
+      "theme": "light",
+      "count": 40,
+      "min": 5.860529266549323,
+      "failures": []
+    },
+    {
+      "path": "/",
+      "theme": "dark",
+      "count": 25,
+      "min": 10.26508068198764,
+      "failures": []
+    },
+    {
+      "path": "/digitalisation",
+      "theme": "light",
+      "count": 37,
+      "min": 5.764883397414113,
+      "failures": []
+    },
+    {
+      "path": "/ensemble",
+      "theme": "light",
+      "count": 148,
+      "min": 5.729892173654663,
+      "failures": []
+    },
+    {
+      "path": "/dossiers",
+      "theme": "light",
+      "count": 101,
+      "min": 5.729892173654663,
+      "failures": []
+    },
+    {
+      "path": "/atelier/PO-2026-0081",
+      "theme": "light",
+      "count": 54,
+      "min": 5.716920603105677,
+      "failures": []
+    },
+    {
+      "path": "/contrats",
+      "theme": "light",
+      "count": 21,
+      "min": 6.670214744739382,
+      "failures": []
+    },
+    {
+      "path": "/atelier/PO-2026-0081",
+      "theme": "light",
+      "count": 54,
+      "min": 5.716920603105677,
+      "failures": []
+    },
+    {
+      "path": "/atelier/PO-2026-0081/preuve",
+      "theme": "light",
+      "count": 38,
+      "min": 5.716920603105677,
+      "failures": []
+    },
+    {
+      "path": "/atelier/PO-2026-0081/preuve/0",
+      "theme": "light",
+      "count": 38,
+      "min": 5.716920603105677,
+      "failures": []
+    },
+    {
+      "path": "/atelier/PO-2026-0081/preuve/1",
+      "theme": "light",
+      "count": 39,
+      "min": 5.716920603105677,
+      "failures": []
+    },
+    {
+      "path": "/atelier/PO-2026-0081/preuve/2",
+      "theme": "light",
+      "count": 40,
+      "min": 5.716920603105677,
+      "failures": []
+    },
+    {
+      "path": "/atelier/PO-2026-0081/rapport",
+      "theme": "light",
+      "count": 43,
+      "min": 5.716920603105677,
+      "failures": []
+    },
+    {
+      "path": "/atelier/PO-2026-0081/decision",
+      "theme": "light",
+      "count": 22,
+      "min": 5.716920603105677,
+      "failures": []
+    },
+    {
+      "path": "/atelier/SIM-0080",
+      "theme": "light",
+      "count": 17,
+      "min": 5.764883397414113,
+      "failures": []
+    },
+    {
+      "path": "/atelier/SIM-0079",
+      "theme": "light",
+      "count": 17,
+      "min": 5.764883397414113,
+      "failures": []
+    },
+    {
+      "path": "/atelier/SIM-0078",
+      "theme": "light",
+      "count": 17,
+      "min": 5.764883397414113,
+      "failures": []
+    },
+    {
+      "path": "/atelier/SIM-0077",
+      "theme": "light",
+      "count": 17,
+      "min": 5.764883397414113,
+      "failures": []
+    },
+    {
+      "path": "/atelier/SIM-0076",
+      "theme": "light",
+      "count": 17,
+      "min": 5.764883397414113,
+      "failures": []
+    },
+    {
+      "path": "/atelier/SIM-0075",
+      "theme": "light",
+      "count": 17,
+      "min": 5.764883397414113,
+      "failures": []
+    },
+    {
+      "path": "/atelier/SIM-0074",
+      "theme": "light",
+      "count": 17,
+      "min": 5.764883397414113,
+      "failures": []
+    },
+    {
+      "path": "/atelier/SIM-0073",
+      "theme": "light",
+      "count": 17,
+      "min": 5.764883397414113,
+      "failures": []
+    },
+    {
+      "path": "/atelier/SIM-0072",
+      "theme": "light",
+      "count": 17,
+      "min": 5.764883397414113,
+      "failures": []
+    },
+    {
+      "path": "/atelier/SIM-0071",
+      "theme": "light",
+      "count": 17,
+      "min": 5.764883397414113,
+      "failures": []
+    },
+    {
+      "path": "/atelier/SIM-0070",
+      "theme": "light",
+      "count": 17,
+      "min": 5.764883397414113,
+      "failures": []
+    },
+    {
+      "path": "/atelier/SIM-0069",
+      "theme": "light",
+      "count": 17,
+      "min": 5.764883397414113,
+      "failures": []
+    },
+    {
+      "path": "/finance",
+      "theme": "light",
+      "count": 125,
+      "min": 5.729892173654663,
+      "failures": []
+    },
+    {
+      "path": "/approbations",
+      "theme": "light",
+      "count": 29,
+      "min": 5.729892173654663,
+      "failures": []
+    },
+    {
+      "path": "/atelier/PO-2026-0081",
+      "theme": "light",
+      "count": 54,
+      "min": 5.716920603105677,
+      "failures": []
+    },
+    {
+      "path": "/regles",
+      "theme": "light",
+      "count": 21,
+      "min": 6.670214744739382,
+      "failures": []
+    },
+    {
+      "path": "/atelier/PO-2026-0081/decision",
+      "theme": "light",
+      "count": 28,
+      "min": 5.716920603105677,
+      "failures": []
+    },
+    {
       "path": "/journal",
       "theme": "light",
-      "count": 24,
+      "count": 12,
       "min": 6.453675806607119,
       "failures": []
     },
     {
       "path": "/sante",
       "theme": "light",
-      "count": 44,
+      "count": 33,
       "min": 6.453675806607119,
       "failures": []
     },
     {
       "path": "/utilisateurs",
       "theme": "light",
-      "count": 27,
+      "count": 16,
       "min": 6.453675806607119,
       "failures": []
     },
     {
       "path": "/fournisseurs",
       "theme": "light",
-      "count": 29,
+      "count": 18,
       "min": 6.453675806607119,
       "failures": []
     },
     {
       "path": "/securite",
       "theme": "light",
-      "count": 21,
+      "count": 10,
       "min": 6.453675806607119,
       "failures": []
     },
@@ -774,7 +774,7 @@
     {
       "path": "/vision/revue",
       "theme": "light",
-      "count": 31,
+      "count": 33,
       "min": 5.716920603105677,
       "failures": []
     },
@@ -823,7 +823,7 @@
     {
       "path": "/",
       "theme": "dark",
-      "count": 26,
+      "count": 31,
       "min": 8.615606378238503,
       "failures": []
     },
@@ -851,31 +851,32 @@
     {
       "path": "/atelier/PO-2026-0081/preuve/1",
       "theme": "light",
-      "count": 26,
+      "count": 34,
       "min": 5.716920603105677,
       "failures": []
     },
     {
       "path": "/",
       "theme": "dark",
-      "count": 26,
+      "count": 30,
       "min": 8.615606378238503,
       "failures": []
     }
   ],
   "resources": [
-    "/assets/index-CATffBAI.js",
+    "/assets/index-D5r1uqUE.js",
+    "/assets/index-CF1-KWtX.css",
     "/assets/rolldown-runtime-BLXQ4ufn.js",
-    "/assets/index-CKFsuSI7.css",
     "/assets/inter-latin-600-normal-LgqL8muc.woff2",
     "/assets/bricolage-grotesque-latin-700-normal-gtcctNPv.woff2",
+    "/assets/jetbrains-mono-latin-500-normal-BWZEU5yA.woff2",
     "/assets/inter-latin-500-normal-Cerq10X2.woff2",
     "/assets/inter-latin-400-normal-C38fXH4l.woff2",
     "/assets/demo-9MogwpIv.js",
-    "/assets/Charts-A5ZfOjjG.js",
-    "/assets/with-selector-B38JT-v5.js"
+    "/assets/Charts-BUqI7xLy.js",
+    "/assets/with-selector-CAjmmTJ_.js"
   ],
-  "requests": 793,
+  "requests": 864,
   "errors": [],
   "external": []
 }

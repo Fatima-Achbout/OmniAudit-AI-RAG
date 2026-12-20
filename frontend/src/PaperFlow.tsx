@@ -1,9 +1,10 @@
-import { useMemo, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { ArrowUpRight, CheckCircle2, FileText, ScanLine, Scale } from 'lucide-react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
+import { useMemo, type RefObject } from 'react'
+import { Link } from 'react-router-dom'
+import { ArrowUpRight, CheckCircle2, FileText, ScanLine, Scale } from 'lucide-react'
+import { evidence, type Journey } from './journey'
 import type { Portfolio } from './api'
 import { twin } from './twin'
 
@@ -23,108 +24,53 @@ const PHASES: PhaseInfo[] = [
 export default function PaperFlow({
   data,
   inspect,
+  phase,
+  travel,
+  journey,
+  track,
+  setPhase,
 }: {
+  track: RefObject<HTMLElement | null>
+  journey: Journey
+  setPhase: (phase: number) => void
+  phase: number
+  travel: boolean
   data: Portfolio
   inspect: (path: string) => void
 }) {
-  const trackRef = useRef<HTMLElement>(null)
-  const [phaseIndex, setPhaseIndex] = useState(0)
-  const model = useMemo(() => twin(data), [data])
-
-  // Real evidence highlights & extracted values from demo.json (zero invented data)
-  const cards = useMemo(() => {
-    const keys: (keyof Portfolio['docs'])[] = ['purchase_order', 'invoice', 'goods_received_note']
-    return keys.map((key, idx) => {
-      const doc = data.docs[key]
-      const page = doc.pages[0]
-      const finding = data.report.findings[idx]
-      const ev = finding.document_evidence.find((e) => e.document_id === doc.document_id)
-      const bbox = ev?.bbox
-      const boxStyle =
-        bbox && page
-          ? {
-              left: (bbox[0] / page.width) * 100 + '%',
-              top: (bbox[1] / page.height) * 100 + '%',
-              width: ((bbox[2] - bbox[0]) / page.width) * 100 + '%',
-              height: ((bbox[3] - bbox[1]) / page.height) * 100 + '%',
-            }
-          : null
-      return {
-        key,
-        docId: doc.document_id,
-        label: model.pages[idx].label,
-        refValue: model.pages[idx].id ?? '',
-        source: page.text_source,
-        finding: model.findings[idx],
-        src: `/evidence/${key}-1.png`,
-        width: page.width,
-        height: page.height,
-        boxStyle,
-        url: model.pages[idx].url,
-      }
+  useGSAP(() => {
+    journey.compact = !travel
+    journey.progress = travel ? 0 : 1
+    journey.redraw?.()
+    setPhase(0)
+    if (!travel) return
+    const root = track.current!
+    let step = 0
+    gsap.to(journey, {
+      progress: 1, ease: 'none',
+      scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: true },
+      onUpdate() {
+        const p = journey.progress
+        journey.redraw?.()
+        root.style.setProperty('--progress', String(p))
+        const next = p < .13 ? 0 : p < .33 ? 1 : p < .53 ? 2 : p < .69 ? 3 : 4
+        if (step !== next) {
+          step = next
+          setPhase(next)
+        }
+      },
     })
-  }, [data, model])
+    return () => { root.style.removeProperty('--progress') }
+  }, { scope: track, dependencies: [travel], revertOnUpdate: true })
 
-  useGSAP(
-    () => {
-      const media = gsap.matchMedia()
-      media.add('(min-width: 881px) and (prefers-reduced-motion: no-preference)', () => {
-        trackRef.current?.setAttribute('data-animated', 'true')
-        const sheets = gsap.utils.toArray<HTMLElement>('.pf-sheet')
-        const scans = gsap.utils.toArray<HTMLElement>('.pf-scan')
-        const boxes = gsap.utils.toArray<HTMLElement>('.pf-bbox')
-        const chips = gsap.utils.toArray<HTMLElement>('.pf-chip')
-        const links = gsap.utils.toArray<HTMLElement>('.pf-result')
-        const bar = trackRef.current?.querySelector<HTMLElement>('.pf-bar-fill')
-
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: trackRef.current,
-            start: 'top top',
-            end: 'bottom bottom',
-            scrub: 0.65,
-            onUpdate: (self) => {
-              const p = self.progress
-              if (bar) bar.style.transform = `scaleX(${Math.max(0.02, p)})`
-              const next = p < 0.34 ? 0 : p < 0.68 ? 1 : 2
-              setPhaseIndex((prev) => (prev === next ? prev : next))
-            },
-          },
-        })
-
-        // Initial tight stacked paper pile
-        gsap.set(sheets[0], { xPercent: -6, yPercent: 4, rotation: -6, scale: 0.9, z: -20 })
-        gsap.set(sheets[1], { xPercent: 0, yPercent: 0, rotation: 2, scale: 0.94, z: 12 })
-        gsap.set(sheets[2], { xPercent: 6, yPercent: -2, rotation: 7, scale: 0.88, z: -40 })
-        gsap.set(scans, { yPercent: -10, opacity: 0 })
-        gsap.set(boxes, { opacity: 0, scale: 0.92 })
-        gsap.set(chips, { opacity: 0, y: 20, scale: 0.95 })
-        gsap.set(links, { opacity: 0, y: 16 })
-
-        // Phase 1: Fan the paper stack into an exploded optical triptych
-        tl.to(sheets[0], { xPercent: -108, yPercent: 1, rotation: -2.5, scale: 0.98, z: 0, ease: 'power2.inOut', duration: 0.32 }, 0)
-          .to(sheets[1], { xPercent: 0, yPercent: -3, rotation: 0, scale: 1.02, z: 36, ease: 'power2.inOut', duration: 0.32 }, 0)
-          .to(sheets[2], { xPercent: 108, yPercent: 1, rotation: 2.5, scale: 0.98, z: 0, ease: 'power2.inOut', duration: 0.32 }, 0)
-
-        // Phase 2: Laser scanline sweeps across each PDF & reveals real bbox highlights
-        tl.to(scans, { opacity: 1, duration: 0.06, stagger: 0.04 }, 0.3)
-          .to(scans, { yPercent: 100, stagger: 0.04, duration: 0.28, ease: 'power1.inOut' }, 0.32)
-          .to(boxes, { opacity: 1, scale: 1, stagger: 0.05, duration: 0.16, ease: 'power2.out' }, 0.44)
-          .to(scans, { opacity: 0, duration: 0.08 }, 0.62)
-
-        // Phase 3: Lift structured extracted field chips & reveal the verified findings links
-        tl.to(chips, { opacity: 1, y: 0, scale: 1, stagger: 0.05, duration: 0.2, ease: 'power2.out' }, 0.62)
-          .to(links, { opacity: 1, y: 0, stagger: 0.05, duration: 0.18, ease: 'power2.out' }, 0.72)
-
-        return () => trackRef.current?.removeAttribute('data-animated')
-      })
-      return () => media.revert()
-    },
-    { scope: trackRef },
-  )
+  const phaseIndex = phase === 4 ? 2 : phase >= 2 ? 1 : 0
+  const model = useMemo(() => twin(data), [data])
+  const cards = useMemo(() => evidence(data), [data])
+  const quantity = data.report.findings[1]
+  if (travel && !phase) return null
 
   return (
-    <section className="paperflow" ref={trackRef} aria-label="Digitalisation · Innovation & Digitalisation">
+    <section className="paperflow" aria-label="Digitalisation · Innovation & Digitalisation">
       <div className="pf-sticky">
         <div className="pf-head">
           <div>
@@ -144,32 +90,48 @@ export default function PaperFlow({
           </div>
         </div>
 
-        <div className="pf-stage">
+        {!travel && (
           <div className="pf-deck">
-            {cards.map((c) => (
-              <button
-                type="button"
-                key={c.key}
-                className="pf-sheet"
-                onClick={() => inspect(c.url)}
-                aria-label={`${c.label} ${c.refValue}`}
-              >
-                <div className="pf-sheet-frame" style={{ aspectRatio: c.width / c.height }}>
-                  <img src={c.src} width={c.width} height={c.height} alt={`${c.label} · ${c.docId}`} />
-                  <div className="pf-scan" aria-hidden="true"><i /></div>
-                  {c.boxStyle && <div className="pf-bbox" style={c.boxStyle} aria-hidden="true" />}
-                </div>
-                <div className="pf-chip">
-                  <span className="pf-chip-doc">{c.label}</span>
-                  <code>{c.refValue}</code>
-                  <span className="pf-chip-src">{c.source}</span>
-                </div>
+            {cards.map(({ src, aspect, box, source }, i) => {
+              const page = model.pages[i]
+              return (
+                <button key={src} type="button" className="pf-sheet" onClick={() => inspect(page.url)}>
+                  <div className="pf-sheet-frame" style={{ aspectRatio: aspect }}>
+                    <img src={src} alt={page.label} />
+                    {box && <div className="pf-bbox" style={{
+                      left: box.x * 100 + '%', top: box.y * 100 + '%',
+                      width: box.w * 100 + '%', height: box.h * 100 + '%',
+                    }} />}
+                  </div>
+                  <div className="pf-chip">
+                    <span className="pf-chip-doc">{page.label}</span>
+                    <code>{page.id}</code>
+                    <span className="pf-chip-src">{source}</span>
+                  </div>
+                </button>
+              )
+            })}
+          </div>
+        )}
+        {travel && phase === 3 && (
+          <div className="field-sources">
+            {model.pages.map((page, i) => (
+              <button type="button" key={page.id} onClick={() => inspect(page.url)}>
+                <span>{page.label}</span>
+                <code>{page.id}</code>
+                <small>{cards[i].source}</small>
               </button>
             ))}
           </div>
-        </div>
-
-        <div className="pf-results">
+        )}
+        {(!travel || phase === 3) && (
+          <button className="extracted" type="button" onClick={() => inspect(model.pages[1].url)}>
+            <code>{quantity.line_reference}</code>
+            <span>{model.findings[1].label}</span>
+            <strong>{quantity.deltas.invoiced_quantity}</strong>
+          </button>
+        )}
+        <div className="pf-results" hidden={travel && phase !== 4}>
           {model.findings.map((f) => (
             <button type="button" key={f.url} className="pf-result" onClick={() => inspect(f.url)}>
               <CheckCircle2 size={16} aria-hidden="true" />

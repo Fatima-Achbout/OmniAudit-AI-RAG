@@ -1,9 +1,11 @@
 import { useEffect, useState, type ReactNode } from 'react'
+import { money } from './model'
 import type { Summary } from './api/http'
 
 export const missing = 'Non disponible'
 export const timestamp = (iso: string) => new Date(iso).toLocaleString('fr-FR')
-export const amount = (row: Summary) => row.amount == null ? missing :
+export const amount = (row: Pick<Summary, 'amount' | 'devise'>, format: 'code' | 'symbol' = 'code') => row.amount == null ? missing :
+  format === 'symbol' && row.devise === 'EUR' ? money(row.amount) :
   (row.amount / 100).toLocaleString('fr-FR', { minimumFractionDigits: 2 }) + ' ' + (row.devise ?? missing)
 
 export function useAction() {

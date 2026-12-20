@@ -2,10 +2,12 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, expect, it, vi } from 'vitest'
 import Connected from './Connected'
+import { amount } from './remote'
 
 afterEach(() => {
   cleanup()
   vi.unstubAllGlobals()
+  vi.unstubAllEnvs()
 })
 
 async function open(role: string) {
@@ -61,4 +63,21 @@ it('réserve la revue à l’approbateur et transmet le champ extrait avec sa va
     })
   })
   fireEvent.click(screen.getByText('Déconnexion'))
+})
+
+it.each(['analyste', 'approbateur', 'admin'])('ne propose aucun changement de rôle en HTTP pour %s', async role => {
+  vi.stubEnv('VITE_API_MODE', 'http')
+  await open(role)
+  expect(screen.getByText('Espace ' + role)).toBeTruthy()
+  expect(screen.queryByRole('button', {name: 'Passer en Approbateur (mode démo)'})).toBeNull()
+  expect(screen.queryByText('Mode démo')).toBeNull()
+  fireEvent.click(screen.getByText('Déconnexion'))
+})
+
+it('affiche les euros sans remplacer les montants absents ou les autres devises', () => {
+  const row = { amount: 356220, devise: 'EUR' }
+  expect(amount(row, 'symbol')).toBe('3\u202f562,20\u00a0€')
+  expect(amount({ ...row, amount: 0 }, 'symbol')).toBe('0,00\u00a0€')
+  expect(amount({ ...row, amount: null }, 'symbol')).toBe('Non disponible')
+  expect(amount({ ...row, devise: 'MAD' }, 'symbol')).toBe('3\u202f562,20 MAD')
 })

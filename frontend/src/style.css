@@ -56,7 +56,7 @@ nav svg {flex-shrink:0}
 .local svg {color:#85dfbc}
 .local p {font-size:11px;color:#bbcbdf;margin:2px 0}
 .workspace {margin-left:244px}
-header,.line,.heading,.role,.filters,.tabs,.choices,.statuses,.distribution,.distribution li,.months {display:flex;align-items:center}
+header,.line,.heading,.role,.filters,.choices,.statuses,.distribution,.distribution li,.months {display:flex;align-items:center}
 header,.line,.heading,.distribution,.months {justify-content:space-between;gap:12px}
 header {height:67px;border-bottom:1px solid var(--line);background:var(--surface);padding:0 3.3%;font-size:13px}
 .crumb {color:var(--muted)}
@@ -123,10 +123,7 @@ table small {display:block;font-size:11px;margin-top:2px}
 .blue {color:var(--link)}
 .badge,.sim {background:color-mix(in srgb,currentColor 9%,var(--surface))}
 .back {font-size:13px;margin-bottom:20px}
-.tabs,.choices {gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.tabs {gap:20px;border-bottom:1px solid var(--line)}
-.tabs a {padding:10px 0;color:var(--muted);font-weight:500;border-bottom:3px solid transparent}
-.tabs a.active {border-color:var(--blue);color:var(--link)}
+.choices {gap:8px;flex-wrap:wrap;margin-bottom:18px}
 .choices {margin:15px 0;font-size:13px}
 .choices a[aria-current],button[aria-pressed=true] {background:var(--selected);color:var(--link);border-color:var(--link)}
 .proof {grid-template-columns:1.35fr 1fr;gap:18px;align-items:start}
@@ -164,7 +161,6 @@ textarea {width:100%;display:block;max-width:650px}
   .stats {grid-template-columns:repeat(2,1fr);row-gap:22px}
   .stats>div:nth-child(odd) {border:0}
   .crumb {display:none}
-  .tabs {gap:6px 16px}
 }
 @media(max-width:540px){
   main {padding:22px 14px}
@@ -180,4 +176,106 @@ textarea {width:100%;display:block;max-width:650px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* Cockpit partagé par la démo et les vues connectées. */
+:is(.shell,.connected) aside,.workspace>header {
+  background:#091829;color:#f3f8ff;
+}
+:is(.shell,.connected) aside {
+  border-right:1px solid #23425f;
+  background:radial-gradient(ellipse 110% 46% at 0 0,#123455,transparent),#091829;
+}
+.cockpit-signature {
+  color:#91d6ff;margin:10px 0 0 11px;
+  font:500 10.5px/1.5 var(--font-mono);letter-spacing:.048em;text-transform:uppercase;
+}
+aside .cockpit-signature+small {margin-top:34px}
+aside nav a.active {background:#163958;box-shadow:inset 3px 0 #ffad5c}
+aside nav a.active svg,.workspace>header .tools>button svg {color:#8bd3ff}
+.workspace>header {border-bottom:1px solid #32516e}
+.workspace>header :is(.crumb,.role) {color:#c5d7ea}
+.workspace>header .crumb b {color:#f5f9ff}
+.workspace>header .crumb span,.workspace>header .role svg:first-child {color:#ffb468}
+.workspace>header>button,.workspace>header .tools>button,.workspace>header select {
+  color:#f2f7ff;border-color:#557594;background:#102a45;
+}
+.workspace>header>button:hover,.workspace>header .tools>button:hover,.workspace>header select:hover {
+  background:#1c4164;border-color:#82c8ff;
+}
+.workspace :focus-visible:not(main) {outline:3px solid var(--link);outline-offset:3px}
+.workspace>header :focus-visible,aside :focus-visible {outline-color:#ffb569}
+.workspace>header dialog :focus-visible {outline-color:var(--link)}
+.workspace .indicators>div {min-width:0;position:relative}
+.workspace .indicators>div::before {
+  content:"";display:block;width:27px;height:3px;background:var(--blue);margin-bottom:11px;
+}
+.workspace .indicators>div:nth-child(3)::before {background:var(--orange)}
+.indicators strong {font-variant-numeric:tabular-nums;font-size:clamp(20px,1.95vw,32px)}
+.workspace .guide {
+  display:flex;align-items:center;gap:18px;justify-content:space-between;
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:12px 16px;margin-bottom:22px;
+}
+.guide ol,.guide li,.guide li a {display:flex;align-items:center}
+.guide ol {flex:1;max-width:850px;justify-content:space-between;gap:6px}
+.guide li {gap:clamp(8px,1.6vw,28px);color:var(--muted)}
+.guide li a {color:var(--muted);gap:8px;padding:6px;font-size:13px;border-radius:7px}
+.guide li a:hover {color:var(--link);background:var(--soft)}
+.guide li span {
+  width:28px;height:28px;border:1px solid currentColor;border-radius:50%;
+  display:grid;place-items:center;font:600 13px/1 var(--font-mono);
+}
+.guide li a.active {color:var(--link);background:var(--selected)}
+.guide li a.active span {background:var(--link);color:var(--surface);border-color:var(--link)}
+.guide .upcoming span {color:var(--amber);border-style:dashed}
+.guide .primary {background:#ffb467;color:#091829;font-size:13px}
+.guide .primary:hover {background:#ffc88f}
+.coordinates {margin:12px 0;font-size:13px;color:var(--muted)}
+.coordinates summary {cursor:pointer;width:fit-content}
+.coordinates summary::marker,.coordinates b {color:var(--link)}
+.coordinates code {display:block;margin:8px 0;overflow-wrap:anywhere}
+.finding-ref {font:500 12px/1 var(--font-mono);margin-left:8px}
+.audit-step pre {overflow-wrap:anywhere;border-left:3px solid var(--blue)}
+.audit-step h2:focus-visible {outline:none;box-shadow:inset 3px 0 var(--link);padding-left:10px}
+.audit-step form,.connected .review-decision {border-top:3px solid var(--orange)}
+.workspace :is(.switch-role,.demo-link) {white-space:normal;text-align:left;max-width:100%}
+.workspace .switch-role {margin-top:8px}
+@media(prefers-reduced-motion:no-preference) {
+  .indicators>div,.audit-step {animation:enter .22s var(--ease-out) backwards}
+  .indicators>div:nth-child(2) {animation-delay:35ms}
+  .indicators>div:nth-child(3) {animation-delay:70ms}
+  .indicators>div:nth-child(n+4) {animation-delay:105ms}
+}
+@media(max-width:1250px) {
+  .guide li {gap:5px}
+  .guide li a {gap:5px;padding:4px}
+  .workspace .guide {gap:10px;padding:12px}
+}
+@media(max-width:880px) {
+  .workspace .guide {flex-direction:column;align-items:stretch}
+  .guide ol {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .guide li>svg {display:none}
+  .guide li a {width:100%;font-size:12px;padding:6px 3px}
+  .guide li span {flex-shrink:0;width:24px;height:24px;font-size:12px}
+  .guide .primary {align-self:flex-end}
+}
+.comparison .mobile-column {display:none}
+@media(max-width:720px) {
+  .comparison,.comparison :is(thead,tbody,caption) {display:block;white-space:normal}
+  .comparison thead tr {display:grid;grid-template-columns:repeat(3,1fr)}
+  .comparison thead th {min-width:0;padding:10px 5px;text-align:center;overflow-wrap:anywhere}
+  .comparison thead th:is(:first-child,:last-child) {
+    position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;
+  }
+  .comparison tbody tr {display:grid;padding:14px;border-top:1px solid var(--line);gap:7px}
+  .comparison tbody :is(th,td) {padding:0;border:none}
+  .comparison tbody th {display:flex;align-items:baseline;gap:8px;margin-bottom:3px;flex-wrap:wrap}
+  .comparison tbody td {display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .comparison .mobile-column {display:inline;color:var(--muted);font-size:12px}
+  .comparison tbody a {padding-block:4px}
+}
+@media(max-width:370px) {
+  .guide ol {grid-template-columns:1fr}
+  .indicators strong {font-size:17px}
 }

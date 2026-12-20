@@ -3,7 +3,7 @@ import { ArrowUpRight, Moon, Search, Sun, X } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { matches, type Command } from './commands'
 
-export default function Tools({list,landing}:{list:Command[],landing:boolean}){
+function useTheme(landing: boolean) {
   const [choice,setChoice]=useState(()=>localStorage.getItem('omniaudit.theme'))
   const dark=choice ? choice==='dark' : landing
   const changeTheme=()=>{
@@ -14,12 +14,24 @@ export default function Tools({list,landing}:{list:Command[],landing:boolean}){
   useEffect(()=>{
     document.documentElement.dataset.theme=dark?'dark':'light'
   },[dark])
+  const label=dark?'Activer le thème clair':'Activer le thème sombre'
+  return {dark, label, changeTheme}
+}
+
+export function ThemeButton() {
+  const {dark, label, changeTheme} = useTheme(false)
+  return <button type="button" aria-label={label} title={label} onClick={changeTheme}>
+    {dark ? <Sun size={18}/> : <Moon size={18}/>}
+  </button>
+}
+
+export default function Tools({list,landing}:{list:Command[],landing:boolean}){
+  const {dark, label, changeTheme} = useTheme(landing)
   const dialog=useRef<HTMLDialogElement>(null)
   const input=useRef<HTMLInputElement>(null)
   const [query,setQuery]=useState('')
   const [index,setIndex]=useState(0)
   const navigate=useNavigate()
-  const label=dark?'Activer le thème clair':'Activer le thème sombre'
   const results=matches([...list,['theme',label]],query)
   function open(){
     setQuery('');setIndex(0)

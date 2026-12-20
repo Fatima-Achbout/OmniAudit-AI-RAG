@@ -3,6 +3,7 @@ import { Link, NavLink, Navigate, useParams, useSearchParams } from 'react-route
 import { ArrowRight, Check, FileText, Files, UploadCloud, X } from 'lucide-react'
 import type { Portfolio, Role } from './api'
 import type { TextField } from './api/schemas'
+import { displayAmount } from './amount'
 import { visions } from './commands'
 import { Ask, Privacy, Capture, ExportPreview, Roi } from './Scenarios'
 
@@ -98,7 +99,10 @@ function Review({data,edits,setEdits,setProposals}:Props){
   return <>
     <div className="choices">{pages.map(p=><button key={p.key} aria-pressed={key===p.key} onClick={()=>{select(0);setParams({piece:p.key},{replace:true})}}>{p.label}</button>)}</div>
     <div className="scenario review-grid">
-      <section className="panel"><h2>{doc.document_id} · page {page.number}</h2><p>{current[0]} · Valeur source {current[1].value}</p>
+      <section className="panel"><h2>{fields[0][1].value} · page {page.number}</h2>
+        <details className="coordinates"><summary>Zone surlignée sur la page {page.number}</summary>
+          <code>{doc.document_id} · zone en points [{proof.bbox!.join(', ')}]</code>
+        </details><p>{current[0]} · Valeur source {current[0].startsWith('Prix unitaire') && current[1].value ? displayAmount(current[1].value) : current[1].value}</p>
         <div className="paper" tabIndex={0} role="region" aria-label="Aperçu de la pièce" ref={el=>{
           if(el){el.scrollTop=el.scrollHeight*top/100-el.clientHeight*.4;el.scrollLeft=el.scrollWidth*left/100-el.clientWidth*.5}
         }}>

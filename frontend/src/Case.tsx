@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { pieces, type Account, type Detail, type HttpApi, type Kind } from './api/http'
 import type { AuditReport } from './api/schemas'
 import { amount, missing, Remote, useAction } from './remote'
+import { displayAmount } from './amount'
 import ReviewPanel from './ReviewPanel'
 
 type Props = { api: HttpApi; account: Account }
@@ -96,6 +97,7 @@ function Viewer({ blob, title, page, close }: { blob: Blob; title: string; page?
   </dialog>
 }
 
+const amounts = new Set(['invoiced_unit_price', 'ordered_unit_price', 'delta_unit_price', 'line_amount_impact'])
 const labels: Record<string, string> = {
   price_variance: 'Écart de prix', quantity_over_po: 'Écart de quantité', late_delivery: 'Retard de livraison',
   invoiced_unit_price: 'Prix facturé', ordered_unit_price: 'Prix commandé', delta_unit_price: 'Écart unitaire',
@@ -119,7 +121,7 @@ function Report({ api, item, report }: { api: HttpApi; item: Detail; report: Aud
     })
   }
   return <section className="sheet" id="rapport">
-    <div className="heading"><h2>Rapport v{item.version} · {report.findings.length} écarts · HT {amount(item)}</h2>
+    <div className="heading"><h2>Rapport v{item.version} · {report.findings.length} écarts · HT {amount(item, 'symbol')}</h2>
       <div className="flow">{(['json','csv'] as const).map(f =>
         <button disabled={busy} key={f} onClick={() => download(f)}>Exporter {f.toUpperCase()}</button>)}</div></div>
     {notice}
@@ -127,7 +129,7 @@ function Report({ api, item, report }: { api: HttpApi; item: Detail; report: Aud
       <h2>{labels[f.type] ?? f.type} · {f.line_reference ?? missing}</h2>
       <p>{f.explanation ?? missing}</p>
       <dl className="flow">{Object.entries(f.deltas).map(([k,v]) =>
-        <div key={k}><dt>{labels[k] ?? k}</dt><dd>{v ?? missing}</dd></div>)}</dl>
+        <div key={k}><dt>{labels[k] ?? k}</dt><dd>{v != null && amounts.has(k) ? displayAmount(v, item.devise ?? null) : v ?? missing}</dd></div>)}</dl>
       <div className="flow">{f.document_evidence.map((ref,i) => {
         const doc = item.documents.find(d => d.id === ref.document_id)
         return doc ? <Pdf key={i} api={api} id={doc.id} title={pieces[doc.type]} page={ref.page}/> :
