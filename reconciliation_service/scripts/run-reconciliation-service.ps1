@@ -11,6 +11,7 @@ if (-not (Test-Path $Python)) {
     $Python = "python"
 }
 
+. (Join-Path $RepoRoot "scripts\load-env.ps1")
 $env:RECON_PROFILE = $Profile
 Write-Host "Starting reconciliation_service on http://127.0.0.1:$Port (profile=$Profile)..."
 Push-Location $RepoRoot

@@ -24,10 +24,18 @@ class SynthesisAgent:
         if rec is None or not rec.findings:
             return None
 
+        disputable_types = {
+            "price_variance",
+            "quantity_over_po",
+            "late_delivery",
+            "arithmetic_error",
+            "duplicate_invoice",
+        }
         unjustified = [
             f
             for f in rec.findings
-            if f.contract_analysis is None or f.contract_analysis.status != "supported_by_clause"
+            if f.type in disputable_types
+            and (f.contract_analysis is None or f.contract_analysis.status != "supported_by_clause")
         ]
         if not unjustified:
             return None

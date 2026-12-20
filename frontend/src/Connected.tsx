@@ -1,78 +1,169 @@
-import { Component, useCallback, useState, type ReactNode } from 'react'
-import { Link, Navigate, NavLink, Route, Routes, useNavigate, useSearchParams } from 'react-router-dom'
-import { FolderPlus, LayoutDashboard, Logs, ShieldCheck } from 'lucide-react'
-import { HttpApi, type Account } from './api/http'
+import { Component, lazy, Suspense, useCallback, useEffect, useState, type ReactNode } from 'react'
+import { Link, Navigate, NavLink, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import {
+  Activity, BookOpen, Building2, CircleCheckBig, FolderOpen, FolderPlus,
+  History, LayoutDashboard, LockKeyhole, Scale, ShieldCheck, Users,
+} from 'lucide-react'
+import { api as demoApi, type Portfolio, type Role } from './api'
+import { HttpApi, type Account, type Summary } from './api/http'
 import { date, risks } from './model'
 import { amount, missing, Remote, timestamp, useAction } from './remote'
-import { ThemeButton } from './Tools'
+import Tools, { ThemeButton } from './Tools'
+import Landing from './Landing'
+import Pipeline from './Pipeline'
 import Case from './Case'
+import type { Proposal } from './Vision'
+import './experience.css'
+import './controls.css'
 import './connected.css'
+
+const Story = lazy(() => import('./Story'))
+const Vision = lazy(() => import('./Vision'))
 
 const statuses = ['À traiter', 'À vérifier', 'Conforme — à approuver', 'Écart contractuellement justifié',
   'Écart non justifié détecté', 'Erreur de traitement']
+
+const roleMenus: Record<Account['role'], readonly (readonly [string, string, typeof LayoutDashboard])[]> = {
+  analyste: [
+    ['/cockpit', 'Vue d’ensemble', LayoutDashboard],
+    ['/dossiers', 'Dossiers d’audit', FolderOpen],
+    ['/nouveau', 'Nouveau dossier', FolderPlus],
+    ['/contrats', 'Bibliothèque de contrats', BookOpen],
+  ],
+  approbateur: [
+    ['/cockpit', 'Vue finance', LayoutDashboard],
+    ['/approbations', 'Approbations escaladées', CircleCheckBig],
+    ['/regles', 'Règles et tolérances', Scale],
+    ['/journal', 'Journal financier', History],
+  ],
+  admin: [
+    ['/cockpit', 'Vue d’ensemble', LayoutDashboard],
+    ['/sante', 'Santé du pipeline', Activity],
+    ['/utilisateurs', 'Utilisateurs et rôles', Users],
+    ['/fournisseurs', 'Fournisseurs et contrats', Building2],
+    ['/journal', 'Journal de sécurité', LockKeyhole],
+    ['/nouveau', 'Nouveau dossier', FolderPlus],
+  ],
+}
 
 class Boundary extends Component<{ children: ReactNode }> {
   state = { failed: false }
   static getDerivedStateFromError() { return { failed: true } }
   render() {
-    return this.state.failed ? <main><h1>Affichage impossible</h1><a href="/">Revenir à la connexion</a></main> : this.props.children
+    return this.state.failed ? <main><h1>Affichage impossible</h1><a href="/cockpit">Revenir au cockpit</a></main> : this.props.children
   }
 }
 
 export default function Connected() {
+  const { pathname } = useLocation()
+  const [role, setRole] = useState<Account['role']>(() => {
+    const saved = sessionStorage.getItem('connected_role')
+    return saved === 'admin' || saved === 'approbateur' ? saved : 'analyste'
+  })
   const [account, setAccount] = useState<Account>()
-  const [message, setMessage] = useState('')
+  const [landingData, setLandingData] = useState<Portfolio>()
+  const [proposals, setProposals] = useState<Proposal[]>([])
+  const [edits, setEdits] = useState<Record<string, string>>({})
+  const [error, setError] = useState('')
+  const [attempt, setAttempt] = useState(0)
   const navigate = useNavigate()
-  function exit(reason: string) {
-    setAccount(undefined)
-    setMessage(reason)
-    navigate('/', { replace: true })
+  const [api] = useState(() => new HttpApi(setError))
+
+  useEffect(() => {
+    demoApi.portfolio().then(setLandingData).catch(() => {})
+  }, [])
+
+  useEffect(() => {
+    let active = true
+    setError('')
+    api.switchRole(role).then(
+      acc => { if (active) setAccount(acc) },
+      e => { if (active) setError(e instanceof Error ? e.message : 'Plateforme locale indisponible.') },
+    )
+    return () => { active = false }
+  }, [api, role, attempt])
+
+  function changeRole(next: Account['role']) {
+    sessionStorage.setItem('connected_role', next)
+    setRole(next)
+    if (pathname !== '/') navigate('/cockpit', { replace: true })
   }
-  const [api] = useState(() => new HttpApi(exit))
+
+  const displayRole: Role = role === 'admin' ? 'Admin' : role === 'approbateur' ? 'Approbateur' : 'Analyste'
+
+  if (pathname === '/') {
+    return landingData ? (
+      <Landing
+        data={landingData}
+        home="/cockpit"
+        role={displayRole}
+        analyst={() => { sessionStorage.setItem('connected_role', 'analyste'); setRole('analyste') }}
+        tools={<Tools list={[['/cockpit', 'Vue d’ensemble'], ['/dossiers', 'Dossiers d’audit'], ['/nouveau', 'Nouveau dossier'], ['/journal', 'Journal']]} landing />}
+      />
+    ) : <main role="status">Chargement…</main>
+  }
+
   const create = account?.permissions.includes('dossiers:creation')
+  const items = roleMenus[role]
+
   return <Boundary><div className="connected">
-    {!account ? <Login api={api} message={message} enter={setAccount} /> : <>
-      <aside>
+    {!account ? (
+      <main className="signin"><div className="sheet stack">
         <div className="brand"><ShieldCheck/>OmniAudit <span>AI</span></div>
+        {error ? <>
+          <p role="alert">{error}</p>
+          <button className="primary" onClick={() => setAttempt(a => a + 1)}>Réessayer</button>
+        </> : <p role="status">Chargement de la plateforme locale…</p>}
+      </div></main>
+    ) : <>
+      <aside>
+        <Link to="/" className="brand" style={{ textDecoration: 'none', color: 'inherit' }}><ShieldCheck/>OmniAudit <span>AI</span></Link>
         <div className="cockpit-signature">Innovation &amp; Digitalisation</div>
         <small>Espace {account.role}</small>
         <nav>
-          <NavLink to="/" end><LayoutDashboard size={18}/>Vue d’ensemble</NavLink>
-          {create && <NavLink to="/nouveau"><FolderPlus size={18}/>Nouveau dossier</NavLink>}
-          <NavLink to="/journal"><Logs size={18}/>Journal</NavLink>
+          {items.map(([path, label, Icon]) => (
+            <NavLink key={path} to={path} end={path === '/cockpit'}><Icon size={18}/>{label}</NavLink>
+          ))}
         </nav>
+        <div className="explore">
+          <Link to="/">Jumeau numérique</Link>
+          <Link to="/digitalisation">Digitalisation · avant / après</Link>
+          <Link className="vision-link" to="/vision/import">Vision · parcours futurs</Link>
+        </div>
         <div className="local"><ShieldCheck/>Connecté à la plateforme locale</div>
       </aside>
       <div className="workspace">
-        <header><b>{account.email}</b><ThemeButton/><button onClick={() => { api.logout(); exit('') }}>Déconnexion</button></header>
-        <main><Routes>
-          <Route path="/" element={<Dashboard api={api} create={!!create}/>}/>
+        <header>
+          <b>{account.email}</b>
+          <label style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+            Rôle
+            <select value={role} onChange={e => changeRole(e.target.value as Account['role'])}>
+              <option value="analyste">Analyste</option>
+              <option value="approbateur">Approbateur</option>
+              <option value="admin">Admin</option>
+            </select>
+          </label>
+          <ThemeButton/>
+        </header>
+        <main><Suspense fallback={<p role="status">Chargement…</p>}><Routes>
+          <Route path="/cockpit" element={<Dashboard key={role} api={api} create={!!create} title={role === 'approbateur' ? 'Vue finance' : 'Vue d’ensemble'}/>}/>
+          <Route path="/dossiers" element={<Dashboard key={role + '-d'} api={api} create={!!create} title="Dossiers d’audit"/>}/>
+          <Route path="/approbations" element={<Approvals key={role} api={api}/>}/>
+          <Route path="/contrats" element={<ContractsView key={role} api={api} title="Bibliothèque de contrats"/>}/>
+          <Route path="/fournisseurs" element={<ContractsView key={role + '-f'} api={api} title="Fournisseurs et contrats"/>}/>
+          <Route path="/regles" element={<RulesView/>}/>
+          <Route path="/sante" element={<Pipeline/>}/>
+          <Route path="/utilisateurs" element={<UsersView api={api} currentId={account.id}/>}/>
           {create && <Route path="/nouveau" element={<NewCase api={api}/>}/>}
-          <Route path="/dossiers/:id" element={<Case api={api} account={account}/>}/>
-          <Route path="/journal" element={<Journal api={api}/>}/>
-          <Route path="*" element={<Navigate to="/" replace/>}/>
-        </Routes></main>
+          <Route path="/dossiers/:id" element={<Case key={role} api={api} account={account}/>}/>
+          <Route path="/journal" element={<Journal key={role} api={api} title={role === 'admin' ? 'Journal de sécurité' : 'Journal financier'}/>}/>
+          <Route path="/digitalisation" element={landingData ? <Story data={landingData}/> : <p role="status">Chargement…</p>}/>
+          <Route path="/vision/:page" element={landingData ? <Vision data={landingData} role={displayRole} proposals={proposals} setProposals={setProposals} edits={edits} setEdits={setEdits}/> : <p role="status">Chargement…</p>}/>
+          <Route path="*" element={<Navigate to="/cockpit" replace/>}/>
+        </Routes></Suspense></main>
       </div>
     </>}
   </div></Boundary>
-}
-
-function Login({ api, message, enter }: { api: HttpApi; message: string; enter: (a: Account) => void }) {
-  const { run, busy, notice } = useAction()
-  return <main className="signin"><form className="sheet stack" onSubmit={e => {
-    e.preventDefault()
-    const fields = new FormData(e.currentTarget)
-    const password = e.currentTarget.elements.namedItem('password') as HTMLInputElement
-    password.value = ''
-    run('Connexion', async () => enter(await api.login(String(fields.get('email')), String(fields.get('password')))))
-  }}>
-    <div className="brand"><ShieldCheck/>OmniAudit <span>AI</span></div>
-    <h1>Connexion</h1>
-    {notice ?? (message && <p role="alert">{message}</p>)}
-    <label>E-mail<input name="email" type="email" autoComplete="username" required/></label>
-    <label>Mot de passe<input name="password" type="password" autoComplete="off" required/></label>
-    <button className="primary" disabled={busy}>Se connecter</button>
-  </form></main>
 }
 
 function Filters({ journal = false }: { journal?: boolean }) {
@@ -90,36 +181,146 @@ function Filters({ journal = false }: { journal?: boolean }) {
       <label>Statut<select name="statut" defaultValue={params.get('statut') ?? ''}>
         <option value="">Tous</option>{statuses.map(s => <option key={s}>{s}</option>)}</select></label>
       <label>Risque<select name="risque" defaultValue={params.get('risque') ?? ''}>
-        <option value="">Tous</option>{Object.entries(risks).map(([k,v]) => <option key={k} value={k}>{v}</option>)}</select></label>
+        <option value="">Tous</option>{Object.entries(risks).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
     </>}
-    {['debut','fin'].map(key => <label key={key}>{key === 'debut' ? 'Du' : 'Au'}
+    {['debut', 'fin'].map(key => <label key={key}>{key === 'debut' ? 'Du' : 'Au'}
       <input type="date" name={key} defaultValue={params.get(key) ?? ''}/></label>)}
     <button className="primary">Filtrer</button><button type="button" onClick={() => change({})}>Effacer</button>
   </form>
 }
 
-function Dashboard({ api, create }: { api: HttpApi; create: boolean }) {
+function DossierTable({ rows }: { rows: Summary[] }) {
+  if (!rows.length) return <p>Aucun dossier pour ces critères.</p>
+  return <table><thead><tr>{['Fournisseur et dossier', 'Contrat', 'Création', 'Statut', 'Risque', 'Montant HT', 'Pénalité max.'].map(t =>
+    <th key={t}>{t}</th>)}</tr></thead><tbody>
+    {rows.map(row => <tr key={row.id}>
+      <td><Link to={'/dossiers/' + row.id}>{row.supplier}<br/><small>{row.id}</small></Link></td>
+      <td>{row.contrat ?? missing}</td>
+      <td>{date(row.date)}</td>
+      <td>{row.status}</td>
+      <td>{row.risk ? risks[row.risk] : missing}</td>
+      <td>{amount(row, 'symbol')}</td>
+      <td>{row.penalty == null ? missing : (row.penalty / 100).toLocaleString('fr-FR') + ' %'}</td>
+    </tr>)}
+  </tbody></table>
+}
+
+function Dashboard({ api, create, title }: { api: HttpApi; create: boolean; title: string }) {
   const [params] = useSearchParams()
   const load = useCallback(() => api.portfolio(Object.fromEntries(params)), [api, params])
   return <>
-    <div className="heading"><h1>Vue d’ensemble</h1>{create && <Link className="primary" to="/nouveau">Nouveau dossier</Link>}</div>
+    <div className="heading"><h1>{title}</h1>{create && <Link className="primary" to="/nouveau">Nouveau dossier</Link>}</div>
     <Filters/>
     <Remote load={load}>{rows => <>
       <div className="tiles indicators">
-        {['Dossiers', ...statuses].map((label,i) => <div className="sheet" key={label}>
+        {['Dossiers', ...statuses].map((label, i) => <div className="sheet" key={label}>
           <strong>{i ? rows.filter(r => r.status === label).length : rows.length}</strong>{label}
         </div>)}
       </div>
-      <div className="sheet scroll"><h2>Dossiers</h2>
-        {!rows.length ? <p>Aucun dossier pour ces critères.</p> :
-          <table><thead><tr>{['Fournisseur et dossier','Création','Statut','Risque','Montant HT','Pénalité max.'].map(t =>
-            <th key={t}>{t}</th>)}</tr></thead><tbody>
-            {rows.map(row => <tr key={row.id}><td><Link to={'/dossiers/' + row.id}>{row.supplier}<br/><small>{row.id}</small></Link></td>
-              <td>{date(row.date)}</td><td>{row.status}</td><td>{row.risk ? risks[row.risk] : missing}</td>
-              <td>{amount(row, 'symbol')}</td><td>{row.penalty == null ? missing : (row.penalty / 100).toLocaleString('fr-FR') + ' %'}</td></tr>)}
-          </tbody></table>}
-      </div>
+      <div className="sheet scroll"><h2>Dossiers</h2><DossierTable rows={rows}/></div>
     </>}</Remote>
+  </>
+}
+
+function Approvals({ api }: { api: HttpApi }) {
+  const load = useCallback(() => api.portfolio(), [api])
+  return <>
+    <div className="heading"><h1>Approbations escaladées</h1></div>
+    <Remote load={load}>{rows => {
+      const pending = rows.filter(r =>
+        r.risk === 'high' || r.risk === 'critical' || r.status === 'Écart non justifié détecté' || r.status === 'À vérifier',
+      )
+      return <>
+        <div className="tiles indicators">
+          <div className="sheet"><strong>{pending.length}</strong>À décider</div>
+          <div className="sheet"><strong>{rows.filter(r => r.risk === 'critical').length}</strong>Critiques</div>
+          <div className="sheet"><strong>{rows.filter(r => r.risk === 'high').length}</strong>Risque élevé</div>
+          <div className="sheet"><strong>{rows.filter(r => r.status === 'Conforme — à approuver').length}</strong>Conformes</div>
+        </div>
+        <div className="sheet scroll"><h2>File d’approbation prioritaire</h2><DossierTable rows={pending}/></div>
+      </>
+    }}</Remote>
+  </>
+}
+
+function ContractsView({ api, title }: { api: HttpApi; title: string }) {
+  const load = useCallback(() => api.portfolio(), [api])
+  return <>
+    <div className="heading"><h1>{title}</h1></div>
+    <Remote load={load}>{rows => {
+      const grouped = new Map<string, { supplier: string; contrat: string; count: number; latest: string; status: string }>()
+      for (const r of rows) {
+        const key = `${r.supplier}::${r.contrat ?? 'N/A'}`
+        const cur = grouped.get(key)
+        if (!cur) grouped.set(key, { supplier: r.supplier, contrat: r.contrat ?? missing, count: 1, latest: r.id, status: r.status })
+        else cur.count += 1
+      }
+      const list = [...grouped.values()]
+      return <div className="sheet scroll">
+        <h2>{list.length} couple(s) fournisseur / contrat actifs</h2>
+        {!list.length ? <p>Aucun fournisseur ou contrat enregistré pour le moment.</p> : (
+          <table><thead><tr><th>Fournisseur</th><th>Référence contrat</th><th>Dossiers liés</th><th>Dernier statut</th><th>Action</th></tr></thead><tbody>
+            {list.map(item => <tr key={item.supplier + item.contrat}>
+              <td><b>{item.supplier}</b></td>
+              <td><code>{item.contrat}</code></td>
+              <td>{item.count}</td>
+              <td>{item.status}</td>
+              <td><Link to={'/dossiers/' + item.latest}>Ouvrir le dossier</Link></td>
+            </tr>)}
+          </tbody></table>
+        )}
+      </div>
+    }}</Remote>
+  </>
+}
+
+function RulesView() {
+  return <>
+    <div className="heading"><h1>Règles et tolérances</h1></div>
+    <div className="sheet stack">
+      <h2>Paramètres de contrôle déterministe (Python Decimal)</h2>
+      <table><thead><tr><th>Règle</th><th>Seuil actif</th><th>Application</th></tr></thead><tbody>
+        <tr><td>Tolérance d’écart de prix unitaire</td><td><b>± 3,00 %</b> (Clause 4.2 par défaut)</td><td>Agent A2 + vérification contractuelle A3</td></tr>
+        <tr><td>Tolérance de quantité reçue (GRN)</td><td><b>0 unité surfacturée</b> (facturé ≤ reçu)</td><td>Agent A2 (3-way matching)</td></tr>
+        <tr><td>Tolérance arithmétique (HT / TVA / TTC)</td><td><b>0,02 EUR / MAD</b></td><td>Agent A2 (calcul exact Decimal)</td></tr>
+        <tr><td>Détection de doublon de facture</td><td><b>Blocage critique immédiat</b></td><td>Agent A2 (risque critical)</td></tr>
+        <tr><td>Validation humaine obligatoire (HITL)</td><td><b>Toujours activée (`true`)</b></td><td>Invariant global — aucune approbation autonome</td></tr>
+      </tbody></table>
+    </div>
+  </>
+}
+
+function UsersView({ api, currentId }: { api: HttpApi; currentId: string }) {
+  const [refresh, setRefresh] = useState(0)
+  const { run, busy, notice } = useAction()
+  const load = useCallback(() => api.users(), [api, refresh])
+  return <>
+    <div className="heading"><h1>Utilisateurs et rôles</h1></div>
+    {notice}
+    <Remote load={load}>{data => <div className="sheet scroll">
+      <h2>{data.total} compte(s) locaux enregistrés</h2>
+      <table><thead><tr><th>E-mail</th><th>Rôle</th><th>Permissions</th><th>Statut</th></tr></thead><tbody>
+        {data.items.map(u => <tr key={u.id}>
+          <td><b>{u.email}</b>{u.id === currentId && <small> (actif)</small>}</td>
+          <td>
+            <select
+              disabled={busy || u.id === currentId}
+              value={u.role}
+              onChange={e => run('Mise à jour du rôle', async () => {
+                await api.updateUserRole(u.id, e.target.value as Account['role'])
+                setRefresh(n => n + 1)
+              })}
+            >
+              <option value="analyste">analyste</option>
+              <option value="approbateur">approbateur</option>
+              <option value="admin">admin</option>
+            </select>
+          </td>
+          <td><small>{u.permissions.join(' · ')}</small></td>
+          <td>{u.active ? 'Actif' : 'Désactivé'}</td>
+        </tr>)}
+      </tbody></table>
+    </div>}</Remote>
   </>
 }
 
@@ -145,12 +346,12 @@ function NewCase({ api }: { api: HttpApi }) {
     </form></>
 }
 
-function Journal({ api }: { api: HttpApi }) {
+function Journal({ api, title }: { api: HttpApi; title: string }) {
   const [params, change] = useSearchParams()
   const page = Number(params.get('page')) || 1
   const load = useCallback(() => api.journal(Object.fromEntries(params), page), [api, params, page])
   const go = (n: number) => change({ ...Object.fromEntries(params), page: String(n) })
-  return <><h1>Journal</h1><Filters journal/>
+  return <><h1>{title}</h1><Filters journal/>
     <Remote load={load}>{data => <div className="sheet scroll">
       <div className="flow"><h2>{data.total} événements</h2>
         <button disabled={page <= 1} onClick={() => go(page - 1)}>Précédent</button>

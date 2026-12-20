@@ -1,5 +1,9 @@
 .agent-loop/
 .kiro/
+.env
+.env.*
+!.env.example
+!.env.*.example
 __pycache__/
 *.pyc
 .venv/
@@ -7,3 +11,4 @@ __pycache__/
 *.log.tmp
 .model-cache/
 doc_service/data/fatura_dev/
+data/dossiers/

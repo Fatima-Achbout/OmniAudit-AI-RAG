@@ -17,7 +17,7 @@ const Connected = lazy(() => import('./Connected'))
 
 createRoot(document.getElementById('root')!).render(
   <BrowserRouter>
-    {import.meta.env.VITE_API_MODE === 'http' ? (
+    {import.meta.env.VITE_API_MODE !== 'mock' ? (
       <Suspense fallback="Chargement…">
         <Connected />
       </Suspense>
