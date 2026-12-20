@@ -1,0 +1,60 @@
+{
+  "process_rss": {
+    "status": "measured",
+    "value_mb": 34.3203125
+  },
+  "gpu_vram": {
+    "status": "not_measured",
+    "reason": "pynvml (nvidia-ml-py) is not installed",
+    "used_mb": "not_measured",
+    "total_mb": "not_measured"
+  },
+  "llm_path": {
+    "llm_tag": "phi3.5",
+    "llm_label": "phi-3.5-mini-q4",
+    "profile": "local",
+    "status": "measured",
+    "reason": "",
+    "before": {
+      "process_rss": {
+        "status": "measured",
+        "value_mb": 51.14453125
+      },
+      "gpu_vram": {
+        "status": "not_measured",
+        "reason": "pynvml (nvidia-ml-py) is not installed",
+        "used_mb": "not_measured",
+        "total_mb": "not_measured"
+      },
+      "ollama_model": {
+        "status": "measured",
+        "model": "phi3.5",
+        "size_mb": 3692.7999992370605,
+        "size_vram_mb": 0.0
+      }
+    },
+    "after": {
+      "process_rss": {
+        "status": "measured",
+        "value_mb": 52.5390625
+      },
+      "gpu_vram": {
+        "status": "not_measured",
+        "reason": "pynvml (nvidia-ml-py) is not installed",
+        "used_mb": "not_measured",
+        "total_mb": "not_measured"
+      },
+      "ollama_model": {
+        "status": "measured",
+        "model": "phi3.5",
+        "size_mb": 3692.7999992370605,
+        "size_vram_mb": 0.0
+      }
+    }
+  },
+  "config": {
+    "profile": "local",
+    "llm_ollama_tag": "phi3.5",
+    "retrieval_config": "v1"
+  }
+}

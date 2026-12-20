@@ -1,0 +1,478 @@
+{
+  "citation_accuracy": 0.95,
+  "answer_evidence_accuracy": 0.851063829787234,
+  "per_question": [
+    {
+      "id": "Q-001",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "5.1"
+      ]
+    },
+    {
+      "id": "Q-002",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "3.1"
+      ]
+    },
+    {
+      "id": "Q-003",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "4.2"
+      ]
+    },
+    {
+      "id": "Q-004",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "8.1"
+      ]
+    },
+    {
+      "id": "Q-005",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "8.2"
+      ]
+    },
+    {
+      "id": "Q-006",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "9"
+      ]
+    },
+    {
+      "id": "Q-007",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "6.1"
+      ]
+    },
+    {
+      "id": "Q-008",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "6.2"
+      ]
+    },
+    {
+      "id": "Q-009",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "10"
+      ]
+    },
+    {
+      "id": "Q-010",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "11"
+      ]
+    },
+    {
+      "id": "Q-011",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "7"
+      ]
+    },
+    {
+      "id": "Q-012",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "3.2"
+      ]
+    },
+    {
+      "id": "Q-013",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "4.1"
+      ]
+    },
+    {
+      "id": "Q-014",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "2.1"
+      ]
+    },
+    {
+      "id": "Q-015",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "5.1"
+      ]
+    },
+    {
+      "id": "Q-016",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "8.1"
+      ]
+    },
+    {
+      "id": "Q-017",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "8.2"
+      ]
+    },
+    {
+      "id": "Q-018",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "3.2"
+      ]
+    },
+    {
+      "id": "Q-019",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "4.2"
+      ]
+    },
+    {
+      "id": "Q-020",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "9"
+      ]
+    },
+    {
+      "id": "Q-021",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "6.1"
+      ]
+    },
+    {
+      "id": "Q-022",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "5.2"
+      ]
+    },
+    {
+      "id": "Q-023",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "7"
+      ]
+    },
+    {
+      "id": "Q-024",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "8.2"
+      ]
+    },
+    {
+      "id": "Q-025",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "10"
+      ]
+    },
+    {
+      "id": "Q-026",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "6.2"
+      ]
+    },
+    {
+      "id": "Q-027",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "11"
+      ]
+    },
+    {
+      "id": "Q-028",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "5.1"
+      ]
+    },
+    {
+      "id": "Q-029",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "6.1"
+      ]
+    },
+    {
+      "id": "Q-030",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "4"
+      ]
+    },
+    {
+      "id": "Q-031",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "7.2"
+      ]
+    },
+    {
+      "id": "Q-032",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "3.1"
+      ]
+    },
+    {
+      "id": "Q-033",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "6.2"
+      ]
+    },
+    {
+      "id": "Q-034",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "5.2"
+      ]
+    },
+    {
+      "id": "Q-035",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "3"
+      ]
+    },
+    {
+      "id": "Q-036",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "4"
+      ]
+    },
+    {
+      "id": "Q-037",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "5"
+      ]
+    },
+    {
+      "id": "Q-038",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "6"
+      ]
+    },
+    {
+      "id": "Q-039",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "3"
+      ]
+    },
+    {
+      "id": "Q-040",
+      "expected_evidence_found": true,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "4"
+      ]
+    },
+    {
+      "id": "Q-041",
+      "expected_evidence_found": false,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "3"
+      ]
+    },
+    {
+      "id": "Q-042",
+      "expected_evidence_found": false,
+      "expected_answer_evidence_found": false,
+      "lexical_overlap": false,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "3"
+      ]
+    },
+    {
+      "id": "Q-043",
+      "expected_evidence_found": false,
+      "expected_answer_evidence_found": false,
+      "lexical_overlap": false,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "3"
+      ]
+    },
+    {
+      "id": "Q-044",
+      "expected_evidence_found": false,
+      "expected_answer_evidence_found": false,
+      "lexical_overlap": false,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "3"
+      ]
+    },
+    {
+      "id": "Q-045",
+      "expected_evidence_found": false,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "5"
+      ]
+    },
+    {
+      "id": "Q-046",
+      "expected_evidence_found": false,
+      "expected_answer_evidence_found": false,
+      "lexical_overlap": false,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "5"
+      ]
+    },
+    {
+      "id": "Q-047",
+      "expected_evidence_found": false,
+      "expected_answer_evidence_found": true,
+      "lexical_overlap": true,
+      "predicted_evidence_found": true,
+      "cited_clause_numbers": [
+        "7"
+      ]
+    }
+  ],
+  "n": 47,
+  "label": "embedder: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+}

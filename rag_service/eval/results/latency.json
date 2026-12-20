@@ -1,0 +1,8 @@
+{
+  "profile": "production",
+  "status": "not_measured",
+  "reason": "Ollama not reachable at /api/tags: ConnectError: [WinError 10061] No connection could be made because the target machine actively refused it",
+  "config": {
+    "profile": "production"
+  }
+}
