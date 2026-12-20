@@ -33,7 +33,7 @@ if (-not (Test-Path $Python)) {
     $Python = "python"
 }
 
-$CmdArgs = @("-m", "doc_service.tools.fatura_dev", "--root", $FaturaRoot, $Action)
+$CmdArgs = @("-m", "doc_service.tools.fatura_dev", $Action)
 if ($Action -ne "info") {
     $CmdArgs += @("--split", $Split, "--limit", "$Limit")
     if (-not [string]::IsNullOrWhiteSpace($Templates)) {

@@ -1,6 +1,6 @@
 # Packages needed to run the service and its unit tests.
 # Heavier packages are added at the step that uses them.
-pydantic>=2.6
+pydantic==2.14.4
 fastapi>=0.110
 uvicorn>=0.29
 # File upload (multipart/form-data) for POST /documents/extract (Apache-2.0).

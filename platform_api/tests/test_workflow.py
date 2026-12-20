@@ -1,0 +1,267 @@
+import asyncio
+import hashlib
+import json
+import os
+import subprocess
+import tempfile
+from pathlib import Path
+
+import httpx
+import pytest
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from platform_api import services
+from platform_api.main import create_app
+from platform_api.models import Dossier, Statut, User
+from platform_api.security import token
+
+
+@pytest.fixture(scope="module")
+def real():
+    return json.loads(
+        subprocess.check_output(
+            [
+                str(Path("doc_service/.venv/Scripts/python.exe")),
+                "-B",
+                "-m",
+                "platform_api.tests.real_cases",
+            ]
+        )
+    )
+
+
+@pytest.fixture
+def api(seeded, monkeypatch):
+    for name in ("MINIO_ACCESS_KEY", "MINIO_SECRET_KEY"):
+        monkeypatch.delenv(name, raising=False)
+    app = create_app(seeded)
+    with Session(seeded) as db:
+        tokens = {
+            u.role.value: token(u, app.state.secret) for u in db.scalars(select(User))
+        }
+
+    def send(path, body=None, role="analyste", expected=200, **kwargs):
+        async def run():
+            async with httpx.AsyncClient(
+                transport=httpx.ASGITransport(app=app), base_url="http://test/api/v1/"
+            ) as client:
+                r = await client.request(
+                    "POST" if body is not None or kwargs else "GET",
+                    path,
+                    headers={"Authorization": "Bearer " + tokens[role]},
+                    json=body,
+                    **kwargs,
+                )
+                assert r.status_code == expected, (path, r.status_code, r.text[:200])
+                return r.json() if "json" in r.headers["content-type"] else r.content
+
+        return asyncio.run(run())
+
+    root = Path("platform_api/storage")
+    root.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=root) as directory:
+        monkeypatch.setenv("PLATFORM_STORAGE_DIR", directory)
+        yield send
+
+
+@pytest.fixture
+def dossier(api):
+    return (
+        "dossiers/"
+        + api(
+            "dossiers",
+            {"fournisseur": "SUP-001", "contrat": "CTR-FR-001"},
+            expected=201,
+        )["id"]
+    )
+
+
+@pytest.fixture
+def upstream(monkeypatch):
+    state = {"calls": []}
+
+    def request(method, url, **kw):
+        if state.get("down") or url.endswith(state.get("broken", "/none")):
+            raise httpx.ConnectError("erreur interne")
+        if url.endswith("/extract"):
+            data = state["case"]
+            data = {**data, "document_id": kw["data"]["document_id"]}
+        elif url.endswith("/ingest"):
+            assert kw["json"]["source_type"] == "sample"
+            data = {"status": "completed", "contract_id": "CTR-FR-001"}
+        elif url.endswith("/clauses"):
+            data = [{"page_start": 1}]
+        else:
+            payload = kw["json"]
+            state["calls"].append(payload)
+            data = {
+                "dossier_id": payload["dossier_id"],
+                "contract_id": "CTR-FR-001",
+                "functional_status": Statut.NON_JUSTIFIE,
+                "metadata": {
+                    "rules_version": "v1",
+                    "tolerance_config": {"model_info": "local"},
+                },
+                "risk_level": "high",
+                "findings": [{"type": "price_variance", "explanation": "=formule"}],
+            }
+        return httpx.Response(200, request=httpx.Request(method, url), json=data)
+
+    monkeypatch.setattr(httpx, "request", request)
+    return state
+
+
+def upload(api, dossier, state, kind, result=None, pdf=b"%PDF-test", expected=201):
+    state["case"] = result or {
+        "document_type": kind,
+        "document": {"ref": {"value": "A"}},
+        "issues": [],
+    }
+    return api(
+        dossier + "/documents",
+        files={"file": ("x.pdf", pdf)},
+        data={"type_document": kind},
+        expected=expected,
+    )
+
+
+def test_parcours(api, dossier, upstream, real, seeded):
+    issue, unknown, demo = real
+    assert (
+        issue["issues"]
+        and unknown["document_type"] == "unknown"
+        and unknown["document"] is None
+    )
+    assert services.adapt(unknown) is None and services.adapt(demo)["issues"] == []
+    for kind in services.TYPES[1:3]:
+        upload(api, dossier, upstream, kind)
+    sample = (services.SAMPLES / "pdf/contract_fr_001.pdf").read_bytes()
+    assert upload(api, dossier, upstream, "contract")["statut"] == Statut.VERIFIER
+    upload(api, dossier, upstream, "contract", pdf=sample)
+    assert api("contrats/CTR-FR-001")["clauses"]
+    upload(api, dossier, upstream, "invoice", unknown)
+    run = dossier + "/rapprochements"
+    assert api(run, {})["statut"] == Statut.VERIFIER and not upstream["calls"]
+    doc = upload(api, dossier, upstream, "invoice", issue)["id"]
+    assert api(run, {})["version"] == 1
+    assert upstream["calls"][0]["invoices"][0]["issues"] == [
+        f"{i['code']}: {i['message']}" for i in issue["issues"]
+    ]
+    assert api(f"documents/{doc}/extraction")["issues"] == issue["issues"]
+    assert api(f"documents/{doc}/pdf") == b"%PDF-test"
+    assert api("dossiers?risque=high&fournisseur=SUP")["total"] == 1
+    assert api("fournisseurs")[0]["contrat"] == "CTR-FR-001"
+    assert api(dossier + "/export") == api(dossier + "/rapport")
+    assert b"'=formule" in api(dossier + "/export?format=csv")
+    decide = dossier + "/decisions"
+    review = {
+        "decision": "demander_verification",
+        "motif": "preuve",
+        "version": 1,
+        "idempotency_key": "abc",
+        "corrections": [
+            {
+                "document_id": doc,
+                "field_path": "invoice_number",
+                "ancienne": issue["document"]["invoice_number"]["value"],
+                "nouvelle": "B",
+            }
+        ],
+    }
+    api(decide, review, expected=403)
+    api(decide, {**review, "motif": " "}, "approbateur", 422)
+    saved = api(decide, review, "approbateur")
+    assert saved == api(decide, review, "approbateur")
+    api(decide, {**review, "motif": "autre"}, "approbateur", 409)
+    assert api(run, {})["version"] == 2
+    api(decide, {**review, "idempotency_key": "autre"}, "approbateur", 409)
+    assert len(api(dossier + "/historique")["decisions"]) == 1
+    assert api("journal?categorie=decision")["total"] == 1
+    with Session(seeded) as db, db.begin():
+        db.get(Dossier, dossier.split("/")[1]).affectation_id = None
+    api(f"documents/{doc}/pdf", role="approbateur", expected=404)
+    assert not api("journal", role="approbateur")["total"]
+
+
+def test_panne(api, dossier, upstream):
+    upstream["down"] = True
+    upload(api, dossier, upstream, "invoice", expected=502)
+    status = api(dossier + "/statut")
+    assert status["statut"] == Statut.ERREUR and "DOC_SERVICE" in status["erreur"]
+    assert api("journal?categorie=erreur")["total"] == 1
+
+
+@pytest.mark.parametrize("endpoint", ["/ingest", "/clauses", "/reconcile"])
+def test_service_indisponible(api, dossier, upstream, endpoint):
+    upstream["broken"] = endpoint
+    sample = (services.SAMPLES / "pdf/contract_fr_001.pdf").read_bytes()
+    upload(
+        api,
+        dossier,
+        upstream,
+        "contract",
+        pdf=sample,
+        expected=502 if endpoint == "/ingest" else 201,
+    )
+    if endpoint == "/clauses":
+        api("contrats/CTR-FR-001", expected=502)
+    elif endpoint == "/reconcile":
+        for kind in services.TYPES[:3]:
+            upload(api, dossier, upstream, kind)
+        api(dossier + "/rapprochements", {}, expected=502)
+    status = api(dossier + "/statut")
+    assert status["statut"] == Statut.ERREUR
+    assert status["erreur"] and "erreur interne" not in status["erreur"]
+
+
+def test_remplacement_et_droits(api, dossier, upstream, monkeypatch):
+    from platform_api import workflow
+
+    now = workflow.utcnow()
+    monkeypatch.setattr(workflow, "utcnow", lambda: now)
+    api("dossiers", {"fournisseur": "test"}, "approbateur", 403)
+    api(dossier + "/rapprochements", {}, "approbateur", 403)
+    sample = (services.SAMPLES / "pdf/contract_fr_001.pdf").read_bytes()
+    upload(api, dossier, upstream, "contract", pdf=sample)
+    upload(api, dossier, upstream, "contract", pdf=sample + b" ", expected=409)
+    for kind in services.TYPES[:3]:
+        upload(api, dossier, upstream, kind)
+    api(dossier + "/rapprochements", {})
+    upload(api, dossier, upstream, "invoice")
+    assert api(dossier)["obsolete"] is True
+    api(
+        dossier + "/decisions",
+        {
+            "version": 1,
+            "motif": "test",
+            "decision": "rejeter",
+            "idempotency_key": "stale",
+        },
+        "approbateur",
+        409,
+    )
+    assert api("journal?page_size=1&categorie=import")["total"] == 5
+
+
+def test_minio(monkeypatch):
+    data = b"%PDF-test"
+    digest = hashlib.sha256(data).hexdigest()
+    for name in ("MINIO_ACCESS_KEY", "MINIO_SECRET_KEY"):
+        monkeypatch.setenv(name, os.urandom(16).hex())
+
+    def put(url, **kw):
+        assert kw["content"] == data and url.endswith(digest + ".pdf")
+        assert kw["headers"]["Authorization"].startswith("AWS4-HMAC-SHA256")
+        return httpx.Response(200, request=httpx.Request("PUT", url))
+
+    def ingest(*args, **kwargs):
+        assert kwargs["json"] == {
+            "source_type": "minio",
+            "source_ref": f"platform/{digest}.pdf",
+        }
+        return {"contract_id": "test", "status": "completed"}
+
+    monkeypatch.setattr(httpx, "put", put)
+    monkeypatch.setattr(services, "call", ingest)
+    assert services.ingest("test", data, digest) == "minio"

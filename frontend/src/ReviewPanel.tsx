@@ -1,0 +1,81 @@
+import { useCallback, useRef, useState } from 'react'
+import { choices, type Correction, type Detail, type HttpApi, type Review } from './api/http'
+import { missing, Remote, timestamp, useAction } from './remote'
+
+type Props = {
+  api: HttpApi
+  item: Detail
+  history: Awaited<ReturnType<HttpApi['detail']>>['history']
+  allowed: boolean
+  refresh: () => void
+}
+
+function values(node: unknown, path = ''): { path: string; value: string | null }[] {
+  if (!node || typeof node !== 'object') return []
+  if ('value' in node && 'status' in node && (typeof node.value === 'string' || node.value === null))
+    return [{ path, value: node.value }]
+  return Object.entries(node).flatMap(([k,v]) => values(v, path ? path + '.' + k : k))
+}
+
+function Corrections({ api, item, update }: Pick<Props, 'api' | 'item'> & { update: (list: Correction[]) => void }) {
+  const load = useCallback(async () => (await Promise.all(item.documents.filter(d => d.type !== 'contract').map(async doc =>
+    values((await api.extraction(doc.id)).document).map(field => ({ ...field, doc }))))).flat(), [api, item])
+  const [changes, setChanges] = useState<Record<string, Correction>>({})
+  return <Remote load={load}>{fields => <div className="changes">
+    <p>Renseignez uniquement les nouvelles valeurs à consigner. L’extraction originale reste intacte.</p>
+    {fields.map(({ path, value, doc }) => {
+      const key = doc.id + '/' + path
+      return <label key={key}><span>{doc.nom} · {path}<br/>Ancienne valeur · <b>{value ?? missing}</b></span>
+        <input placeholder="Nouvelle valeur" onChange={e => {
+          const next = { ...changes }
+          const replacement = e.target.value.trim()
+          if (replacement && replacement !== value)
+            next[key] = { document_id: doc.id, field_path: path, ancienne: value, nouvelle: replacement }
+          else delete next[key]
+          setChanges(next)
+          update(Object.values(next))
+        }}/>
+      </label>
+    })}
+  </div>}</Remote>
+}
+
+export default function ReviewPanel({ api, item, history, allowed, refresh }: Props) {
+  const { run, busy, notice } = useAction()
+  const [edit, setEdit] = useState(false)
+  const [corrections, update] = useState<Correction[]>([])
+  const attempt = useRef({ payload: '', key: '' })
+  return <>
+    {allowed && <form className="sheet stack" onSubmit={e => {
+      e.preventDefault()
+      const fields = new FormData(e.currentTarget)
+      const review: Review = {
+        decision: fields.get('decision') as Review['decision'],
+        motif: String(fields.get('motif')).trim(), corrections,
+      }
+      run('Enregistrement', async () => {
+        if (!review.motif) throw Error('Indiquez le motif de la décision.')
+        const payload = JSON.stringify(review)
+        if (payload !== attempt.current.payload) attempt.current = { payload, key: crypto.randomUUID() }
+        await api.decide(item.id, item.version, attempt.current.key, review)
+        refresh()
+      })
+    }}>
+      <h2>Décision de l’approbateur · rapport v{item.version}</h2>
+      <label>Décision<select name="decision" required defaultValue=""><option value="">Choisir</option>
+        {Object.entries(choices).map(([k,v]) => <option key={k} value={k}>{v}</option>)}</select></label>
+      <label>Motif obligatoire<textarea name="motif" required maxLength={4000}/></label>
+      {!edit ? <button type="button" onClick={() => setEdit(true)}>Ajouter des corrections</button> :
+        <Corrections api={api} item={item} update={update}/>}
+      {notice}
+      <button className="primary" disabled={busy}>Enregistrer la décision ({corrections.length} corrections)</button>
+    </form>}
+    <section className="sheet" id="historique"><h2>Historique des décisions</h2>
+      {!history.decisions.length && <p>Aucune décision enregistrée.</p>}
+      {history.decisions.map(d => <article key={d.id}><b>{choices[d.decision]} · v{d.report_version}</b>
+        <p>{timestamp(d.created_at)} · {d.user_id}</p><p>{d.motif}</p>
+        {d.corrections.map(c => <p key={c.document_id + c.field_path}>{c.document_id} · {c.field_path} · {c.ancienne ?? missing} → {c.nouvelle ?? missing}</p>)}
+      </article>)}
+    </section>
+  </>
+}
