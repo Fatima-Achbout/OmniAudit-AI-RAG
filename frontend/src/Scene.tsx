@@ -109,7 +109,7 @@ function Assembly({model,active,inspect,failed}:TwinProps) {
         <mesh position={[0,0,.14]}><torusGeometry args={[.73,.045,6,24]}/><meshBasicMaterial color={ice}/></mesh>
         <group rotation={[0,0,-.76]}><Block at={[-.13,-.16,.16]} size={[.42,.12,.06]} color="#fff"/>
           <Block at={[.14,.13,.16]} size={[.12,.7,.06]} color="#fff"/></group>
-        <Label position={[0,-1.29,0]}>{'Contrat '+model.contract}</Label>
+        <Label position={[0,-1.29,0]} tone="seal-label">{'Contrat '+model.contract}</Label>
       </group>
     </group>
   </>

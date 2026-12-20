@@ -13,7 +13,7 @@ const browser = spawn(process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome
    '--user-data-dir='+resolve('.browser-phase1'),'--remote-debugging-pipe','about:blank'],
   {stdio:['ignore','ignore','ignore','pipe','pipe'],windowsHide:true})
 let serial=0, buffer='', sessionId
-const pending=new Map(), errors=[], external=[], visits=[], checks=[]
+const pending=new Map(), errors=[], external=[], visits=[], checks=[], contrast=[]
 let requests=0
 function send(method,params={}) {
   const id=++serial
@@ -55,11 +55,43 @@ async function size(width,height){
   await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false})
 }
 async function capture(name){
-  if(!name.startsWith('p2-')){await wait(650);return}
+  if(!name.startsWith('p3-')){await wait(650);return}
   await evaluate('document.fonts.ready.then(()=>true)')
   await wait(650)
   const shot=await send('Page.captureScreenshot',{format:'png'})
   await writeFile('docs/captures/'+name+'.png',Buffer.from(shot.data,'base64'))
+}
+// Échantillon des textes sur fond uni opaque. Exclut images, dégradés et couleurs translucides.
+function solidText(){
+  function luminance(color){
+    const rgb=color.match(/^rgb\((\d+), (\d+), (\d+)\)$/)
+    if(!rgb)return null
+    const [r,g,b]=rgb.slice(1).map(x=>Number(x)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4)
+    return .2126*r+.7152*g+.0722*b
+  }
+  let count=0,min=22
+  const failures=[]
+  for(const el of document.querySelectorAll('body *')){
+    if(!el.offsetWidth||!el.offsetHeight||el.closest('svg,.sr-only')||
+      ![...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue
+    const style=getComputedStyle(el)
+    let parent=el,bg
+    while(parent){
+      const s=getComputedStyle(parent)
+      if(s.backgroundImage!=='none')break
+      if(s.backgroundColor!=='rgba(0, 0, 0, 0)'){bg=s.backgroundColor;break}
+      parent=parent.parentElement
+    }
+    if(!bg)continue
+    const a=luminance(style.color),b=luminance(bg)
+    if(a===null||b===null)continue
+    const ratio=(Math.max(a,b)+.05)/(Math.min(a,b)+.05)
+    count++
+    min=Math.min(min,ratio)
+    if(ratio<(parseFloat(style.fontSize)>=(Number(style.fontWeight)>=700?18.67:24)?3:4.5))
+      failures.push([el.tagName,el.className,style.color,bg])
+  }
+  return {path:location.pathname,theme:document.documentElement.dataset.theme,count,min,failures}
 }
 async function visit(path,role='Analyste',shot){
   await send('Page.addScriptToEvaluateOnNewDocument',{source:`sessionStorage.setItem('role',${JSON.stringify(role)})`})
@@ -74,8 +106,104 @@ async function visit(path,role='Analyste',shot){
   assert.equal(state[0],path==='/atelier'?base:path)
   visits.push([role,path,state[1]])
   if(shot)await capture(shot)
+  contrast.push(await evaluate('('+solidText.toString()+')()'))
 }
 const base='/atelier/PO-2026-0081'
+const screens=['import','revue','contrat','confidentialite','apprentissage','mobile','erp','roi']
+async function click(selector){
+  await evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`)
+  await wait(150)
+}
+async function key(key,modifiers=0){
+  await send('Input.dispatchKeyEvent',{type:'keyDown',key,modifiers})
+  await send('Input.dispatchKeyEvent',{type:'keyUp',key,modifiers})
+  await wait(100)
+}
+async function vision(){
+  for(const screen of screens){
+    await visit('/vision/'+screen)
+    assert.equal(await evaluate('document.querySelector(".ribbon").innerText.trim()'),'VISION — non implémenté')
+    if(screen==='import'){
+      await evaluate(`(()=>{
+        const transfer=new DataTransfer()
+        for(const name of ['Facture','Commande','Réception','Contrat'])
+          transfer.items.add(new File([],name+'.pdf',{type:'application/pdf'}))
+        document.querySelector('.dropzone').dispatchEvent(new DragEvent('drop',{bubbles:true,dataTransfer:transfer}))
+      })()`)
+      await wait(120)
+      assert.equal(await evaluate('document.querySelector(".vision [role=status]").innerText'),'4 / 4')
+    }
+    if(screen==='revue'){
+      await evaluate('document.querySelectorAll(".fields input")[5].focus()')
+      await wait(180)
+      assert.ok(await evaluate('document.querySelector(".review-grid mark").offsetWidth>0'))
+    }
+    if(screen==='contrat'){
+      await click('.ask .choices button:last-child')
+      assert.equal(await evaluate('document.querySelectorAll(".ask blockquote").length'),2)
+    }
+    if(screen==='confidentialite'){
+      await click('.mask input')
+      assert.ok(await evaluate('document.querySelector(".mask code").textContent.includes("Exemple")'))
+    }
+    if(screen==='apprentissage'){
+      await evaluate('document.querySelector(".vision form input").focus()')
+      await send('Input.insertText',{text:'Réf. pièce fournisseur'})
+      await click('.vision form button')
+      assert.ok(await evaluate('document.querySelector(".vision article").innerText.includes("À examiner")'))
+    }
+    if(screen==='mobile')await click('.phone button')
+    if(screen==='erp')await click('.vision .primary')
+    if(screen==='roi'){
+      for(const [i,text] of ['100','5','30','1200','300'].entries()){
+        await evaluate(`document.querySelectorAll(".hypothesis input")[${i}].focus()`)
+        await send('Input.insertText',{text})
+      }
+      await wait(100)
+      assert.equal(await evaluate('document.querySelector(".projection strong").innerText'),'100 %')
+    }
+    await capture('p3-'+screen)
+  }
+  await key('k',2)
+  assert.ok(await evaluate('document.querySelector("dialog").open'))
+  await send('Input.insertText',{text:'vision'})
+  await key('ArrowDown')
+  await capture('p3-commandes')
+  await key('Enter')
+  await wait(320)
+  assert.equal(await evaluate('location.pathname'),'/vision/revue')
+  await evaluate('document.querySelector(".fields input").focus()')
+  await send('Input.insertText',{text:'A'})
+  await click('.review-grid .primary')
+  await click('.review-grid a')
+  assert.ok(await evaluate('document.querySelector(".vision article").innerText.includes("Facture · Numéro")'))
+  await evaluate('document.querySelector(".vision form input").focus()')
+  await send('Input.insertText',{text:'Référence facture'})
+  await click('.vision form button')
+  assert.equal(await evaluate('document.querySelectorAll(".vision article").length'),2)
+  await evaluate('document.querySelector(".role select").value="Admin";document.querySelector(".role select").dispatchEvent(new Event("change",{bubbles:true}))')
+  await wait(160)
+  await click('.vision article button')
+  assert.ok(await evaluate('document.querySelector(".vision article").innerText.includes("Accepté")'))
+  await click('.tools>button:nth-child(2)')
+  await visit('/ensemble','Analyste','p3-sombre')
+  assert.equal(await evaluate('document.documentElement.dataset.theme'),'dark')
+  await evaluate('document.querySelector(".skip").focus()')
+  assert.ok(await evaluate('document.activeElement.matches(".skip") && document.activeElement.getBoundingClientRect().top>=0'))
+  for(const screen of screens)await visit('/vision/'+screen,'Analyste',screen==='contrat'?'p3-contrat-sombre':undefined)
+  await visit(base+'/preuve/1')
+  await visit('/sante','Admin')
+  await visit('/digitalisation')
+  await key('k',2)
+  await key('Escape')
+  assert.ok(await evaluate('!document.querySelector("dialog").open'))
+  await click('.tools>button:nth-child(2)')
+  assert.equal(await evaluate('document.documentElement.dataset.theme'),'light')
+  await visit('/','Analyste','p3-accueil-clair')
+  assert.equal(await evaluate('document.documentElement.dataset.theme'),'light')
+  await evaluate('localStorage.removeItem("omniaudit.theme")')
+  checks.push('Huit maquettes, dépôt, revue vers Admin, clauses, estimation, clavier, thème persistant')
+}
 try {
   const {targetId}=await send('Target.createTarget',{url:'about:blank'})
   sessionId=(await send('Target.attachToTarget',{targetId,flatten:true})).sessionId
@@ -83,6 +211,7 @@ try {
   await send('Network.clearBrowserCache')
   await send('Storage.clearDataForOrigin',{origin,storageTypes:'all'})
   await size(1440,960)
+  await vision()
   await visit('/')
   for(let n=0;n<60 && !await evaluate('document.querySelectorAll(".plate-label").length>=10');n++)await wait(120)
   await capture('p2-accueil')
@@ -167,6 +296,7 @@ try {
   for(const path of ['/utilisateurs','/fournisseurs','/securite'])await visit(path,'Admin')
   await size(390,844)
   await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]})
+  for(const screen of screens)await visit('/vision/'+screen,'Analyste',screen==='revue'?'p3-revue-mobile':undefined)
   await visit('/','Analyste','p2-mobile')
   assert.ok(await evaluate('!!document.querySelector("canvas")&&!document.querySelector(".twin .line button")'))
   await visit('/digitalisation')
@@ -188,8 +318,9 @@ try {
   checks.push('Mode réduit et accès à la commande sans WebGL')
   assert.deepEqual(errors,[])
   assert.deepEqual(external,[])
-  const result={visits,checks,resources,requests,errors,external}
+  const result={visits,checks,contrast,resources,requests,errors,external}
   await writeFile('docs/verification.json',JSON.stringify(result,null,2)+'\n')
+  assert.deepEqual(contrast.flatMap(c=>c.failures).slice(0,3),[])
   console.log({visites:visits.length,requests,errors,external})
 } finally {
   if(errors.length)console.log(errors.slice(0,3))

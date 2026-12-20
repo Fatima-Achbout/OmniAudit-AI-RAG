@@ -35,7 +35,7 @@ export function Brand({close}:{close?:()=>void}){
     </svg>OmniAudit <span>AI</span></Link>
 }
 
-export default function Landing({data,home,role,analyst}:{data:Portfolio,home:string,role:Role,analyst:()=>void}) {
+export default function Landing({data,home,role,analyst,tools}:{data:Portfolio,home:string,role:Role,analyst:()=>void,tools:ReactNode}) {
   const model=useMemo(()=>twin(data),[data])
   const navigate=useNavigate()
   const reduced=useReducedMotion()
@@ -67,6 +67,8 @@ export default function Landing({data,home,role,analyst}:{data:Portfolio,home:st
   const fallback=<Diagram model={model} inspect={inspect}/>
   return <main className="landing" tabIndex={-1}>
     <div className="mast"><Brand/>
+      {tools}
+      <Link to="/vision/import">Vision</Link>
       <Link to="/digitalisation">Avant / après <ArrowUpRight size={17}/></Link></div>
     <div className="hero">
       <div className="pitch"><h1>Aucune alerte<br/>sans <em>preuve.</em></h1>

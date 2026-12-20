@@ -7,7 +7,12 @@ import Audit, { Clauses, Journal } from './Audit'
 import Landing, { Brand } from './Landing'
 import Pipeline from './Pipeline'
 import './experience.css'
+import './controls.css'
+import Tools from './Tools'
+import { visions, type Command } from './commands'
+import type { Proposal } from './Vision'
 
+const Vision = lazy(()=>import('./Vision'))
 const Charts = lazy(() => import('./Charts'))
 const Story = lazy(() => import('./Story'))
 export const menus = {
@@ -52,6 +57,8 @@ export default function App() {
   const [data,setData] = useState<Portfolio>()
   const [log,setLog] = useState<Decision[]>([])
   const [error,setError] = useState('')
+  const [proposals,setProposals]=useState<Proposal[]>([])
+  const [edits,setEdits]=useState<Record<string,string>>({})
   useEffect(()=>{
     if(open) document.querySelector<HTMLElement>('nav a')?.focus()
   },[open])
@@ -60,14 +67,27 @@ export default function App() {
       .catch(e => setError(e instanceof Error ? e.message : 'Données indisponibles'))
   },[])
   const title = pathname==='/' ? 'Jumeau numérique' : pathname==='/digitalisation' ? 'Digitalisation' :
-    menus[role].find(([path])=>path===pathname)?.[1] ?? 'Atelier d’audit'
+    pathname.startsWith('/vision/')?'Vision':menus[role].find(([path])=>path===pathname)?.[1] ?? 'Atelier d’audit'
   useEffect(()=>{
-    document.title = title + ' · OmniAudit AI'
+    const screen=visions.find(([key])=>pathname==='/vision/'+key)
+    document.title = (screen?'Vision · '+screen[1]:title) + ' · OmniAudit AI'
     window.scrollTo(0,0)
     document.querySelector('main')?.focus({preventScroll:true})
   },[pathname,title])
   const home = menus[role][0][0]
+  const commands:Command[]=[
+    ...menus[role].map(([path,name])=>[path,name] as const),
+    ['/','Jumeau numérique'],['/digitalisation','Digitalisation · avant / après'],
+    ...visions.map(([key,name])=>['/vision/'+key,'Vision · '+name] as const)
+  ]
+  if(data&&role!=='Admin'){
+    const base='/atelier/'+data.report.dossier_id
+    commands.push([base+'/preuve','Preuves et clauses'],[base+'/rapport','Rapport et courrier'],[base+'/decision','Décision et journal'],
+      ...data.rows.map(r=>['/atelier/'+r.id,r.supplier+' · '+r.id+(r.simulated?' · Données simulées':'')] as const))
+  }
+  const tools=<Tools list={commands} landing={pathname==='/'}/>
   if(pathname==='/') return data ? <Landing data={data} home={home} role={role}
+    tools={tools}
     analyst={()=>{sessionStorage.setItem('role','Analyste');setRole('Analyste')}}/> :
     <main role="status">{error || 'Chargement du dossier…'}</main>
   return <div className={open?'shell open':'shell'} onKeyDown={e=>{
@@ -81,23 +101,29 @@ export default function App() {
       <Brand close={()=>setOpen(false)}/>
       <small>Espace {role.toLowerCase()}</small>
       <Navigation role={role} close={()=>setOpen(false)}/>
-      <div className="explore"><Link to="/">Jumeau numérique</Link><Link to="/digitalisation">Digitalisation · avant / après</Link></div>
+      <div className="explore" onClick={()=>setOpen(false)}><Link to="/">Jumeau numérique</Link><Link to="/digitalisation">Digitalisation · avant / après</Link>
+        <Link className="vision-link" to="/vision/import">Vision · parcours futurs</Link></div>
       <div className="local"><ShieldCheck/><div>Traitement local<p>Données sur cet appareil</p></div></div>
     </aside>
     <div className="workspace">
       <header><button className="mobile" aria-label="Menu" aria-expanded={open} aria-controls="navigation" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
         <span className="crumb">Audit fournisseur <span>/</span> <b>{title}</b></span>
+        {tools}
         <label className="role"><Monitor size={16}/> Mode démo
           <select value={role} onChange={e=>{
             const next = e.target.value as Role
             sessionStorage.setItem('role',next)
-            setRole(next);setOpen(false);navigate(menus[next][0][0])
+            setRole(next);setOpen(false)
+            if(!pathname.startsWith('/vision/'))navigate(menus[next][0][0])
           }}>{Object.keys(menus).map(r=><option key={r}>{r}</option>)}</select><ChevronDown size={15}/>
         </label>
       </header>
       <main tabIndex={-1} id="contenu" onFocus={()=>setOpen(false)} onClick={()=>setOpen(false)}>
         {error ? <p role="alert">{error}</p> : !data ? <p role="status">Chargement du dossier…</p> :
         <Routes>
+          <Route path="/vision/:page" element={<Suspense fallback={<p>Chargement de la maquette…</p>}>
+            <Vision data={data} role={role} proposals={proposals} setProposals={setProposals} edits={edits} setEdits={setEdits}/>
+          </Suspense>}/>
           <Route path="/digitalisation" element={<Suspense fallback={<p>Chargement du récit…</p>}><Story data={data}/></Suspense>}/>
           {menus[role].map(([path,name])=><Route key={path} path={path} element={
             path==='/atelier' ? <Navigate to={'/atelier/'+data.report.dossier_id} replace/> :

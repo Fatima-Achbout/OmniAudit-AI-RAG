@@ -1,6 +1,6 @@
 # OmniAudit AI · Interface React
 
-Les phases 1 et 2 couvrent le contrôle fournisseur, du jumeau numérique à la décision motivée. L’application fonctionne localement sans serveur métier actif. Les données sont synthétiques. Aucun service distant, compte utilisateur ou abonnement n’est nécessaire pour la démonstration.
+L’application couvre le contrôle fournisseur, du jumeau numérique à la décision motivée, et présente huit maquettes prospectives. Elle fonctionne localement sans serveur métier actif. Les données sont synthétiques. Aucun service distant, compte utilisateur ou abonnement n’est nécessaire pour la démonstration.
 
 ## Lancement
 
@@ -33,7 +33,32 @@ Le rôle reste dans la session de l’onglet. Les décisions de démonstration r
 - **Indicateurs** — Les montants HT sont additionnés en centimes. Le risque retient les dossiers élevés ou critiques. Les taux de pénalité sont en points de base. Le maximum est affiché car une somme des taux ne représenterait pas une pénalité. Le montant de la pénalité Atlas en euros reste à confirmer. Les champs incertains portent le statut `uncertain`. La date de référence est la date de facture. La comparaison utilise le mois précédent disponible avec les mêmes filtres. Les périodes partielles ne sont pas extrapolées.
 - **Administration** — Consultation des rôles et du contrat de démo. Le schéma animé de `/sante` montre les ports prévus et des statuts simulés. Il n’envoie aucune requête aux services. Aucun compte réel ni événement de sécurité n’est créé.
 - **Digitalisation** — Le récit `/digitalisation` reprend les sections 1, 5 et 6 du [dossier Innovation](../docs/innovation/innovation_digitalisation.md). Les trois écarts retrouvés sont documentés dans le [rapport brut](../docs/innovation/preuves/reconcile_local_2026-12-20.json). Le profil local simule la recherche contractuelle et le modèle de langage. Le coût de licence et la durée indicative de l’OCR sont des estimations. Le gain de temps et le coût total restent non mesurés.
-- **Vision** — Les écrans prospectifs, la palette de commandes et la bascule des thèmes sont réservés à la phase 3. Les variables de couleurs des deux thèmes sont définies dans `src/style.css`.
+- **Vision** — Le bandeau orange « VISION — non implémenté » identifie les simulations. Les écrans restent distincts du dossier de démo et du journal financier.
+
+## Commandes et apparence
+
+Ouvrir la loupe, appuyer sur **Ctrl+K** ou **⌘ K**. Chercher une page, un fournisseur ou un numéro de dossier. La recherche ignore les accents. Les flèches déplacent la sélection, Entrée ouvre le résultat et Échap ferme la palette. Les commandes métier dépendent du rôle actif. Les huit maquettes sont consultables par les trois rôles.
+
+L’accueil utilise le thème sombre par défaut et les espaces de travail le thème clair. La bascule lune/soleil ou la commande « thème » remplace ce choix pour toutes les pages. Le navigateur conserve la préférence sous `omniaudit.theme`.
+
+## Parcours Vision
+
+Choisir **Vision** à l’accueil ou **Vision · parcours futurs** dans la barre latérale.
+
+| Route | Interaction et limite |
+| --- | --- |
+| `/vision/import` | Déposer jusqu’à quatre PDF ou charger les noms d’exemple. Réordonner les entrées selon les pièces attendues. Seuls les noms et les extensions sont utilisés. Aucun contenu n’est analysé. |
+| `/vision/revue` | Choisir une pièce de la démo puis un champ pour voir sa zone. Une validation conserve les corrections en mémoire et crée des suggestions. Le rapport et les calculs du service ne changent pas. |
+| `/vision/contrat` | Interroger les extraits par mots-clés sur le prix, la quantité et le retard. Les réponses reprennent les citations du rapport. |
+| `/vision/confidentialite` | Tester le masquage sur des exemples fictifs et parcourir les contrôles envisagés. Aucun changement dans les PDF. |
+| `/vision/apprentissage` | Proposer un libellé puis passer au rôle Admin pour accepter ou refuser la suggestion. Aucune règle modifiée et aucun entraînement. |
+| `/vision/mobile` | Simuler la prise de vue du bon de réception puis ouvrir sa revue. Aucun accès à la caméra. |
+| `/vision/erp` | Prévisualiser des champs Factur-X ou UBL pour Odoo ou Sage. Aucun XML ni transfert réel. |
+| `/vision/roi` | Saisir cinq hypothèses pour obtenir une estimation de première année. Les champs sont initialement vides. Les montants des captures sont des exemples de saisie. |
+
+Les modifications validées en revue et les suggestions disparaissent au rechargement de l’application. Les autres simulations sont réinitialisées en quittant leur page.
+
+Le simulateur valorise le temps annuel libéré au coût horaire indiqué. Il utilise des entiers en centièmes et arrondit la valorisation au centime. Le gain net soustrait le service annuel et le déploiement initial. Le ROI est le rapport du gain net aux deux coûts cumulés, exprimé en pourcentage. Un coût cumulé nul donne un ROI non défini. La projection ne mesure aucune économie réelle.
 
 ## Architecture
 
@@ -68,6 +93,6 @@ node scripts/check_browser.mjs
 Pop-Location
 ```
 
-Le dernier script lance la prévisualisation sur le port 4173 et Chrome sans fenêtre avec un profil dédié ignoré par Git. Définir `CHROME_PATH` si Chrome se trouve ailleurs. Le script vide uniquement les données de cette origine dans le profil de contrôle. Il surveille les requêtes et la console de la page, ouvre les routes des trois rôles, vérifie les preuves et la décision, puis teste deux vues mobiles avec mouvement réduit. Voir [le relevé brut](docs/verification.json) et [les captures](docs/captures/).
+Le dernier script lance la prévisualisation sur le port 4173 et Chrome sans fenêtre avec un profil dédié ignoré par Git. Définir `CHROME_PATH` si Chrome se trouve ailleurs. Le script vide uniquement les données de cette origine dans le profil de contrôle. Il surveille les requêtes et la console de la page, ouvre les routes des trois rôles, vérifie les preuves et la décision, puis teste les vues mobiles avec mouvement réduit. Voir [le relevé brut](docs/verification.json), [la revue de qualité](docs/revue-phase3.md) et [les captures](docs/captures/).
 
-Les captures de la phase 2 portent le préfixe `p2-`. Le contrôle inclut le clic sur la facture en WebGL, la pause, la reprise, la sortie de l’écran, le récit, le pipeline et le repli SVG en simulant une absence de contexte graphique. La vérification navigateur ne constitue pas une certification d’accessibilité. La lecture avec un lecteur d’écran et la couverture exhaustive des tailles d’écran restent à vérifier.
+Les captures de la phase 3 portent le préfixe `p3-`. Les captures antérieures sont conservées. Le contrôle inclut le clic sur la facture en WebGL, la pause, la reprise, la sortie de l’écran, le récit, le pipeline et le repli SVG. Il parcourt aussi les maquettes sur ordinateur en clair et en sombre, puis sur écran étroit avec mouvement réduit. Il teste la palette, le transfert des corrections vers la file de propositions et la préférence de thème. Le relevé de contraste porte sur un échantillon de textes sur fonds unis opaques. Il exclut notamment les dégradés, images et transparences. La vérification ne constitue pas une certification d’accessibilité. La lecture avec un lecteur d’écran et la couverture exhaustive des tailles d’écran restent à vérifier.

@@ -2,6 +2,111 @@
   "visits": [
     [
       "Analyste",
+      "/vision/import",
+      "Importer quatre PDF"
+    ],
+    [
+      "Analyste",
+      "/vision/revue",
+      "Espace de revue"
+    ],
+    [
+      "Analyste",
+      "/vision/contrat",
+      "Demander au contrat"
+    ],
+    [
+      "Analyste",
+      "/vision/confidentialite",
+      "Confidentialité et souveraineté"
+    ],
+    [
+      "Analyste",
+      "/vision/apprentissage",
+      "Boucle d’apprentissage"
+    ],
+    [
+      "Analyste",
+      "/vision/mobile",
+      "Capture mobile du bon de réception"
+    ],
+    [
+      "Analyste",
+      "/vision/erp",
+      "Factur-X, UBL et ERP"
+    ],
+    [
+      "Analyste",
+      "/vision/roi",
+      "Simulateur de ROI"
+    ],
+    [
+      "Analyste",
+      "/ensemble",
+      "Vue d’ensemble"
+    ],
+    [
+      "Analyste",
+      "/vision/import",
+      "Importer quatre PDF"
+    ],
+    [
+      "Analyste",
+      "/vision/revue",
+      "Espace de revue"
+    ],
+    [
+      "Analyste",
+      "/vision/contrat",
+      "Demander au contrat"
+    ],
+    [
+      "Analyste",
+      "/vision/confidentialite",
+      "Confidentialité et souveraineté"
+    ],
+    [
+      "Analyste",
+      "/vision/apprentissage",
+      "Boucle d’apprentissage"
+    ],
+    [
+      "Analyste",
+      "/vision/mobile",
+      "Capture mobile du bon de réception"
+    ],
+    [
+      "Analyste",
+      "/vision/erp",
+      "Factur-X, UBL et ERP"
+    ],
+    [
+      "Analyste",
+      "/vision/roi",
+      "Simulateur de ROI"
+    ],
+    [
+      "Analyste",
+      "/atelier/PO-2026-0081/preuve/1",
+      "Atlas Composants SA"
+    ],
+    [
+      "Admin",
+      "/sante",
+      "Santé du pipeline"
+    ],
+    [
+      "Analyste",
+      "/digitalisation",
+      "Digitalisation · avant / après"
+    ],
+    [
+      "Analyste",
+      "/",
+      "Aucune alerte\nsans preuve."
+    ],
+    [
+      "Analyste",
       "/",
       "Aucune alerte\nsans preuve."
     ],
@@ -177,6 +282,46 @@
     ],
     [
       "Analyste",
+      "/vision/import",
+      "Importer quatre PDF"
+    ],
+    [
+      "Analyste",
+      "/vision/revue",
+      "Espace de revue"
+    ],
+    [
+      "Analyste",
+      "/vision/contrat",
+      "Demander au contrat"
+    ],
+    [
+      "Analyste",
+      "/vision/confidentialite",
+      "Confidentialité et souveraineté"
+    ],
+    [
+      "Analyste",
+      "/vision/apprentissage",
+      "Boucle d’apprentissage"
+    ],
+    [
+      "Analyste",
+      "/vision/mobile",
+      "Capture mobile du bon de réception"
+    ],
+    [
+      "Analyste",
+      "/vision/erp",
+      "Factur-X, UBL et ERP"
+    ],
+    [
+      "Analyste",
+      "/vision/roi",
+      "Simulateur de ROI"
+    ],
+    [
+      "Analyste",
       "/",
       "Aucune alerte\nsans preuve."
     ],
@@ -207,6 +352,7 @@
     ]
   ],
   "checks": [
+    "Huit maquettes, dépôt, revue vers Admin, clauses, estimation, clavier, thème persistant",
     "Scène WebGL et pause",
     "Reprise puis arrêt hors écran",
     "Clic sur la facture 3D",
@@ -225,18 +371,510 @@
     "Focus du menu et fermeture au clavier",
     "Mode réduit et accès à la commande sans WebGL"
   ],
+  "contrast": [
+    {
+      "path": "/vision/import",
+      "theme": "light",
+      "count": 47,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/vision/revue",
+      "theme": "light",
+      "count": 47,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/vision/contrat",
+      "theme": "light",
+      "count": 35,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/vision/confidentialite",
+      "theme": "light",
+      "count": 53,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/vision/apprentissage",
+      "theme": "light",
+      "count": 38,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/vision/mobile",
+      "theme": "light",
+      "count": 34,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/vision/erp",
+      "theme": "light",
+      "count": 48,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/vision/roi",
+      "theme": "light",
+      "count": 41,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/ensemble",
+      "theme": "dark",
+      "count": 159,
+      "min": 6.1089154565214345,
+      "failures": []
+    },
+    {
+      "path": "/vision/import",
+      "theme": "dark",
+      "count": 47,
+      "min": 6.1089154565214345,
+      "failures": []
+    },
+    {
+      "path": "/vision/revue",
+      "theme": "dark",
+      "count": 47,
+      "min": 5.707592995210017,
+      "failures": []
+    },
+    {
+      "path": "/vision/contrat",
+      "theme": "dark",
+      "count": 35,
+      "min": 6.1089154565214345,
+      "failures": []
+    },
+    {
+      "path": "/vision/confidentialite",
+      "theme": "dark",
+      "count": 53,
+      "min": 7.91271987804036,
+      "failures": []
+    },
+    {
+      "path": "/vision/apprentissage",
+      "theme": "dark",
+      "count": 38,
+      "min": 6.1089154565214345,
+      "failures": []
+    },
+    {
+      "path": "/vision/mobile",
+      "theme": "dark",
+      "count": 34,
+      "min": 6.1089154565214345,
+      "failures": []
+    },
+    {
+      "path": "/vision/erp",
+      "theme": "dark",
+      "count": 48,
+      "min": 6.1089154565214345,
+      "failures": []
+    },
+    {
+      "path": "/vision/roi",
+      "theme": "dark",
+      "count": 41,
+      "min": 7.91271987804036,
+      "failures": []
+    },
+    {
+      "path": "/atelier/PO-2026-0081/preuve/1",
+      "theme": "dark",
+      "count": 42,
+      "min": 5.707592995210017,
+      "failures": []
+    },
+    {
+      "path": "/sante",
+      "theme": "dark",
+      "count": 44,
+      "min": 6.810250074423625,
+      "failures": []
+    },
+    {
+      "path": "/digitalisation",
+      "theme": "dark",
+      "count": 47,
+      "min": 7.91271987804036,
+      "failures": []
+    },
+    {
+      "path": "/",
+      "theme": "light",
+      "count": 7,
+      "min": 9.296533616817358,
+      "failures": []
+    },
+    {
+      "path": "/",
+      "theme": "dark",
+      "count": 7,
+      "min": 9.296533616817358,
+      "failures": []
+    },
+    {
+      "path": "/digitalisation",
+      "theme": "light",
+      "count": 47,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/ensemble",
+      "theme": "light",
+      "count": 159,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/dossiers",
+      "theme": "light",
+      "count": 112,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/atelier/PO-2026-0081",
+      "theme": "light",
+      "count": 60,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/contrats",
+      "theme": "light",
+      "count": 32,
+      "min": 5.8622418734900315,
+      "failures": []
+    },
+    {
+      "path": "/atelier/PO-2026-0081",
+      "theme": "light",
+      "count": 60,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/atelier/PO-2026-0081/preuve",
+      "theme": "light",
+      "count": 41,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/atelier/PO-2026-0081/preuve/0",
+      "theme": "light",
+      "count": 41,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/atelier/PO-2026-0081/preuve/1",
+      "theme": "light",
+      "count": 42,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/atelier/PO-2026-0081/preuve/2",
+      "theme": "light",
+      "count": 43,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/atelier/PO-2026-0081/rapport",
+      "theme": "light",
+      "count": 48,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/atelier/PO-2026-0081/decision",
+      "theme": "light",
+      "count": 28,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/atelier/SIM-0080",
+      "theme": "light",
+      "count": 27,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/atelier/SIM-0079",
+      "theme": "light",
+      "count": 27,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/atelier/SIM-0078",
+      "theme": "light",
+      "count": 27,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/atelier/SIM-0077",
+      "theme": "light",
+      "count": 27,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/atelier/SIM-0076",
+      "theme": "light",
+      "count": 27,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/atelier/SIM-0075",
+      "theme": "light",
+      "count": 27,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/atelier/SIM-0074",
+      "theme": "light",
+      "count": 27,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/atelier/SIM-0073",
+      "theme": "light",
+      "count": 27,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/atelier/SIM-0072",
+      "theme": "light",
+      "count": 27,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/atelier/SIM-0071",
+      "theme": "light",
+      "count": 27,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/atelier/SIM-0070",
+      "theme": "light",
+      "count": 27,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/atelier/SIM-0069",
+      "theme": "light",
+      "count": 27,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/finance",
+      "theme": "light",
+      "count": 137,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/approbations",
+      "theme": "light",
+      "count": 41,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/atelier/PO-2026-0081",
+      "theme": "light",
+      "count": 61,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/regles",
+      "theme": "light",
+      "count": 33,
+      "min": 5.8622418734900315,
+      "failures": []
+    },
+    {
+      "path": "/atelier/PO-2026-0081/decision",
+      "theme": "light",
+      "count": 36,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/journal",
+      "theme": "light",
+      "count": 24,
+      "min": 5.8622418734900315,
+      "failures": []
+    },
+    {
+      "path": "/sante",
+      "theme": "light",
+      "count": 44,
+      "min": 5.8622418734900315,
+      "failures": []
+    },
+    {
+      "path": "/utilisateurs",
+      "theme": "light",
+      "count": 27,
+      "min": 5.8622418734900315,
+      "failures": []
+    },
+    {
+      "path": "/fournisseurs",
+      "theme": "light",
+      "count": 29,
+      "min": 5.8622418734900315,
+      "failures": []
+    },
+    {
+      "path": "/securite",
+      "theme": "light",
+      "count": 21,
+      "min": 5.8622418734900315,
+      "failures": []
+    },
+    {
+      "path": "/vision/import",
+      "theme": "light",
+      "count": 31,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/vision/revue",
+      "theme": "light",
+      "count": 31,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/vision/contrat",
+      "theme": "light",
+      "count": 19,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/vision/confidentialite",
+      "theme": "light",
+      "count": 37,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/vision/apprentissage",
+      "theme": "light",
+      "count": 22,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/vision/mobile",
+      "theme": "light",
+      "count": 18,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/vision/erp",
+      "theme": "light",
+      "count": 32,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/vision/roi",
+      "theme": "light",
+      "count": 25,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/",
+      "theme": "dark",
+      "count": 5,
+      "min": 9.296533616817358,
+      "failures": []
+    },
+    {
+      "path": "/digitalisation",
+      "theme": "light",
+      "count": 31,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/sante",
+      "theme": "light",
+      "count": 28,
+      "min": 5.8622418734900315,
+      "failures": []
+    },
+    {
+      "path": "/ensemble",
+      "theme": "light",
+      "count": 144,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/atelier/PO-2026-0081/preuve/1",
+      "theme": "light",
+      "count": 26,
+      "min": 5.373639062337667,
+      "failures": []
+    },
+    {
+      "path": "/",
+      "theme": "dark",
+      "count": 5,
+      "min": 9.296533616817358,
+      "failures": []
+    }
+  ],
   "resources": [
-    "/assets/index-C-1cc--_.js",
-    "/assets/index-8Ko8YCy3.css",
+    "/assets/index-xJVdmvet.js",
+    "/assets/index-Bn2ozFLu.css",
     "/assets/inter-latin-600-normal-LgqL8muc.woff2",
     "/assets/space-grotesk-latin-700-normal-RjhwGPKo.woff2",
     "/assets/inter-latin-500-normal-Cerq10X2.woff2",
     "/assets/inter-latin-400-normal-C38fXH4l.woff2",
     "/assets/demo-9MogwpIv.js",
-    "/assets/Charts-DjF_GGEG.js",
-    "/assets/with-selector-DQS_m9o0.js"
+    "/assets/Charts-BJT_0k1C.js",
+    "/assets/with-selector-CZ31veMv.js"
   ],
-  "requests": 350,
+  "requests": 618,
   "errors": [],
   "external": []
 }
