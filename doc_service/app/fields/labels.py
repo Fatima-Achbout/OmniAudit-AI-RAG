@@ -292,7 +292,10 @@ TAX_ID_LABELS = (
     "tva intracommunautaire",
     "siret",
 )
-CONTACT_LABELS = ("tel", "telephone", "phone", "fax", "gsm", "mobile", "email", "e mail", "web", "site", "website")
+CONTACT_LABELS = (
+    "tel", "telephone", "phone", "fax", "gsm", "mobile",
+    "email", "e mail", "web", "site", "website",
+)
 """Contact lines of a party block: skipped, they neither end the block nor join the address."""
 
 GuessedField = tuple[str, ValueKind, frozenset[str], bool]

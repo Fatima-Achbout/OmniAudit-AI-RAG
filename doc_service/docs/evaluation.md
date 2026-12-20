@@ -3,7 +3,7 @@
 The specification's acceptance target: **at least 95 % of mandatory fields extracted, on an
 annotated test set**. The development samples (`data/samples/`, see
 [fields.md](fields.md) and [validation.md](validation.md)) cannot measure it: the rules were
-written and corrected while looking at them. This page describes five separate test sets,
+written and corrected while looking at them. This page describes six separate test sets,
 the protocol, and their results:
 
 - **set 1** (`data/eval/`): frozen, run once on the rules of step 8 (72.2 % after an
@@ -18,10 +18,28 @@ the protocol, and their results:
   local-model fallback was written, to measure the rules with and without it; a development
   set since its runs;
 - **set 5** (`data/eval5/`): another seed and its own new variants, frozen **before** the table
-  reading by column geometry was written, to measure line items under unknown column titles.
+  reading by column geometry was written, to measure line items under unknown column titles;
+- **jeu 6** (`data/eval6/`) : titres et libellés inédits, gelés avant les changements
+  de classification et d’extraction des en-têtes.
 
 An external check on public invoices drawn by someone else (FATURA) is described in
 [fatura.md](fatura.md).
+
+## Indépendance des évaluations depuis `580aab7`
+
+Depuis `580aab7`, les règles reconnaissent « Invoice ID » comme numéro de facture.
+Les deux jeux suivants contiennent ce libellé et ne constituent donc plus des tests
+indépendants des règles actuelles.
+
+- **Jeu synthétique 3** (`data/eval3/`) — la variante anglaise de `invoice_number`
+  figure dans `SET_3_VARIANTS` et dans la [sortie brute](evaluation_run_set3.txt).
+  Le test de garde autorise uniquement cette intersection pour ce jeu.
+- **Échantillon externe FATURA** (`data/fatura/manifest.json`) — le [rapport](fatura.md)
+  documente les numéros précédés de « INVOICE ID » dans la [sortie brute](fatura_run.txt).
+  Une partie de cet échantillon a aussi servi au développement des règles.
+
+Les résultats historiques restent ceux des versions évaluées. Ils ne mesurent pas
+les performances de la version actuelle.
 
 ## Set 1 (`data/eval/`)
 

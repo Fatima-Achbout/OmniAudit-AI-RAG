@@ -1,0 +1,161 @@
+import type { AuditReport, ExtractionResult } from './schemas'
+import type { Row } from './index'
+
+export type Account = { id: string; email: string; role: 'admin' | 'analyste' | 'approbateur'; permissions: string[] }
+export type Summary = Omit<Row, 'risk' | 'amount' | 'penalty'> & {
+  risk: Row['risk'] | null
+  amount: number | null
+  penalty: number | null
+  devise: string | null
+  contrat: string | null
+  affectation_id: string
+  version: number
+  obsolete: boolean
+}
+export const pieces = {
+  invoice: 'Facture', purchase_order: 'Bon de commande',
+  goods_received_note: 'Bon de réception', contract: 'Contrat',
+}
+export type Kind = keyof typeof pieces
+export type Piece = { id: string; type: Kind; nom: string }
+export type Detail = Summary & { documents: Piece[] }
+type Progress = {
+  statut: Summary['status']
+  avancement: { pieces: number; attendues: number; etape: string | null }
+  avertissements: string[]
+  erreur: string | null
+}
+export const choices = {
+  approuver: 'Approuver', rejeter: 'Rejeter', demander_verification: 'Demander une vérification',
+}
+export type Correction = { document_id: string; field_path: string; ancienne: string | null; nouvelle: string }
+export type Review = { decision: keyof typeof choices; motif: string; corrections: Correction[] }
+type History = { decisions: (Review & { id: string; report_version: number; created_at: string; user_id: string })[] }
+type Event = { id: string; action: string; dossier_id: string | null; user_id: string; created_at: string }
+type Page<T> = { items: T[]; page: number; page_size: number; total: number }
+type Filters = Record<string, string>
+const root = '/api/v1'
+const dossier = (id: string) => root + '/dossiers/' + encodeURIComponent(id)
+const documentPath = (id: string) => root + '/documents/' + encodeURIComponent(id)
+const json = (body: unknown) => ({
+  method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+})
+const unavailable = 'Plateforme locale indisponible. Vérifiez les services puis réessayez.'
+const expired = 'Session expirée ou invalide. Reconnectez-vous.'
+
+export class HttpApi {
+  private token = ''
+  private timer?: number
+  constructor(private onExpire: (message: string) => void = () => {}) {}
+
+  logout() {
+    window.clearTimeout(this.timer)
+    this.token = ''
+  }
+
+  private expire() {
+    this.logout()
+    this.onExpire(expired)
+  }
+
+  private async request(path: string, init: RequestInit = {}) {
+    const login = path === '/auth/login'
+    const token = this.token
+    if (!login && !token) throw Error('Session indisponible. Connectez-vous.')
+    const headers = new Headers(init.headers)
+    if (!login) headers.set('Authorization', 'Bearer ' + token)
+    let response: Response
+    try {
+      response = await fetch(path, { ...init, headers, credentials: 'omit', cache: 'no-store', redirect: 'error' })
+    } catch {
+      throw Error(unavailable)
+    }
+    if (!login && token !== this.token) throw Error(expired)
+    if (response.status === 401) {
+      if (!login) this.expire()
+      throw Error(login ? 'E-mail ou mot de passe incorrect.' : expired)
+    }
+    if (!response.ok) {
+      const data = await response.json().catch(() => null)
+      throw Error(data?.message || unavailable)
+    }
+    return response
+  }
+
+  private async read<T>(path: string, init?: RequestInit): Promise<T> {
+    const response = await this.request(path, init)
+    return response.json().catch(() => { throw Error('Réponse illisible. Réessayez.') })
+  }
+
+  async login(email: string, password: string) {
+    this.logout()
+    const auth = await this.read<{ access_token: string; expires_in: number }>('/auth/login', json({ email, password }))
+    this.token = auth.access_token
+    this.timer = window.setTimeout(() => this.expire(), auth.expires_in * 1000)
+    try {
+      return await this.read<Account>(root + '/utilisateurs/me')
+    } catch (error) {
+      this.logout()
+      throw error
+    }
+  }
+
+  async portfolio(filters: Filters = {}) {
+    const rows: Summary[] = []
+    for (let page = 1; ; page++) {
+      const query = new URLSearchParams({ ...filters, page: String(page), page_size: '100' })
+      const result = await this.read<Page<Summary>>(root + '/dossiers?' + query)
+      rows.push(...result.items)
+      if (!result.items.length || rows.length >= result.total) return rows
+    }
+  }
+
+  journal(filters: Filters, page: number) {
+    const query = new URLSearchParams({ ...filters, page: String(page) })
+    return this.read<Page<Event>>(root + '/journal?' + query)
+  }
+
+  create(body: { fournisseur: string; contrat: string; affectation_id?: string }) {
+    return this.read<{ id: string }>(root + '/dossiers', json(body))
+  }
+
+  upload(id: string, kind: Kind, file: File) {
+    const body = new FormData()
+    body.set('type_document', kind)
+    body.set('file', file)
+    return this.read<{ message: string | null }>(dossier(id) + '/documents', { method: 'POST', body })
+  }
+
+  audit(id: string) {
+    return this.read<{ id: string | null; avertissements: string[] }>(dossier(id) + '/rapprochements', { method: 'POST' })
+  }
+
+  async detail(id: string) {
+    const [item, progress, history] = await Promise.all([
+      this.read<Detail>(dossier(id)),
+      this.read<Progress>(dossier(id) + '/statut'),
+      this.read<History>(dossier(id) + '/historique'),
+    ])
+    const report = item.version && !item.obsolete
+      ? await this.read<AuditReport>(dossier(id) + '/rapport?version=' + item.version) : null
+    return { item, progress, history, report }
+  }
+
+  extraction(id: string) {
+    return this.read<ExtractionResult>(documentPath(id) + '/extraction')
+  }
+
+  decide(id: string, version: number, key: string, review: Review) {
+    return this.read<{ id: string }>(dossier(id) + '/decisions', json({
+      ...review, version, idempotency_key: key,
+    }))
+  }
+
+  async pdf(id: string) {
+    return (await this.request(documentPath(id) + '/pdf')).blob()
+  }
+
+  async export(id: string, version: number, format: 'json' | 'csv') {
+    return (await this.request(dossier(id) + '/export?format=' + format + '&version=' + version)).blob()
+  }
+}

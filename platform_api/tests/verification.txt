@@ -1,0 +1,33 @@
+Migration Alembic et nombre initial de comptes
+0001 (head)
+0
+
+Test PostgreSQL isolé
+.                                                                        [100%]
+1 passed, 12 deselected in 0.71s
+
+Deux appels du seed dans une transaction PostgreSQL annulée
+[('admin', 1), ('approbateur', 1), ('analyste', 1)]
+
+Suite sans PLATFORM_DATABASE_URL
+...........s........                                                     [100%]
+19 passed, 1 skipped in 4.05s
+
+Révision, suite avec PostgreSQL, Ruff, smoke.ps1 et nombre final de comptes
+0001 (head)
+....................                                                     [100%]
+20 passed in 4.28s
+All checks passed!
+20 files already formatted
+Session PostgreSQL temporaire, annulation à la fermeture.
+8000 démarré
+8001 démarré
+8002 démarré
+8003 démarré
+invoice À traiter
+purchase_order À traiter
+goods_received_note À traiter
+contract À traiter sample
+Audit Écart non justifié détecté ['late_delivery', 'price_variance', 'quantity_over_po'] clauses 25
+OK e1861f83-c92f-4ca0-a2e1-667401ead9d2 7 événements
+0

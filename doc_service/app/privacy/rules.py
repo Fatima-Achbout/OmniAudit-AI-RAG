@@ -17,7 +17,6 @@ import unicodedata
 from doc_service.app.classification.rules import EXCLUDED_TITLES, LABELS, TITLES, normalise
 from doc_service.app.fields import labels as field_labels
 
-
 _UPPER = "A-ZÀ-ÖØ-Þ"
 _LOWER = "a-zß-öø-ÿ"
 _TITLE_TOKEN = rf"[{_UPPER}][{_LOWER}]+(?:[-'’][{_UPPER}{_LOWER}][{_LOWER}]*)*"

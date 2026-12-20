@@ -1,4 +1,8 @@
-# FATURA Development Latest Run (`dev` split, 500 invoices)
+# FATURA — données de développement (`dev`, 500 factures)
+
+> Les 92,0 % correspondent aux données utilisées pour ajuster les règles.
+> Ce score ne mesure pas la performance sur un test indépendant.
+> Voir le [résultat historique de l’échantillon gelé](fatura_run.txt).
 
 - **Updated:** `2026-12-18 04:13:19 UTC` *(overwritten automatically on every run)*
 - **Documents:** `500` (`types={'invoice': 500}`)

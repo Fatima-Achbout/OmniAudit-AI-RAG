@@ -5,7 +5,6 @@ param(
     [string]$Split = "dev",
     [int]$Limit = 20,
     [string]$Models = "all",
-    [string]$FaturaRoot = "C:\Users\Moaad\Desktop\Projects\FATURA\invoices_dataset_final",
     [switch]$List,
     [switch]$Notify
 )
@@ -29,8 +28,7 @@ $CmdArgs = @(
     "--dataset", $Dataset,
     "--split", $Split,
     "--limit", "$Limit",
-    "--models", $Models,
-    "--root", $FaturaRoot
+    "--models", $Models
 )
 
 & $Python @CmdArgs
