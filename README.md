@@ -1,26 +1,167 @@
-# OmniAudit AI — Offline Sovereign AP & Contract Control
+# OmniAudit AI — Sovereign Accounts Payable & Contract Intelligence Platform
 
-**OmniAudit AI** is a 100% local, on-premise Accounts Payable (AP) and Contract Verification platform combining CPU OCR, deterministic 3-way matching, local Contract RAG, and role-based audit workflows (**Analyst**, **Approver**, **Admin**).
+![Offline Sovereign](https://img.shields.io/badge/Deployment-100%25%20Offline%20On--Premise-0F172A?style=flat-square)
+![Hardware Budget](https://img.shields.io/badge/Hardware-4%20GB%20VRAM%20%7C%2016%20GB%20RAM-2563EB?style=flat-square)
+![Python](https://img.shields.io/badge/Backend-Python%20%7C%20FastAPI%20%7C%20PostgreSQL%20pgvector-16A34A?style=flat-square)
+![Frontend](https://img.shields.io/badge/Frontend-React%2019%20%7C%20TypeScript%20%7C%20Three.js-0284C7?style=flat-square)
+![Tests](https://img.shields.io/badge/Automated%20Tests-2%2C764%20Passing-15803D?style=flat-square)
+
+**OmniAudit AI** is an enterprise-grade, **100% local and sovereign** Accounts Payable (AP) auditing and contract verification platform. It automates three-way matching (**Invoice ↔ Purchase Order ↔ Goods Received Note**) and verifies every financial discrepancy directly against supplier contracts with verbatim, page-level citations — without sending a single byte of sensitive financial data to external cloud AI APIs.
+
+---
+
+## Executive Summary & Business Impact
+
+Enterprise finance teams routinely lose 1–3% of procurement spend to undetected unit-price overbilling, quantity discrepancies against warehouse receipts, duplicate invoices, and unapplied late-delivery penalties. Cloud-only AI tools are frequently blocked by corporate data-sovereignty, GDPR, and banking compliance policies, while naive LLM pipelines hallucinate numbers and contract clauses.
+
+**OmniAudit AI solves this through strict separation of concerns:**
+- **Deterministic `Decimal` Engine** handles 100% of financial arithmetic, tax verification, tolerance caps, and duplicate detection.
+- **Hybrid Local Contract RAG (`pgvector` + `BM25` + `RRF`)** retrieves exact contractual clauses and verifies every quoted passage and 1-based page number in Python before presenting it.
+- **Mandatory Human-in-the-Loop (`HITL`) Governance** enforces role-based segregation of duties (**AP Analyst**, **Finance Approver**, **System Admin**) and logs every action in a tamper-proof PostgreSQL audit journal.
+
+---
+
+## Engineering Highlights
+
+- **Edge & Sovereign Hardware Optimization:** Runs the full stack — CPU OCR (`RapidOCR` ONNX), CPU multilingual embeddings (`FastEmbed`), PostgreSQL + `pgvector`, Redis/Celery, MinIO, and quantized local LLM inference (`Phi-3.5-mini` 3.8B q4 via Ollama) — inside a strict **4 GB VRAM / 16 GB RAM** envelope.
+- **Deterministic Multi-Agent State Machine (`A1 → A2 → [A3] → A4`):** Avoids brittle autonomous LLM loops in regulated finance by combining deterministic routing, conditional RAG invocation, per-step latency telemetry (`duration_ms`), fault isolation, and optional **Semantic Kernel** plugin integration.
+- **Adversarial AI Security & Fail-Closed Guardrails:** Tested against embedded PDF prompt injection (`CTR-INJ-001`), missing-clause abstention (`CTR-NOANS-001`), and deterministic `Decimal` overrides that prevent the LLM from excusing over-cap price hikes or unapplied late-delivery penalties.
+- **End-to-End Traceability:** Every extracted value carries its source document, page number, and bounding-box coordinates (`bbox`), allowing finance reviewers to visually inspect highlighted evidence alongside draft supplier dispute letters.
+
+---
 
 ## System Architecture
 
 ```mermaid
-flowchart LR
-    UI["frontend_html/ (RBAC UI: Analyst · Approver · Admin)"] --> API["reconciliation_service (FastAPI + A1-A4 Agents)"]
-    API --> DOC["doc_service (CPU OCR & Field Extraction)"]
-    API --> RAG["rag_service (Local Contract RAG & Citations)"]
+flowchart TB
+    UI["frontend (:5173)<br/>React 19 · TypeScript · Tailwind · Three.js 3D Twin<br/>Role-Based Views: Analyste · Approbateur · Admin"]
+    API["platform_api (:8003)<br/>FastAPI · Argon2id + HS256 JWT · RBAC · Report Versioning · Immutable Audit Log"]
+    DOC["doc_service (:8001)<br/>PyMuPDF · RapidOCR ONNX (CPU) · Layout Parser · Presidio PII Masking"]
+    RAG["rag_service (:8000)<br/>FastEmbed CPU · pgvector + BM25 + RRF · Ollama Phi-3.5-mini · Quote Verifier"]
+    REC["reconciliation_service (:8002)<br/>Python Decimal 3-Way Engine · State-Machine Orchestrator (A1 -> A2 -> [A3] -> A4)"]
+
+    PG[("PostgreSQL 16 + pgvector (:5433)")]
+    MINIO[("MinIO S3 Storage (:9000)")]
+    REDIS[("Redis + Celery (:6379)")]
+    OLLAMA["Ollama Local LLM (:11434)"]
+
+    UI <-->|"REST API (/api/v1, /auth)"| API
+    API <--> DOC
+    API <--> RAG
+    API <--> REC
+    REC <-->|"Clause Verification"| RAG
+    API --- PG
+    API --- MINIO
+    DOC --- REDIS
+    RAG --- PG
+    RAG --- REDIS
+    RAG --- OLLAMA
 ```
 
-## Multi-Agent Audit Pipeline (A1–A4)
+### Multi-Agent Audit Pipeline (`A1 → A2 → [A3] → A4`)
 
-- **A1 (Document Agent):** Normalizes OCR outputs (Invoice, PO, GRN) and flags missing documents or low-confidence fields.
-- **A2 (Reconciliation Agent):** Executes deterministic 3-way matching (price, quantity, tax totals, duplicates) with `Decimal` precision.
-- **A3 (Contract Evidence Agent):** Retrieves exact supplier contract clauses and page citations via `rag_service`.
-- **A4 (Synthesis & Routing Agent):** Computes overall risk (`LOW` / `MEDIUM` / `HIGH` / `CRITICAL`), routes approvals, and drafts dispute letters.
+| Agent | Role | Input | Output & Guardrail |
+| :--- | :--- | :--- | :--- |
+| **A1 — Document Agent** | Validation & Normalization | OCR JSON, pages, `bbox` | Schema-validated documents; flags missing files or uncertain OCR fields (*À vérifier*) |
+| **A2 — Reconciliation Agent** | Deterministic 3-Way Math | Invoice, PO, GRN(s) | Exact `Decimal` price, quantity, tax, and duplicate-invoice discrepancies (zero LLM math) |
+| **A3 — Contract Auditor** | Conditional Hybrid RAG | RAG-eligible discrepancies | Verbatim clause quote + page number + fail-closed `Decimal` cap/penalty enforcement; skipped when 0 variances |
+| **A4 — Synthesis Agent** | Executive Summary & Routing | A1–A3 outputs | Risk level (`low` / `medium` / `high` / `critical`), structured report, and draft dispute letter (suppressed on internal `missing_document`) |
 
-## Services & Documentation
+---
 
-- **[`doc_service/README.md`](./doc_service/README.md)** — Offline OCR, layout/column parsing, PII detection, and schema validation.
-- **[`rag_service/README.md`](./rag_service/README.md)** — Local contract indexing, clause retrieval, and security guardrails.
-- **[`reconciliation_service/README.md`](./reconciliation_service/README.md)** — Deterministic 3-way matching, A1–A4 audit agents, risk routing, and dispute letters.
-- **`frontend_html/`** — Interactive RBAC web interface for Analyst, Approver, and Admin.
+## Technology Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React 19, TypeScript, Vite, Tailwind CSS, Recharts, Three.js / React Three Fiber, Vitest |
+| **Core Platform API** | FastAPI, SQLAlchemy 2, Alembic, PostgreSQL 16 (`psycopg3`), Argon2id, PyJWT (HS256) |
+| **Document Intelligence** | PyMuPDF, RapidOCR (PP-OCRv4 ONNX CPU), OpenCV, Presidio + spaCy PII Masking, Pydantic v2 |
+| **Contract RAG & Local AI** | FastEmbed (`paraphrase-multilingual-MiniLM-L12-v2`, CPU), `pgvector`, PostgreSQL Full-Text (`tsvector`), RRF, Ollama (`phi3.5:3.8b`), Semantic Kernel |
+| **Async & Infrastructure** | Docker Compose, Redis 7, Celery (`--concurrency=1`), MinIO (S3-compatible local storage) |
+
+---
+
+## Measured Benchmarks & Quality Assurance
+
+All core components are evaluated independently on real and public datasets rather than end-to-end approximations:
+
+| Component | Automated Suite | Measured Production Metrics |
+| :--- | :---: | :--- |
+| **OCR (`doc_service`)** | **2,203 pytest passed** | **FATURA `dev`:** `92.0%` field accuracy (`2.02s` median) · **FATURA `test`:** `90.7%` field accuracy (`2.39s` median, `0` silent errors) |
+| **Contract RAG (`rag_service`)** | **506 pytest passed** | **47-question gold set (`FastEmbed`):** Hybrid RRF `Recall@1 = 95.0%`, `Recall@3 = 100%`, `Recall@5 = 100%`, `MRR = 0.975` |
+| **Agents & Math (`reconciliation_service`)** | **55 pytest passed** | Full coverage of 7 deterministic edge cases (`case_01`–`case_07`), prompt-injection (`CTR-INJ-001`), and abstention (`CTR-NOANS-001`) |
+| **Frontend (`frontend`)** | **TypeScript strict (`tsc`) + Vitest** | Zero type errors across Landing, 3D Digital Twin, Connected RBAC Cockpit, and Vision views |
+
+---
+
+## Security & Governance by Design
+
+- **Role-Based Access Control (RBAC):** Strict segregation of duties — `analyste` creates/instructs dossiers, `approbateur` executes final financial decisions with mandatory reason and idempotency key, `admin` manages users/roles and monitors pipeline health.
+- **Tamper-Proof Audit Log:** PostgreSQL database triggers block `UPDATE`, `DELETE`, and `TRUNCATE` on `platform.audit_log`.
+- **PII Protection:** Automated Presidio + spaCy masking strips sensitive personal identifiers during document extraction.
+- **Zero-Hallucination Citation Verification:** Every RAG quote is programmatically checked against the retrieved chunk text and page number; low-relevance queries fast-exit with `no_relevant_clause`.
+
+---
+
+## Quickstart (Local Deployment)
+
+### Prerequisites
+- Docker Desktop (PostgreSQL `pgvector`, Redis, MinIO)
+- Python 3.11+ & Node.js 20+
+- Ollama running locally with `phi3.5:3.8b` (optional for mock/CPU-only testing)
+
+### 1. Start Local Infrastructure
+```powershell
+docker compose up -d postgres redis minio
+```
+
+### 2. Initialize Environment & Database (First Time Only)
+Copy `.env.example` to `.env`, then run migrations and seed the 3 role accounts (`analyste@omniaudit.local`, `approbateur@omniaudit.local`, `admin@omniaudit.local`):
+```powershell
+. .\scripts\load-env.ps1
+python -m alembic -c platform_api\alembic.ini upgrade head
+$env:PLATFORM_SEED_PASSWORD = "OmniAudit2026!"
+python -m platform_api.seed
+Remove-Item Env:PLATFORM_SEED_PASSWORD
+```
+
+### 3. Launch the Full Stack (1 Command)
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\start-all.ps1 -Minimized
+```
+Open **http://localhost:5173** to access the 3D Digital Twin home page and role-based audit cockpit.
+
+To stop all services cleanly:
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\stop-all.ps1
+```
+
+### 4. Seed Real Company PDFs & Run Unified System Tests
+```powershell
+# Organize & process real company PDF bundles (Invoice + PO + GRN + Contract)
+python scripts\seed_live_dossiers.py --limit 10
+
+# Run all 2,764 automated tests + live E2E verification report
+powershell -ExecutionPolicy Bypass -File scripts\run-all-tests.ps1 -Notify
+```
+
+---
+
+## Services & Technical Documentation
+
+| Module | Port | Documentation |
+| :--- | :---: | :--- |
+| **`doc_service`** | `:8001` | [`doc_service/README.md`](./doc_service/README.md) — OCR pipeline, schema exports, FATURA evaluation |
+| **`rag_service`** | `:8000` | [`rag_service/README.md`](./rag_service/README.md) · [`docs/01–06`](./rag_service/docs/) — ADRs, chunking, hybrid RRF, security & benchmarks |
+| **`reconciliation_service`** | `:8002` | [`reconciliation_service/README.md`](./reconciliation_service/README.md) — `Decimal` engine, A1–A4 state machine, fixtures |
+| **`platform_api`** | `:8003` | [`platform_api/README.md`](./platform_api/README.md) — Auth/RBAC, Alembic migrations, audit triggers |
+| **`frontend`** | `:5173` | [`frontend/README.md`](./frontend/README.md) — React 19 UI, Three.js digital twin, connected & demo modes |
+
+---
+
+## Team
+
+Built as an engineering capstone project in **Digital Transformation & Artificial Intelligence (TDIA)**:
+- **Chaimae Ouhadi**
+- **Fatima Achbout**
+- **Moaad Daoudi**
