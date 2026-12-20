@@ -1,6 +1,6 @@
 # OmniAudit AI · Interface React
 
-La phase 1 couvre le parcours de contrôle fournisseur, de la vue d’ensemble à la décision motivée. L’application fonctionne localement sans serveur métier actif. Les données sont synthétiques. Aucun service distant, compte utilisateur ou abonnement n’est nécessaire pour la démonstration.
+Les phases 1 et 2 couvrent le contrôle fournisseur, du jumeau numérique à la décision motivée. L’application fonctionne localement sans serveur métier actif. Les données sont synthétiques. Aucun service distant, compte utilisateur ou abonnement n’est nécessaire pour la démonstration.
 
 ## Lancement
 
@@ -16,6 +16,8 @@ Ouvrir le serveur local sur le port 5173. Après arrêt du serveur avec Ctrl+C, 
 
 ## Parcours conseillé
 
+Depuis l’accueil `/`, sélectionner une pièce du jumeau numérique ou un écart pour ouvrir sa preuve. Les boutons sous la scène donnent les mêmes accès au clavier. Le sceau ouvre les clauses. En mode Admin, une demande de preuve ouvre la vue Analyste. Le bouton **Entrer dans le cockpit** mène à la page principale du rôle actif, par défaut `/ensemble`.
+
 1. Dans **Vue d’ensemble**, choisir **Démo seule** pour isoler Atlas Composants SA. La sélection initiale inclut aussi les simulations.
 2. Ouvrir le dossier démo, comparer commande, réception et facture, puis choisir un écart de prix, de quantité ou de délai.
 3. Changer de pièce et agrandir la page. Le surlignage utilise les coordonnées en points de l’extraction. Pour la quantité, la commande complète les deux références du rapport.
@@ -29,10 +31,15 @@ Le rôle reste dans la session de l’onglet. Les décisions de démonstration r
 - **Sorties des services** — `src/data/demo.json` contient les trois résultats d’extraction de la démo et la réponse à `POST /reconcile` obtenue avec TestClient en profil local. Les pages PNG de `public/evidence/` proviennent des PDF. Le générateur vérifie chaque citation dans le contrat local. Ce parcours est conçu pour le scénario Atlas et ses trois écarts.
 - **Simulations** — Les douze autres dossiers déterministes ont `simulated: true`. Seules leurs synthèses sont disponibles. Aucun document ou justificatif ne leur est attribué.
 - **Indicateurs** — Les montants HT sont additionnés en centimes. Le risque retient les dossiers élevés ou critiques. Les taux de pénalité sont en points de base. Le maximum est affiché car une somme des taux ne représenterait pas une pénalité. Le montant de la pénalité Atlas en euros reste à confirmer. Les champs incertains portent le statut `uncertain`. La date de référence est la date de facture. La comparaison utilise le mois précédent disponible avec les mêmes filtres. Les périodes partielles ne sont pas extrapolées.
-- **Administration** — Consultation des rôles et du contrat de démo. Aucun compte réel, événement de sécurité ou diagnostic de service n’est simulé en phase 1. Le schéma de santé animé est prévu en phase 2, avec la 3D et le récit de digitalisation.
+- **Administration** — Consultation des rôles et du contrat de démo. Le schéma animé de `/sante` montre les ports prévus et des statuts simulés. Il n’envoie aucune requête aux services. Aucun compte réel ni événement de sécurité n’est créé.
+- **Digitalisation** — Le récit `/digitalisation` reprend les sections 1, 5 et 6 du [dossier Innovation](../docs/innovation/innovation_digitalisation.md). Les trois écarts retrouvés sont documentés dans le [rapport brut](../docs/innovation/preuves/reconcile_local_2026-12-20.json). Le profil local simule la recherche contractuelle et le modèle de langage. Le coût de licence et la durée indicative de l’OCR sont des estimations. Le gain de temps et le coût total restent non mesurés.
 - **Vision** — Les écrans prospectifs, la palette de commandes et la bascule des thèmes sont réservés à la phase 3. Les variables de couleurs des deux thèmes sont définies dans `src/style.css`.
 
 ## Architecture
+
+`Landing.tsx` affiche le schéma SVG en attendant le chargement de `Scene.tsx`, ou si WebGL 2 manque. Les plaques, le sceau et les faisceaux sont des géométries locales. Les libellés utilisent Html et les polices embarquées. `twin.ts` relie chaque pièce et chaque écart au rapport via les données transmises par la couche API.
+
+Le rendu à la demande limite le ratio de pixels à 1,5. L’animation demande au maximum une trentaine de rafraîchissements par seconde via sa minuterie et s’arrête après huit secondes, sur pause ou hors écran. La préférence de mouvement réduit fige le jumeau et désactive les transitions du récit. `Story.tsx` charge GSAP et ScrollTrigger uniquement à l’ouverture du récit. Vite signale la taille du module 3D différé. La fluidité sur un portable sans carte dédiée reste à mesurer.
 
 `src/App.tsx` porte le routage et les menus. `Dashboard.tsx` partage les filtres avec `model.ts` et charge `Charts.tsx` à la demande. `Audit.tsx` présente les pièces, le rapport et la revue humaine. Les polices Inter et Space Grotesk sont embarquées via Fontsource.
 
@@ -63,4 +70,4 @@ Pop-Location
 
 Le dernier script lance la prévisualisation sur le port 4173 et Chrome sans fenêtre avec un profil dédié ignoré par Git. Définir `CHROME_PATH` si Chrome se trouve ailleurs. Le script vide uniquement les données de cette origine dans le profil de contrôle. Il surveille les requêtes et la console de la page, ouvre les routes des trois rôles, vérifie les preuves et la décision, puis teste deux vues mobiles avec mouvement réduit. Voir [le relevé brut](docs/verification.json) et [les captures](docs/captures/).
 
-La vérification navigateur ne constitue pas une certification d’accessibilité. La lecture avec un lecteur d’écran et la couverture exhaustive des tailles d’écran restent à vérifier.
+Les captures de la phase 2 portent le préfixe `p2-`. Le contrôle inclut le clic sur la facture en WebGL, la pause, la reprise, la sortie de l’écran, le récit, le pipeline et le repli SVG en simulant une absence de contexte graphique. La vérification navigateur ne constitue pas une certification d’accessibilité. La lecture avec un lecteur d’écran et la couverture exhaustive des tailles d’écran restent à vérifier.

@@ -23,7 +23,7 @@ type Props = {data:Portfolio, title:string, path:string, log:Decision[], charts:
 
 export default function Dashboard({data,title,path,log,charts}:Props) {
   const [filters,set] = useState(initial)
-  const overview = path==='/' || path==='/finance'
+  const overview = path==='/ensemble' || path==='/finance'
   const base = path==='/approbations' ? data.rows.filter(r=>!r.simulated && data.report.assigned_role==='finance_manager') : data.rows
   const rows = filterRows(base,filters)
   const k = metrics(rows)

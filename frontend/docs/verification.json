@@ -3,6 +3,16 @@
     [
       "Analyste",
       "/",
+      "Aucune alerte\nsans preuve."
+    ],
+    [
+      "Analyste",
+      "/digitalisation",
+      "Digitalisation · avant / après"
+    ],
+    [
+      "Analyste",
+      "/ensemble",
       "Vue d’ensemble"
     ],
     [
@@ -168,15 +178,40 @@
     [
       "Analyste",
       "/",
+      "Aucune alerte\nsans preuve."
+    ],
+    [
+      "Analyste",
+      "/digitalisation",
+      "Digitalisation · avant / après"
+    ],
+    [
+      "Admin",
+      "/sante",
+      "Santé du pipeline"
+    ],
+    [
+      "Analyste",
+      "/ensemble",
       "Vue d’ensemble"
     ],
     [
       "Analyste",
       "/atelier/PO-2026-0081/preuve/1",
       "Atlas Composants SA"
+    ],
+    [
+      "Analyste",
+      "/",
+      "Aucune alerte\nsans preuve."
     ]
   ],
   "checks": [
+    "Scène WebGL et pause",
+    "Reprise puis arrêt hors écran",
+    "Clic sur la facture 3D",
+    "Progression ScrollTrigger",
+    "Graphiques sans les modules de la scène et du récit",
     "Sélection du mois et comparaison",
     "Filtre Démo seule",
     "Zone visible 0 / 0",
@@ -187,9 +222,21 @@
     "Zone visible 2 / 0",
     "Zone visible 2 / 1",
     "Motif obligatoire et journal après rechargement",
-    "Focus du menu et fermeture au clavier"
+    "Focus du menu et fermeture au clavier",
+    "Mode réduit et accès à la commande sans WebGL"
   ],
-  "requests": 292,
+  "resources": [
+    "/assets/index-C-1cc--_.js",
+    "/assets/index-8Ko8YCy3.css",
+    "/assets/inter-latin-600-normal-LgqL8muc.woff2",
+    "/assets/space-grotesk-latin-700-normal-RjhwGPKo.woff2",
+    "/assets/inter-latin-500-normal-Cerq10X2.woff2",
+    "/assets/inter-latin-400-normal-C38fXH4l.woff2",
+    "/assets/demo-9MogwpIv.js",
+    "/assets/Charts-DjF_GGEG.js",
+    "/assets/with-selector-DQS_m9o0.js"
+  ],
+  "requests": 350,
   "errors": [],
   "external": []
 }

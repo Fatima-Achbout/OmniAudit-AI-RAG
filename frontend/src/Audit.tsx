@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, NavLink, useParams } from 'react-router-dom'
+import { Link, NavLink, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ZoomIn, ZoomOut } from 'lucide-react'
 import { actions, api, type Decision, type Portfolio, type Role } from './api'
 import { date, kinds, money, risks } from './model'
@@ -44,7 +44,7 @@ export function Clauses({data,index,readOnly=false}: {data:Portfolio,index?:numb
 }
 
 function Proof({data,index}: {data:Portfolio,index:number}) {
-  const [selected,select] = useState(0)
+  const [params,setParams] = useSearchParams()
   const [zoom,setZoom] = useState(false)
   const f = data.report.findings[index]
   const detail = explanations(data)[index]
@@ -54,6 +54,7 @@ function Proof({data,index}: {data:Portfolio,index:number}) {
   function key(id:string) {
     return (Object.keys(data.docs) as (keyof Portfolio['docs'])[]).find(k=>data.docs[k].document_id===id)!
   }
+  const selected = Math.max(0,proofs.findIndex(p=>key(p.document_id)===params.get('piece')))
   const proof = proofs[selected]
   const doc = key(proof.document_id)
   const page = data.docs[doc].pages[proof.page-1]
@@ -63,7 +64,7 @@ function Proof({data,index}: {data:Portfolio,index:number}) {
     <section className="panel">
       <div className="line"><h2>Pièce justificative</h2>
         <button onClick={()=>setZoom(!zoom)}>{zoom?<ZoomOut size={16}/>:<ZoomIn size={16}/>}{zoom?'Page entière':'Agrandir'}</button></div>
-      <div className="choices">{proofs.map((p,j)=><button key={p.document_id} aria-pressed={selected===j} onClick={()=>select(j)}>{titles[key(p.document_id)]}</button>)}</div>
+      <div className="choices">{proofs.map((p,j)=><button key={p.document_id} aria-pressed={selected===j} onClick={()=>setParams({piece:key(p.document_id)},{replace:true})}>{titles[key(p.document_id)]}</button>)}</div>
       <p>{proof.document_id} · page {page.number} · zone en points [{proof.bbox.join(', ')}]</p>
       <div className="paper" role="region" aria-label="Page du document" tabIndex={0} key={doc} ref={el=>{
         if(el){el.scrollTop=Math.max(0,el.scrollHeight*top/100-el.clientHeight*.38)

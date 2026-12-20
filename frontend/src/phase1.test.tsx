@@ -42,7 +42,7 @@ it('ne substitue pas la démo au service HTTP',async()=>{
   await expect(new HttpApi().portfolio()).rejects.toThrow(/indisponible/)
 })
 const paths = {
-  Analyste:['/','/dossiers','/atelier','/contrats'],
+  Analyste:['/ensemble','/dossiers','/atelier','/contrats'],
   Approbateur:['/finance','/approbations','/atelier','/regles','/journal'],
   Admin:['/sante','/utilisateurs','/fournisseurs','/securite']
 }
