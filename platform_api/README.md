@@ -1,7 +1,8 @@
 # OmniAudit · API locale
 
 L’API orchestre l’import des pièces, le rapprochement, la consultation des preuves et la revue humaine.
-Toutes les commandes PowerShell se lancent depuis la racine du dépôt.
+Toutes les commandes PowerShell se lancent depuis la racine du dépôt. Les secrets locaux vivent dans le
+fichier racine `.env`, ignoré par Git ; copier `.env.example` et le compléter une seule fois.
 
 ## Installation
 
@@ -16,7 +17,15 @@ Les versions sont figées pour Python 3.11 sous Windows. Le téléchargement est
 
 ## Configuration et lancement
 
-Injecter les valeurs dans l’environnement du processus sans les inscrire dans le dépôt ni les afficher.
+Dans chaque terminal de service ou de migration, charger les paramètres locaux depuis `.env` avant les
+commandes ci-dessous :
+
+```powershell
+. .\scripts\load-env.ps1
+```
+
+Le chargeur dérive l’URL PostgreSQL et génère un secret JWT de processus si celui-ci est vide.
+Ne jamais préfixer de secret par `VITE_`.
 
 | Variable | Usage |
 | --- | --- |
@@ -24,7 +33,7 @@ Injecter les valeurs dans l’environnement du processus sans les inscrire dans 
 | `PLATFORM_JWT_SECRET` | Secret aléatoire indépendant de 32 octets au minimum. L’API refuse de démarrer sans ce secret. |
 | `PLATFORM_SEED_PASSWORD` | Mot de passe des comptes de démonstration, requis uniquement par le seed. Maximum de 1 024 caractères. |
 
-Une fois PostgreSQL démarré et les variables fournies, exécuter chaque commande après réussite de la précédente.
+Une fois PostgreSQL démarré et les variables chargées, exécuter chaque commande après réussite de la précédente.
 
 ```powershell
 & $python -m alembic -c platform_api\alembic.ini upgrade head
