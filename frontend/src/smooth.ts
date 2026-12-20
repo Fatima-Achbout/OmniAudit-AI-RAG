@@ -1,6 +1,8 @@
-import { useEffect } from 'react'
+import type Lenis from 'lenis'
+import { useEffect, useRef } from 'react'
 
 export function useSmoothScroll(enabled: boolean) {
+  const scroller = useRef<Lenis | null>(null)
   useEffect(() => {
     if (!enabled) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -24,6 +26,7 @@ export function useSmoothScroll(enabled: boolean) {
         touchMultiplier: 1.2,
       })
 
+      scroller.current = lenis
       const tick = (time: number) => lenis.raf(time * 1000)
       lenis.on('scroll', ScrollTrigger.update)
       gsap.ticker.add(tick)
@@ -32,6 +35,7 @@ export function useSmoothScroll(enabled: boolean) {
       cleanup = () => {
         gsap.ticker.remove(tick)
         lenis.off('scroll', ScrollTrigger.update)
+        scroller.current = null
         lenis.destroy()
       }
     })()
@@ -41,4 +45,9 @@ export function useSmoothScroll(enabled: boolean) {
       cleanup?.()
     }
   }, [enabled])
+
+  return (top: number) => {
+    if (scroller.current) scroller.current.scrollTo(top, { immediate: true })
+    else window.scrollTo({ top, behavior: 'instant' })
+  }
 }

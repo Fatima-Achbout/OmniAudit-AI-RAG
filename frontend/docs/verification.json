@@ -103,12 +103,12 @@
     [
       "Analyste",
       "/",
-      "Aucune alerte\nsans preuve."
+      "Aucune\nalerte\nsans preuve."
     ],
     [
       "Analyste",
       "/",
-      "Aucune alerte\nsans preuve."
+      "Aucune\nalerte\nsans preuve."
     ],
     [
       "Analyste",
@@ -515,14 +515,14 @@
     {
       "path": "/",
       "theme": "light",
-      "count": 54,
+      "count": 40,
       "min": 5.860529266549323,
       "failures": []
     },
     {
       "path": "/",
       "theme": "dark",
-      "count": 24,
+      "count": 25,
       "min": 10.26508068198764,
       "failures": []
     },
@@ -823,8 +823,8 @@
     {
       "path": "/",
       "theme": "dark",
-      "count": 26,
-      "min": 8.615606378238503,
+      "count": 40,
+      "min": 8.277881135463153,
       "failures": []
     },
     {
@@ -858,24 +858,24 @@
     {
       "path": "/",
       "theme": "dark",
-      "count": 26,
+      "count": 30,
       "min": 8.615606378238503,
       "failures": []
     }
   ],
   "resources": [
-    "/assets/index-CATffBAI.js",
+    "/assets/index-BRW6Lot0.js",
     "/assets/rolldown-runtime-BLXQ4ufn.js",
-    "/assets/index-CKFsuSI7.css",
+    "/assets/index-B-GNkM-0.css",
     "/assets/inter-latin-600-normal-LgqL8muc.woff2",
     "/assets/bricolage-grotesque-latin-700-normal-gtcctNPv.woff2",
     "/assets/inter-latin-500-normal-Cerq10X2.woff2",
     "/assets/inter-latin-400-normal-C38fXH4l.woff2",
     "/assets/demo-9MogwpIv.js",
-    "/assets/Charts-A5ZfOjjG.js",
-    "/assets/with-selector-B38JT-v5.js"
+    "/assets/Charts-uGO7FGVE.js",
+    "/assets/with-selector-CSIxsF9_.js"
   ],
-  "requests": 793,
+  "requests": 800,
   "errors": [],
   "external": []
 }

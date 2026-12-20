@@ -17,7 +17,11 @@ import {
   Shape,
   Vector3,
 } from 'three'
-import type { TwinProps } from './twin'
+import type { TwinProps as BaseProps } from './twin'
+import { segment, type Journey, type Sheet } from './journey'
+import Paper, { Filaments } from './Paper'
+
+type TwinProps = BaseProps & { journey: Journey; sheets: Sheet[] }
 import { createPlateTexture } from './textures'
 
 type Point = [number, number, number]
@@ -184,7 +188,7 @@ function Block({ at, size, color }: { at: Point; size: Point; color: string }) {
 function AmbientParticles({ activeRef, timeRef }: { activeRef: React.RefObject<boolean>; timeRef: React.RefObject<number> }) {
   const ref = useRef<Group>(null)
   const geometry = useMemo(() => {
-    const count = 56
+    const count = 190
     const pos = new Float32Array(count * 3)
     for (let i = 0; i < count; i++) {
       // Deterministic golden-angle distribution (zero Math.random churn)
@@ -213,7 +217,7 @@ function AmbientParticles({ activeRef, timeRef }: { activeRef: React.RefObject<b
       <points geometry={geometry}>
         <pointsMaterial
           color="#7cc8ff"
-          size={0.075}
+          size={0.045}
           transparent
           opacity={0.48}
           sizeAttenuation
@@ -225,25 +229,30 @@ function AmbientParticles({ activeRef, timeRef }: { activeRef: React.RefObject<b
 }
 
 function Page({
+  journey, sheet, activeRef,
   index,
   model,
   inspect,
   sharedGeo,
   theme,
   onHoverChange,
-  activeRef,
   timeRef,
 }: Pick<TwinProps, 'model' | 'inspect'> & {
+  activeRef: React.RefObject<boolean>
+  journey: Journey
+  sheet: Sheet
   index: number
   sharedGeo: { frame: ExtrudeGeometry; edge: EdgesGeometry; sheet: ExtrudeGeometry }
   theme: 'dark' | 'light'
   onHoverChange: (hovered: boolean) => void
-  activeRef: React.RefObject<boolean>
   timeRef: React.RefObject<number>
 }) {
   const page = model.pages[index]
   const [hover, setHover] = useState(false)
   const groupRef = useRef<Group>(null)
+  const digital = useRef<Group>(null)
+  const paper = useRef<Group>(null)
+  const alert = useRef<Group>(null)
   const side = index - 1
   const basePos = centers[index]
   const baseRotY = -side * 0.34
@@ -264,28 +273,33 @@ function Page({
 
   useEffect(() => () => texture.dispose(), [texture])
 
-  useFrame((_, delta) => {
-    if (!groupRef.current) return
-    const dt = Math.min(delta, 0.05)
-    const targetZ = basePos[2] + (hover ? 0.38 : 0)
-    const targetY =
-      basePos[1] +
-      (hover ? 0.14 : 0) +
-      (activeRef.current ? Math.sin(timeRef.current * 1.15 + index * 1.7) * 0.065 : 0)
-    groupRef.current.position.z = MathUtils.damp(groupRef.current.position.z, targetZ, 7, dt)
-    groupRef.current.position.y = MathUtils.damp(groupRef.current.position.y, targetY, 7, dt)
-    groupRef.current.rotation.y = MathUtils.damp(
-      groupRef.current.rotation.y,
-      hover ? baseRotY * 0.55 : baseRotY,
-      6,
-      dt,
-    )
-    groupRef.current.rotation.z = MathUtils.damp(
-      groupRef.current.rotation.z,
-      hover ? baseRotZ * 0.45 : baseRotZ,
-      6,
-      dt,
-    )
+  useFrame(({ size }) => {
+    const group = groupRef.current!
+    const p = journey.progress
+    const spread = segment(p, .035, .255)
+    const flight = segment(p, .35, .61)
+    const end = p >= .665
+    const lift = activeRef.current && hover && (p < .29 || end) ? .08 : 0
+    const drift = Math.sin(timeRef.current * 1.15 + index * 1.7) * .045
+    digital.current!.scale.setScalar(end ? segment(p, .665, .78) : 0)
+    alert.current!.scale.setScalar(segment(p, .79 + index * .065, .85 + index * .065))
+    paper.current!.scale.setScalar(p < .635 ? 1 : 0)
+    if (end) {
+      group.position.set(basePos[0], basePos[1] + drift + lift, basePos[2] + lift * 2)
+      group.rotation.set(-.13, baseRotY, baseRotZ)
+    } else {
+      const pile = 1 - spread
+      const scale = Math.min(1, size.width / size.height / 1.44)
+      group.scale.setScalar(1 - (1 - scale) * pile)
+      group.position.set(
+        // Garder l’angle supérieur gauche de la facture devant la commande.
+        side ? side * (.61 * pile + 4.96 * spread + flight * 2) : -.29 * pile,
+        (.34 + side * .12 + drift) * pile + lift * (1 - flight),
+        side ? -1.18 * pile + flight * 4 : 0,
+      )
+      group.rotation.set(-.32 * pile, -.22 * pile - side * flight, (side ? side * .32 : -.16) * pile)
+    }
+    if (end) group.scale.setScalar(1)
   })
 
   return (
@@ -309,77 +323,83 @@ function Page({
         inspect(page.url)
       }}
     >
-      {/* Translucent beveled back carrier plate */}
-      <mesh geometry={sharedGeo.frame} position={[0, 0, -0.24]}>
-        <meshPhysicalMaterial
-          color={hover ? '#7fd0ff' : theme === 'dark' ? '#1c4d7e' : '#3a79b8'}
-          roughness={0.28}
-          metalness={0.18}
-          transparent
-          opacity={hover ? 0.92 : 0.78}
-        />
-      </mesh>
-      {/* Crisp wireframe optical contour */}
-      <lineSegments geometry={sharedGeo.edge} position={[0, 0, -0.24]}>
-        <lineBasicMaterial
-          color={hover ? '#d6f2ff' : theme === 'dark' ? '#6cc4ff' : '#1b5e9f'}
-          transparent
-          opacity={hover ? 0.9 : 0.48}
-        />
-      </lineSegments>
+      <group ref={paper}>
+        <Paper sheet={sheet} journey={journey} center={!side} />
+      </group>
+      <group ref={digital}>
+        {/* Translucent beveled back carrier plate */}
+        <mesh geometry={sharedGeo.frame} position={[0, 0, -0.24]}>
+          <meshPhysicalMaterial
+            color={hover ? '#7fd0ff' : theme === 'dark' ? '#1c4d7e' : '#3a79b8'}
+            roughness={0.28}
+            metalness={0.18}
+            transparent
+            opacity={hover ? 0.92 : 0.78}
+          />
+        </mesh>
+        {/* Crisp wireframe optical contour */}
+        <lineSegments geometry={sharedGeo.edge} position={[0, 0, -0.24]}>
+          <lineBasicMaterial
+            color={hover ? '#d6f2ff' : theme === 'dark' ? '#6cc4ff' : '#1b5e9f'}
+            transparent
+            opacity={hover ? 0.9 : 0.48}
+          />
+        </lineSegments>
 
-      {/* Main extruded document sheet */}
-      <mesh geometry={sharedGeo.sheet} position={[0, 0, -0.05]}>
-        <meshStandardMaterial
-          color={hover ? '#ffffff' : '#e6effa'}
-          roughness={0.62}
-          metalness={0.04}
-        />
-      </mesh>
+        {/* Main extruded document sheet */}
+        <mesh geometry={sharedGeo.sheet} position={[0, 0, -0.05]}>
+          <meshStandardMaterial
+            color={hover ? '#ffffff' : '#e6effa'}
+            roughness={0.62}
+            metalness={0.04}
+          />
+        </mesh>
 
-      {/* High-res local CanvasTexture front graphic (in front of sheet bevel cap at z=0.075) */}
-      <mesh position={[0, 0, 0.082]}>
-        <planeGeometry args={[3.04, 3.98]} />
-        <meshBasicMaterial map={texture} toneMapped={false} />
-      </mesh>
+        {/* High-res local CanvasTexture front graphic (in front of sheet bevel cap at z=0.075) */}
+        <mesh position={[0, 0, 0.082]}>
+          <planeGeometry args={[3.04, 3.98]} />
+          <meshBasicMaterial map={texture} toneMapped={false} />
+        </mesh>
 
-      {/* Floating Labels mapped onto the real texture geometry */}
-      <Label position={[0, 1.5, 0.16]}>{page.label}</Label>
-      <Label position={[0, 0.96, 0.16]} tone="ref-label">
-        {page.id ?? ''}
-      </Label>
+        {/* Floating Labels mapped onto the real texture geometry */}
+        <Label position={[0, 1.5, 0.16]}>{page.label}</Label>
+        <Label position={[0, 0.96, 0.16]} tone="ref-label">
+          {page.id ?? ''}
+        </Label>
 
-      {/* Protruding anomaly data-chip for this plate's finding */}
-      {rows.map((y, i) =>
-        index === i ? (
-          <group
-            key={i}
-            position={[0, y, 0.14]}
-            onClick={(e) => {
-              e.stopPropagation()
-              inspect(page.url)
-            }}
-          >
-            <mesh position={[0, 0, 0.01]}>
-              <boxGeometry args={[2.86, 0.56, 0.05]} />
-              <meshStandardMaterial
-                color={hover ? '#ffe5c4' : '#ffecd2'}
-                emissive={orange}
-                emissiveIntensity={hover ? 0.28 : 0.12}
-                roughness={0.4}
-              />
-            </mesh>
-            <mesh position={[0, 0, 0.04]}>
-              <planeGeometry args={[2.98, 0.66]} />
-              <meshBasicMaterial color={orange} transparent opacity={hover ? 0.28 : 0.16} depthWrite={false} />
-            </mesh>
-            <Block at={[-1.36, 0, 0.05]} size={[0.09, 0.52, 0.04]} color={orange} />
-            <Label position={[0, 0, 0.08]} tone="delta-label">
-              {model.findings[i].label + ' ' + model.findings[i].value}
-            </Label>
-          </group>
-        ) : null,
-      )}
+        {/* Protruding anomaly data-chip for this plate's finding */}
+        {rows.map((y, i) =>
+          index === i ? (
+            <group
+              ref={alert}
+              key={i}
+              position={[0, y, 0.14]}
+              onClick={(e) => {
+                e.stopPropagation()
+                inspect(page.url)
+              }}
+            >
+              <mesh position={[0, 0, 0.01]}>
+                <boxGeometry args={[2.86, 0.56, 0.05]} />
+                <meshStandardMaterial
+                  color={hover ? '#ffe5c4' : '#ffecd2'}
+                  emissive={orange}
+                  emissiveIntensity={hover ? 0.28 : 0.12}
+                  roughness={0.4}
+                />
+              </mesh>
+              <mesh position={[0, 0, 0.04]}>
+                <planeGeometry args={[2.98, 0.66]} />
+                <meshBasicMaterial color={orange} transparent opacity={hover ? 0.28 : 0.16} depthWrite={false} />
+              </mesh>
+              <Block at={[-1.36, 0, 0.05]} size={[0.09, 0.52, 0.04]} color={orange} />
+              <Label position={[0, 0, 0.08]} tone={`delta-label delta-${i}`}>
+                {model.findings[i].label + ' ' + model.findings[i].value}
+              </Label>
+            </group>
+          ) : null,
+        )}
+      </group>
     </group>
   )
 }
@@ -503,7 +523,7 @@ function ContractSeal({
       }}
     >
       {/* Additive shader halo behind seal */}
-      <mesh position={[0, 0, -0.18]}>
+      <mesh raycast={() => null} position={[0, 0, -0.18]}>
         <planeGeometry args={[3.4, 3.4]} />
         <SealHalo
           ref={haloRef}
@@ -551,8 +571,10 @@ function ContractSeal({
   )
 }
 
-function Assembly({ model, active, inspect, failed }: TwinProps) {
+function Assembly({ journey, sheets, model, active, inspect, failed }: TwinProps) {
   const scene = useRef<Group>(null)
+  const beams = useRef<Group>(null)
+  const seal = useRef<Group>(null)
   const floorRef = useRef<InstanceType<typeof RadarFloorMaterial>>(null)
   const { camera, size, gl, invalidate, pointer } = useThree()
   const hoveredRef = useRef(false)
@@ -609,10 +631,10 @@ function Assembly({ model, active, inspect, failed }: TwinProps) {
   )
 
   useLayoutEffect(() => {
-    if ('zoom' in camera) camera.zoom = Math.min(size.width / 13.4, size.height / 9.2)
-    camera.updateProjectionMatrix()
+    journey.redraw = invalidate
     invalidate()
-  }, [size, camera, invalidate])
+    return () => { delete journey.redraw }
+  }, [size, journey, invalidate])
 
   useEffect(() => {
     const canvas = gl.domElement
@@ -628,17 +650,49 @@ function Assembly({ model, active, inspect, failed }: TwinProps) {
   }, [active, invalidate])
 
   useFrame((_, delta) => {
-    if (!activeRef.current || !scene.current) return
+    const p = journey.progress
+    const aspect = size.width / size.height
+    const spread = segment(p, .035, .255)
+    const zoom = segment(p, .29, .46)
+    const dive = segment(p, .51, .665)
+    const retreat = segment(p, .665, .81)
+    const box = sheets[1].box
+    const targetY = box ? (.5 - box.y - box.h / 2) * 4.6 / sheets[1].aspect : 0
+    // Hauteur visible dans le plan de la facture pour un champ vertical de 40°.
+    const initial = 7.25
+    const fan = Math.max(7.5, 16.2 / aspect)
+    const close = 3.68 / aspect
+    const final = journey.compact ? Math.max(9.6, 13.5 / aspect) : Math.max(11.9, 14.4 / aspect)
+    const height = MathUtils.lerp(MathUtils.lerp(initial, fan, spread), close, zoom)
+    camera.position.set(
+      -.187 * initial * aspect * (1 - spread) - .88 * zoom * (1 - dive),
+      targetY * zoom * (1 - retreat) - .28 * retreat,
+      (height * (1 - dive) - .45 * dive + (final + .45) * retreat) / .72794,
+    )
+    camera.updateMatrixWorld()
+    beams.current!.scale.setScalar(segment(p, .78, .94))
+    const startSeal = .42 * Math.min(1, aspect / 1.45) * (1 - segment(p, .025, .15))
+    const endSeal = segment(p, .92, 1)
+    seal.current!.scale.setScalar(startSeal + endSeal)
+    seal.current!.position.set(2.72 * startSeal, -1.07 * startSeal, 2.48 * startSeal)
+    if (!scene.current) return
+    if (!activeRef.current) {
+      if (p > .25 && p < .78) {
+        scene.current.rotation.set(0, 0, 0)
+        scene.current.position.y = 0
+      }
+      return
+    }
     const dt = Math.min(delta, 0.05)
     timeRef.current += dt
     const t = timeRef.current
 
     if (floorRef.current) floorRef.current.uTime = t
-    scene.current.position.y = Math.sin(t * 1.35) * 0.085
+    scene.current.position.y = Math.sin(t * 1.35) * 0.045 * (1 - spread + retreat)
 
     // Subtle resting parallax only when not hovering a clickable document.
-    const tx = hoveredRef.current ? 0 : pointer.y * 0.045
-    const ty = hoveredRef.current ? 0 : pointer.x * 0.06
+    const tx = hoveredRef.current ? 0 : pointer.y * 0.025 * (1 - spread + retreat)
+    const ty = hoveredRef.current ? 0 : pointer.x * 0.035 * (1 - spread + retreat)
     scene.current.rotation.x = MathUtils.damp(scene.current.rotation.x, tx, 4, dt)
     scene.current.rotation.y = MathUtils.damp(scene.current.rotation.y, ty, 4, dt)
   })
@@ -669,11 +723,15 @@ function Assembly({ model, active, inspect, failed }: TwinProps) {
 
       <AmbientParticles activeRef={activeRef} timeRef={timeRef} />
 
-      <group ref={scene} userData={{ active }}>
+      <group ref={scene}>
+        <Filaments journey={journey} clock={timeRef} />
         {centers.map((_, index) => (
           <Page
             key={index}
             index={index}
+            activeRef={activeRef}
+            sheet={sheets[index]}
+            journey={journey}
             model={model}
             inspect={inspect}
             sharedGeo={sharedGeo}
@@ -682,17 +740,20 @@ function Assembly({ model, active, inspect, failed }: TwinProps) {
               hoveredRef.current = h
               invalidate()
             }}
-            activeRef={activeRef}
             timeRef={timeRef}
           />
         ))}
-        <Beam from={[-3.05, 0.35, 0.72]} to={[-1.4, 1.62, 0.72]} color={orange} phase={0.0} open={open(0)} activeRef={activeRef} timeRef={timeRef} />
-        <Beam from={[-3.05, -0.25, 0.74]} to={[-1.4, 0.98, 0.74]} color={ice} phase={0.33} open={open(1)} activeRef={activeRef} timeRef={timeRef} />
-        <Beam from={[1.4, 0.98, 0.76]} to={[3.05, -0.26, 0.76]} color={orange} phase={0.62} open={open(1)} activeRef={activeRef} timeRef={timeRef} />
-        <Beam from={[-3.05, -0.9, 0.74]} to={[3.05, -0.9, 0.74]} arc={-1.55} color={orange} phase={0.18} open={open(2)} activeRef={activeRef} timeRef={timeRef} />
-        <Beam from={[-4.4, -2.02, -0.05]} to={[-0.84, -2.65, 0.15]} arc={-0.65} color={ice} phase={0.48} open={open(0)} activeRef={activeRef} timeRef={timeRef} />
-        <Beam from={[4.4, -2.02, -0.05]} to={[0.84, -2.65, 0.15]} arc={-0.65} color={ice} phase={0.79} open={open(2)} activeRef={activeRef} timeRef={timeRef} />
-        <ContractSeal contract={model.contract ?? ''} onInspect={() => inspect('contract')} activeRef={activeRef} timeRef={timeRef} />
+        <group ref={beams}>
+          <Beam from={[-3.05, 0.35, 0.72]} to={[-1.4, 1.62, 0.72]} color={orange} phase={0.0} open={open(0)} activeRef={activeRef} timeRef={timeRef} />
+          <Beam from={[-3.05, -0.25, 0.74]} to={[-1.4, 0.98, 0.74]} color={ice} phase={0.33} open={open(1)} activeRef={activeRef} timeRef={timeRef} />
+          <Beam from={[1.4, 0.98, 0.76]} to={[3.05, -0.26, 0.76]} color={orange} phase={0.62} open={open(1)} activeRef={activeRef} timeRef={timeRef} />
+          <Beam from={[-3.05, -0.9, 0.74]} to={[3.05, -0.9, 0.74]} arc={-1.55} color={orange} phase={0.18} open={open(2)} activeRef={activeRef} timeRef={timeRef} />
+          <Beam from={[-4.4, -2.02, -0.05]} to={[-0.84, -2.65, 0.15]} arc={-0.65} color={ice} phase={0.48} open={open(0)} activeRef={activeRef} timeRef={timeRef} />
+          <Beam from={[4.4, -2.02, -0.05]} to={[0.84, -2.65, 0.15]} arc={-0.65} color={ice} phase={0.79} open={open(2)} activeRef={activeRef} timeRef={timeRef} />
+        </group>
+        <group ref={seal}>
+          <ContractSeal contract={model.contract ?? ''} onInspect={() => inspect('contract')} activeRef={activeRef} timeRef={timeRef} />
+        </group>
       </group>
     </>
   )
@@ -701,8 +762,7 @@ function Assembly({ model, active, inspect, failed }: TwinProps) {
 export default function Scene(props: TwinProps) {
   return (
     <Canvas
-      orthographic
-      camera={{ position: [0, 0, 15], near: 0.1, far: 40 }}
+      camera={{ fov: 40, position: [0, 0, 15], near: 0.1, far: 40 }}
       dpr={[1, 1.5]}
       gl={{ antialias: true, alpha: true, powerPreference: 'low-power' }}
       frameloop="demand"

@@ -14,16 +14,18 @@ import { useReducedMotion } from 'motion/react'
 import type { Portfolio, Role } from './api'
 import { twin, type TwinProps } from './twin'
 import { useSmoothScroll } from './smooth'
+import { evidence, type Journey } from './journey'
 import Preloader from './Preloader'
 
 const Scene = lazy(() => import('./Scene'))
 const PaperFlow = lazy(() => import('./PaperFlow'))
 
-class SceneBoundary extends Component<{ children: ReactNode; fallback: ReactNode }> {
+class SceneBoundary extends Component<{ children: ReactNode; fallback: ReactNode; failed: () => void }> {
   state = { failed: false }
   static getDerivedStateFromError() {
     return { failed: true }
   }
+  componentDidCatch() { this.props.failed() }
   render() {
     return this.state.failed ? this.props.fallback : this.props.children
   }
@@ -108,7 +110,7 @@ export default function Landing({
   analyst: () => void
   tools: ReactNode
 }) {
-  useSmoothScroll(true)
+
   const model = useMemo(() => twin(data), [data])
   const navigate = useNavigate()
   const reduced = useReducedMotion()
@@ -116,6 +118,22 @@ export default function Landing({
   const [visible, setVisible] = useState(false)
   const [playing, play] = useState(true)
   const stage = useRef<HTMLDivElement>(null)
+
+  const track = useRef<HTMLElement>(null)
+  const journey = useRef<Journey>({ progress: 1 })
+  const sheets = useMemo(() => evidence(data), [data])
+  const [wide, setWide] = useState(false)
+  const travel = webgl && wide && !reduced
+  const [phase, setPhase] = useState(0)
+  const jump = useSmoothScroll(travel)
+
+  useEffect(() => {
+    const media = matchMedia('(min-width: 881px) and (min-height: 620px) and (pointer: fine)')
+    const resize = () => setWide(media.matches)
+    resize()
+    media.addEventListener('change', resize)
+    return () => media.removeEventListener('change', resize)
+  }, [])
 
   useEffect(() => {
     const gl = document.createElement('canvas').getContext('webgl2')
@@ -153,8 +171,9 @@ export default function Landing({
   return (
     <>
       <Preloader />
-      <main className="landing" tabIndex={-1}>
+      <main ref={track} className={travel ? 'landing voyage' : 'landing'} data-phase={phase} tabIndex={-1}>
         <div className="landing-bg" aria-hidden="true" />
+        {travel && <div id="papier-donnees" className="waypoint" />}
         <div className="landing-hero-screen">
           <div className="mast">
             <div className="mast-left">
@@ -171,9 +190,9 @@ export default function Landing({
           </div>
 
           <div className="hero">
-            <div className="pitch">
+            <div className="pitch" inert={phase !== 0}>
               <h1>
-                Aucune alerte
+                Aucune <span>alerte</span>
                 <br />
                 sans <em>preuve.</em>
               </h1>
@@ -202,15 +221,20 @@ export default function Landing({
                     {playing ? 'Pause' : 'Animer'}
                   </button>
                 )}
+                {travel && phase < 4 && (
+                  <button type="button" className="skip" onClick={() => {
+                    jump(track.current!.offsetHeight - innerHeight)
+                    stage.current?.focus({ preventScroll: true })
+                  }}>Passer <ArrowDown size={14} /></button>
+                )}
               </div>
-              <div className="stage" ref={stage}>
-                <div className="stage-crosshair" aria-hidden="true">
-                  <i /><i /><i /><i />
-                </div>
+              <div className="stage" ref={stage} tabIndex={-1}>
                 {webgl ? (
-                  <SceneBoundary fallback={fallback}>
+                  <SceneBoundary fallback={fallback} failed={() => setWebgl(false)}>
                     <Suspense fallback={fallback}>
                       <Scene
+                        journey={journey.current}
+                        sheets={sheets}
                         model={model}
                         inspect={inspect}
                         active={playing && visible && !reduced}
@@ -235,7 +259,7 @@ export default function Landing({
             </section>
           </div>
 
-          <section className="findings">
+          <section className="findings" inert={phase !== 0}>
             <div>
               <h2>{data.report.supplier_name}</h2>
               <p>
@@ -253,12 +277,12 @@ export default function Landing({
               </button>
             ))}
           </section>
-        </div>
-
-        <div id="papier-donnees">
-          <Suspense fallback={<div className="pf-fallback" aria-hidden="true" />}>
-            <PaperFlow data={data} inspect={inspect} />
-          </Suspense>
+          <div id={travel ? undefined : 'papier-donnees'}>
+            <Suspense fallback={null}>
+              <PaperFlow data={data} inspect={inspect} phase={phase} travel={travel}
+                track={track} journey={journey.current} setPhase={setPhase} />
+            </Suspense>
+          </div>
         </div>
       </main>
     </>

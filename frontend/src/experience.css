@@ -128,34 +128,21 @@ main.landing {
   color:#d9ecff;padding:8px 12px;border-radius:8px;
 }
 .twin button:hover,.findings button:hover {background:rgba(30,66,106,.75);border-color:rgba(124,196,255,.55)}
-.stage {
-  position:relative;aspect-ratio:13/9;
-  isolation:isolate;cursor:pointer;
-  border-radius:16px;
-  border:1px solid rgba(124,196,255,.14);
-  background:radial-gradient(ellipse 68% 60% at 50% 48%,rgba(28,74,120,.26),rgba(7,17,31,.25) 75%);
-  overflow:hidden;
-}
-.stage-crosshair {position:absolute;inset:0;pointer-events:none;z-index:0}
-.stage-crosshair i {
-  position:absolute;width:14px;height:14px;border-radius:0;
-  border-color:rgba(124,196,255,.42);border-style:solid;border-width:0;
-}
-.stage-crosshair i:nth-child(1) {top:12px;left:12px;border-top-width:1.5px;border-left-width:1.5px}
-.stage-crosshair i:nth-child(2) {top:12px;right:12px;border-top-width:1.5px;border-right-width:1.5px}
-.stage-crosshair i:nth-child(3) {bottom:12px;left:12px;border-bottom-width:1.5px;border-left-width:1.5px}
-.stage-crosshair i:nth-child(4) {bottom:12px;right:12px;border-bottom-width:1.5px;border-right-width:1.5px}
-
+.stage {position:relative;aspect-ratio:13/9;isolation:isolate;overflow:hidden}
 .plate-label {
   white-space:nowrap;display:block;
   font:600 1.98cqw var(--font-body);color:#ffffff;
   pointer-events:none;text-shadow:0 1px 4px rgba(7,17,31,.55);
 }
+.plate-label:not(.ref-label,.delta-label,.seal-label) {background:#163e69}
+.plate-label:not(.seal-label) {padding:1px .22em;border-radius:.16em}
 .ref-label {
+  background:#e1ebf6;
   font:600 1.62cqw var(--font-mono);color:#123357;
   text-shadow:none;letter-spacing:-.01em;
 }
 .delta-label {
+  background:#ffdfb9;
   font:700 1.84cqw var(--font-mono);color:#6e2a00;
   text-shadow:none;letter-spacing:-.02em;
 }
@@ -194,17 +181,12 @@ main.landing {
   padding:64px max(5%,(100vw - 1600px)/2) 96px;
   border-top:1px solid var(--hair);
 }
-.paperflow[data-animated="true"] {
-  height:290vh;padding:0;
-}
+
 .pf-sticky {
   display:flex;flex-direction:column;justify-content:space-between;gap:24px;
   max-width:1480px;margin:0 auto;
 }
-.paperflow[data-animated="true"] .pf-sticky {
-  position:sticky;top:0;height:100dvh;max-width:none;
-  padding:30px max(5%,(100vw - 1600px)/2) 28px;
-}
+
 .pf-head {display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
 .pf-head h2 {font-size:clamp(22px,2.2vw,32px);color:#f4f7fb}
 .pf-phase-label {
@@ -216,21 +198,14 @@ main.landing {
 .pf-bar {width:210px;height:3px;border-radius:99px;background:rgba(124,196,255,.16);overflow:hidden}
 .pf-bar-fill {height:100%;background:linear-gradient(90deg,#5bb8ff,#ff9e44);transform-origin:left;transform:scaleX(.08)}
 
-.pf-stage {
-  position:relative;flex:1;min-height:360px;
-  display:grid;place-items:center;
-  perspective:1400px;
-}
+
 .pf-deck {
-  display:grid;grid-template-columns:repeat(3,minmax(0,260px));gap:24px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;
   justify-content:center;align-items:center;width:100%;
 }
-.paperflow[data-animated="true"] .pf-deck {
-  display:flex;align-items:center;justify-content:center;
-  position:relative;width:min(31vw,296px);height:min(62vh,510px);
-}
+
 .pf-sheet {
-  display:flex;flex-direction:column;gap:10px;align-items:stretch;
+  display:flex;flex-direction:column;gap:10px;align-items:stretch;min-width:0;
   background:rgba(14,31,53,.92);border:1px solid rgba(124,196,255,.28);
   padding:10px;border-radius:12px;
   box-shadow:0 24px 54px rgba(0,0,0,.42);
@@ -238,24 +213,11 @@ main.landing {
   text-align:left;
 }
 .pf-sheet:hover {border-color:rgba(255,158,68,.75);background:rgba(19,40,68,.95)}
-.paperflow[data-animated="true"] .pf-sheet {
-  position:absolute;width:100%;
-}
+
 .pf-sheet-frame {
   position:relative;width:100%;overflow:hidden;border-radius:7px;background:#ffffff;
 }
 .pf-sheet-frame img {width:100%;height:100%;display:block;object-fit:cover;object-position:top}
-.pf-scan {
-  position:absolute;inset:0;pointer-events:none;opacity:0;
-}
-.pf-scan i {
-  display:block;height:3px;width:100%;
-  background:linear-gradient(90deg,transparent,#5bb8ff 22%,#fff 50%,#ff9e44 78%,transparent);
-  box-shadow:0 0 18px 4px rgba(91,184,255,.55);
-}
-.paperflow[data-animated="true"] .pf-sheet .pf-chip {
-  margin-top:0;
-}
 .pf-bbox {
   position:absolute;
   border:2px solid #d96b0b;
@@ -289,12 +251,140 @@ main.landing {
   margin-left:auto;font:700 15px/1 var(--font-mono);color:#ffad5c;white-space:nowrap;
 }
 .pf-more {justify-content:center;font-weight:600;color:#9fd0ff}
-.pf-fallback {min-height:40vh}
+
+.pf-results[hidden] {display:none}
+.extracted {
+  justify-self:center;align-self:center;display:flex;gap:1em;padding:.65em 1em;
+  background:#0c223c;color:#dcedff;border:1px solid #70bfff;
+  font:500 clamp(14px,2.2vw,36px)/1 var(--font-mono);
+}
+.landing .extracted {color:#dcedff}
+.extracted strong {font:inherit;font-size:1.7em;color:#ffb569}
+.extracted span {font-size:.72em;color:#9acaf4}
+main.voyage {height:300dvh;--progress:0}
+.waypoint {position:absolute;top:50dvh}
+.voyage .landing-hero-screen {position:sticky;top:0;height:100dvh;overflow:hidden}
+.voyage .hero {display:flex;align-items:center;padding:0}
+.voyage .twin {container-type:normal;animation:none}
+.voyage .stage {
+  position:absolute;inset:0;z-index:0;aspect-ratio:auto;
+  container-type:inline-size;outline:none;
+}
+.voyage .stage .plate-label {font-size:min(1.26cqw,1.55vh)}
+.voyage .stage .ref-label {font-size:min(1.08cqw,1.32vh)}
+.voyage .stage .delta-label {font-size:min(1.16cqw,1.5vh)}
+.voyage .plate-label {opacity:clamp(0,(var(--progress) - .77)*35,1)}
+.voyage .seal-label {opacity:clamp(0,(var(--progress) - .97)*40,1)}
+.voyage .mast,.voyage .pitch,.voyage .findings {position:relative;z-index:2}
+.voyage .pitch {
+  width:47%;animation:none;pointer-events:none;
+  opacity:clamp(0,1 - var(--progress)*8,1);
+  transform:translateY(calc(var(--progress)*-24vh));
+}
+.voyage .pitch h1 {font-size:min(6.23vw,11.4vh);letter-spacing:-.052em;line-height:.92}
+.voyage .pitch h1 span {display:block}
+.voyage .pitch h1 br {display:none}
+.voyage .pitch h1 {text-wrap:nowrap}
+.voyage .pitch h1 em {letter-spacing:-.06em}
+@media(min-aspect-ratio: 2/1) {
+  .voyage .pitch {margin-left:5vw}
+}
+.voyage .stage {
+  --shade:clamp(0,min(var(--progress) - .28,.76 - var(--progress))*12,1);
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,calc(1 - var(--shade))) 19%,black 39%,black 61%,rgba(0,0,0,calc(1 - var(--shade))) 81%);
+}
+.voyage .delta-0,.voyage .pf-result:nth-child(1) {--reveal:.79}
+.voyage .delta-1,.voyage .pf-result:nth-child(2) {--reveal:.855}
+.voyage .delta-2,.voyage .pf-result:nth-child(3) {--reveal:.92}
+.voyage .delta-label,.voyage .pf-result:not(.pf-more) {opacity:clamp(0,(var(--progress) - var(--reveal))*20,1)}
+.voyage .pf-result:focus-visible {opacity:1}
+.voyage .field-sources {
+  position:absolute;left:50%;top:64%;display:flex;gap:4vw;
+  transform:translate(-50%,0);
+  opacity:clamp(0,min(var(--progress) - .56,.69 - var(--progress))*25,1);
+}
+.field-sources button {
+  background:var(--bg);display:grid;gap:3px;text-align:left;
+  border:none;border-left:2px solid var(--link);border-radius:0;
+  padding:6px 1vw;white-space:nowrap;
+}
+.field-sources code {font:500 1.4vw/1.2 var(--font-mono);color:var(--link)}
+.field-sources small {color:var(--muted)}
+.voyage[data-phase="0"] .stage::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,var(--bg) 0%,transparent 50%);
+}
+.voyage .stage canvas {touch-action:pan-y}
+.voyage[data-phase="0"] .stage {background:radial-gradient(ellipse 37% 45% at 71% 48%,#3988e460,transparent)}
+.voyage .pf-results {align-items:stretch}
+
+
+.voyage .pitch p {max-width:35ch;margin:2.6vh 0;font-size:clamp(15px,1.22vw,21px)}
+.voyage .pitch a,.voyage .paperflow :is(a,button) {pointer-events:auto}
+.voyage .pitch-actions {gap:8px}
+.voyage .pitch .ghost-scroll {font-size:11px;padding-inline:9px;border-color:transparent}
+.voyage .assurance {margin-top:1.7vh}
+.voyage .twin .line,.voyage .pieces {position:absolute;z-index:3;right:5%;margin:0;gap:8px}
+.voyage .twin .line {top:calc(6vh + 50px)}
+.voyage .twin .line h2 {font-size:14px;margin-right:10px}
+.voyage .pieces {bottom:15vh}
+.voyage .findings {height:13vh;padding:0;grid-template-columns:1.16fr repeat(3,1fr)}
+.voyage .findings>div {grid-column:auto;margin:0}
+.voyage .findings button {padding:8px 1vw}
+.voyage .findings strong {font-size:clamp(15px,1.42vw,24px)}
+.voyage :is(.pitch,.findings)[inert] {visibility:hidden}
+.voyage .paperflow {
+  position:absolute;inset:0;min-height:0;padding:0 5%;pointer-events:none;
+  border:none;z-index:1;
+}
+.voyage .pf-sticky {height:100%;max-width:none;padding:calc(6vh + 52px) 0 2vh;gap:0}
+.voyage .pf-head {align-items:start}
+.voyage .pf-head h2 {font-size:min(2.25vw,3.7vh)}
+.voyage .pf-rail {position:absolute;bottom:15vh;left:5%;justify-items:start}
+.voyage .pf-bar-fill {transform:scaleX(var(--progress))}
+.voyage .extracted {
+  position:absolute;top:50%;left:50%;
+  opacity:clamp(0,min(var(--progress) - .53,.69 - var(--progress))*28,1);
+  transform:translate(calc(-50% + clamp(0px,(.59 - var(--progress))*410vw,26vw)),-50%) scale(clamp(.36,(var(--progress) - .51)*13,1));
+  box-shadow:0 20px 80px #1689ff55;
+}
+.voyage .pf-results {grid-template-columns:repeat(4,1fr)}
+.voyage .pf-result {padding:9px;font-size:13px}
+.voyage .pf-result strong {font-size:14px}
+@media(max-width:1260px) {
+  .voyage:not([data-phase="0"]) .pieces {bottom:12vh}
+  .voyage .pf-rail {bottom:12vh}
+}
+@media(max-width:1180px), (max-height:760px) {
+  .voyage .mast {padding:10px 0}
+  .voyage .twin .line {top:66px}
+  .voyage .pf-sticky {padding-top:68px}
+  .voyage .twin .line h2,.voyage .pf-result svg:first-child,.voyage .findings svg {display:none}
+  .voyage .pitch h1 {font-size:min(6.23vw,10vh)}
+  .voyage .pitch p {margin:14px 0;max-width:33ch}
+  .voyage .pitch-actions {flex-direction:column;align-items:start;gap:0}
+  .voyage .assurance {margin-top:0}
+  .voyage .findings h2 {font-size:15px}
+  .voyage .pf-results {gap:5px}
+  .voyage .pf-result {padding:6px;gap:4px}
+  .voyage .pf-result strong {font-size:12px}
+  .voyage .pieces button {font-size:11px;padding:7px}
+}
+@media(max-width:880px) {
+  .landing .hero {padding-top:min(4vh,28px)}
+  .landing .stage {aspect-ratio:1.4}
+  .landing .pitch h1 {font-size:clamp(38px,11.6vw,74px);line-height:.98}
+  .landing .pitch p {margin:16px 0 20px}
+  .landing .pitch-actions {gap:8px}
+  .landing .assurance {margin-top:12px}
+  .landing .pf-deck {grid-template-columns:1fr}
+}
+
 
 /* ── /digitalisation Story ── */
 .story {max-width:1160px;margin:auto}
 .story-head {display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
-.story-head h1 {margin:0;font-size:clamp(28px,3vw,42px)}
+.story-head h1 {margin:0;font-size:clamp(34px,4.6vw,68px)}
 .story-sig {
   font:500 11.5px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;
   color:var(--link);border:1px solid var(--line);padding:7px 11px;border-radius:999px;
@@ -329,7 +419,7 @@ main.landing {
 }
 .chapter.tone-amber .chapter-meta {color:var(--amber)}
 .chapter.tone-green .chapter-meta {color:var(--green)}
-.chapter h2 {font-size:clamp(25px,2.5vw,38px);margin:14px 0}
+.chapter h2 {font-size:clamp(28px,3vw,46px);margin:14px 0}
 .chapter p {font-size:16.5px;line-height:1.72}
 .chapter-proof {
   font-size:13.5px !important;line-height:1.6 !important;
