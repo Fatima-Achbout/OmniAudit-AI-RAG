@@ -1,0 +1,195 @@
+{
+  "visits": [
+    [
+      "Analyste",
+      "/",
+      "Vue d’ensemble"
+    ],
+    [
+      "Analyste",
+      "/dossiers",
+      "Dossiers d’audit"
+    ],
+    [
+      "Analyste",
+      "/atelier",
+      "Atlas Composants SA"
+    ],
+    [
+      "Analyste",
+      "/contrats",
+      "Bibliothèque de contrats"
+    ],
+    [
+      "Analyste",
+      "/atelier/PO-2026-0081",
+      "Atlas Composants SA"
+    ],
+    [
+      "Analyste",
+      "/atelier/PO-2026-0081/preuve",
+      "Atlas Composants SA"
+    ],
+    [
+      "Analyste",
+      "/atelier/PO-2026-0081/preuve/0",
+      "Atlas Composants SA"
+    ],
+    [
+      "Analyste",
+      "/atelier/PO-2026-0081/preuve/1",
+      "Atlas Composants SA"
+    ],
+    [
+      "Analyste",
+      "/atelier/PO-2026-0081/preuve/2",
+      "Atlas Composants SA"
+    ],
+    [
+      "Analyste",
+      "/atelier/PO-2026-0081/rapport",
+      "Atlas Composants SA"
+    ],
+    [
+      "Analyste",
+      "/atelier/PO-2026-0081/decision",
+      "Atlas Composants SA"
+    ],
+    [
+      "Analyste",
+      "/atelier/SIM-0080",
+      "Méridien Câbles"
+    ],
+    [
+      "Analyste",
+      "/atelier/SIM-0079",
+      "Forges du Rif"
+    ],
+    [
+      "Analyste",
+      "/atelier/SIM-0078",
+      "Delta Emballages"
+    ],
+    [
+      "Analyste",
+      "/atelier/SIM-0077",
+      "Noria Technique"
+    ],
+    [
+      "Analyste",
+      "/atelier/SIM-0076",
+      "Forges du Rif"
+    ],
+    [
+      "Analyste",
+      "/atelier/SIM-0075",
+      "Méridien Câbles"
+    ],
+    [
+      "Analyste",
+      "/atelier/SIM-0074",
+      "Noria Technique"
+    ],
+    [
+      "Analyste",
+      "/atelier/SIM-0073",
+      "Delta Emballages"
+    ],
+    [
+      "Analyste",
+      "/atelier/SIM-0072",
+      "Méridien Câbles"
+    ],
+    [
+      "Analyste",
+      "/atelier/SIM-0071",
+      "Forges du Rif"
+    ],
+    [
+      "Analyste",
+      "/atelier/SIM-0070",
+      "Delta Emballages"
+    ],
+    [
+      "Analyste",
+      "/atelier/SIM-0069",
+      "Noria Technique"
+    ],
+    [
+      "Approbateur",
+      "/finance",
+      "Vue finance"
+    ],
+    [
+      "Approbateur",
+      "/approbations",
+      "Approbations escaladées"
+    ],
+    [
+      "Approbateur",
+      "/atelier",
+      "Atlas Composants SA"
+    ],
+    [
+      "Approbateur",
+      "/regles",
+      "Règles et tolérances"
+    ],
+    [
+      "Approbateur",
+      "/atelier/PO-2026-0081/decision",
+      "Atlas Composants SA"
+    ],
+    [
+      "Approbateur",
+      "/journal",
+      "Journal financier"
+    ],
+    [
+      "Admin",
+      "/sante",
+      "Santé du pipeline"
+    ],
+    [
+      "Admin",
+      "/utilisateurs",
+      "Utilisateurs et rôles"
+    ],
+    [
+      "Admin",
+      "/fournisseurs",
+      "Fournisseurs et contrats"
+    ],
+    [
+      "Admin",
+      "/securite",
+      "Journal de sécurité"
+    ],
+    [
+      "Analyste",
+      "/",
+      "Vue d’ensemble"
+    ],
+    [
+      "Analyste",
+      "/atelier/PO-2026-0081/preuve/1",
+      "Atlas Composants SA"
+    ]
+  ],
+  "checks": [
+    "Sélection du mois et comparaison",
+    "Filtre Démo seule",
+    "Zone visible 0 / 0",
+    "Zone visible 0 / 1",
+    "Zone visible 1 / 0",
+    "Zone visible 1 / 1",
+    "Zone visible 1 / 2",
+    "Zone visible 2 / 0",
+    "Zone visible 2 / 1",
+    "Motif obligatoire et journal après rechargement",
+    "Focus du menu et fermeture au clavier"
+  ],
+  "requests": 292,
+  "errors": [],
+  "external": []
+}
