@@ -1,6 +1,6 @@
 # OmniAudit AI · Interface React
 
-L’application couvre le contrôle fournisseur, du jumeau numérique à la décision motivée, et présente huit maquettes prospectives. Elle fonctionne localement sans serveur métier actif. Les données sont synthétiques. Aucun service distant, compte utilisateur ou abonnement n’est nécessaire pour la démonstration.
+Le mode démo fonctionne localement sans serveur métier et présente huit maquettes prospectives. Le mode connecté utilise les comptes, pièces et rapports de la [plateforme locale](../platform_api/README.md). Les deux parcours utilisent des données synthétiques.
 
 ## Lancement
 
@@ -14,7 +14,72 @@ npm run dev
 
 Ouvrir le serveur local sur le port 5173. Après arrêt du serveur avec Ctrl+C, revenir à la racine avec `Pop-Location`. Le dossier `dist/` se reconstruit avec `npm run build`. Pour le consulter, utiliser `npm run preview` dans `frontend/`. Le routage nécessite un serveur qui renvoie `index.html` sur les chemins de l’application.
 
-## Parcours conseillé
+## Mode connecté
+
+Prévoir Docker avec PostgreSQL démarré sur `127.0.0.1:5433`, la base `omniaudit`, les deux environnements Python existants et les dépendances npm déjà installées. Lancer les commandes PowerShell depuis la racine du dépôt. Le compte de migration doit pouvoir créer le schéma `platform`. Injecter `PLATFORM_DATABASE_URL` au format PostgreSQL et un `PLATFORM_JWT_SECRET` indépendant d’au moins 32 octets dans l’environnement du serveur. Ne jamais les préfixer par `VITE_`.
+
+### Initialisation
+
+Appliquer les migrations si nécessaire. Pour une première initialisation, choisir un mot de passe de démonstration dans l’invite masquée. Si les trois comptes existent déjà, conserver leur mot de passe et omettre la commande de seed. Le seed crée uniquement les comptes absents et ne réinitialise aucun mot de passe.
+
+```powershell
+$env:PYTHONIOENCODING = "utf-8"
+$python = "platform_api\.venv\Scripts\python.exe"
+& $python -B -m alembic -c platform_api\alembic.ini upgrade head
+if ($LASTEXITCODE) { throw "Migration impossible" }
+$env:PLATFORM_SEED_PASSWORD = [Net.NetworkCredential]::new("", (Read-Host "Mot de passe local" -AsSecureString)).Password
+try { & $python -B -m platform_api.seed } finally { Remove-Item Env:PLATFORM_SEED_PASSWORD }
+```
+
+### Lancement manuel
+
+Ouvrir quatre terminaux à la racine, un par service. Utiliser le profil RAG local dans le premier et le client de rapprochement HTTP du script de démonstration dans le troisième. Seul le quatrième terminal requiert les variables de base et de signature.
+
+```powershell
+# 1 · RAG
+$env:RAG_PROFILE = "local"
+$env:CELERY_TASK_ALWAYS_EAGER = "true"
+$env:CELERY_BROKER_URL = "memory://"
+$env:CELERY_RESULT_BACKEND = "cache+memory://"
+doc_service\.venv\Scripts\python.exe -B -m uvicorn rag_service.app.main:app --host 127.0.0.1 --port 8000 --no-access-log
+
+# 2 · Extraction
+doc_service\.venv\Scripts\python.exe -B -m uvicorn doc_service.app.main:app --host 127.0.0.1 --port 8001 --no-access-log
+
+# 3 · Rapprochement
+doc_service\.venv\Scripts\python.exe -B -m uvicorn platform_api.scripts.local:reconciliation --factory --host 127.0.0.1 --port 8002 --no-access-log
+
+# 4 · Plateforme
+platform_api\.venv\Scripts\python.exe -B -m uvicorn platform_api.main:create_app --factory --host 127.0.0.1 --port 8003 --no-access-log
+```
+
+Dans un cinquième terminal sans secrets, lancer Vite et ouvrir `http://127.0.0.1:5173`.
+
+```powershell
+$env:VITE_API_MODE = "http"
+npm.cmd --prefix frontend run dev -- --host 127.0.0.1
+```
+
+Le proxy de développement transmet `/api` et `/auth` au port 8003. En déploiement, prévoir le même routage sur l’origine du site. Le JWT reste en mémoire. Un rechargement, une déconnexion, une réponse 401 ou l’expiration de la session après 15 minutes impose une nouvelle connexion. Pour revenir à la démo, relancer Vite avec `$env:VITE_API_MODE = "mock"`.
+
+### Parcours et limites
+
+- Avec `analyste@omniaudit.local`, créer un dossier pour `SUP-001` et le contrat `CTR-FR-001`. Si plusieurs approbateurs sont actifs, renseigner l’identifiant de celui qui doit recevoir le dossier. Importer les trois PDF de `doc_service/data/demo/` et `rag_service/data/samples/pdf/contract_fr_001.pdf`, puis lancer l’audit. Chaque sélection importe immédiatement une pièce de 20 Mio maximum. Les traitements sont synchrones.
+- Les filtres de dates portent sur la création UTC. Le tableau de bord compte les dossiers visibles par statut. Les montants restent dans leur devise. Une information absente s’affiche « Non disponible ».
+- Le lecteur natif du navigateur ouvre les PDF sans surlignage. Les liens indiquent la page de preuve. Sans MinIO, l’indexation requiert le PDF de référence exact. Les pages des citations proviennent du texte échantillon et peuvent différer du PDF. Après redémarrage du RAG local, réimporter le contrat. Les modèles du profil local sont simulés.
+- Avec `approbateur@omniaudit.local`, ouvrir le dossier affecté, choisir une décision et saisir un motif. Les corrections sont consignées dans l’historique sans modifier l’extraction. Le remplacement d’une pièce impose un nouvel audit. Le journal et les exports respectent le périmètre du compte. `admin@omniaudit.local` peut traiter tous les dossiers. Seul l’approbateur affecté peut décider. Aucun paiement ni envoi de courrier.
+
+### Contrôle Chrome connecté
+
+Après initialisation, fournir dans le même processus `PLATFORM_DATABASE_URL` et `PLATFORM_SEED_PASSWORD` correspondant aux comptes existants, puis lancer la commande suivante. Si besoin, réutiliser l’invite masquée ci-dessus sans relancer le seed.
+
+```powershell
+platform_api\.venv\Scripts\python.exe -B -m frontend.scripts.run_http
+```
+
+Le script utilise le démarrage de `smoke.ps1`, génère un secret JWT temporaire si nécessaire et lance Vite sur le port 5174. Chrome utilise un profil isolé sous `frontend/.browser-http-*`. Le contrôle crée un dossier persistant, demande une vérification, consulte le journal et télécharge les deux exports. Les captures sont écrites dans `frontend/docs/captures/http-*.png`. Le script arrête ses propres processus et laisse PostgreSQL et les services préexistants actifs.
+
+## Parcours conseillé en mode démo
 
 Depuis l’accueil `/`, sélectionner une pièce du jumeau numérique ou un écart pour ouvrir sa preuve. Les boutons sous la scène donnent les mêmes accès au clavier. Le sceau ouvre les clauses. En mode Admin, une demande de preuve ouvre la vue Analyste. Le bouton **Entrer dans le cockpit** mène à la page principale du rôle actif, par défaut `/ensemble`.
 
@@ -68,7 +133,7 @@ Le rendu à la demande limite le ratio de pixels à 1,5. L’animation demande a
 
 `src/App.tsx` porte le routage et les menus. `Dashboard.tsx` partage les filtres avec `model.ts` et charge `Charts.tsx` à la demande. `Audit.tsx` présente les pièces, le rapport et la revue humaine. Les polices Inter et Space Grotesk sont embarquées via Fontsource.
 
-Seule la couche `src/api/` lit le JSON. `MockApi` est sélectionnée par défaut (`VITE_API_MODE=mock`). Le mode `http` signale explicitement que le backend reste à connecter. Voir [l’interface proposée](docs/api_attendue.md). Les types des réponses complètes sont générés depuis le schéma publié de doc_service et le modèle de sérialisation AuditReport.
+Seule la couche `src/api/` lit le JSON de démonstration. `MockApi` est sélectionnée par défaut (`VITE_API_MODE=mock`). En mode `http`, `Connected.tsx` utilise `src/api/http.ts` pour adapter les routes réelles à la place de [l’interface proposée](docs/api_attendue.md). Les types des réponses complètes sont générés depuis le schéma publié de doc_service et le modèle de sérialisation AuditReport.
 
 ## Régénération facultative
 

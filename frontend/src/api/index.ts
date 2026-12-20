@@ -68,9 +68,5 @@ export class MockApi implements OmniAuditApi {
   }
 }
 
-export class HttpApi implements OmniAuditApi {
-  async portfolio(): Promise<Portfolio> { throw Error('La connexion à la plateforme est indisponible. Utilisez le mode mock.') }
-  async journal(): Promise<Decision[]> { throw Error('Journal distant indisponible.') }
-  async decide(): Promise<Decision[]> { throw Error('Enregistrement distant indisponible.') }
-}
-export const api: OmniAuditApi = import.meta.env.VITE_API_MODE === 'http' ? new HttpApi() : new MockApi()
+export { HttpApi } from './http'
+export const api: OmniAuditApi = new MockApi()
