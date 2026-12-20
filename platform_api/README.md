@@ -1,6 +1,6 @@
-# OmniAudit · API locale, point 1
+# OmniAudit · API locale
 
-Cette première étape fournit la base, les comptes et les contrôles d’accès.
+L’API orchestre l’import des pièces, le rapprochement, la consultation des preuves et la revue humaine.
 Toutes les commandes PowerShell se lancent depuis la racine du dépôt.
 
 ## Installation
@@ -50,7 +50,7 @@ Transmettre le JWT HS256 dans l’en-tête `Authorization` avec le préfixe `Bea
 L’API relit le compte à chaque requête. Le jeton contient uniquement l’identifiant et les dates d’émission et d’expiration.
 Les erreurs renvoient `code` et `message`.
 
-La politique retenue pour les futures routes métier donne accès aux dossiers créés ou affectés à l’utilisateur.
+Les routes métier donnent accès aux dossiers créés ou affectés à l’utilisateur.
 L’analyste crée et traite les dossiers, l’approbateur prend les décisions. L’admin voit tous les dossiers,
 peut les traiter et gère les utilisateurs. Seul le rôle approbateur dispose de la permission de décision.
 
@@ -66,7 +66,88 @@ Un déclencheur PostgreSQL interdit UPDATE, DELETE et TRUNCATE sur le journal.
 Séparer les droits de migration et d’exécution en déploiement pour empêcher le compte applicatif de retirer le déclencheur.
 
 L’écoute HTTP est limitée à la boucle locale. TLS, chiffrement disque, sauvegardes et conservation relèvent du déploiement.
-Le point 2 couvrira les routes métier, l’accès protégé au PDF original, la consultation du journal, les exports et le scénario complet.
+
+## Services et stockage
+
+| Variable | Valeur par défaut ou usage |
+| --- | --- |
+| `PLATFORM_STORAGE_DIR` | `platform_api/storage` ignoré par Git. Choisir un répertoire privé hors dépôt pour toute autre valeur. |
+| `DOC_SERVICE_URL`, `DOC_SERVICE_API_KEY` | `http://127.0.0.1:8001`, clé facultative transmise dans X-API-Key. |
+| `RAG_SERVICE_URL` | `http://127.0.0.1:8000`. |
+| `RECONCILIATION_URL`, `RECON_API_KEY` | `http://127.0.0.1:8002`, clé facultative transmise dans X-API-Key. |
+| `MINIO_ENDPOINT`, `MINIO_BUCKET`, `MINIO_REGION`, `MINIO_SECURE` | Hôte et port sans protocole, bucket existant, région et TLS. Défauts `localhost:9000`, `contracts`, `us-east-1`, `false`. |
+| `MINIO_ACCESS_KEY`, `MINIO_SECRET_KEY` | Paire d’identifiants facultative. Aligner la configuration MinIO avec celle du RAG. |
+
+Utiliser exclusivement des adresses locales de confiance. Les appels HTTP sont synchrones.
+Le verrou PostgreSQL du dossier sérialise ses mutations. Un incident technique enregistre
+« Erreur de traitement » et son motif. Une panne de la base elle-même empêche cette écriture.
+Les appels externes et le système de fichiers ne participent pas à la transaction SQL.
+
+### Ingestion du contrat
+
+1. Avec les deux identifiants MinIO, la plateforme dépose le PDF par PUT S3 signé puis demande au RAG une ingestion `minio`. Une configuration partielle ou une panne déclenche une erreur explicite.
+2. Sans identifiants, la référence du manifeste RAG et les octets du PDF doivent correspondre à l’échantillon. Pour `CTR-FR-001`, le PDF reste consultable et le RAG indexe `contract_fr_001.txt` via `sample`. Les pages des citations proviennent de cette source texte.
+3. Sans correspondance ou référence, la pièce est conservée et le dossier passe à « À vérifier » avec motif. Créer un dossier avec la bonne référence si celle-ci manque.
+
+Le RAG remplace l’index par référence. La plateforme refuse de réutiliser une référence déjà indexée pour un autre PDF.
+L’API RAG n’expose pas de suivi individuel des tâches. Une réponse encore en attente ne confirme pas l’indexation et entraîne une erreur à relancer. En profil local, utiliser Celery en mode immédiat dans le processus API. Son index en mémoire disparaît au redémarrage. Réimporter alors le contrat.
+
+## Parcours sous `/api/v1`
+
+| Route | Contrat |
+| --- | --- |
+| `POST /dossiers` | JSON avec `fournisseur`, `contrat` et éventuellement `affectation_id`. L’unique approbateur actif est choisi par défaut. Sinon préciser son identifiant. |
+| `GET /dossiers` | `page`, `page_size`, `debut`, `fin` inclusifs en UTC, `statut`, `fournisseur`, `risque`, `origine` (import ou sim). Les dossiers créés par l’API sont des imports. |
+| `GET /dossiers/{id}`, `GET /dossiers/{id}/statut` | Pièces courantes, version et indicateur `obsolete`, progression, avertissements et erreur. |
+| `POST /dossiers/{id}/documents` | Multipart `file` et `type_document` parmi `invoice`, `purchase_order`, `goods_received_note`, `contract`. Une pièce par appel, maximum 20 Mio. Le dernier import de chaque type devient actif. |
+| `GET /documents/{id}/extraction`, `GET /documents/{id}/pdf` | Extraction originale et PDF protégé contrôlé par SHA-256. Le frontend assure le rendu des pages. |
+| `POST /dossiers/{id}/rapprochements` | Sans corps. Retour de l’identifiant, du statut et de la version. Si une pièce manque ou est incompatible, retour sans rapport avec avertissements. |
+| `GET /dossiers/{id}/rapport`, `GET /dossiers/{id}/export` | Dernier rapport ou paramètre `version`. Export complet `format=json` ou tableau des constats `format=csv` en UTF-8, séparateur point-virgule. |
+| `POST /dossiers/{id}/decisions` | Approbateur affecté, motif obligatoire et version courante. Un rejeu identique restitue la décision. Une clé réutilisée avec un autre contenu produit HTTP 409. |
+| `GET /dossiers/{id}/historique` | Versions et décisions horodatées avec corrections. |
+| `GET /journal` | Pagination et filtres `dossier_id`, `categorie` (action), `acteur` (identifiant), `debut`, `fin`. |
+| `GET /fournisseurs`, `GET /contrats/{id}` | Références accessibles et clauses indexées avec pages, paramètres disponibles et empreinte du PDF. Préciser `dossier_id` pour cibler le dossier. |
+
+Exemple de revue à adapter aux valeurs extraites.
+
+```json
+{
+  "decision": "demander_verification",
+  "motif": "Référence à confirmer sur la facture",
+  "version": 1,
+  "idempotency_key": "revue-001",
+  "corrections": [
+    {"document_id": "identifiant-de-la-piece", "field_path": "invoice_number", "ancienne": "A", "nouvelle": "B"}
+  ]
+}
+```
+
+Les autres choix sont `approuver` et `rejeter`. Les chemins partent de `document` et ciblent un champ avec une valeur, par exemple `lines.0.unit_price`.
+Les corrections restent dans la revue avec l’ancienne valeur vérifiée. Elles ne réécrivent aucune extraction et ne sont pas automatiquement réinjectées dans un calcul. Le statut métier reste distinct de la décision. Aucun paiement ni courrier n’est déclenché.
+
+### Compatibilité et limites
+
+- B1 et B2 sont traités dans `services.adapt`. Seule la copie envoyée au rapprochement transforme les problèmes en `code: message`. Une pièce métier inconnue bloque l’envoi. Les contrats sont traités séparément par le RAG.
+- Le rapprochement déduit la référence contractuelle du fournisseur. Une différence avec le dossier force « À vérifier ». La plateforme conserve le rapport brut et ne corrige pas la logique métier de tolérance de quantité (B3).
+- Le tableau de bord exprime le HT en centimes et la pénalité maximale en points de base avec Decimal. Les données absentes restent nulles, notamment le risque avant audit. Le frontend doit gérer ces valeurs. Les synthèses sont calculées en mémoire avant pagination pour le prototype.
+- Les versions antérieures restent lisibles. Après remplacement d’une pièce, relancer le rapprochement avant toute décision.
+
+## Démonstration locale
+
+Après migration, depuis la racine avec les deux environnements Python présents, lancer
+
+```powershell
+& .\platform_api\scripts\smoke.ps1
+```
+
+Le script vérifie les ports 8000 à 8003, démarre au besoin les services et arrête uniquement les processus qu’il a lancés.
+Il ouvre une session analyste, importe les quatre PDF, relit les originaux, vérifie les clauses et les trois types d’écarts, puis demande une vérification comme approbateur et contrôle le journal.
+Il utilise les comptes déjà initialisés si `PLATFORM_SEED_PASSWORD` est fourni. Dans ce cas le dossier est conservé.
+Sans cette variable, sur une base migrée sans comptes de démo, il lance une instance temporaire mono-utilisateur avec le seed et le dossier dans une transaction annulée à la fermeture. Les PDF temporaires sont retirés. Les effets sur le RAG ou MinIO ne sont pas annulés. Le script génère un secret JWT éphémère pour son instance si nécessaire.
+
+Pour les services qu’il lance, le script branche le client HTTP du rapprochement sur le RAG local via `scripts/local.py`.
+Le profil standard de rapprochement local utilise un client simulé. Arrêter ce processus avant le script pour exercer la liaison réelle.
+Les modèles du RAG local et le générateur de synthèse restent simulés. Ce scénario ne mesure pas la qualité des modèles.
 
 ## Vérification
 
