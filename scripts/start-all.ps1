@@ -45,7 +45,7 @@ if (Test-PortOpen 8001) {
 if (Test-PortOpen 8002) {
     Write-Host "[SKIP] reconciliation_service (:8002) already running" -ForegroundColor Yellow
 } else {
-    Start-ServiceWindow "OmniAudit - reconciliation :8002" "reconciliation_service\.venv\Scripts\python.exe -m uvicorn reconciliation_service.app.main:app --host 127.0.0.1 --port 8002"
+    Start-ServiceWindow "OmniAudit - reconciliation :8002" "python -m uvicorn reconciliation_service.app.main:app --host 127.0.0.1 --port 8002"
 }
 
 # 5. platform_api (:8003)
