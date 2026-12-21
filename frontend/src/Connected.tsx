@@ -277,14 +277,14 @@ function ContractsView({ api, title }: { api: HttpApi; title: string }) {
 function RulesView() {
   return <>
     <div className="heading"><h1>Règles et tolérances</h1></div>
-    <div className="sheet stack">
+    <div className="sheet scroll">
       <h2>Paramètres de contrôle déterministe (Python Decimal)</h2>
       <table><thead><tr><th>Règle</th><th>Seuil actif</th><th>Application</th></tr></thead><tbody>
         <tr><td>Tolérance d’écart de prix unitaire</td><td><b>± 3,00 %</b> (Clause 4.2 par défaut)</td><td>Agent A2 + vérification contractuelle A3</td></tr>
         <tr><td>Tolérance de quantité reçue (GRN)</td><td><b>0 unité surfacturée</b> (facturé ≤ reçu)</td><td>Agent A2 (3-way matching)</td></tr>
         <tr><td>Tolérance arithmétique (HT / TVA / TTC)</td><td><b>0,02 EUR / MAD</b></td><td>Agent A2 (calcul exact Decimal)</td></tr>
         <tr><td>Détection de doublon de facture</td><td><b>Blocage critique immédiat</b></td><td>Agent A2 (risque critical)</td></tr>
-        <tr><td>Validation humaine obligatoire (HITL)</td><td><b>Toujours activée (`true`)</b></td><td>Invariant global — aucune approbation autonome</td></tr>
+        <tr><td>Validation humaine obligatoire (HITL)</td><td><b>Toujours activée</b> (<code>true</code>)</td><td>Invariant global — aucune approbation autonome</td></tr>
       </tbody></table>
     </div>
   </>
