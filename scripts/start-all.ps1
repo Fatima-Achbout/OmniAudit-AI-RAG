@@ -23,7 +23,7 @@ Write-Host "Starting OmniAudit AI stack from $RepoRoot ..." -ForegroundColor Cya
 if (Test-PortOpen 8000) {
     Write-Host "[SKIP] rag_service (:8000) already running" -ForegroundColor Yellow
 } else {
-    Start-ServiceWindow "OmniAudit - rag_service :8000" "uvicorn rag_service.app.main:app --host 127.0.0.1 --port 8000"
+    Start-ServiceWindow "OmniAudit - rag_service :8000" "`$env:CELERY_TASK_ALWAYS_EAGER = 'true'; uvicorn rag_service.app.main:app --host 127.0.0.1 --port 8000"
 }
 
 # 2. rag_service Celery worker

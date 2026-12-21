@@ -12,3 +12,4 @@ __pycache__/
 .model-cache/
 doc_service/data/fatura_dev/
 data/dossiers/
+data/presentation_10_cases/
